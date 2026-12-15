@@ -1,0 +1,74 @@
+# `/<lang>/tg` — the element's Telegram Mini App
+
+A branch of the element's frame (node step 778). The owner, 2026-11-17: «В файловую архитектуру root и основного шаблона нужно внести
+маршрут в котором будет храниться Telegram мини app для этого элемента в его папке маршру readme.md я пишу назначение».
+
+## Назначение этого элемента
+
+<!-- What this element's Mini App is for — written by the owner or by the element's agent, in the person's own words. Until then the
+     Mini App shows its start screen. -->
+
+## What this branch is
+
+- **The element's face inside Telegram.** Its bot's menu button opens `https://<the element's address>/tg` (the core sets the button per
+  allowed chat once the element has a bot and an address on the node's own domain). The person never types it.
+- **Closed by the element's admin role.** Only the architect and this element's own admin (`lib/roles.ts` → `OWN_ADMIN_ROLE`, one of
+  `elementAdmin001…elementAdmin980`, its number in the node's registry) get in. The lock stands at the edge (`proxy.ts`, «ворота страниц
+  управления элементом»): a guest who types the address gets the sign-in form and comes back here, a signed-in person without the role
+  goes to the home page with a notice — the page's HTML never leaves for either.
+- **Inside Telegram — no sign-in form** (node step 832-6; the owner of the node, Telegram 628: «Telegram сам защищает. Убрать это всё»).
+  The gate sends a visitor with no session to `/api/tg/open`: it reads Telegram's signed launch (`#tgWebAppData`), trades it at
+  `POST /api/tg/session` — checked with this element's own bot token and its bot's admitted people (`lib/auth/telegram-ticket.mjs`) —
+  for the HttpOnly ticket `fractera-telegram` (24 h), which `getSession` reads as this element's own admin. An ordinary browser has no
+  launch data and goes on to the sign-in form, as before; a Telegram account the bot did not admit gets one line, no form.
+- **No site chrome.** `data-tg-app` on the layout's wrapper hides the site's header, footer, menus, banners and badges
+  (`styles/globals.css`, the rule with `[data-site-chrome]`); the element's own design tokens stay — its look is its own.
+- **Telegram's own header wears the element's background.** `components/tg/tg-bridge.client.tsx` (shared with the design studio, core
+  step 950-4) tells Telegram the app is ready, expands
+  it and paints its header and background with the element's background colour (core.telegram.org/api/web-events:
+  `web_app_ready`, `web_app_expand`, `web_app_set_header_color`, `web_app_set_background_color`).
+
+## What is here
+
+| Path | Role |
+|---|---|
+| `page.tsx` | the ROOT of the branch — `/<lang>/tg`, words in `_data/{meta,en,ru}.json` (the start screen) |
+| `layout.tsx` | the sign of the lock (`AccessGate`, the admin category's roles), the chrome-less wrapper, the Telegram bridge |
+| `[...slug]/page.tsx` | the ONE child route — draws every folder of `_pages/` and, with no folder, the projects catalog's own screens (`virtual`, 821) |
+| `_data/` | the words of the root: `meta.json`, `en.json` (required), `ru.json`; **`menu.json` — the ONE menu of the Mini App and of the core's «Working process»** (below); **`projects.json` — the catalog of Projects: 4 sections, 46 directions** (821) |
+| `_components/` | the branch's own components: `tg-place.client.tsx` (the place at every opening — 917, 918; the bridge itself is `components/tg/tg-bridge.client.tsx`), `tg-shell.client.tsx` (the left drawer), `tg-head.client.tsx` (☰ beside a screen's large title), `tg-list.tsx` (the grouped lists), `tg-to-chat.client.tsx` («Перейти в чат») |
+| `_libs/` | the branch's own logic without markup: `tg-menu.ts` (the menu in one language), `projects.ts` + `projects-catalog.mjs` (the catalog and its numbers; test `npm run test:tg-projects`), `element-facts.ts` (what the element knows about itself), `words.ts` (plurals) |
+| `_widgets/` | the branch's widgets: `static/widget-static-tg-{home,cron,element,settings}`, `dynamic/widget-dynamic-tg-projects` (with the catalog's screens), `dynamic/widget-dynamic-tg-build` (931: «Строительство» — four rows, each its own screen: «Квиз» `/tg/quiz`, «Реверс-инжиниринг» `/tg/study` (the studies of `study/`), GitHub, «Развёртывание»; the quiz — 852: analytics, depth and F, open questions, revisions; 871: the versions of the product, `/tg/quiz/p2`; the tree's own screens `/tg/quiz/1/2`, `/tg/quiz/v3`, their way back to `/tg/quiz`) |
+| `_pages/<slug>/` | the Mini App's screens — data only, one folder per screen |
+
+## One menu — two windows (node steps 789, 790)
+
+The owner of the node, 2026-11-18: «очень важно понимать что мы одновременно все что делаем и строим в Telegram отображается в рабочих
+процессах на левом меню». The Mini App IS this element's working process, seen from the phone; the core's «Working process» shows the
+same thing on the computer.
+
+- **The source is one file:** `_data/menu.json` — one mode; home = drawer 1:1 (core step 951, Roma 608): «Главная» · «Ваш сайт •
+  Приложение» (one item, `id: site` — its screen: «Открыть сайт», then «Строительство», the ONLY place of building) · «Проекты» (data only;
+  its four sections; `add` «Все направления») · «Cron» · «Geo» · «Telegram-боты» · «Пользователи» · «Настройки» (with «Приложения» —
+  `apps-<kind>` while a kind has no app, `lib/tg-apps.mjs` — and «Гаджеты», the window «Скоро») · «Как начать». The A2A screens return
+  when the network lives.
+- **Telegram** draws it in the drawer of `/tg` (`_components/tg-shell.client.tsx`, through `_libs/tg-menu.ts`).
+- **The core** draws the same tree in the left menu of this element under «Working process», asking the door `GET /api/tg-menu`
+  (`app/api/tg-menu/`, the node key) — it never copies the file; a press opens the same screen `/<lang>/tg/<slug>`.
+- **So:** an item is added ONCE, in `menu.json`, with its screen — and it appears in both windows. Never build a screen for the core
+  separately, never keep a second menu. `common` stays empty in the shape the core reads.
+- **Projects** (821): the catalog `_data/projects.json`; a project's work lives on the element's site (a page names its project in
+  `meta.json`: `"project": "<group>/<item>"`), its tasks in the calendar (`data/cron.json`, the same `project`). Skill
+  `telegram-mini-app`, §3b.
+
+## How the element's agent builds it
+
+- Screens are pages of this branch (`_pages/<slug>/`) built from the element's own sections and widgets — the same frame as every
+  branch; data comes only through the element's own doors under `/api/*`, each asking `requireRoles(req, PROTECTED_GROUP_ROLES.admin)`.
+- Design for a phone: 390 px first, both themes, one hand; short «do / show» stays a bot command, cards and dashboards come here.
+- The node's skill `telegram-mini-app` (in the element's skills) says when a job wants a Mini App and when a command.
+
+## The rule of the frame
+
+This element is built on Next 16.2 and grows only inside its frame (`CLAUDE.md`, section «The frame»). A branch has its root page, its
+child route and the five folders above; a new screen is a data folder, never a new `page.tsx`.

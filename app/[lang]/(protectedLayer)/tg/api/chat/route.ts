@@ -1,0 +1,51 @@
+// @api the Mini App reads and writes the conversation of a matter
+import { NextRequest, NextResponse } from "next/server"
+import { readTicket, ticketOfCookie } from "@/lib/auth/telegram-ticket.mjs"
+import { chatSql } from "@/lib/chat/server"
+import { inputOf, pageOf, stateOf } from "@/lib/chat/doors.mjs"
+import { personChat, runMatter, wordsTask } from "@/lib/matters/dispatch.mjs"
+import { storageFor } from "@/lib/projects/store.mjs"
+import { adminOfMiniApp, adminSessionOfMiniApp } from "../../_libs/admin-only"
+
+// 968-A3: the Mini App's matter chat — GET a page (`?chat=<id>&around=<message>…`), POST the person's words (`?chat=<id>`, body
+// `{ text, branch?, replyTo? }`, or 968-D2's `{ state, branch, reason? }`; `?tiles=1&parent=` — the branches of a level). Locked like every Mini App door: the architect and this element's own admin; the author is the session's.
+// 968-B3 (Roma 1209, 1265: the field on the matter's screen): the words may carry files (data: URLs of the library's field → «Хранилище»)
+// and the model and effort the person chose; once kept, they go to the matter's OWN executor (`lib/matters/dispatch.mjs`, why `words`) —
+// never to the face. The answer carries `run`: started · queued · { ok: false, reason } — the words are in the chat whatever happened.
+export const dynamic = "force-dynamic"
+const NO_STORE = { "Cache-Control": "no-store" }
+
+export async function GET(req: NextRequest) {
+  const who = await adminOfMiniApp(req)
+  if (who !== 200) return NextResponse.json({ ok: false }, { status: who, headers: NO_STORE })
+  const { status, body } = await pageOf(chatSql, Object.fromEntries(req.nextUrl.searchParams))
+  return NextResponse.json(body, { status, headers: NO_STORE })
+}
+
+export async function POST(req: NextRequest) {
+  const { status: who, session } = await adminSessionOfMiniApp(req)
+  if (who !== 200 || !session) return NextResponse.json({ ok: false }, { status: who, headers: NO_STORE })
+  const input = (await req.json().catch(() => null)) as Input | null
+  const chat = req.nextUrl.searchParams.get("chat") ?? ""
+  // 968-D2: `{ state, branch, reason? }` — the person closes or reopens a branch; otherwise their words
+  if (input && "state" in input) {
+    const { status, body } = await stateOf(chatSql, chat, input, session.userId)
+    return NextResponse.json(body, { status, headers: NO_STORE })
+  }
+  const { status, body, files = [] } = (await inputOf(chatSql, chat, input, session.userId, { storage: storageFor(process.env) })) as Kept
+  if (status !== 201) return NextResponse.json(body, { status, headers: NO_STORE })
+  const model = typeof input?.model === "string" ? input.model : null
+  const effort = typeof input?.effort === "string" ? input.effort : null
+  // the answer goes to the very person who wrote — the Telegram id of this screen's signed ticket, never «the first one admitted»
+  const tg = personChat(readTicket(ticketOfCookie(req.headers.get("cookie")), (process.env.SETTINGS_SECRET ?? "").trim()))
+  const run = await runMatter(chatSql, {
+    chat,
+    title: typeof input?.title === "string" ? input.title.slice(0, 160) : "",
+    text: wordsTask({ chat, message: String(body.id), text: typeof input?.text === "string" ? input.text.trim() : "", files, branch: typeof input?.branch === "string" ? input.branch : null, tg }),
+    why: "words", model, effort,
+  })
+  return NextResponse.json({ ...body, run }, { status, headers: NO_STORE })
+}
+
+type Input = { text?: unknown; branch?: unknown; replyTo?: unknown; state?: unknown; reason?: unknown; files?: unknown; title?: unknown; model?: unknown; effort?: unknown }
+type Kept = { status: number; body: { ok: boolean; id?: string; error?: string }; files?: { filename?: string; mediaType: string }[] }

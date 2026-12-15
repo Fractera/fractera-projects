@@ -1,0 +1,10 @@
+{
+  "title": "Settings",
+  "description": "What the element knows about itself: its instruction, owner, project, skills, subscriptions and MCP connectors.",
+  "body": [
+    {
+      "kind": "widget-static-tg-settings",
+      "bid": "s9k4v"
+    }
+  ]
+}

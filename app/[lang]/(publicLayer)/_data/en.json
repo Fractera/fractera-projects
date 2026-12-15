@@ -1,0 +1,148 @@
+{
+  "title": "hello, agentic world",
+  "description": "Pick up your phone, open Telegram and talk to your agent as if every technology in the world answered to you.",
+  "keywords": "",
+  "body": [
+    {
+      "kind": "widget-static-hello-agentic",
+      "bid": "hla00"
+    }
+  ],
+  "hello": {
+    "wordmark": "hello, agentic world",
+    "accent": "agentic",
+    "lead": "Pick up your phone, open Telegram and talk to your agent as if every technology in the world answered to you.",
+    "points": [
+      "Write in text, or simply say it by voice.",
+      "The agent builds it, then keeps working with you every day.",
+      "From chores at home to running a corporation.",
+      "The only limit is your imagination."
+    ],
+    "cta": {
+      "subscribe": "Sign in to Claude Code to begin",
+      "subscribeHint": "Your Claude subscription powers this element’s agent.",
+      "bot": "Connect your Telegram bot",
+      "botHint": "One minute, and your agent is in your phone.",
+      "telegram": "Go to Telegram",
+      "telegramHint": "Your agent is waiting in the bot. Write, or just say it."
+    },
+    "typewriter": {
+      "intro": [
+        [
+          "Pick up your phone,",
+          1000
+        ],
+        [
+          " open Telegram",
+          1000
+        ],
+        [
+          " and talk to your agent",
+          1000
+        ],
+        [
+          " as if",
+          1000
+        ],
+        [
+          " every technology in the world answered to you.",
+          1000
+        ]
+      ],
+      "phrases": [
+        "Open source.",
+        "Fractera is truly free: your Claude Code agent installs the node, and from then on you work from Telegram.",
+        "Over 5,000 checked community skills: before building, the agent looks at how the best already did it.",
+        "Full privacy: every piece of data stays on your server or your computer.",
+        "Up to 1,000 Next.js 16+ servers under the hood, each with its own Claude Code agent.",
+        "Proactive reminders: start a matter and never forget its next step again.",
+        "Reminders by place: come near the place where you left a note, and it reminds you.",
+        "Proactive to the full: the agent reminds you of a matter by time, and when you are near the right place.",
+        "Your agents' combined context window — up to 1,000,000,000 tokens.",
+        "Up to 82 interface languages.",
+        "Ready infrastructure from the start: sign-in, a database, file storage, vectors, a LightRAG graph and fast Redis memory.",
+        "Sign-in and 14 access roles from day one; Google and up to 80 more quick sign-in providers on request.",
+        "Deep memory joins every layer of memory into one and answers with the date and the source.",
+        "Stripe payments are already in place.",
+        "The marketplace picks ready starters, so you never build them yourself.",
+        "A product quiz under the hood: the agent researches the task, writes a plan of tens to thousands of steps, splits the product into versions, starts with the smallest one and leads it to a finished product.",
+        "Reverse engineering: show a competitor's product, and the agent takes it apart and builds your own analogue.",
+        "Built your own app or service? Put it on the marketplace, and it is offered to others.",
+        "Your project evolves: finish a cycle, say «review», and the architecture optimises the road behind you.",
+        "Found a new skill or technology? Send the link: the agent checks it and builds it into your architecture.",
+        "Repeated tasks move from AI to plain scripts — fast and free.",
+        "Your ideas: what matters to you in a conversation, the agent keeps on a list of its own and reminds you with care.",
+        "Hundreds of Next.js servers sleep until a task comes: video, editing, a personal trainer, your own trader.",
+        "Speak by voice: dictate in Telegram, and the agent understands and does it.",
+        "Phone in your bag, earphone in your ear: answer the agent with voice notes on the go.",
+        "Need your own online office? Say so by voice, and the agent builds the site or app itself.",
+        "Agents agree among themselves, then work without a model — over their own APIs.",
+        "A task that needs a life of its own becomes a separate product, with its own agent on its own server.",
+        "For a team, over 900 free subdomains, one for each member.",
+        "Your own remote in Telegram: projects, the calendar and every matter's card at hand.",
+        "No terminal needed: every command the agent asks for, you run from Telegram, in a special window.",
+        "Shopping through the browser extension: you order in Telegram, the agent fills in the order, and you press «Buy» in the browser.",
+        "The Claude extension for Chrome: you talk to your phone, and your computer in the same Claude subscription, wherever it is, opens pages, searches and acts on your behalf.",
+        "Run your social media by talking: tell the agent what you want, and it drafts posts in your voice and shows the numbers.",
+        "Set up scouts: they watch your competitors and trends and write to you in Telegram right away.",
+        "The agent acts on your behalf: it finds, writes, orders and reminds.",
+        "Every matter is a file of steps, from the first thought to «done»: nothing gets lost.",
+        "A talk with the agent becomes matters with reminders, and matters grow into projects of their own.",
+        "Finds by meaning in any language: write it as you remember it, and the agent opens the right matter.",
+        "Research through your subscriptions: you sign in to a site in the browser, and the agent reads the materials and channels you subscribe to while you talk to it by phone.",
+        "Deep memory keeps photos, documents and voice notes and finds them by meaning.",
+        "Your own domain in a couple of steps; while your computer is off, the site answers from a Cloudflare copy.",
+        "Your site is built for search engines and AI agents from the start: SEO and AIO are part of its architecture.",
+        "Pages are built ahead of time, so they open instantly and barely load the server.",
+        "Your site is an app too: install it from a phone's home screen, and it opens even offline.",
+        "Your own server, and the node works around the clock, even with the laptop closed.",
+        "Two ways to run it: on a home computer for free, on your own VPS steadily, around the clock.",
+        "Connect GitHub, and the agent saves every change there; the whole node can be restored from your fork.",
+        "Every agent has its own million-token window and, if you wish, its own Claude subscription.",
+        "Design from other authors' skills: pick a style, and the agent builds the site in it.",
+        "A site factory, like your own Vercel: up to 900 partners on one server, each with a domain of their own.",
+        "Your own domain with a security certificate: the site opens over HTTPS, with the lock in the address bar.",
+        "Buttons right in the chat: the agent sends a button, and it takes you straight to the right management tab or an outside resource.",
+        "A Telegram Mini App as the remote for the whole project: every element, its chat and its numbers in one handy window.",
+        "Write like the leaders: blend the styles of several authors and publish to every social network at once.",
+        "Competitor monitoring: never miss a single new feature of theirs, and always know what they found.",
+        "Your digital self: the agent studies your expert posts and writes new ones in the same style.",
+        "Build a link to smart glasses: look at a person, and the history of your meetings is before your eyes.",
+        "Build your own trading bot and experiment with different technologies.",
+        "A rare product or service? The agent finds it with a web search across the world.",
+        "Build an AI answering machine with your own voice, and spam never reaches you again.",
+        "A hard task, like finding flights, the agent solves in the background: it writes or connects a server made for exactly that.",
+        "At a conference: contact cards make themselves, and every meeting gets a short summary.",
+        "Working at a trade show? Photograph the exhibits and business cards, and the agent writes a report on the show and on your potential partners.",
+        "Build an audio guide for social media: a photo of a landmark becomes a story, and the story a video for your channels.",
+        "Broken furniture, wiring or a machine? A couple of photos, and the agent tells you how to fix it, from buying the parts to calling a pro.",
+        "Look up the nearest shops, restaurants, hotels and suppliers on Google Maps, and with your permission the agent writes to them on your behalf and settles the details.",
+        "Give the agent your CRM: it takes your sales apart and proposes a strategy to grow them.",
+        "The agent as your teacher: it draws up a programme, gives lessons and checks what you have learned.",
+        "Turn any book into a course: the agent leads you through it lesson by lesson and checks what you know.",
+        "Keys and passwords go only through a secure form, past the chat and past the model.",
+        "Only lawful ways: the agent never gets around restrictions. Stuck at a CAPTCHA, it writes to you in Telegram with a link, and you pass the CAPTCHA yourself.",
+        "Everything important (paying, publishing, signing in) happens only with you taking part, so your money and the law stay under your control.",
+        "You own everything: if Fractera disappeared tomorrow, nothing of yours would break.",
+        "The source code is wholly yours, with no dependence on the architecture's creator."
+      ],
+      "pause": "Pause",
+      "play": "Play",
+      "back": "Back",
+      "forward": "Forward"
+    },
+    "phone": {
+      "time": "9:41",
+      "subtitle": "mini app",
+      "choose": "Which Mini App the phone shows",
+      "core": {
+        "title": "Fractera",
+        "label": "Core app"
+      },
+      "project": {
+        "title": "Fractera Item",
+        "label": "Project app"
+      }
+    }
+  }
+}

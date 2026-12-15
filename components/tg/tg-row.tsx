@@ -1,0 +1,75 @@
+// @part tg-row — one row of the Mini App's grouped lists (node step 821): a tile, the title and its quiet line, a value, a chevron, the
+// hairline above it. Presentational only — no icon map, so a browser island (the agent card) draws the same row without shipping lucide's
+// map. 950-3 (core): shared — the Mini App (`tg/`) and the design studio (`design/`) draw the same rows.
+
+import Link from "next/link"
+import type { ReactNode } from "react"
+import { ChevronRight } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { cn } from "@/lib/utils"
+import { TILE, type TgTone } from "./tg-tone"
+
+export type TgRowViewProps = {
+  /** the icon, already drawn; none — a text row (the items of a direction) */
+  media?: ReactNode
+  /** 971-6: the media is a picture (a matter's drawn cover) — the tile crops it to its square, no tint */
+  picture?: boolean
+  /** 840-4: the tile's colour (the mock A–D) — a white glyph on it; none — the quiet grey tile */
+  tone?: TgTone | null
+  title: string
+  hint?: string | null
+  /** a short value on the right: a count, a date */
+  aside?: string | null
+  /** 916: the status marks on the right, before the chevron (Roma, Telegram 4007) — the title never moves */
+  marks?: ReactNode
+  /** an inner address of the Mini App, or the site (`external`) */
+  href?: string | null
+  external?: boolean
+  /** a row the element cannot open yet (the core builds it later) — named, never hidden */
+  soon?: string | null
+  /** the hairline above the row, under the text and never under the icon (Telegram's lists); the first row has none */
+  divided?: boolean
+  /** under the title and its line — a bar, a note */
+  children?: ReactNode
+  /** 912-2: a short value on the title's own line (a chat's date) — the line under it keeps the whole width */
+  stamp?: string | null
+  /** 912-2: a finished thing — quieter */
+  dim?: boolean
+}
+
+export function TgRowView({ media, picture, tone, title, hint, aside, marks, href, external, soon, divided, children, stamp, dim }: TgRowViewProps) {
+  const body = (
+    <>
+      {media ? <ItemMedia className={cn("size-9 rounded-[10px]", picture ? "bg-muted" : tone ? `${TILE[tone]} text-(--tg-tile-fg)` : "bg-muted text-foreground")} variant={picture ? "image" : "default"}>{media}</ItemMedia> : null}
+      <ItemContent className="min-w-0 gap-0.5">
+        {stamp ? (
+          <div className="flex min-w-0 items-baseline gap-3" data-block="tg-row-title-line">
+            <ItemTitle className="block min-w-0 flex-1 truncate text-[length:var(--fs-body)] leading-snug">{title}</ItemTitle>
+            <span className="shrink-0 text-[length:var(--fs-small)] text-muted-foreground tabular-nums">{stamp}</span>
+          </div>
+        ) : <ItemTitle className="text-[length:var(--fs-body)] leading-snug">{title}</ItemTitle>}
+        {hint ? <ItemDescription className="line-clamp-1 text-[length:var(--fs-small)]">{hint}</ItemDescription> : null}
+        {children}
+      </ItemContent>
+      <ItemActions className="gap-1.5 text-muted-foreground">
+        {soon ? <Badge data-block="qbjpk" variant="secondary">{soon}</Badge> : null}
+        {marks}
+        {aside ? <span className="text-[length:var(--fs-small)] tabular-nums">{aside}</span> : null}
+        {href ? <ChevronRight aria-hidden className="size-4 opacity-60" /> : null}
+      </ItemActions>
+    </>
+  )
+  const row = cn(
+    "relative min-h-14 flex-nowrap gap-3 rounded-none px-4 py-2.5",
+    dim && "opacity-60",
+    divided && "before:pointer-events-none before:absolute before:top-0 before:right-0 before:h-px before:bg-border",
+    divided && (media ? "before:left-16" : "before:left-4"),
+  )
+  if (!href) return <Item className={cn(row, soon && "opacity-70")} size="sm">{body}</Item>
+  return (
+    <Item asChild className={cn(row, "hover:bg-muted/60 active:bg-muted")} size="sm">
+      {external ? <a href={href}>{body}</a> : <Link href={href}>{body}</Link>}
+    </Item>
+  )
+}

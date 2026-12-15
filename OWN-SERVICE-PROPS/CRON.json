@@ -1,0 +1,50 @@
+{
+  "why": "Step 465 (owner 2026-10-12): what this element CAN run on a schedule — the catalog of events (handlers written in advance). Changed only by the build process (code + rebuild). The person's schedule is NOT here: it is data, `data/cron.json` (outside git) — the working process edits it, no code, no commit, no rebuild (465-4, owner: «автоматизация рабочего процесса не должна приводить к сборке проекта»). `seed` is the schedule a new element starts with: on its first start (no `data/cron.json` yet — the «registration») the server writes it there once; an entry with `afterHours` becomes a one-time entry at «now + N hours» (465-5, owner: one automatic task 24 hours after registration). `{address}` in a message is the element's main address. The core draws events + schedule as the calendar under «Process → Cron automations»; the element's server checks the clock once a minute (lib/cron/). Times are the local time of the computer. A missed run (computer off) is not caught up. Node step 636 (owner 2026-11-03: «Нашей архитектуре никто не может взаимодействовать с какими-либо агентами кроме самих агентов»): the built-in `agent-task` wakes only this element's own agent; words for the person go through the core's main agent. Skill: schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks. Never published in /.well-known/agent-card.json. Node step 636-8 (owner 2026-11-03: «события крон должны приходить не затрагивая искусственный интеллект»): a reminder is `node-notice` — the core's notice door puts the words into the main chat; `agent-task` only for work that needs the agent at that time.",
+  "events": [
+    {
+      "id": "node-notice",
+      "name": "Notice in the main chat",
+      "description": "Sends the schedule's own text (field «message») into the node's main chat through the core's notice door: «⏰ Reminder · <this element>» and the words as a quote — no model, no agent woken (node step 636-8). Any reminder for the person is this event."
+    },
+    {
+      "id": "telegram-message",
+      "name": "Message in Telegram",
+      "description": "Sends the schedule's own text (field «message») to this element's OWN Telegram bot — only when the person talks to this element in that bot and asked there; any other reminder is `node-notice` (the main chat)."
+    },
+    {
+      "id": "agent-task",
+      "name": "Wake this element's agent",
+      "description": "Wakes this element's own agent with the schedule's own text (field «message») for work that needs it at that time — a check, a copy, a report; the session costs the subscription. Words for the person are not this event: they are `node-notice`. No other agent is reached (node step 636)."
+    },
+    {
+      "id": "daily-project-reminder",
+      "name": "Project reminder",
+      "description": "Sends a message to this element's Telegram bot: a reminder that you have a project at the element's main address, with the link."
+    },
+    {
+      "id": "starter-page-letter",
+      "name": "The starter-page letter",
+      "description": "Once, 15 minutes after this element's first start (node step 923): while the home page is still the template's stub, sends the letter about it — look through the examples, build your own page in its place, join the links of a personal brand on it — to this element's bot (no bot: the node's main chat), with no model, and keeps one interest in this element's proactivity. The stub already replaced — nothing is sent."
+    }
+  ],
+  "seed": {
+    "repeatsPaused": false,
+    "schedules": [
+      {
+        "id": "welcome",
+        "event": "telegram-message",
+        "name": "Welcome from your calendar",
+        "message": "This is an automatic message from your calendar in the project {address}: have a good mood!",
+        "afterHours": 24,
+        "enabled": true
+      },
+      {
+        "id": "starter-page-letter",
+        "event": "starter-page-letter",
+        "name": "About your starter page",
+        "afterHours": 0.25,
+        "enabled": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,832 @@
+// THE TREE OF THE MINI APP'S PROJECTS — the agent's one command (node step 912-2; Roma, Telegram 3577: «как сделать так чтобы агент
+// мог быстро посмотреть и найти ответ на вопрос где мы вообще обсуждаем токенизацию активов»; 3614: a tree of any depth below an item).
+//   npm run projects -- find "<the person's words>" [--in <group>/<item>]   which file they mean, by meaning and words (no model)
+//   npm run projects -- show <group>/<item> [--in <folder id>]                 one level: its three numbers, folders and files
+//   npm run projects -- brief <id>                                              a file's card and its last events — enough to go on
+//   npm run projects -- pull <id>                                               every event of a file in full, oldest first
+//   npm run projects -- folder <group>/<item> "<name>" [--in <folder id>]      a new folder (an account, «Reels») at any depth
+//   npm run projects -- add <group>/<item> "<title>" --text "<what was said>" [--in <folder id>] [--with "<name>"]… [--summary "<…>"]
+//                          [--media <a photo or video file>]…   916: the person's photo or video goes into your storage and plays in the step
+//                          [--place "<where it happened, in their words>"]   917: the step's place (a point comes from the Mini App's track)
+//   npm run projects -- item <group> "<title>" [--line "<what lives here>"]    a new item of a group, as the person's «＋ Добавить»
+//   npm run projects -- event <id> <said|found|decided|sent|reply|reminder|done|cancelled> "<words>" [--status planned|active|done]
+//                          [--task "<…>"] [--got "<…>"] [--result "<…>"] [--entry <calendar id>] [--parent <event id>] [--with …]
+//                          [--media <a photo or video file>]… [--place "<where it happened>"]
+//   npm run projects -- places                                                   917: «где я был» — the mode, the track's size, the last point
+//   npm run projects -- places mode press|open                                   press — a point at «Рядом» / «Отметить место»; open — at every
+//                                                                                opening of the Mini App too (the person's word only)
+//   npm run projects -- near <id> "<what they read there>" --place "<the place, in their words>" [--radius 150|1000|5000|10000]
+//                          [--step <event id> | --point <lat,lon>] [--kind note|plan]
+//                          918: a reminder that waits for a PLACE, never expires by time — `note` a word of the place («never order
+//                          dinner here»), `plan` the matter's next contact there («the Louvre we missed»: its time entry leaves the
+//                          calendar); the point — given, the step's own place, or the file's last placed step; it fires once per visit
+//                          when the person opens the Mini App inside the circle (no timer, no model)
+//   npm run projects -- near-list [<id>] [--all]                                918: the armed place reminders (--all: the ones off too)
+//   npm run projects -- near-off <reminder id> ["<their words>"]                918: one place reminder off
+//   npm run projects -- step <event id> <planned|active|done> [--got "<…>"] [--result "<…>"]      a step moves (Roma 3624)
+//   npm run projects -- state <id> <open|waiting|done|cancelled> ["<why>"]   914: opened again — its check comes back (tomorrow 10:00)
+//   npm run projects -- quiet <id> ["<their words>"]
+//                          914: «не напоминай про …» — the file waits with no next entry, every entry of it off; nothing re-arms it until
+//                          a time is set again (`next … --at`) or it is opened (`state <id> open`)
+//   npm run projects -- next <id> "<the next step>" --at "YYYY-MM-DD HH:MM" [--work] [--say "<words>"] [--repeat <r>] [--until <date>]
+//                          912-5: the file's next step on the clock — `nudge` (default: the words and the file's link reach the person,
+//                          no model) or `--work` (you wake for it with the file's brief); the unfired previous one is replaced
+//   npm run projects -- next <id> "<the next step>" [--entry <calendar entry id>]      an entry written earlier joins the file
+//   npm run projects -- next <id> --clear                                               no next step: its unfired entry gives way to
+//                          the file's check (tomorrow 10:00) — a file that is not closed always holds a time (914); a quiet one stays quiet
+//   npm run projects -- event <id> <kind> "<words>" --status planned --at "YYYY-MM-DD HH:MM" [--work] [--say "<words>"] [--parent <id>]
+//                          912-5: a step on its own clock — at its minute the reminder, the step «в процессе»
+//   npm run projects -- due overdue|yesterday|today|tomorrow|YYYY-MM-DD [--in <group>/<item>]
+//                          912-5 (Roma 3630): the person's tasks by the calendar, no model — answer them with `reply --open`
+//   npm run projects -- summary <id> "<two sentences>"
+//   npm run projects -- mirror                                                  write what the graph and the cards' vectors owe now
+//   npm run projects -- reply "<your answer>" --chat <chat id> --open <file id | folder id | group/item | artifact id> [--open …] [--gist "<…>"]
+//                          971-2: an answer about ONE matter goes as its card (one photo message: its place, «Создан · шагов», the model,
+//                          --gist — ONE paragraph of the answer's gist, ≤ 90 characters, your person's language — its snippet, «В Проекты»,
+//                          «В артефакты»); the full answer is kept in the matter's talk
+//                          972: --open <proposal id> (of `propose`) — «<emoji> <title> — уточнить» into the start window
+//   npm run projects -- propose <group>/<item> "<title>" --text "<the trouble in one sentence>" --choice "<what I do without you · what I
+//                          need from you>" --recommend work|later|talk      972 (Roma 1478–1480): a matter PROPOSED, not born — a draft;
+//                          give it with `reply --open <its id>`; the person's press in the start window bears the file (В работу /
+//                          Позже / Обсудить) or drops it (Удалить); the newest proposals and what became of them are printed
+//   npm run projects -- drafts                                                 the newest proposals: taken (and their files) or dropped
+//                          912-4: your answer through your own bot with a button into the Mini App for each --open (at most three)
+//                          950-6: --open design | design:site | design:<file id> — a design answer opens its canvas, the studio
+//                          971-4: a matter with no cover gets its cover run once (the core starts it; its card is edited when it ends)
+//   npm run projects -- cover <file id> --svg <file>                           971-4: the matter's drawn cover — only its cover run calls it:
+//                          the drawing checked and kept, the matter's last card shows it, the card's picture printed to look at
+//   npm run projects -- artifact <file id> "<title>" --description "<…>" (--body-file <path> | --body "<…>") [--lang <code>] [--tool <artifact kind>] [--id <artifact id>]
+//                          968-G1a-1: it has a page of its own on your site, /<lang>/artifacts/<id> — PRIVATE until the person presses
+//                          «Сделать публичным» on its screen (never a command of yours: you may offer it); the title and the description
+//                          (≤ 160 characters) are written for a stranger — they are what a messenger's card and a search engine show;
+//                          the page draws the title itself, the body starts with the text; --lang — the language of its WORDS when it
+//                          is not your person's (left out — read from the letters): its address and the search engines go by it
+//                          912-7: the file's RESULT at its own address, drawn by an artifact tool of this element (default the kit's
+//                          artifact-markdown); a picture written ![words](<a file path>) is put into your storage and becomes
+//                          media:<id>; --id writes a new body of that artifact. Data: no build. A kind you do not have is a TOOL — a build
+//   npm run projects -- artifacts <file id>                                    the file's artifacts and their pages
+//   npm run projects -- artifact-show <artifact id>                            its body as it is kept (to write it again with --id)
+//   npm run projects -- artifact-drop <artifact id>                            removed with its pictures
+// Folders and files live in this element's database (`lib/projects/threads.mjs`, the only writer); every write is mirrored into this
+// element's own graph space by functions (`lib/projects/mirror.mjs`) in the same run — the graph asleep, the write stays and the mirror
+// is owed until the next run. 914 (Roma 3744, 3748): a file that is not closed always holds a time — `add` sets its first check (tomorrow
+// 10:00, a nudge, no model), the time the person agreed replaces it, the element's minute re-arms it (1 → 3 → 7 → 30 days); only the
+// person's «не напоминай про …» (`quiet`) or closing silences it. 912-4: the same run puts every changed file's card into this element's vector collection `threads` — the
+// core's hook searches it before each message of the person and names the file a vague phrase means (`⟦threads · …⟧`). The three numbers count by the calendar's own rule (`lib/cron/occurs.mjs` over data/cron.json).
+// Lines start with ===PROJECTS_…=== for the agent; no key and no value is ever printed.
+import { spawnSync } from 'node:child_process'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { basename, dirname, extname, isAbsolute, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { entryChecks } from '../lib/cron/occurs.mjs'
+import { catalogOf, elementDirOf, entryOf, parseAt, readSchedule, saveSchedule } from '../lib/cron/pen.mjs'
+import { CHECK_TIME, agenda, bindExisting, isQuiet, planNext, planStep, switchOff, timeLost } from '../lib/projects/clock.mjs'
+import { addEvent, addEventMedia, addFolder, children, ensureTables, fileNumbers, filesUnder, getNode, isId, listEvents, mediaOfEvents, numbersOf, pathOf, projectOf, setNext, setState, setStep, setSummary } from '../lib/projects/threads.mjs'
+import { find, flush, skeletonGraph } from '../lib/projects/mirror.mjs'
+import { NextRefused, quietFile } from '../lib/projects/next.mjs'
+import { elementEnv, graphFor, sqlFor, storageFor, vectorsFor } from '../lib/projects/store.mjs'
+import { BUTTONS_MAX, editCard, keepReply, linkLang, sendCard, sendWithButtons } from '../lib/projects/telegram.mjs'
+import { keepCover, matterCover } from '../lib/projects/covers.mjs'
+import { leaveOneCard } from '../lib/projects/one-card.mjs'
+import { armCheck, bornFile } from '../lib/projects/birth.mjs'
+import { choiceButtonOf, draftOf, proposeMatter, recentDrafts } from '../lib/projects/choices.mjs'
+import { coverStep } from '../lib/covers/step.mjs'
+import { lastCard } from '../lib/chat/store.mjs'
+import { feedCardOf } from '../lib/projects/feed-card.mjs'
+import { renderSnippet } from '../lib/snippet/render.mjs'
+import { runModelOf } from '../lib/chat/run-model.mjs'
+import { studioOpenOf } from '../lib/design/pages.mjs'
+import { addItem, readItems, treeDir, writeItems } from '../app/[lang]/(protectedLayer)/tg/_libs/projects-catalog.mjs'
+import { artifactKinds } from './artifact-kinds.mjs'
+import { keywordsOf, questionsOf, wordsLang } from '../lib/artifacts/text.mjs'
+import { DESCRIPTION_MAX, dropArtifact, getArtifact, listArtifacts, mediaIdOf, mediaOf, PICTURE_MAX, PICTURE_TYPES, pictureKind, picturesOf, rewritePictures, stepMediaType, VIDEO_MAX, writeArtifact } from '../lib/projects/artifacts.mjs'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const env = elementEnv(ROOT)
+const [cmd, ...rest] = process.argv.slice(2)
+const many = (name) => rest.flatMap((a, i) => (a === `--${name}` && rest[i + 1] !== undefined ? [rest[i + 1]] : []))
+const one = (name) => many(name)[0] ?? null
+
+/** 917: the step's place said in words — kept on the step; its point comes from the track by time. */
+async function sayPlace(event) {
+  const name = one('place')
+  if (!name) return
+  const { markEventPlace } = await import('../lib/projects/places.mjs')
+  await markEventPlace(sql, { event, name, source: 'said' })
+  console.log(`===PROJECTS_PLACE=== «${clip(name, 80)}» on step ${event} — its point comes from the Mini App's track when the person was there`)
+}
+
+/** 916: the `--media` files, checked before anything is written — a photo or a video, readable, within its size. */
+function mediaFiles() {
+  return many('media').map((path) => {
+    const type = stepMediaType(path)
+    if (!type) fail(`--media «${path}»: a photo (png, jpg, webp, gif) or a video (mp4, mov, webm)`, 2)
+    let size = 0
+    try { size = statSync(path).size } catch { fail(`--media «${path}»: no such file`, 2) }
+    const max = type.startsWith('video/') ? VIDEO_MAX : PICTURE_MAX
+    if (size > max) fail(`--media «${path}»: ${Math.round(size / 1048576)} MB, at most ${max / 1048576} MB`, 2)
+    return { path, type }
+  })
+}
+
+/** 916: the files into this element's storage, each named on the step; no storage here — the step stays, said aloud. */
+async function attachMedia(event, files) {
+  if (!files.length) return
+  const storage = storageFor(env)
+  if (!storage) { console.log(`===PROJECTS_MEDIA_OWED=== no storage on this computer (REMOTE_DATA_URL and ELEMENT_KEY) — the step is kept without its ${files.length} file(s)`); return }
+  for (const f of files) {
+    const id = await storage.put(readFileSync(f.path), `step-${basename(f.path)}`, f.type)
+    await addEventMedia(sql, { event, media: id, type: f.type })
+    console.log(`===PROJECTS_MEDIA=== ${f.type.startsWith('video/') ? 'video' : 'photo'} media:${id} on step ${event} — it plays in the step of the Mini App`)
+  }
+}
+const FLAGS = new Set(['--faq', '--faq-file', '--keywords', '--in', '--with', '--summary', '--text', '--parent', '--happened', '--entry', '--lang', '--line', '--status', '--task', '--got', '--result', '--chat', '--open', '--at', '--say', '--repeat', '--until', '--tool', '--id', '--description', '--body', '--body-file', '--place', '--media', '--radius', '--step', '--point', '--kind', '--svg', '--gist', '--choice', '--recommend'])
+const has = (name) => rest.includes(`--${name}`)
+const plain = rest.filter((a, i) => !a.startsWith('--') && !FLAGS.has(rest[i - 1]))
+const fail = (msg, code = 1) => { console.log(`===PROJECTS_FAIL=== ${msg}`); process.exit(code) }
+const LANG = linkLang(env, one('lang'))
+
+// ── the catalog: places in words, the tree for the mirror, the calendar for the numbers ──
+const catalog = JSON.parse(readFileSync(join(ROOT, 'app', '[lang]', '(protectedLayer)', 'tg', '_data', 'projects.json'), 'utf8'))
+const SECTIONS = catalog.sections ?? []
+const TREE = treeDir(ROOT)
+const itemsOf = (section, group) => readItems(TREE, section, group)
+const all = (w) => [...new Set(Object.values(w ?? {}).filter(Boolean))].join(' / ')
+const sectionOf = (group) => SECTIONS.find((s) => (s.groups ?? []).some((g) => g.slug === group))?.slug ?? null
+function placeOf(project) {
+  const [g, i] = project.split('/')
+  for (const s of SECTIONS) {
+    const group = (s.groups ?? []).find((x) => x.slug === g)
+    if (!group) continue
+    const item = itemsOf(s.slug, g).find((x) => x.slug === i)
+    return `${all(group.title)} › ${item ? all(item.title) : i}`
+  }
+  return project.replace('/', ' › ')
+}
+// 912-5: the calendar through its one pen (`lib/cron/pen.mjs`) — the same file the server's clock reads every minute
+const CAL = elementDirOf(ROOT)
+const checks = () => entryChecks(readSchedule(CAL))
+const modeOf = () => (has('work') ? 'work' : 'nudge')
+const whenOf = (s) => `${s.start} ${s.time}${s.repeat !== 'once' ? ` · ${s.repeat}${s.until ? ` until ${s.until}` : ''}` : ''}`
+const MODE_WORDS = { nudge: 'the person gets the words and the file\'s link (node-notice, no model)', work: 'you wake for it with the file\'s brief (agent-task)' }
+const atOf = () => {
+  const raw = one('at')
+  if (raw === null) return null
+  return parseAt(raw) ?? fail('--at "YYYY-MM-DD HH:MM" — the minute on this computer\'s clock (count «tomorrow», «in two days» from `date`)', 2)
+}
+/** The plan saved again without the entry the tables refused (the calendar first, the tables second). */
+const rollback = (plan, entry, back = null) => {
+  plan.schedules = plan.schedules.filter((s) => s !== entry)
+  if (back) plan.schedules.push(back)
+  saveSchedule(CAL, plan)
+}
+/** 914: the file's check on the clock now — tomorrow at 10:00, the file's unfired next entry gives way; the calendar first, the file
+ *  second, the calendar rolled back when the file refuses. Returns the entry. */
+const armNow = (file, step = file.next_step) => armCheck(sql, CAL, file, new Date(), step)
+const CHECK_SAY = `say it in this same answer, the day and the hour in words — «напомню завтра в ${CHECK_TIME} — или назови своё время» — and the time they name replaces it`
+const href = (project, id) => `/${LANG}/tg/projects/${project}${id ? `/${id}` : ''}`
+const dateOf = (unix) => (unix ? new Date(unix * 1000).toISOString().slice(0, 16).replace('T', ' ') : '—')
+const clip = (s, n) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t }
+const numbers = (n) => `${n.records} record(s) · ${n.withTasks} with tasks · ${n.today} today`
+const at = async (id) => `${placeOf((await getNode(sql, id)).project)} › ${(await pathOf(sql, id)).map((p) => p.title).join(' › ')}`
+/** A catalog's title in the person's language (a plain string, or one per language). */
+const titleIn = (t) => (typeof t === 'string' ? t : t?.[LANG] ?? t?.en ?? Object.values(t ?? {}).find(Boolean) ?? '')
+/** 971-2: the matter's card — its place in words (section › group › item › folders), its numbers, the answer's gist and the run's model;
+ *  the photo is the matter's snippet: its title and (971-4) its drawn cover — `picture` given, or read from the storage. */
+async function matterCard(id, { text, gist, run, picture }) {
+  const node = await getNode(sql, id)
+  const [g, i] = String(node.project).split('/')
+  const section = SECTIONS.find((s) => (s.groups ?? []).some((x) => x.slug === g)) ?? null
+  const group = section?.groups.find((x) => x.slug === g) ?? null
+  const item = section ? itemsOf(section.slug, g).find((x) => x.slug === i) : null
+  const folders = (await pathOf(sql, id)).slice(0, -1).map((p) => p.title)
+  const levels = [titleIn(section?.title), titleIn(group?.title), item ? titleIn(item.title) : i, ...folders].filter(Boolean)
+  const { caption, buttons } = feedCardOf({ lang: LANG, section: section?.slug ?? '', levels, created: Number(node.created_at), steps: (await listEvents(sql, id)).length,
+    model: run.model ?? null, effort: run.effort ?? null, gist, answer: text, chatHref: href(node.project, node.id), artifacts: await listArtifacts(sql, id) })
+  const photo = await renderSnippet({ title: node.title, description: '', picture: picture === undefined ? await coverPicture(id) : picture, root: ROOT })
+  return { photo, caption, buttons }
+}
+/** 971-4: the matter's drawn cover from the storage, or null — no cover yet, no storage, or it did not answer (the card keeps its words). */
+async function coverPicture(id) {
+  const media = (await matterCover(sql, id).catch(() => null))?.media
+  const storage = media ? storageFor(env) : null
+  return storage ? storage.get(media).catch(() => null) : null
+}
+/** 971-4 (Roma 1322: «Пусть это происходит в момент создания дела»), 972-7 (1512: «на любом следующем шаге проверить существуют или нет
+ *  картинки»): a matter with no picture and no run at work gets its cover run — the core starts it with no conversation (`why: 'cover'`)
+ *  and the model by the weekly remainder; → a few words for the command's line. */
+async function coverAsk(id) {
+  try {
+    const r = await coverStep(sql, { id, title: (await getNode(sql, id)).title }, { env, root: ROOT })
+    if (!r.asked) return r.drawing ? ' · its cover is being drawn' : ''
+    return r.ok ? ` · its cover is being drawn${r.queued ? ` (after ${r.queued} run(s))` : ''} — the card shows it when it is ready` : ` · no cover run (${clip(r.reason, 100)})`
+  } catch (e) {
+    return ` · no cover run (${clip(e?.message ?? e, 100)})`
+  }
+}
+
+let store
+try { store = sqlFor(ROOT, env) } catch (e) { fail(e.message) }
+const { sql } = store
+const graph = graphFor(env)
+const vectors = vectorsFor(env)
+try { await ensureTables(sql) } catch (e) { fail(`the database does not answer (${store.where}): ${e.message}`) }
+
+async function mirror() {
+  try {
+    const r = await flush({ sql, learn: graph.learn, vectors, placeOf, skeleton: skeletonGraph(SECTIONS, itemsOf) })
+    if (r.threads || r.tree) console.log(`===PROJECTS_MIRRORED=== ${r.threads} node(s), ${r.events} event(s)${r.tree ? ', the tree' : ''} → the graph space «projects»${r.cards ? ` · ${r.cards} card(s) → the vectors «threads»` : ''}`)
+    return true
+  } catch (e) {
+    console.log(`===PROJECTS_MIRROR_OWED=== the graph did not take it (${clip(e.message, 200)}); the database keeps everything, the mirror catches up on the next run or \`npm run projects -- mirror\``)
+    return false
+  }
+}
+
+async function cardLines(t, last) {
+  const lines = [`${t.title} · ${t.state} · id ${t.id}`, `   at: ${await at(t.id)}`]
+  if (last) lines.push(`   last: ${last.kind}${last.status !== 'done' ? ` (${last.status})` : ''} ${dateOf(last.at)} — ${clip(last.text, 160)}`)
+  if (t.next_step || t.next_entry) lines.push(`   next: ${t.next_step ?? '—'}${t.next_entry ? ` (calendar entry ${t.next_entry})` : ''}`)
+  if (t.summary) lines.push(`   gist: ${t.summary}`)
+  lines.push(`   page: ${href(t.project, t.id)}`)
+  return lines
+}
+
+if (cmd === 'find') {
+  const text = plain.join(' ').trim()
+  if (!text) fail('find needs the person\'s words', 2)
+  const scope = one('in')
+  if (scope && !projectOf(scope)) fail('--in is <group>/<item>', 2)
+  await mirror()
+  let r
+  try { r = await find({ sql, ask: graph.ask, text, project: scope }) } catch (e) { fail(`the database does not answer: ${clip(e.message, 200)}`) }
+  console.log(`===PROJECTS_FIND=== «${clip(text, 80)}» → ${r.candidates.length ? `${r.candidates.length} file(s)` : 'no file'}${r.graph === 'ok' ? '' : ` · by words only — the graph did not answer (${clip(r.graph, 120)})`}`)
+  for (const [n, c] of r.candidates.entries()) {
+    const [head, ...more] = await cardLines(c.thread, (await listEvents(sql, c.thread.id))[0])
+    console.log([`${n + 1}. ${head}`, ...more].join('\n'))
+  }
+  if (r.places.length) {
+    const words = []
+    for (const p of r.places) {
+      const [g, i, id] = p.split('/')
+      words.push(id ? `${await at(id)} (${p})` : i ? `${placeOf(p)} (${p})` : p)
+    }
+    console.log(`places that fit: ${words.join(' · ')}`)
+  }
+  if (!r.candidates.length) console.log('nothing close enough: a new file — add it at the place that fits, and say where it went')
+  else if (r.candidates.length > 1) console.log('two or more close: ask the person one question with their titles, never guess')
+  process.exit(0)
+}
+
+if (cmd === 'show') {
+  const project = projectOf(plain[0])
+  if (!project) fail('show <group>/<item> [--in <folder id>]', 2)
+  const folder = one('in')
+  if (folder && (await getNode(sql, folder))?.kind !== 'folder') fail(`no folder «${folder}»`, 2)
+  const list = await children(sql, { project, parent: folder })
+  const n = await numbersOf(sql, await filesUnder(sql, folder ? { folder } : { project }), checks())
+  console.log(`===PROJECTS_SHOW=== ${folder ? await at(folder) : placeOf(project)} · ${numbers(n)} · page ${href(project, folder)}`)
+  for (const t of list) console.log(t.kind === 'folder' ? `▸ ${t.title} · folder · id ${t.id}` : `- ${t.title} · ${t.state} · ${dateOf(t.last_event)} · id ${t.id}`)
+  if (!list.length) console.log('empty: npm run projects -- folder … or add …')
+  process.exit(0)
+}
+
+// 912-4 (Roma 3630): the answer with buttons — a file opens its chat page, a folder its level, `group/item` the item where «＋ Добавить»
+// starts a new file. The words are the agent's whole answer of the turn: the node keeps only the last reply of a turn, so nothing after it.
+if (cmd === 'reply') {
+  const text = plain.join(' ').trim()
+  const chat = one('chat')
+  const opens = many('open')
+  const gist = one('gist')
+  if (!text || !chat || !opens.length) fail('reply "<your answer>" --chat <chat id> --open <file id | folder id | group/item | artifact id | proposal id | design | design:site | design:<file id>> [--open …] [--gist "<one paragraph>"]', 2)
+  if (opens.length > BUTTONS_MAX) fail(`at most ${BUTTONS_MAX} buttons: one clearly nearer → one, close → two or three`, 2)
+  const buttons = []
+  const files = []
+  let other = false   // 971-2: a folder, an item or a design among the buttons — the answer stays a message
+  for (const o of opens) {
+    // 950-6: a design answer lands on its canvas — the studio's screen, never plain words about a design
+    if (/^design(:|$)/.test(o)) {
+      const id = o.startsWith('design:') && o !== 'design:site' ? o.slice('design:'.length) : null
+      const b = studioOpenOf(o, LANG, id && isId(id) ? await getNode(sql, id) : null)
+      if (!b) fail(`no studio screen «${clip(o, 60)}» — design · design:site · design:<file id> (a file of the tree)`, 2)
+      buttons.push(b)
+      other = true
+      continue
+    }
+    const project = projectOf(o)
+    if (project) { buttons.push({ label: `＋ ${placeOf(project)}`, href: href(project) }); other = true; continue }
+    const node = isId(o) ? await getNode(sql, o) : null
+    // 912-7: an artifact opens its own page — the file's result straight from the chat
+    const art = !node && isId(o) ? await getArtifact(sql, o) : null
+    const owner = art ? await getNode(sql, art.thread) : null
+    // 968-G1a-1: an answer that gives an artifact is talk of its matter — kept there, never in `general`
+    if (art && owner) { buttons.push({ label: `📄 ${art.title}`, href: `${href(owner.project, owner.id)}/${art.id}` }); if (!files.includes(owner.id)) files.push(owner.id); continue }
+    // 972 (Roma 1478–1480): a PROPOSAL of `propose` — its button «<emoji> <title> — уточнить» opens the start window; no file yet
+    const draft = !node && !art ? await draftOf(sql, o) : null
+    if (draft) {
+      if (draft.chosen) fail(`the proposal «${clip(draft.title, 60)}» was decided already (${draft.chosen}${draft.file ? `, file ${draft.file}` : ''}) — never offer it again`, 2)
+      buttons.push(choiceButtonOf({ lang: LANG, section: sectionOf(String(draft.project).split('/')[0]), title: draft.title, id: draft.id }))
+      other = true
+      continue
+    }
+    if (!node) fail(`no file, folder, item, artifact or proposal «${clip(o, 60)}»`, 2)
+    if (node.kind === 'file' && !files.includes(node.id)) files.push(node.id)
+    if (node.kind !== 'file') other = true
+    buttons.push({ label: `${node.kind === 'folder' ? '📁' : '💬'} ${node.title}`, href: href(node.project, node.id) })
+  }
+  const run = runModelOf(process.env)
+  // 971-2 (Roma 1348–1391): an answer about ONE matter is its card — one photo message of the eight parts; the full answer is kept in
+  // the matter's talk, where «💬 В Проекты» leads. A card Telegram refused → the same answer as a message below: it is never lost.
+  let note = ''
+  if (!other && files.length === 1) {
+    const card = await matterCard(files[0], { text, gist, run })
+    const c = await sendCard(env, { chat, ...card })
+    if (c.ok) {
+      const k = await keepReply(sql, { files, chat, messageId: c.messageId, text, run, gist, card: true })
+      // 972-7 (Roma 1502): one matter — one card in the chat, this one; its earlier cards leave
+      const one = k.error ? null : await leaveOneCard(sql, env, { file: files[0], chat, keep: c.messageId, lang: LANG }).catch(() => null)
+      const left = one && one.deleted + one.folded ? ` · ${one.deleted + one.folded} earlier card(s) of it gone` : ''
+      const drawing = await coverAsk(files[0])
+      console.log(`===PROJECTS_REPLY=== the matter's card · ${c.detail}${k.chat ? ` · chat ${k.chat}` : ` · not kept in the chat (${clip(k.error, 80)})`}${left}${drawing} — this message is your answer of the turn: send nothing after it`)
+      process.exit(0)
+    }
+    note = ` · the card was refused (${clip(c.detail, 120)}), sent as a message`
+  }
+  const r = await sendWithButtons(env, { chat, text, buttons })
+  if (!r.ok) fail(`not sent — ${r.detail}; answer in plain words with the reply tool instead`)
+  // 968-A4: the answer is talk — kept in this element's chat store, in the chat of the one file it opens (keepReply)
+  const k = await keepReply(sql, { files, chat, messageId: r.messageId, text, run, gist })
+  const kept = k.chat ? ` · chat ${k.chat}` : ` · not kept in the chat (${clip(k.error, 80)})`
+  console.log(`===PROJECTS_REPLY=== sent with ${buttons.length} button(s) · ${r.detail}${kept}${note} — this message is your answer of the turn: send nothing after it`)
+  process.exit(0)
+}
+
+// 972 (Roma 1478: «на этом этапе дело ещё не должно быть заведено»; 1480): a matter PROPOSED — a draft the start window decides. The
+// newest proposals are printed with it: one the person dropped is never offered again, one they took lives on as its file.
+if (cmd === 'propose' || cmd === 'drafts') {
+  const outcome = (d) => `${d.id} · «${clip(d.title, 60)}» · ${d.project} · ${d.chosen ? `${d.chosen === 'drop' ? 'DROPPED by the person' : `taken: ${d.chosen}`}${d.file ? ` → file ${d.file}` : ''}` : 'waits for the press'}`
+  if (cmd === 'propose') {
+    const project = projectOf(plain[0])
+    if (!project) fail('propose <group>/<item> "<title>" --text "<the trouble in one sentence>" --choice "<what I do without you · what I need from you>" --recommend work|later|talk', 2)
+    await itemMustExist(project)
+    const r = await proposeMatter(sql, { project, title: plain[1], text: one('text'), retold: one('choice'), recommend: one('recommend') })
+    if (r.error) fail(`the proposal is not kept: ${r.error}`, 2)
+    console.log(`===PROJECTS_PROPOSED=== ${r.id} · «${clip(plain[1], 60)}» · ${project} — nothing is in Projects yet; give it with its button: npm run projects -- reply "<your answer>" --gist "<its gist>" --chat <chat id> --open ${r.id} [--open <another proposal>] (at most ${BUTTONS_MAX})`)
+  }
+  const list = (await recentDrafts(sql, cmd === 'drafts' ? 20 : 6)).filter((d) => cmd === 'drafts' || d.chosen)
+  if (list.length) console.log(`${cmd === 'drafts' ? 'the newest proposals' : 'decided before'}:\n${list.map((d) => `  ${outcome(d)}`).join('\n')}`)
+  else if (cmd === 'drafts') console.log('no proposals yet')
+  process.exit(0)
+}
+
+// 971-4 (Roma 1322, 1340, 1344): the matter's drawn cover — the SVG its own cover run drew, checked, rendered and kept (the storage and
+// `tg_node_covers`); the matter's last card in Telegram shows it at once (`editMessageMedia`, the caption again); the card's picture is
+// printed for the run to look at before it leaves it.
+if (cmd === 'cover') {
+  const id = plain[0]
+  const file = one('svg')
+  if (!id || !file) fail('cover <file id> --svg <the drawing\'s file>', 2)
+  const node = isId(id) ? await getNode(sql, id) : null
+  if (!node || node.kind !== 'file') fail(`no file «${clip(id, 40)}» — a cover belongs to a matter of the tree`, 2)
+  let svg = ''
+  try { svg = readFileSync(resolve(file), 'utf8') } catch (e) { fail(`the drawing cannot be read: ${clip(e.message, 120)}`, 2) }
+  const storage = storageFor(env)
+  if (!storage) fail('no storage on this computer (REMOTE_DATA_URL) — the cover cannot be kept')
+  const model = runModelOf(process.env).model ?? null
+  let kept
+  try { kept = await keepCover(sql, storage, { node: id, svg, model }) } catch (e) { fail(e.message, 2) }
+  const look = join(dirname(resolve(file)), `${id}-card.png`)
+  writeFileSync(look, await renderSnippet({ title: node.title, description: '', picture: kept.png, root: ROOT }))
+  const last = await lastCard(sql, id)
+  let shown = 'no card of this matter in Telegram yet — its next card shows it'
+  if (last?.metadata?.tg) {
+    const text = last.parts.filter((p) => p.type === 'text').map((p) => p.text).join('\n')
+    const card = await matterCard(id, { text, gist: last.metadata.gist ?? null, run: { model: last.metadata.model ?? null, effort: last.metadata.effort ?? null }, picture: kept.png })
+    const e = await editCard(env, { chat: String(last.metadata.tg.chat), messageId: last.metadata.tg.msg, ...card })
+    shown = e.ok ? `its card ${last.metadata.tg.msg} shows it` : `its card was not edited (${clip(e.detail, 120)})`
+  }
+  // 972-7: a PUBLIC artifact of this matter shows the same picture under its link — its page is drawn anew with the picture's new address
+  if ((await listArtifacts(sql, id)).some((a) => a.public_at)) shown += ` · ${refreshSite()}`
+  console.log(`===PROJECTS_COVER=== kept (media ${kept.media}${model ? `, drawn by ${model}` : ''}) · ${shown} · look at it: ${look}`)
+  process.exit(0)
+}
+
+// 912-5 (Roma 3630: «какие задания у меня были просроченные вчера также чат покажут кнопки верно?»): by functions over the tables and the
+// calendar; the agent answers with a button per file (`reply --open`).
+if (cmd === 'due') {
+  const which = plain[0] ?? 'overdue'
+  const scope = one('in')
+  if (scope && !projectOf(scope)) fail('--in is <group>/<item>', 2)
+  let list
+  try { list = await agenda(sql, readSchedule(CAL), { which, project: scope }) } catch (e) { fail(e.message, 2) }
+  console.log(`===PROJECTS_DUE=== ${which}${scope ? ` in ${scope}` : ''} · ${list.length} task(s)`)
+  for (const [n, x] of list.entries()) {
+    const mark = x.overdue ? ' · OVERDUE' : x.done ? ' · done' : ''
+    console.log(`${n + 1}. ${x.date} ${x.time} · «${clip(x.words, 140)}» · ${x.step ? `step ${x.step.status}` : 'the file\'s next step'}${mark} · ${x.mode} · file «${clip(x.file.title, 80)}» (${await at(x.file.id)}) · id ${x.file.id}`)
+  }
+  if (list.length) console.log(`answer: npm run projects -- reply "<each task with its date, in their words>" --chat <chat_id> --open <file id> … — a button per file, at most ${BUTTONS_MAX}, the oldest first; more — name them all in words`)
+  else console.log(which === 'overdue' ? 'nothing overdue' : 'nothing on the clock that day')
+  process.exit(0)
+}
+
+if (cmd === 'brief' || cmd === 'pull') {
+  const t = await getNode(sql, plain[0])
+  if (!t || t.kind !== 'file') fail(`no file «${plain[0] ?? ''}»`, 2)
+  const events = await listEvents(sql, t.id)
+  console.log(`===PROJECTS_${cmd.toUpperCase()}=== ${numbers(fileNumbers(t, events, checks()))}`)
+  console.log((await cardLines(t, events[0])).join('\n'))
+  const shown = cmd === 'brief' ? events.slice(0, 8) : [...events].reverse()
+  // 917: where each step happened — its own place or the track's point nearest in time
+  const { placesOfEvents } = await import('../lib/projects/places.mjs')
+  const places = await placesOfEvents(sql, shown)
+  // 918: a step's photo or video is named in its line (dqtfc's live check, 2026-12-06: «brief shows the place, but no video mark»)
+  const media = await mediaOfEvents(sql, shown.map((e) => e.id))
+  const shot = (e) => (media.get(e.id) ?? []).map((m) => ` · ${String(m.type).startsWith('video') ? 'video' : 'photo'} media:${m.id}`).join('')
+  const where = (e) => { const p = places.get(e.id); return p ? ` · 📍 ${p.name ?? `${p.lat?.toFixed(5)},${p.lon?.toFixed(5)}`}${p.name && p.lat !== null ? ` (${p.lat.toFixed(5)},${p.lon.toFixed(5)})` : ''}` : '' }
+  for (const e of shown) {
+    const text = cmd === 'brief' ? clip(e.text, 240) : e.text
+    const fields = [e.task && `task: ${e.task}`, e.got && `got: ${e.got}`, e.result && `result: ${e.result}`, e.entry && `calendar entry ${e.entry}`].filter(Boolean)
+    console.log(`· ${dateOf(e.at)} ${e.kind} · ${e.status}${e.parent ? ` · branch of ${e.parent}` : ''}${e.parties.length ? ` · with ${e.parties.join(', ')}` : ''}${where(e)}${shot(e)} · ${e.id}\n  ${text.replace(/\n/g, '\n  ')}${fields.length ? `\n  ${fields.map((f) => (cmd === 'brief' ? clip(f, 200) : f)).join('\n  ')}` : ''}`)
+  }
+  if (cmd === 'brief' && events.length > 8) console.log(`… ${events.length - 8} earlier event(s): npm run projects -- pull ${t.id}`)
+  process.exit(0)
+}
+
+// 912-7 (Roma, Telegram 3614: «Нажатие на артефакт покажет результат»; 3569: «артефакты имеющие каждый свой адрес в сети»): a file's
+// result at its own address. Data — a new artifact of a kind this element has needs no build; a kind it lacks is a TOOL and a build.
+const fileOrFail = async (id, usage) => {
+  const f = isId(id) ? await getNode(sql, id) : null
+  if (!f || f.kind !== 'file') fail(`${usage} — no file «${clip(id ?? '', 40)}»`, 2)
+  return f
+}
+const pageOf = (file, artId) => `${href(file.project, file.id)}/${artId}`
+const siteOfArtifact = (a) => `/${a.lang || LANG}/artifacts/${a.id}`
+/** 968-G1a-1: the words of a PUBLIC artifact changed or went (972-7: or its picture came) — its page on the site is drawn anew now, not in
+ *  five minutes. A function, not a const: `cover` above calls it. */
+function refreshSite() { const r = spawnSync(process.execPath, [join(ROOT, 'scripts', 'refresh-pages.mjs')], { cwd: ROOT, encoding: 'utf8', timeout: 20_000 }); return r.status === 0 ? 'its page is drawn anew now' : 'its page follows within five minutes (the site did not answer)' }
+
+if (cmd === 'artifacts') {
+  const file = await fileOrFail(plain[0], 'artifacts <file id>')
+  const list = await listArtifacts(sql, file.id)
+  const kinds = new Set(artifactKinds(ROOT).map((k) => k.id))
+  console.log(`===PROJECTS_ARTIFACTS=== «${clip(file.title, 80)}» · ${list.length} artifact(s)`)
+  for (const a of list) console.log(`- ${a.title} · ${a.tool} v${a.version}${kinds.has(a.tool) ? '' : ' · its tool is not in this element (the screen says so)'} · ${dateOf(a.updated_at)} · id ${a.id} · page ${pageOf(file, a.id)} · ${a.public_at ? `PUBLIC at ${siteOfArtifact(a)}` : 'private'}`)
+  if (!list.length) console.log(`none yet: npm run projects -- artifact ${file.id} "<title>" --description "<what it is, for a stranger>" --body-file <path>`)
+  process.exit(0)
+}
+
+if (cmd === 'artifact-show') {
+  const a = await getArtifact(sql, plain[0])
+  if (!a) fail(`artifact-show <artifact id> — no artifact «${clip(plain[0] ?? '', 40)}»`, 2)
+  const file = await getNode(sql, a.thread)
+  console.log(`===PROJECTS_ARTIFACT_SHOW=== «${a.title}» · ${a.tool} v${a.version} · ${dateOf(a.updated_at)} · file ${a.thread} · page ${file ? pageOf(file, a.id) : '—'} · ${a.public_at ? `PUBLIC at ${siteOfArtifact(a)} — everybody reads what you write into it` : 'private'}`)
+  console.log(`description: ${a.description || '—'}\n`)
+  console.log(a.body)
+  process.exit(0)
+}
+
+if (cmd === 'artifact-drop') {
+  let r
+  try { r = await dropArtifact(sql, plain[0]) } catch (e) { fail(e.message, 2) }
+  const storage = r.media.length ? storageFor(env) : null
+  let gone = 0
+  for (const m of r.media) if (await storage?.drop(m).catch(() => false)) gone++
+  console.log(`===PROJECTS_ARTIFACT_DROP=== ${r.id} «${clip(r.title, 80)}» removed · ${gone}/${r.media.length} picture(s) removed from the storage${r.wasPublic ? ` · it was public: ${refreshSite()}` : ''}`)
+  process.exit(0)
+}
+
+if (cmd === 'artifact') {
+  const usage = 'artifact <file id> "<title>" --description "<…>" (--body-file <path> | --body "<…>") (--faq-file <path> | --faq none) [--keywords "<a, b, c>"] [--lang <code>] [--tool <artifact kind>] [--id <artifact id>]'
+  const file = await fileOrFail(plain[0], usage)
+  const title = plain.slice(1).join(' ').trim()
+  const kinds = artifactKinds(ROOT)
+  const toolId = one('tool') ?? 'artifact-markdown'
+  const kind = kinds.find((k) => k.id === toolId)
+  if (!kind) fail(`no artifact kind «${toolId}» in this element (its kinds: ${kinds.map((k) => k.id).join(', ') || 'none'}). A new kind is a TOOL, not data: parts_find first (the core's code-view highlights code, for one) — npm run tool:take -- <id> for a part, npm run tool:new -- <name> "<the task>" --artifact [--part <id>], build its view; it needs a BUILD — say so to the person and ask the build's yes (10–20 minutes) before it`, 2)
+  const bodyFile = one('body-file')
+  let body = one('body')
+  if (bodyFile) { try { body = readFileSync(bodyFile, 'utf8') } catch (e) { fail(`--body-file: ${e.message}`, 2) } }
+  if (!String(body ?? '').trim()) fail(`${usage} — the body is empty`, 2)
+  if (!title) fail(`${usage} — the title is empty`, 2)
+  const id = one('id')
+  const prior = id ? await getArtifact(sql, id) : null
+  if (id && (!prior || prior.thread !== file.id)) fail(`no artifact «${clip(id, 40)}» of this file — npm run projects -- artifacts ${file.id}`, 2)
+  // 968-G1a-1 (Roma 1295): the words a stranger reads first — asked of every new artifact, kept by a rewrite that gives none
+  const description = String(one('description') ?? '').replace(/\s+/g, ' ').trim()
+  if (!description && !prior?.description) fail(`${usage} — no description: one or two sentences, at most ${DESCRIPTION_MAX} characters, for a person who knows nothing of the matter — what this is and what it gives them. It stands under the title in a messenger's card and in a search answer; write the title for that stranger too («Как починить фасад ящика комода за вечер», never «Схема» or «План v2»)`, 2)
+  if ([...description].length > DESCRIPTION_MAX) fail(`the description is ${[...description].length} characters — at most ${DESCRIPTION_MAX}`, 2)
+  // 975 (Roma 1536: «заканчиваться это все должно … вопрос ответ это стандартный скелет для артефакта»): an article closes with questions —
+  // asked of every new artifact; «none» is an honest answer (a letter to send has none), silence is not
+  const faqFile = one('faq-file')
+  const noFaq = one('faq') === 'none'
+  if (one('faq') !== null && !noFaq) fail(`${usage} — --faq takes one word, none; the questions themselves come in a file: --faq-file <path>`, 2)
+  if (!faqFile && !noFaq && !prior) fail(`${usage} — no answer about questions: an artifact is an article and closes with 2–8 questions its reader will really ask, answered from what you know — a .md file, every question a heading (## …), its answer the text under it → --faq-file <path>. A text to send, a drawing, a short list has none: --faq none`, 2)
+  let faq
+  if (noFaq) faq = []
+  else if (faqFile) {
+    let raw = ''
+    try { raw = readFileSync(faqFile, 'utf8') } catch (e) { fail(`--faq-file: ${e.message}`, 2) }
+    const read = questionsOf(raw)
+    if (read.error) fail(`--faq-file: ${read.error}`, 2)
+    faq = read.items
+  }
+  const keywords = one('keywords') === null ? undefined : keywordsOf(one('keywords'))
+  const speaks = String(env.NEXT_PUBLIC_SUPPORTED_LANGUAGES ?? 'en').split(',').map((l) => l.trim()).filter(Boolean)
+  const artLang = wordsLang(`${title}\n${body}`, { asked: one('lang'), kept: prior?.lang || null, person: LANG, speaks }) ?? LANG
+  const held = prior ? await mediaOf(sql, prior.id) : []
+  // the pictures: media:<id> of this artifact stay, a file path goes into the storage, another site's picture is refused
+  const base = bodyFile ? dirname(resolve(bodyFile)) : process.cwd()
+  const keep = new Set()
+  const toPut = new Map()
+  for (const p of picturesOf(body)) {
+    const k = pictureKind(p.src)
+    if (k === 'media') {
+      const m = mediaIdOf(p.src)
+      if (!held.includes(m)) fail(`media:${m} is not a picture of ${prior ? 'this artifact' : 'a new artifact'} — write its file path instead`, 2)
+      keep.add(m)
+      continue
+    }
+    if (k === 'remote') fail(`«${clip(p.src, 80)}» is another site's picture — an artifact's pictures live in your storage: save it as a file first (where that site's rules allow), then write its path`, 2)
+    const path = p.src.startsWith('~/') ? join(homedir(), p.src.slice(2)) : isAbsolute(p.src) ? p.src : resolve(base, p.src)
+    if (!existsSync(path) || !statSync(path).isFile()) {
+      if (p.src.startsWith('/')) continue // this site's own path, drawn as it is
+      fail(`no picture file «${clip(p.src, 80)}» (a relative path is read from ${base})`, 2)
+    }
+    const type = PICTURE_TYPES[extname(path).slice(1).toLowerCase()]
+    if (!type) fail(`«${basename(path)}»: a picture is ${Object.keys(PICTURE_TYPES).join(', ')} (never SVG)`, 2)
+    if (statSync(path).size > PICTURE_MAX) fail(`«${basename(path)}» is larger than ${PICTURE_MAX / 1024 / 1024} MB`, 2)
+    toPut.set(p.src, { path, type })
+  }
+  const storage = toPut.size || held.length ? storageFor(env) : null
+  if (toPut.size && !storage) fail('no storage on this computer (REMOTE_DATA_URL and ELEMENT_KEY) — write the artifact without pictures', 2)
+  const put = []
+  const map = new Map()
+  try {
+    for (const [src, t] of toPut) {
+      const m = await storage.put(readFileSync(t.path), `artifact-${basename(t.path)}`, t.type)
+      put.push(m)
+      map.set(src, `media:${m}`)
+    }
+  } catch (e) {
+    for (const m of put) await storage.drop(m).catch(() => false)
+    fail(`a picture was not stored (${clip(e.message, 200)}) — nothing was written`)
+  }
+  let r
+  try {
+    r = await writeArtifact(sql, { id: prior?.id, thread: file.id, tool: kind.id, version: kind.version, title, body: map.size ? rewritePictures(body, map) : body, media: [...keep, ...put], description, lang: artLang, faq, keywords })
+  } catch (e) {
+    for (const m of put) await storage?.drop(m).catch(() => false)
+    fail(e.message, 2)
+  }
+  let gone = 0
+  for (const m of r.dropped) if (await storage?.drop(m).catch(() => false)) gone++
+  console.log(`===PROJECTS_ARTIFACT=== ${r.id} · ${prior ? 'rewritten' : 'new'} · «${clip(title, 80)}» · ${kind.id} v${kind.version} · file «${clip(file.title, 60)}» · ${put.length} picture(s) stored${r.dropped.length ? ` · ${gone}/${r.dropped.length} old picture(s) removed` : ''} · ${(faq ?? prior?.faq ?? []).length} question(s) · page ${pageOf(file, r.id)}`)
+  if (r.isPublic) console.log(`this artifact is PUBLIC: everybody reads the new words at ${siteOfArtifact({ id: r.id, lang: artLang })} — ${refreshSite()}`)
+  else console.log(`its own page on the site is ${siteOfArtifact({ id: r.id, lang: artLang })}, private: the person opens it to everybody with «Сделать публичным» on its screen — you may offer it, never do it`)
+  console.log(`give it to the person with its button: npm run projects -- reply "<one line about it>" --chat <chat id> --open ${r.id}`)
+  process.exit(0)
+}
+
+const happened = (raw) => {
+  if (!raw) return undefined
+  const d = Date.parse(`${raw}T12:00:00Z`)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw) || Number.isNaN(d)) fail('--happened is YYYY-MM-DD', 2)
+  return Math.floor(d / 1000)
+}
+const source = { channel: 'agent', session: env.CLAUDE_SESSION_ID ?? null }
+async function itemMustExist(project) {
+  const [g, i] = project.split('/')
+  const section = sectionOf(g)
+  if (!section) fail(`no group «${g}» in the Mini App's Projects (tg/_data/projects.json)`, 2)
+  const items = itemsOf(section, g)
+  if (!items.some((x) => x.slug === i)) fail(`no item «${i}» in «${g}»${items.length ? ` — its items: ${items.map((x) => x.slug).join(', ')}` : ' — it has none yet'}; a new one: npm run projects -- item ${g} "<title>"`, 2)
+}
+
+try {
+  if (cmd === 'folder') {
+    const project = projectOf(plain[0])
+    if (!project) fail('folder <group>/<item> "<name>" [--in <folder id>]', 2)
+    await itemMustExist(project)
+    const r = await addFolder(sql, { project, parent: one('in'), title: plain[1] })
+    console.log(`===PROJECTS_FOLDER=== ${r.id} · ${await at(r.id)} · page ${href(project, r.id)}`)
+  } else if (cmd === 'add') {
+    const media = mediaFiles()
+    const project = projectOf(plain[0])
+    if (!project) fail('add <group>/<item> "<title>" --text "<what was said>" [--in <folder id>]', 2)
+    await itemMustExist(project)
+    // 914 (Roma 3744, 3748): the code sets the first check, never the model — one road with the start window's press (lib/projects/birth.mjs)
+    const r = await bornFile(sql, CAL, { project, parent: one('in'), title: plain[1], text: one('text'), parties: many('with'), summary: one('summary'), source })
+    console.log(`===PROJECTS_ADDED=== ${r.id} · ${await at(r.id)} · page ${href(project, r.id)}`)
+    await attachMedia(r.event, media)
+    await sayPlace(r.event)
+    if (r.check) console.log(`its first check is on the clock: ${whenOf(r.check)} (tomorrow), a nudge with its button — calendar entry ${r.check.id}; ${CHECK_SAY}: npm run projects -- next ${r.id} "<the next step>" --at "YYYY-MM-DD HH:MM"`)
+    else console.log(`===PROJECTS_CHECK_OWED=== the first check was not set (${clip(r.checkError, 160)}) — the element's minute sets it within the hour; or set a time yourself: npm run projects -- next ${r.id} "<the next step>" --at "YYYY-MM-DD HH:MM"`)
+  } else if (cmd === 'item') {
+    const g = String(plain[0] ?? '')
+    const section = sectionOf(g)
+    if (!section) fail(`item <group> "<title>": no group «${g}» in the Mini App's Projects`, 2)
+    const r = addItem(itemsOf(section, g), { title: plain[1], line: one('line') }, [LANG])
+    if (r.error) fail(`the item is not added: ${r.error}`, 2)
+    writeItems(TREE, section, g, r.items.map((x) => (x === r.item ? { ...x, added: { by: 'agent', at: x.added.at } } : x)))
+    console.log(`===PROJECTS_ITEM=== ${g}/${r.item.slug} · page ${href(`${g}/${r.item.slug}`)} · it rides the next commit of this element`)
+  } else if (cmd === 'event') {
+    const [id, kind, ...words] = plain
+    if (!isId(id)) fail('event <id> <kind> "<words>"', 2)
+    const fields = { thread: id, kind, text: words.join(' '), task: one('task'), got: one('got'), result: one('result'), parent: one('parent'),
+      parties: many('with'), happenedAt: happened(one('happened')), source }
+    const when = atOf()
+    if (when) {
+      // 912-5: a step on its own clock — the calendar first (its entry names the step's id, born here), the step second
+      if ((one('status') ?? 'planned') !== 'planned') fail('--at belongs to a planned step (--status planned)', 2)
+      if (one('entry')) fail('--at writes the entry itself: --at or --entry, not both', 2)
+      const plan = readSchedule(CAL)
+      const r = await planStep(sql, plan, id, { text: fields.text, at: when, mode: modeOf(), say: one('say'), repeat: one('repeat') ?? 'once', until: one('until') }, { events: catalogOf(CAL) })
+      saveSchedule(CAL, plan)
+      try { await addEvent(sql, { ...fields, id: r.stepId, status: 'planned', entry: r.entry.id }) } catch (e) { rollback(plan, r.entry); throw e }
+      console.log(`===PROJECTS_EVENT=== ${r.stepId} · file ${id} · planned on the clock ${whenOf(r.entry)}: ${MODE_WORDS[modeOf()]} · calendar entry ${r.entry.id} — say the minute to the person in words`)
+    } else {
+      const entryId = one('entry')
+      const plan = entryId ? readSchedule(CAL) : null
+      if (entryId && !entryOf(plan, entryId)) fail(`no calendar entry «${entryId}» — npm run calendar -- list`, 2)
+      const media = mediaFiles()
+      const r = await addEvent(sql, { ...fields, status: one('status') ?? undefined, entry: entryId })
+      if (entryId) { bindExisting(plan, entryId, { thread: id, step: r.id, project: (await getNode(sql, id)).project }); saveSchedule(CAL, plan) }
+      console.log(`===PROJECTS_EVENT=== ${r.id} · file ${r.thread}${entryId ? ` · calendar entry ${entryId} now names this step` : ''}`)
+      await attachMedia(r.id, media)
+      await sayPlace(r.id)
+    }
+  } else if (cmd === 'places') {
+    const { placeMode, PLACE_MODES, setSetting } = await import('../lib/projects/places.mjs')
+    if (plain[0] === 'mode') {
+      if (!PLACE_MODES.includes(plain[1])) fail(`places mode ${PLACE_MODES.join('|')}`, 2)
+      await setSetting(sql, 'places-mode', plain[1])
+    }
+    const n = (await sql('SELECT COUNT(*) AS n, MAX(at) AS last FROM tg_places', []))[0]
+    console.log(`===PROJECTS_PLACES=== mode ${await placeMode(sql)} · ${n?.n ?? 0} point(s) of the track · the last ${n?.last ? dateOf(n.last) : '—'}`)
+  } else if (cmd === 'near') {
+    // 918 (Roma, Telegram 4047, 4088): a reminder that waits for a place, not a minute — checked by the element's server at every point the
+    // Mini App sends, all circles at once; a `plan` becomes the matter's next contact by place (lib/projects/next.mjs placeNext)
+    const [id, ...words] = plain
+    const usage = 'near <file id> "<what they read there>" --place "<the place, in their words>" [--radius 150|1000|5000|10000] [--step <event id> | --point <lat,lon>] [--kind note|plan]'
+    const file = await fileOrFail(id, usage)
+    const { NEAR_KINDS, RADII, addReminder, far, pointFromText, radiusOf } = await import('../lib/projects/near.mjs')
+    const kind = one('kind') ?? 'note'
+    if (!NEAR_KINDS.includes(kind)) fail(`${usage} — --kind is ${NEAR_KINDS.join(' or ')}`, 2)
+    const radius = radiusOf(one('radius'))
+    if (!radius) fail(`${usage} — the circle is ${RADII.join(', ')} metres`, 2)
+    const name = one('place')
+    if (!name?.trim()) fail(`${usage} — --place: the place's name in the person's words`, 2)
+    if (!words.join(' ').trim()) fail(`${usage} — the words they read there`, 2)
+    if (one('step') && one('point')) fail(`${usage} — --step or --point, not both`, 2)
+    // the point: given; else the step's own place (or the track at its time); else the file's last step with a point
+    let point = null
+    let from = null
+    let event = null
+    if (one('point')) {
+      point = pointFromText(one('point'))
+      if (!point) fail(`--point «${clip(one('point'), 40)}» — latitude,longitude in degrees, e.g. 48.8606,2.3376`, 2)
+      from = 'given'
+    } else {
+      const { placeOfMatter, placesOfEvents } = await import('../lib/projects/places.mjs')
+      const events = await listEvents(sql, file.id)
+      if (one('step')) {
+        const ev = events.find((e) => e.id === one('step'))
+        if (!ev) fail(`--step ${clip(one('step'), 40)} — no such step in «${clip(file.title, 60)}»`, 2)
+        const p = (await placesOfEvents(sql, [ev])).get(ev.id)
+        if (p && p.lat !== null && p.lon !== null) { point = p; from = `step ${ev.id} «${clip(ev.text, 60)}»`; event = ev.id }
+      } else {
+        // where something HAPPENED — never another reminder's own place (its decided or fired step stands where that reminder points)
+        const places = new Map([...(await placesOfEvents(sql, events))].filter(([, v]) => v.source !== 'near'))
+        const p = placeOfMatter(events, places, 'last')
+        if (p) { point = p; from = `step ${p.event} «${clip(events.find((e) => e.id === p.event)?.text, 60)}»`; event = p.event }
+      }
+    }
+    if (!point) fail(`no point for «${clip(name, 60)}»: ${one('step') ? 'that step' : 'no step of this file'} has a place on the map — the person marks it in the Mini App («📍 Отметить место» on the step, at that place), or give --point <lat,lon> when you know the place's coordinates`, 2)
+    const input = { thread: file.id, name, lat: point.lat, lon: point.lon, radius, words: words.join(' '), event, lang: LANG }
+    let r
+    if (kind === 'plan') {
+      const { placeNext } = await import('../lib/projects/next.mjs')
+      try { r = await placeNext(sql, CAL, file.id, input) } catch (e) { if (e instanceof NextRefused) fail(e.message, 2); throw e }
+    } else {
+      r = await addReminder(sql, { ...input, kind: 'note' })
+    }
+    const more = kind === 'plan'
+      ? ` · the matter's next contact is this place now${r.dropped ? ` (its time entry ${r.dropped} left the calendar)` : ''}${r.replaced ? ` · the earlier plan ${r.replaced} gave way` : ''}`
+      : ''
+    console.log(`===PROJECTS_NEAR=== ${r.reminder.id} · «${clip(r.reminder.name, 80)}» · ${far(radius)} · ${kind} · file ${file.id} «${clip(file.title, 60)}» · the point ${point.lat.toFixed(5)},${point.lon.toFixed(5)} from ${from}${more} — it fires once per visit when the person opens the Mini App within ${far(radius)} (no timer, no model); say it in one line, in their words: «напомню, когда будешь рядом с …»`)
+  } else if (cmd === 'near-list') {
+    const { far, listReminders } = await import('../lib/projects/near.mjs')
+    const thread = plain[0] ?? null
+    if (thread) await fileOrFail(thread, 'near-list [<file id>] [--all]')
+    const list = await listReminders(sql, { thread, all: has('all') })
+    console.log(`===PROJECTS_NEAR_LIST=== ${list.length} ${has('all') ? 'place reminder(s)' : 'armed place reminder(s)'}${thread ? ` of file ${thread}` : ''}`)
+    for (const r of list) {
+      const file = await getNode(sql, r.thread)
+      console.log(`· ${r.id} · «${clip(r.name, 60)}» · ${far(r.radius_m)} · ${r.kind} · ${r.state}${r.off_why ? ` (${r.off_why})` : ''} · fired ${r.fired_n}×${r.fired_at ? `, the last ${dateOf(r.fired_at)}` : ''} · file «${clip(file?.title ?? '—', 60)}» ${r.thread}\n  ${clip(r.words, 200)}`)
+    }
+  } else if (cmd === 'near-off') {
+    const [rid, ...why] = plain
+    const { getReminder, offReminders } = await import('../lib/projects/near.mjs')
+    const r = await getReminder(sql, rid)
+    if (!r) fail(`near-off <reminder id> ["<their words>"] — no place reminder «${clip(rid ?? '', 40)}» (npm run projects -- near-list)`, 2)
+    if (r.state !== 'armed') fail(`«${clip(r.name, 60)}» is off already (${r.off_why ?? 'off'})`, 2)
+    await offReminders(sql, { id: r.id, why: 'off' })
+    // a plan was the matter's next contact: its words leave the card, and the clock's safety line gives the file its check again
+    if (r.kind === 'plan') {
+      const f = await getNode(sql, r.thread)
+      if (f && f.next_step === clip(r.words, 300) && !f.next_entry) await setNext(sql, f.id, { step: null })
+    }
+    if (why.join(' ').trim()) await addEvent(sql, { thread: r.thread, kind: 'decided', text: why.join(' '), source })
+    console.log(`===PROJECTS_NEAR_OFF=== ${r.id} «${clip(r.name, 60)}» off · file ${r.thread}${r.kind === 'plan' ? ' — the matter has no next contact by place now: its check comes back by time within the hour, or set a time (next … --at)' : ''}`)
+  } else if (cmd === 'step') {
+    const [id, status] = plain
+    const r = await setStep(sql, id, status, { got: one('got'), result: one('result') })
+    // 912-5: a step done never nudges later — its entries that can still fire go off
+    const plan = status === 'done' ? readSchedule(CAL) : null
+    const off = plan ? switchOff(plan, { thread: r.thread, step: r.id }) : []
+    if (off.length) saveSchedule(CAL, plan)
+    console.log(`===PROJECTS_STEP=== ${r.id} → ${r.status} · file ${r.thread}${off.length ? ` · calendar entry ${off.join(', ')} off` : ''}`)
+  } else if (cmd === 'state') {
+    const [id, state, ...why] = plain
+    const r = await setState(sql, id, state, why.join(' '))
+    // 912-5: a file done or cancelled — every entry of it that can still fire goes off (nothing turns them on by itself)
+    const plan = state === 'done' || state === 'cancelled' ? readSchedule(CAL) : null
+    const off = plan ? switchOff(plan, { thread: r.id }) : []
+    if (off.length) saveSchedule(CAL, plan)
+    // 918: done or cancelled ends the next contact by place; a note of a place outlives its matter («never order here» stays)
+    const places = plan ? await (await import('../lib/projects/near.mjs')).offReminders(sql, { thread: r.id, kinds: ['plan'], why: state }) : []
+    // 914: opened (again) — a file that is not closed always holds a time: its check comes back when its own will not fire
+    let back = ''
+    if (state === 'open') {
+      const file = await getNode(sql, r.id)
+      const own = entryOf(readSchedule(CAL), file.next_entry)
+      if (!own || own.enabled === false || timeLost(readSchedule(CAL), file)) back = ` · its check is on the clock again: ${whenOf(await armNow(file))} — ${CHECK_SAY}`
+    }
+    console.log(`===PROJECTS_STATE=== ${r.id} → ${r.state}${off.length ? ` · calendar entries off: ${off.join(', ')}` : ''}${places.length ? ` · place plan off: ${places.join(', ')}` : ''}${back}`)
+  } else if (cmd === 'quiet') {
+    // 914 (Roma's approval, card 12ecf0d0): «не напоминай про …» — the file waits, quiet: every entry of it off, no next entry; nothing
+    // re-arms it until a time is set again or it is opened
+    // 917-8: the same function as the Mini App's «Не напоминать» (lib/projects/next.mjs) — one rule for the button and the words
+    const [id, ...why] = plain
+    if (!isId(id)) fail(`quiet <file id> ["<their words>"] — no file «${clip(id ?? '', 40)}»`, 2)
+    let quiet
+    try { quiet = await quietFile(sql, CAL, id, why.join(' ')) } catch (e) {
+      if (e instanceof NextRefused) fail(e.code === 'no-file' ? `quiet <file id> ["<their words>"] — no file «${clip(id, 40)}»` : e.message, 2)
+      throw e
+    }
+    const { file, off, places } = quiet
+    console.log(`===PROJECTS_QUIET=== ${file.id} «${clip(file.title, 80)}» → waiting, quiet${off.length ? ` · calendar entries off: ${off.join(', ')}` : ''}${places.length ? ` · place reminders off: ${places.join(', ')}` : ''} — no check comes until a time is set again (next ${file.id} "<the step>" --at …) or it is opened (state ${file.id} open); tell the person in one line`)
+  } else if (cmd === 'next') {
+    const [id, ...words] = plain
+    const step = words.join(' ')
+    const when = atOf()
+    // 918: a time given, or the next step cleared, ends the next contact by place — a file has one next contact
+    const endPlan = async (fileId) => (await (await import('../lib/projects/near.mjs')).offReminders(sql, { thread: fileId, kinds: ['plan'], why: 'time' }))
+      .map((x) => ` · the place plan ${x} gave way`).join('')
+    if (has('clear')) {
+      const file = await getNode(sql, id)
+      if (!file || file.kind !== 'file') fail(`no file «${id ?? ''}»`, 2)
+      const ended = await endPlan(file.id)
+      if (file.state === 'done' || file.state === 'cancelled' || isQuiet(file)) {
+        await setNext(sql, id, { step: null })
+        console.log(`===PROJECTS_NEXT=== ${id} · no next step · the file is ${isQuiet(file) ? 'quiet' : file.state}: no check${ended}`)
+      } else {
+        // 914: a file that is not closed always holds a time — its unfired next entry gives way to the check
+        const before = file.next_entry
+        const check = await armNow(file, null)
+        console.log(`===PROJECTS_NEXT=== ${id} · no next step · its check on the clock ${whenOf(check)} (calendar entry ${check.id}${before && before !== check.id ? `, replaced ${before}` : ''})${ended} — a file that is not closed always holds a time; silence only by the person's word: quiet ${id}`)
+      }
+    } else if (when) {
+      if (one('entry')) fail('--at writes the entry itself: --at or --entry, not both', 2)
+      const plan = readSchedule(CAL)
+      const r = await planNext(sql, plan, id, { step, at: when, mode: modeOf(), say: one('say'), repeat: one('repeat') ?? 'once', until: one('until') }, { events: catalogOf(CAL) })
+      saveSchedule(CAL, plan)
+      try { await setNext(sql, id, { step, entry: r.entry.id }) } catch (e) { rollback(plan, r.entry, r.dropped); throw e }
+      const ended = await endPlan(id)
+      console.log(`===PROJECTS_NEXT=== ${id} · next: ${clip(step, 120)} · on the clock ${whenOf(r.entry)}: ${MODE_WORDS[modeOf()]} · calendar entry ${r.entry.id}${r.dropped ? ` (replaced ${r.dropped.id})` : ''}${ended} — say the minute to the person in words`)
+    } else {
+      const entryId = one('entry')
+      if (entryId) {
+        const file = await getNode(sql, id)
+        if (!file || file.kind !== 'file') fail(`no file «${id ?? ''}»`, 2)
+        const plan = readSchedule(CAL)
+        bindExisting(plan, entryId, { thread: file.id, project: file.project })
+        saveSchedule(CAL, plan)
+      }
+      const r = await setNext(sql, id, { step, entry: entryId ?? undefined })
+      console.log(`===PROJECTS_NEXT=== ${r.id} · next: ${r.next_step ?? '—'}${r.next_entry ? ` · calendar entry ${r.next_entry}` : ' · not on the clock (--at "YYYY-MM-DD HH:MM")'}`)
+    }
+  } else if (cmd === 'summary') {
+    const [id, ...words] = plain
+    const r = await setSummary(sql, id, words.join(' '))
+    console.log(`===PROJECTS_SUMMARY=== ${r.id}`)
+  } else if (cmd !== 'mirror') {
+    fail('the first word is find | show | brief | pull | folder | add | propose | drafts | item | event | step | state | quiet | next | near | near-list | near-off | summary | mirror | reply | due | artifact | artifacts | artifact-show | artifact-drop', 2)
+  }
+} catch (e) {
+  fail(e.message, 2)
+}
+// A write is kept whatever the graph says (the database is the truth); only `mirror` itself fails when the graph does not take it.
+const mirrored = await mirror()
+process.exit(mirrored || cmd !== 'mirror' ? 0 : 1)

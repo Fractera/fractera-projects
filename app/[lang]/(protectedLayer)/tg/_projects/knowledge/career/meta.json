@@ -1,0 +1,28 @@
+{
+ "order": 9,
+ "icon": "graduation-cap",
+ "title": {
+  "en": "Career and study",
+  "ru": "Карьера и учёба"
+ },
+ "line": {
+  "en": "Your growth: study, portfolio, the next step.",
+  "ru": "Ваш рост: учёба, портфолио, следующая ступень."
+ },
+ "neighbours": [
+  {
+   "what": {
+    "en": "Applications and interviews",
+    "ru": "Отклики и собеседования"
+   },
+   "to": "job-search"
+  },
+  {
+   "what": {
+    "en": "General learning",
+    "ru": "Общее обучение"
+   },
+   "to": "self"
+  }
+ ]
+}

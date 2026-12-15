@@ -1,0 +1,42 @@
+{
+  "id": "kub97",
+  "name": "Рома 2",
+  "shortDescription": "Свежий испытательный стенд кастомного шаблона: Рома даёт ему свои реальные дела из Telegram, чтобы каждая дыра нового элемента была видна вживую. (Preliminary — written by the core's main agent at birth on 2026-12-15, from fractera-custom-item-starter v0.3.305; the element's agent refines it.)",
+  "longDescription": "",
+  "accepts": "",
+  "returns": "",
+  "designSkill": "frontend-design",
+  "isFracteraArchitecture": true,
+  "framework": "next",
+  "elementType": "custom",
+  "visibility": "node",
+  "calls": [
+    "auth",
+    "data",
+    "config",
+    "design",
+    "memory"
+  ],
+  "messengers": {
+    "h2a": true,
+    "h2h": false,
+    "a2a": false
+  },
+  "automation": {
+    "cron": true
+  },
+  "marketplace": {
+    "listed": false,
+    "price": "",
+    "currency": ""
+  },
+  "nostr": {
+    "tags": [],
+    "description": ""
+  },
+  "power": {
+    "default": "on",
+    "switch": "auto",
+    "wakeOnCall": true
+  }
+}

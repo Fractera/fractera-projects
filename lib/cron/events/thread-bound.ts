@@ -1,0 +1,107 @@
+import { MINUTE_FILES_MAX, alarmBrief, armChecks, atMinute, fileHref, keepTimes, minuteText, togetherAtMinute } from "../../projects/clock.mjs"
+import { setNext } from "../../projects/threads.mjs"
+import { botOf, sendWithButtons, siteOf } from "../../projects/telegram.mjs"
+import { catalogOf, readSchedule, saveSchedule } from "../pen.mjs"
+import { elementDir, type CronSchedule } from "../due"
+import { noticeCore } from "../notice"
+import { personLang, sendToOwner } from "../telegram"
+
+// THE MINUTE OF AN ENTRY THAT NAMES A FILE (node step 912-5; Roma, Telegram 3570: «через четыре часа агент автоматически напоминает
+// предоставляет также ссылку на артефакт»; 3602: «крон первичным а про активность вторично»). The runner hands every entry with `thread`
+// here instead of calling its handler straight: the gate (a file done or cancelled, a step done, a file's old next step → it does not
+// fire), the handler with the file (a nudge carries the file's button and link, an alarm the file's brief), then the timeline — one
+// reminder beside its step and the step «в процессе» — only when the handler reached someone. The rules live in
+// `lib/projects/clock.mjs` (its samples prove them); this file is the server's executor and the own bot's sender.
+// 914 (Roma 3744, 3748): the nudges of one minute go TOGETHER — one message in the own bot with a button per file, one in the main chat
+// with each file's link (`nudgeTogether`); and the safety line keeps a time for every file that is not closed and not quiet
+// (`keepEveryTime`) — code, no model, riding the same minute (law 465: nothing new ticks).
+// The graph mirror is owed, not run, here: the queue column holds it (912-2), the next run of `projects` or a write of the Mini App's
+// door flushes it — no timer of its own.
+
+type Row = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+type Result = { ok: boolean; detail?: string }
+/** The file an entry belongs to, as its minute sees it. */
+export type Bound = { title: string; href: string; link: string | null; brief: string | null }
+
+/** The server's executor for the tables' functions — the database opens only when an entry names a file. */
+async function executor() {
+  const { db } = await import("@/lib/db")
+  return async (text: string, params: unknown[] = []): Promise<Row[]> =>
+    /^\s*(select|with|pragma)\b/i.test(text) ? ((await db.prepare(text).all(...params)) as Row[]) : (await db.prepare(text).run(...params), [])
+}
+
+const lang = () => (process.env.NEXT_PUBLIC_SUPPORTED_LANGUAGES ?? "en").split(",")[0].trim() || "en"
+
+/** The whole minute of a bound entry that is not a nudge (an alarm, `agent-task`): the run log's { ok, detail }. */
+export async function runBound(s: CronSchedule, handler: (s: CronSchedule, bound: Bound) => Promise<Result>): Promise<Result> {
+  const sql = await executor()
+  return atMinute(sql, s, async (g: { file: Row; step: Row | null }) => {
+    const href = fileHref(g.file, lang())
+    const site = siteOf(process.env)
+    const brief = s.event === "agent-task" ? await alarmBrief(sql, g) : null
+    return handler(s, { title: String(g.file.title), href, link: site ? `${site}${href}` : null, brief })
+  })
+}
+
+/** The words in the element's own bot with a `web_app` button per file (912-4's sender) — to every id it admitted; no HTTPS site for a
+ *  button → the plain words. */
+async function nudgeOwnBot(words: string, buttons: { label: string; href: string }[]): Promise<Result> {
+  const bot = botOf(process.env)
+  if (!bot) return { ok: false, detail: "telegram bot not connected" }
+  const sent: string[] = []
+  for (const chat of bot.allowed) {
+    const r = await sendWithButtons(process.env, { chat, text: words, buttons, max: MINUTE_FILES_MAX })
+    if (!r.ok) return sent.length ? { ok: true, detail: `own bot: ${sent.join(", ")}; ${r.detail}` } : sendToOwner(words)
+    sent.push(r.detail)
+  }
+  return sent.length ? { ok: true, detail: `own bot: ${sent.join(", ")} with ${buttons.length} file button(s)` } : { ok: false, detail: "own bot: it admitted nobody yet" }
+}
+
+/** 914: the bound nudges due at one minute — ONE message per person each way: the own bot with a button per file, the main chat through
+ *  the core's door with each file's full link. Each entry's run-log result. */
+export async function nudgeTogether(list: CronSchedule[]): Promise<Map<string, Result>> {
+  const sql = await executor()
+  return togetherAtMinute(sql, list, async (through: { s: CronSchedule; file: Row }[]) => {
+    const site = siteOf(process.env)
+    const items = through.map(({ s, file }) => {
+      const href = fileHref(file, lang())
+      return { s, title: String(file.title), href, link: site ? `${site}${href}` : null }
+    })
+    const text = minuteText(items, personLang())
+    const buttons = items.slice(0, MINUTE_FILES_MAX).map((it) => ({ label: `💬 ${it.title}`, href: it.href }))
+    const own = await nudgeOwnBot(text.own, buttons).catch(() => ({ ok: false, detail: "own bot failed" }))
+    const main = await noticeCore(text.main)
+    return { ok: main.ok || own.ok, detail: `${main.detail}${own.ok ? ` · ${own.detail}` : ""}` }
+  })
+}
+
+/** 914: the safety line — every file that is not closed and not quiet whose time is lost (its check fired with nothing newer, the
+ *  computer slept through it, an entry removed by hand) gets its next check: the calendar first (read fresh and saved with no await
+ *  between), the file second — only while it still holds what was read; a file that changed meanwhile keeps its own and the new entry
+ *  leaves the plan. Returns the checks armed: [{ file, entry, why }]. */
+export async function keepEveryTime(now: Date): Promise<{ file: Row; entry: Row; why: string | null }[]> {
+  const sql = await executor()
+  const dir = elementDir()
+  const wants = await keepTimes(sql, readSchedule(dir), { now })
+  if (!wants.length) return []
+  const plan = readSchedule(dir)
+  const armed = armChecks(plan, wants, { events: catalogOf(dir), now }, { drop: false })
+  saveSchedule(dir, plan)
+  const kept: { file: Row; entry: Row; why: string | null }[] = []
+  const undo = new Set<string>()
+  for (const a of armed) {
+    try {
+      const r = await setNext(sql, a.file.id, { step: a.file.next_step, entry: a.entry.id, holding: a.file.next_entry })
+      if ("skipped" in r && r.skipped) undo.add(a.entry.id)
+      else kept.push(a)
+    } catch {
+      undo.add(a.entry.id)
+    }
+  }
+  if (undo.size) {
+    const fresh = readSchedule(dir)
+    fresh.schedules = fresh.schedules.filter((s: Row) => !undo.has(s.id))
+    saveSchedule(dir, fresh)
+  }
+  return kept
+}

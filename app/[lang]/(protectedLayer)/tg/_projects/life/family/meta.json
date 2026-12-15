@@ -1,0 +1,28 @@
+{
+ "order": 3,
+ "icon": "heart-handshake",
+ "title": {
+  "en": "Family and relationships",
+  "ru": "Семья и отношения"
+ },
+ "line": {
+  "en": "Dates, gifts, children and shared plans.",
+  "ru": "Даты, подарки, дети и общие планы."
+ },
+ "neighbours": [
+  {
+   "what": {
+    "en": "The home itself",
+    "ru": "Сам дом"
+   },
+   "to": "home"
+  },
+  {
+   "what": {
+    "en": "Trips together",
+    "ru": "Совместные поездки"
+   },
+   "to": "travel"
+  }
+ ]
+}

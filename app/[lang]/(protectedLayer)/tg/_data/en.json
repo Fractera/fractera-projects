@@ -1,0 +1,10 @@
+{
+  "title": "Mini App",
+  "description": "The element's Telegram Mini App for its administrator: today, the agent, projects, Cron, the element and its settings.",
+  "body": [
+    {
+      "kind": "widget-static-tg-home",
+      "bid": "h3m7q"
+    }
+  ]
+}

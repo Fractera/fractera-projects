@@ -1,0 +1,70 @@
+---
+name: use-site-settings
+description: >
+  Builder skill. The site's settings — name, description, search, images, languages, menus, footer, cookie banner, twelve switches
+  — live in `APP-CONFIG` and `PLATFORM-CONFIG`, not code. Load it when the person asks to change the title, «hide the sign-in
+  button», «turn off breadcrumbs», «turn on the cookie banner», «where are the settings», asks about /admin/site-settings, and
+  before writing any of these into code.
+---
+
+<!-- PROOF · NOT PROVEN yet: written, never checked by a live run (rules: development-docs/README.md, «Proof marks») -->
+
+# use-site-settings
+
+> Informational, not binding: know a better way for the case in front of you — do it your way and say so. Two things are not optional:
+> a setting the person can change on a page never goes into code as a constant, and you never edit `APP-CONFIG` or `PLATFORM-CONFIG`
+> behind the person's back — they decide on the page, the door writes the file.
+
+**Process: build** — a new setting or a new page of settings is code: commit and a build of the element; confirm with the three lines
+of `.claude/modes/build.md` («Confirm the request first»). Changing the value of an existing setting is the person's action on the
+page — see «What needs a build».
+
+This skill is the map. The details of two areas live in their own skills: the header and the footer — `use-site-menu`; languages —
+`use-languages`. The look (colours, fonts, shapes) is not a site setting — `use-design`.
+
+## Who owns the settings — the link decides
+
+The element has a link to the node's CONFIG element; the node keeps it in `SERVICE_DATA_DIR/links.json` (`config`), written once at
+the element's birth from its one answer and never switched after (core step 804). No file or no key — the link is on.
+
+| Link | Who sets them | What `/<lang>/admin/site-settings/*` does |
+|---|---|---|
+| **on** (part of the project) | the node's CONFIG, for every element that follows it; its copy is laid over this element's files (`lib/project-settings.ts`) | says so and links to CONFIG and to the switch; it does not edit (the doors answer 409) |
+| **off** (an app of its own) | this element alone, in its own files | edits; saved — the pages of this element redraw at once |
+
+An app of its own (`npm run passport -- me` → `app`) is born with the link off: it is set up by its own owner. The «All projects»
+catalog is a decision of the node, not of one site — it stays in CONFIG.
+
+## The pages — one per section, each a route
+
+| Page | What it sets | File |
+|---|---|---|
+| `/<lang>/admin/site-settings` | basics (name, description, contacts), SEO, meta and media, languages and the languages open to search | `APP-CONFIG` |
+| `…/site-settings/features` | the twelve switches: top menu, footer pages, cookie banner, offline copy, sign-in, breadcrumbs, questions and answers, theme, width, language switch, social links, screen width badge | `PLATFORM-CONFIG` `features` |
+| `…/site-settings/header` | the top menu switch and its items | `PLATFORM-CONFIG` `topMenu` + `APP-CONFIG` `nav.top` |
+| `…/site-settings/footer` | the footer pages switch and its links | `PLATFORM-CONFIG` `footerPages` + `APP-CONFIG` `nav.footer` |
+| `…/site-settings/cookie-banner` | the consent banner and the link to `/<lang>/cookies` | `PLATFORM-CONFIG` `cookieBanner` |
+
+A row of links above each page leads between the sections; it is built from the folders `admin/_pages/site-settings/<section>/`, so a
+new section folder shows there by itself. Doors: `GET/PATCH /<lang>/admin/api/settings/app` and `/<lang>/admin/api/settings/platform`
+— the session of the architect or of this application's administrator (step 580); the editors are copies of CONFIG's (`admin/_components/site-settings-editors/`, the main page's in its
+widget folder). In the core these pages open from «Build → Site settings» of the element, in a new tab.
+
+## What to do with a request
+
+- **«Change the title / hide sign-in / add a menu link»** — check the link (`links.json`, or open the page: it tells you). Off — give
+  the person the link to the right section and say what to change there; on — the link to CONFIG in the core, and say the change
+  applies to every element that follows it. Do not change the value yourself.
+- **A setting that does not exist yet** — the build process: a key in the schema (`config/app-config.schema.ts` or
+  `config/platform-config.schema.ts`), its default, the code that reads it, and a field on the right page.
+
+## What needs a build, and what does not
+
+- **A saved name, description, switch, menu item or banner** — no build: the doors write the file and redraw the pages.
+- **Languages** — the set the site serves and the ones open to search are baked into the build (`NEXT_PUBLIC_*`): saved on the page,
+  they apply after «Deploy» on the element's «Preview & Deploy» page (`use-languages`).
+- **A new setting or section** — code: commit, build beside the running version, switch.
+- With the link off, the two files are this element's own settings: commit them with your next build commit so the repository keeps
+  them; with the link on they are seeds overridden by CONFIG's copy.
+
+Requests that bring this skill — the full list, moved from its description in 717-4: «add a link to the menu», «show the footer», «where are the settings of this site».
