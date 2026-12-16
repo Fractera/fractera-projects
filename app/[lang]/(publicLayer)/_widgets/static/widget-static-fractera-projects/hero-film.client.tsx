@@ -7,6 +7,8 @@ import PhoneFilm, { FilmSwarm, type FilmScenario, type SwarmService, type SwarmS
 import { HERO_SLOTS } from "@/_tools/phone-film/types/swarm"
 import hero from "@/_tools/phone-film/scenarios/fractera-hero/hero.json"
 import services from "@/_tools/phone-film/scenarios/fractera-hero/services.json"
+import heroEn from "@/_tools/phone-film/scenarios/fractera-hero/hero.en.json"
+import servicesEn from "@/_tools/phone-film/scenarios/fractera-hero/services.en.json"
 
 const PICTURES = "/film/fractera-hero/"
 
@@ -21,12 +23,12 @@ const PHONE_SLOTS: SwarmSlot[] = [
   { x: 44, y: 58, scale: 0.62, zone: "L" }, { x: 0, y: 76, scale: 0.66, zone: "L" },
 ]
 
-export function HeroPhoneFilm() {
-  const scenario = useMemo(() => withPictures(hero), [])
+export function HeroPhoneFilm({ lang }: { lang: string }) {
+  const scenario = useMemo(() => withPictures(lang === "en" ? heroEn : hero), [lang])
   return <PhoneFilm scenario={scenario} frame={false} />
 }
 
-export function HeroSwarm() {
+export function HeroSwarm({ lang }: { lang: string }) {
   // Nothing is drawn until the page is on the screen of a visitor who accepts motion: the static hero stands alone otherwise.
   const [slots, setSlots] = useState<SwarmSlot[] | null>(null)
   useEffect(() => {
@@ -42,5 +44,5 @@ export function HeroSwarm() {
     }
   }, [])
   if (!slots) return null
-  return <FilmSwarm services={services as unknown as SwarmService[]} slots={slots} />
+  return <FilmSwarm services={(lang === "en" ? servicesEn : services) as unknown as SwarmService[]} slots={slots} />
 }

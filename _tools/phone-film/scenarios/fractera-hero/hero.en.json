@@ -1,0 +1,296 @@
+{
+ "step": 2000,
+ "pause": 1000,
+ "zoom": 0.78,
+ "words": {
+  "close": "Close",
+  "placeholder": "Message"
+ },
+ "scenes": [
+  {
+   "name": "voice",
+   "variants": [
+    [
+     {
+      "do": "voice",
+      "text": "Pay the electricity, the parcel"
+     },
+     {
+      "do": "dots"
+     },
+     {
+      "do": "card",
+      "id": "light",
+      "card": {
+       "kind": "matter",
+       "path": "❤️ Life › Home and bills",
+       "created": "📅 Created 16.12.26 · steps 3",
+       "model": "✨ Haiku · low",
+       "gist": "Bill: €48.20, due December 20. The payment link is ready, pressing “pay” is up to you.",
+       "picture": "light.en.webp",
+       "buttons": [
+        "💬 To Projects",
+        "📄 To artifacts"
+       ]
+      }
+     },
+     {
+      "do": "dots"
+     },
+     {
+      "do": "card",
+      "id": "parcel",
+      "card": {
+       "kind": "matter",
+       "path": "❤️ Shopping and delivery",
+       "created": "📅 Created 16.12.26 · steps 2",
+       "model": "✨ Haiku · low",
+       "gist": "Waiting at the pickup point until Friday, pickup code 4815.",
+       "picture": "parcel.en.webp",
+       "buttons": [
+        "💬 To Projects"
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "name": "design",
+   "steps": [
+    {
+     "do": "type",
+     "text": "Show three design options for our bakery “Cherry”"
+    },
+    {
+     "do": "dots"
+    },
+    {
+     "do": "say",
+     "text": "Sure, three designs are ready: impeccable, design-taste-frontend and hallmark. Pick the one you like."
+    },
+    {
+     "do": "card",
+     "id": "d1",
+     "card": {
+      "kind": "choice",
+      "title": "impeccable",
+      "note": "Calm, expensive pages",
+      "picture": "preview-impeccable.webp",
+      "button": "Choose this one"
+     }
+    },
+    {
+     "do": "card",
+     "id": "d2",
+     "card": {
+      "kind": "choice",
+      "title": "design-taste-frontend",
+      "note": "Big photos of the pastries",
+      "picture": "preview-taste.webp",
+      "button": "Choose this one"
+     }
+    },
+    {
+     "do": "card",
+     "id": "d3",
+     "card": {
+      "kind": "choice",
+      "title": "hallmark",
+      "note": "Playful and bright",
+      "picture": "preview-hallmark.webp",
+      "button": "Choose this one"
+     }
+    },
+    {
+     "do": "press",
+     "on": "d2",
+     "label": "Choose this one"
+    },
+    {
+     "do": "dissolve",
+     "id": "d1"
+    },
+    {
+     "do": "dissolve",
+     "id": "d3"
+    },
+    {
+     "do": "rise",
+     "id": "d2"
+    },
+    {
+     "do": "say",
+     "text": "Great, I like this one too. Handing the home page update to the builder."
+    }
+   ]
+  },
+  {
+   "name": "reminder",
+   "steps": [
+    {
+     "do": "card",
+     "id": "taxi",
+     "card": {
+      "kind": "notice",
+      "tone": "reminder",
+      "title": "⏰ Reminder · Personal HQ",
+      "line": "📍 Today 8:30 am · at your home",
+      "quote": "The taxi you booked yesterday will be here in 30 minutes.",
+      "picture": "map.webp",
+      "buttons": [
+       "💬 To Projects"
+      ]
+     }
+    },
+    {
+     "do": "press",
+     "on": "taxi",
+     "label": "💬 To Projects"
+    },
+    {
+     "do": "miniapp",
+     "screen": {
+      "title": "⏰ Reminder",
+      "text": "The taxi you booked yesterday will be here in 30 minutes.",
+      "buttons": [
+       "Details",
+       "Snooze",
+       "Done"
+      ]
+     }
+    },
+    {
+     "do": "press",
+     "on": "miniapp",
+     "label": "Snooze"
+    },
+    {
+     "do": "miniapp",
+     "screen": {
+      "title": "⏰ Reminder",
+      "text": "The taxi you booked yesterday will be here in 30 minutes.",
+      "list": [
+       "In 30 minutes",
+       "In 1 hour",
+       "In 4 hours",
+       "Tomorrow at this time",
+       "In a week",
+       "In a month"
+      ]
+     }
+    },
+    {
+     "do": "press",
+     "on": "miniapp",
+     "label": "In 30 minutes"
+    },
+    {
+     "do": "miniapp",
+     "screen": {
+      "title": "⏰ Reminder",
+      "text": "The taxi you booked yesterday will be here in 30 minutes.",
+      "confirm": "✓ I’ll remind you in 30 minutes"
+     }
+    },
+    {
+     "do": "press",
+     "on": "miniapp",
+     "label": "Close"
+    },
+    {
+     "do": "close"
+    }
+   ]
+  },
+  {
+   "name": "warning",
+   "steps": [
+    {
+     "do": "card",
+     "id": "warn",
+     "card": {
+      "kind": "notice",
+      "tone": "warning",
+      "title": "⚠️ Attention · WhatsApp chat",
+      "line": "New message · furniture repairer",
+      "quote": "We can repair your furniture tomorrow at 2:30 pm…",
+      "buttons": [
+       "Open"
+      ]
+     }
+    },
+    {
+     "do": "press",
+     "on": "warn",
+     "label": "Open"
+    },
+    {
+     "do": "miniapp",
+     "screen": {
+      "title": "WhatsApp · furniture repairer",
+      "text": "Hello! We can repair your furniture tomorrow at 2:30 pm. It will cost $50. We’ll bring new runners for the drawer, the job takes about an hour.",
+      "card": {
+       "kind": "matter",
+       "path": "❤️ Home and…›Furnitur…",
+       "created": "📅 Created 16.12.26 · steps 5",
+       "model": "✨ Sonnet · medium",
+       "gist": "The repairer can come tomorrow at 2:30 pm, $50 for the work. Cheaper than the other two offers.",
+       "picture": "drawer.en.webp",
+       "buttons": [
+        "To the project",
+        "Snooze"
+       ]
+      }
+     }
+    },
+    {
+     "do": "scroll"
+    },
+    {
+     "do": "press",
+     "on": "miniapp",
+     "label": "To the project"
+    },
+    {
+     "do": "miniapp",
+     "screen": {
+      "title": "Fixing the bottom drawer",
+      "chat": [
+       {
+        "from": "them",
+        "text": "Good afternoon! We’ll look at your dresser, please send a photo of the drawer."
+       },
+       {
+        "from": "me",
+        "text": "Sent the photo, the left runner is broken."
+       },
+       {
+        "from": "them",
+        "text": "We can repair your furniture tomorrow at 2:30 pm. It will cost $50."
+       }
+      ]
+     }
+    },
+    {
+     "do": "type",
+     "where": "miniapp",
+     "text": "Agreed, I’ll be waiting, thank you"
+    },
+    {
+     "do": "say",
+     "where": "miniapp",
+     "text": "Message sent. Event added: tomorrow at 2:30 pm — repairer, the drawer."
+    },
+    {
+     "do": "press",
+     "on": "miniapp",
+     "label": "Close"
+    },
+    {
+     "do": "close"
+    }
+   ]
+  }
+ ]
+}

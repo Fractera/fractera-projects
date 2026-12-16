@@ -102,7 +102,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
       <StageMotion />
 
       {/* 1 · hero: night, the film's place is the phone */}
-      <Screen id="top" n={1} side="r" behind={<div data-block="fp400" aria-hidden className={s.swarmLayer}><HeroSwarm /></div>}>
+      <Screen id="top" n={1} side="r" behind={<div data-block="fp400" aria-hidden className={s.swarmLayer}><HeroSwarm lang={lang} /></div>}>
         <div data-block="fp140" className={s.copy}>
           <p data-block="fp141" className={s.badges}>
             <span data-block="fp142" className={s.badge}><span data-block="fp143" aria-hidden className={s.tile}><Sparkles /></span>{w.brand}</span>
@@ -118,7 +118,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           </div>
           <Recipe label={w.hero.recipeLabel} text={w.hero.recipe} />
         </div>
-        <Phone film={<HeroPhoneFilm />} side="r" />
+        <Phone film={<HeroPhoneFilm lang={lang} />} side="r" />
         <p data-block="fp157" className={s.shotCap}>{w.hero.caption}</p>
       </Screen>
 

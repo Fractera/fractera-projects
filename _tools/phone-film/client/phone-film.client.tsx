@@ -48,7 +48,7 @@ export default function PhoneFilm({ scenario, at, loop = 0, frame = true, classN
       const dt = now - last
       last = now
       if (seen && !document.hidden) {
-        t += Math.min(dt, 100)
+        t += Math.min(dt, 1000) // a slow machine keeps real time (✗ live 980: 100 ms played the film at 0.75× at 7 frames a second)
         if (t >= total) {
           round += 1
           t = 0
