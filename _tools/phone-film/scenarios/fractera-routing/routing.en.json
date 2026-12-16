@@ -1,0 +1,113 @@
+{
+ "chat": {
+  "name": "Cherry",
+  "sub": "bot",
+  "mark": "🍒",
+  "day": "Today",
+  "earlier": "Good morning! The coffee delivery comes at 11 am.",
+  "time": "10:24"
+ },
+ "placeholder": "Message",
+ "phrase": "Remind me tomorrow at 11 am about the interview with the waiter. Also find out where we are with our business card. And try making the booking button on the site twice as big.",
+ "matters": [
+  {
+   "color": "#ffd65c",
+   "words": "Remind me tomorrow at 11 am about the interview with the waiter.",
+   "title": "Matter 1",
+   "topic": "interview",
+   "stage": "Step 1 of 1",
+   "done": "Created",
+   "steps": [
+    0,
+    1
+   ],
+   "card": {
+    "kind": "matter",
+    "path": "💼 Business › Staff and HR",
+    "created": "📅 Created 16.12.26 · steps 1",
+    "gist": "Tomorrow at 11 am. I’ll remind you 15 minutes before, with questions.",
+    "picture": "waiter.en.webp",
+    "buttons": [
+     "💬 To Projects"
+    ]
+   },
+   "model": {
+    "name": "Haiku",
+    "effort": "medium",
+    "step": 2,
+    "power": 2,
+    "line": "✨ Haiku · medium"
+   }
+  },
+  {
+   "color": "#6fe3a1",
+   "words": "Also find out where we are with our business card.",
+   "title": "Matter 2",
+   "topic": "business card",
+   "stage": "Step 6 of 6",
+   "done": "Updated",
+   "steps": [
+    5,
+    6
+   ],
+   "was": {
+    "kind": "matter",
+    "path": "📣 Brand and packaging",
+    "created": "📅 Created 02.12.26 · steps 5",
+    "gist": "Layout approved and sent to the printer. Waiting for the date.",
+    "picture": "card.en.webp",
+    "buttons": [
+     "💬 To Projects"
+    ]
+   },
+   "card": {
+    "kind": "matter",
+    "path": "📣 Brand and packaging",
+    "created": "📅 Created 02.12.26 · steps 6",
+    "gist": "Layout approved. Asked the printer: the print run is ready on Friday.",
+    "picture": "card.en.webp",
+    "buttons": [
+     "💬 To Projects"
+    ]
+   },
+   "model": {
+    "name": "Sonnet",
+    "effort": "medium",
+    "step": 2,
+    "power": 3,
+    "line": "✨ Sonnet · medium"
+   }
+  },
+  {
+   "color": "#b99bff",
+   "words": "And try making the booking button on the site twice as big.",
+   "title": "Matter 3",
+   "topic": "website",
+   "stage": "Stage: building",
+   "done": "In development",
+   "card": {
+    "kind": "matter",
+    "path": "📣 Platform",
+    "created": "📅 Created 16.12.26 · steps 1",
+    "gist": "The builder has it. I’ll show you the page and publish on your “yes”.",
+    "picture": "button.en.webp",
+    "buttons": [
+     "💬 To Projects"
+    ]
+   },
+   "grows": {
+    "picture": "button-top.webp",
+    "x": 0.5,
+    "y": 0.645,
+    "from": 0.5
+   },
+   "model": {
+    "name": "Opus",
+    "effort": "max",
+    "step": 5,
+    "power": 5,
+    "line": "✨ Opus · max"
+   }
+  }
+ ]
+}

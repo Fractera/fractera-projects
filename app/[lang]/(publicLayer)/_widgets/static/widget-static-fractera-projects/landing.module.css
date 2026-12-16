@@ -76,19 +76,33 @@
 .sky4 { --a: #33207a; --b: #5f2a82; --h: rgb(255 96 160 / 0.5); --hx: 28%; --hy: 52%; }
 .sky5 { --a: #5f2a82; --b: #862d66; --h: rgb(255 120 110 / 0.5); --hx: 72%; --hy: 50%; }
 .sky6 { --a: #862d66; --b: #a12f50; --h: rgb(255 138 84 / 0.58); --hx: 30%; --hy: 54%; }
-.sky7 { --a: #a12f50; --b: #ffab66; --h: rgb(255 214 140 / 0.7); --hx: 50%; --hy: 96%; --st: 0.5; }
+.sky7 { --a: #a12f50; --b: #ffab66; --h: rgb(255 214 140 / 0.7); --hx: 50%; --hy: 100%; --st: 0.5; }
 .sky8 { --a: #ffab66; --b: #ffca86; --h: rgb(255 240 200 / 0.55); --hx: 70%; --hy: 50%; --st: 0; }
 .sky9 { --a: #ffca86; --b: #ffe4b6; --h: rgb(255 255 255 / 0.5); --hx: 30%; --hy: 50%; --st: 0; }
-.sky10 { --a: #ffe4b6; --b: #fff3dd; --h: rgb(255 255 255 / 0.5); --hx: 50%; --hy: 40%; --st: 0; }
+.sky10 { --a: #ffab66; --b: #fff3dd; --h: rgb(255 255 255 / 0.5); --hx: 50%; --hy: 40%; --st: 0; }
 .sky11 { --a: #fff3dd; --b: #ffffff; --h: rgb(255 214 170 / 0.45); --hx: 74%; --hy: 50%; --st: 0; }
-/* sunset into night: white → peach → coral → violet → the night of the page */
-.sky12 {
+/* step 4 ends and the comparison begins in one colour: the map between them is that colour, in light ink */
+.sky12 { --a: #a12f50; --b: #a12f50; --h: rgb(255 138 84 / 0.25); --st: 0.5; }
+/* the sunset of «start with Telegram»: its words stand on the light, the night comes below them */
+.screen.sky11 {
+  padding-bottom: 17rem;
   background:
-    radial-gradient(70rem 50rem at 50% 38%, rgb(255 120 110 / 0.38), transparent 70%),
-    linear-gradient(#ffffff 0, #ffd9b3 12%, #ff9a7a 26%, #c94a6b 42%, #5a2a7a 64%, #1a1445 82%, #060919 100%);
-  --st: 0.9;
+    radial-gradient(62rem 40% at 74% 40%, rgb(255 214 170 / 0.45), transparent 70%),
+    linear-gradient(#fff3dd 0, #fff3dd calc(100% - 16rem), #ffd9b3 calc(100% - 14rem), #ff9a7a calc(100% - 12rem), #c94a6b calc(100% - 10rem), #5a2a7a calc(100% - 7rem), #1a1445 calc(100% - 4rem), #060919 100%);
 }
-.sky12::before { mask-image: linear-gradient(transparent 40%, #000 78%); }
+.nightCap { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 2rem; margin: 0; text-align: center; font-size: 0.875rem; color: #dcd8f3; }
+
+/* a step's scene: alone at the width of its column */
+.sceneStage { min-width: 0; width: 100%; }
+.sceneRoom { width: 100%; }
+
+/* «two» carries the other half of the comparison's sun; its own white glow stands lower */
+.screen.sky10 {
+  background:
+    radial-gradient(62rem 40rem at 50% 0%, rgb(255 214 140 / 0.7), transparent 70%),
+    radial-gradient(62rem 60% at 30% 50%, rgb(255 255 255 / 0.5), transparent 70%),
+    linear-gradient(var(--a), var(--b));
+}
 
 /* the day: dark ink on light sky */
 .day { --hd: var(--ink); --tx: #4b2a30; color: var(--tx); }
@@ -365,15 +379,29 @@
 .sky7 .cmpText .body { color: #fff3dd; }
 .sky7 .h3 { color: #fff; }
 .sky7 .kicker { color: #fff3dd; }
-.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 62rem; margin: 3.5rem auto 0; perspective: 1400px; }
-.fanCard { padding: 1.75rem; border-radius: 24px; color: var(--ink); background: #fffaf0; box-shadow: 0 1.6rem 3.5rem rgb(80 20 20 / 0.3); }
-.fanCard ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
-.fanCard li { padding-top: 0.7rem; border-top: 1px solid rgb(43 15 22 / 0.12); font-size: 1.02rem; line-height: 1.4; }
+.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 70rem; margin: 3.5rem auto 0; align-items: start; }
+.fanCard { padding: 1.5rem; border-radius: 26px; color: #2b0f16; background: #fffaf0; box-shadow: 0 1.6rem 3.5rem rgb(80 20 20 / 0.3); }
+.fanCard ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+.fanCard li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 0; border-top: 1px solid rgb(43 15 22 / 0.12); }
+.mark { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; }
+.mark svg { width: 16px; height: 16px; stroke-width: 3; }
+.mark[data-sign="+"] { color: #12804a; background: #d9f5e3; }
+.mark[data-sign="-"] { color: #c01f36; background: #fde0de; }
+.mark[data-sign="="] { color: #6a5570; background: #ebe4ee; }
+.point { display: flex; flex-direction: column; gap: 0.2rem; }
+.point b { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.point span { font-size: 14.8px; line-height: 1.45; color: #5d4048; }
 .fanTag { margin: 0; font-size: 0.8rem; font-weight: 640; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-.fanName { margin: 0.25rem 0 0; font-size: 1.5rem; font-weight: 740; letter-spacing: -0.03em; }
-.fan_duet { rotate: -4deg; translate: 1.2rem 1rem; }
-.fan_ours { rotate: 4deg; translate: -1.2rem 1rem; }
-.fan_both { position: relative; z-index: 2; translate: 0 -0.6rem; }
+.fanName { margin: 0.25rem 0 0; font-size: 26px; font-weight: 740; letter-spacing: -0.03em; }
+.fan_duet { rotate: -1.2deg; }
+.fan_ours { rotate: 1.2deg; }
+@media (max-width: 899px) {
+  .fan { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin-top: 2rem; }
+  .fan_duet, .fan_ours { rotate: 0deg; }
+}
+/* the chat card stands where the node panel's picture stood, the same box */
+.tallChat { height: calc(100% - 3.5rem); min-height: 0; border-bottom: 1px solid rgb(255 255 255 / 0.14); overflow: hidden; }
+.tallChat > * { height: 100%; }
 .source { margin: 1.75rem 0 0; text-align: center; font-size: 0.86rem; color: var(--tx); opacity: 0.85; }
 .sky7 .source { color: #fff3dd; }
 .sourceLight { color: #dcd8f3; }
@@ -387,14 +415,10 @@
 .pairOurs { border-color: rgb(179 18 47 / 0.45); background: rgb(255 255 255 / 0.85); box-shadow: 0 1rem 2.5rem rgb(179 18 47 / 0.12); }
 .pairCard .h4 { margin-top: 0; font-size: 1.3rem; }
 .friend { max-width: 40rem; margin: 2.5rem auto 0; text-align: center; font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 640; line-height: 1.25; letter-spacing: -0.02em; color: var(--hd); text-wrap: balance; }
-.limit { margin: 1.25rem 0 0; padding-left: 1rem; border-left: 3px solid #e2a14a; font-size: 0.98rem; line-height: 1.5; color: var(--tx); }
 
 /* ───────── 12 · the map ───────── */
 .libHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 72px); align-items: end; }
 .libHead .lead { margin: 0; }
-/* the head of the map stands on the pale top of the sunset: dark ink, like the day screens */
-.sky12 .libHead { --hd: var(--ink); --tx: #4b2a30; }
-.sky12 .libHead .tile { background: rgb(43 15 22 / 0.08); color: var(--red); }
 .grid { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 12.5rem; grid-auto-flow: dense; gap: 22px; }
 .gcard {
   position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem; border-radius: 24px; overflow: hidden;
@@ -409,22 +433,41 @@
 .gname { font-size: 1.19rem; font-weight: 660; line-height: 1.2; letter-spacing: -0.02em; }
 .gline { font-size: 0.95rem; line-height: 1.45; color: #dcd8f3; font-weight: 350; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* ───────── 13 · a sheet from a notebook ───────── */
-.madeWrap { padding: 0 clamp(20px, 5vw, 72px) clamp(64px, 7vw, 104px); background: var(--night); }
+/* ───────── the last screen: a sheet from a notebook on the beach ───────── */
+.madeWrap { scroll-margin-top: 4rem; position: relative; isolation: isolate; display: flex; align-items: center; min-height: max(56.25rem, 100vh); padding: clamp(64px, 7vw, 104px) clamp(20px, 5vw, 72px); background: #070a1c; }
+/* the night of «start» runs on into the picture: its bottom colour fades out over the top of the beach, under the sheet */
+.madeWrap::after { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; height: 260px; background: linear-gradient(#0e1121, rgb(14 17 33 / 0)); pointer-events: none; }
+.beach { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 72% 100%; }
 .made {
-  max-width: 66rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 18px; rotate: -0.5deg;
+  width: min(35rem, 100%); margin-left: max(0px, calc((100% - min(1180px, var(--app-w, 80rem))) / 2)); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 18px; rotate: -1deg;
   color: #3a2418; background: linear-gradient(#fffaf0, #fff3df);
   box-shadow: 0 2rem 4rem rgb(0 0 0 / 0.45);
   font-family: "Shantell Sans Variable", "Geologica Variable", system-ui, sans-serif;
 }
-.madeTitle { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; color: var(--red); }
-.madeTitle svg { width: 1.5rem; height: 1.5rem; }
-.madeList { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.9rem; font-size: 1.1rem; line-height: 1.55; font-weight: 420; }
+.madeTitle { margin: 0 0 1.25rem; font-size: 28px; font-weight: 700; line-height: 1.25; color: var(--red); }
+.madeList { display: grid; gap: 0.9rem; font-size: 1.1rem; line-height: 1.55; font-weight: 420; }
+.madeList p { margin: 0; }
+.madeList p:last-child { font-size: 0.9rem; opacity: 0.75; }
 .madeSign { margin: 1.75rem 0 0; text-align: right; font-size: 1.3rem; font-weight: 700; color: var(--red); }
+
+/* «start»: two ways to run the project */
+.waysLead { margin: 1.5rem 0 0; font-size: 1.03125rem; font-weight: 700; line-height: 1.45; color: var(--hd); }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
+.way { padding: 1rem; border-radius: 18px; background: rgb(255 255 255 / 0.72); }
+.wayTag { margin: 0 0 0.25rem; font-size: 12.5px; font-weight: 700; color: var(--red); }
+.way .wayName { margin: 0 0 0.4rem; font-size: 1.1rem; color: var(--hd); }
+.way .wayText { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--tx); }
+
+/* the two phones and their caption, centred under them */
+.duoBox { min-width: 0; }
+.duoCap { margin: 38px 0 0; text-align: center; font-size: 0.875rem; color: var(--tx); opacity: 0.8; }
+
+/* the dots stand on the bezels of the tilted phones (measured at 1440) */
+@media (min-width: 68.01rem) { .duoBox .calloutL, .duoBox .calloutR { height: calc(5rem + 36px); } }
 
 /* ───────── desktop motion: only when the island has switched it on ───────── */
 @media (hover: hover) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
-  .root[data-motion="on"][data-roll] * { animation-play-state: paused !important; }
+  .root[data-motion="on"][data-roll] *:not(.sceneStage, .sceneStage *) { animation-play-state: paused !important; }
   .root[data-motion="on"] .float,
   .root[data-motion="on"] .stepRow,
   .root[data-motion="on"] .tick,
@@ -441,7 +484,7 @@
   .root[data-motion="on"] .screen[data-live] .route,
   .root[data-motion="on"] .screen[data-live] .runs li { animation: layer 1.1s var(--air) both; animation-delay: calc(var(--i, 0) * 0.17s + 0.2s); }
   .root[data-motion="on"] .screen[data-live] .fanCard { animation: fan 1.3s var(--air) both; }
-  .root[data-motion="on"] .screen[data-live] .fan_both { animation-name: fanMid; }
+  
   .root[data-motion="on"] .screen[data-live] .dot { animation: pulse 2.6s ease-in-out infinite; }
 }
 /* the hero phone (bezel, its shadow, the plate) comes from the right 2 s after the page opens, one small bounce at the end (Roma, Telegram 1768): the matters first, the answer later */
@@ -450,8 +493,7 @@
 @keyframes phoneIn { from { translate: 0 3rem; scale: 0.94; } to { translate: 0 0; scale: 1; } }
 @keyframes fly { from { opacity: 0; translate: -5rem -7rem; scale: 0.82; } to { opacity: 1; translate: 0 0; scale: 1; } }
 @keyframes layer { from { opacity: 0; translate: 0 1.2rem; } to { opacity: 1; translate: 0 0; } }
-@keyframes fan { from { opacity: 0; translate: 0 -0.6rem; rotate: 0deg; } to { opacity: 1; } }
-@keyframes fanMid { from { opacity: 0; scale: 0.94; } to { opacity: 1; scale: 1; } }
+@keyframes fan { from { opacity: 0; translate: 0 1rem; } to { opacity: 1; translate: 0 0; } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
 /* ───────── screen 1, two columns: the phone stands high, just under the header; a short window shrinks it so that all of it shows ───────── */
@@ -488,13 +530,14 @@
 
 /* ───────── mobile and touch: a finished picture, no animation at all ───────── */
 @media (hover: none), (max-width: 68rem) {
-  .root, .root * { transition: none !important; animation: none !important; }
+  /* the scenes play on a phone too */
+  .root, .root *:not(.sceneStage, .sceneStage *) { transition: none !important; animation: none !important; }
   .sr .inner, .sl .inner, .cmpHead, .libHead { grid-template-columns: minmax(0, 1fr); }
   .libHead > .lead { order: 2; }
   .inner { row-gap: 2rem; }
   .copy { order: 1; max-width: 36rem; }
   .filmFit { --fs: 0.68; }
-  .duo { order: 2; }
+  .duoBox { order: 2; }
   .duo .stage { flex-basis: 14.5rem; }
   .appFit { --fs: 0.544; }
   .swarmLayer { inset: auto 0 2.5rem 0; height: 34rem; }
@@ -503,6 +546,11 @@
   .stageSchema { min-height: 0; --ry: -5deg; --rz: 1deg; }
   .stageSchema.stageL { --ry: 5deg; --rz: -1deg; }
   .shotCap { order: 3; }
+  .sceneStage { order: 2; }
+  /* the sheet first, the beach under it at full width */
+  .madeWrap { display: block; min-height: 0; padding-bottom: 440px; }
+  .beach { top: auto; height: auto; }
+  .made { margin: 0 auto; }
   .phone { width: 14.5rem; border-radius: 42px; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5), 3px 3px 0 #4b5064, 0 1.6rem 2.6rem rgb(0 0 0 / 0.45); }
   .bezel { border-radius: 40px; padding: 7px; }
   .screenGlass { border-radius: 33px; }
@@ -510,8 +558,8 @@
   .voice { left: -4%; top: -3%; max-width: 13rem; font-size: 0.85rem; }
   .chipA { left: -2%; bottom: 20%; }
   .chipB { left: 4%; bottom: 9%; }
-  .fan { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
-  .fan_duet, .fan_ours, .fan_both { rotate: 0deg; translate: 0 0; }
+  /* the kicker and the heading first, then the words */
+  .cmpHead .copy { order: 0; }
   .pair { grid-template-columns: minmax(0, 1fr); }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 11rem; gap: 14px; }
   .tall { grid-row: span 2; }
@@ -532,7 +580,10 @@
   .grid { grid-auto-rows: auto; }
   .grid .gcard:not(.tall) { min-height: 8rem; }
   .tall { grid-row: span 1; min-height: 20rem; }
-  .made { rotate: 0deg; }
+  .madeWrap { padding-left: 12px; padding-right: 12px; }
+  .made { rotate: 0deg; padding-left: 1rem; padding-right: 1rem; }
+  .madeTitle { font-size: min(24px, 5.2vw); }
+  .ways { grid-template-columns: minmax(0, 1fr); }
   .duo .stage { flex-basis: 11.5rem; min-height: 27rem; }
   .duo .stage + .stage { margin-left: -1.5rem; }
   .duo .phone { width: 11.5rem; border-radius: 34px; }
@@ -540,6 +591,7 @@
   .duo .screenGlass { border-radius: 27px; }
   .duo .island { height: 14px; top: 6px; }
   .duo .plate { display: none; }
+  .duoBox .calloutL, .duoBox .calloutR { height: calc(5rem + 14px); }
   .appFit { --fs: 0.43; }
   .calloutL { right: calc(50% + 4rem); width: calc(50% - 4rem); }
   .calloutR { left: calc(50% + 4rem); width: calc(50% - 4rem); }

@@ -1,0 +1,83 @@
+{
+ "color": "#7cc4ff",
+ "backdrop": "sagrada.webp",
+ "card": {
+  "kind": "matter",
+  "path": "❤️ Life › Travel and relocation",
+  "created": "📅 Created 09.12.26 · steps 4",
+  "model": "✨ Sonnet · medium",
+  "gist": "Three options each for flights, hotels and tours. Pick yours, I’ll do the rest.",
+  "picture": "barcelona.en.webp",
+  "buttons": [
+   "💬 To Projects",
+   "📄 To artifacts"
+  ]
+ },
+ "parts": [
+  {
+   "title": "Path",
+   "sub": "its section and group on the map"
+  },
+  {
+   "title": "Time and step",
+   "sub": "when it began, how far it got"
+  },
+  {
+   "title": "Model and effort",
+   "sub": "who runs this matter"
+  },
+  {
+   "title": "Summary",
+   "sub": "the main thing in two lines"
+  },
+  {
+   "title": "Snippet: title",
+   "sub": "what the matter is about"
+  },
+  {
+   "title": "Snippet: picture",
+   "sub": "you know the matter at a glance"
+  },
+  {
+   "title": "“To Projects” button",
+   "sub": "every matter has its own chat"
+  },
+  {
+   "title": "“To artifacts” button",
+   "sub": "the matter’s finished results"
+  }
+ ],
+ "artifact": {
+  "title": "Trip to Barcelona",
+  "groups": [
+   {
+    "title": "Flight options",
+    "pick": 1
+   },
+   {
+    "title": "Hotel options",
+    "pick": 0
+   },
+   {
+    "title": "Tour options",
+    "pick": 2
+   }
+  ]
+ },
+ "paper": [
+  "Flight",
+  "Hotel",
+  "Tour"
+ ],
+ "chat": {
+  "title": "Project chat",
+  "sub": "Trip to Barcelona"
+ },
+ "common": {
+  "title": "Common chat",
+  "others": [
+   "#ffd65c",
+   "#b99bff"
+  ]
+ }
+}

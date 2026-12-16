@@ -1,0 +1,380 @@
+{
+ "days": [
+  "Wed, December 16",
+  "Thu, December 17",
+  "Fri, December 18"
+ ],
+ "hours": [
+  9,
+  20
+ ],
+ "now": 10.42,
+ "till": [
+  1,
+  10.75
+ ],
+ "lanes": [
+  {
+   "name": "“Cherry” business card",
+   "color": "#6fe3a1",
+   "from": [
+    -12,
+    10
+   ],
+   "to": [
+    4,
+    12
+   ],
+   "dots": [
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     17.5
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     1,
+     14
+    ]
+   ],
+   "hero": {
+    "since": "since December 2",
+    "dot": 0,
+    "title": "Find out where it stands",
+    "sub": "today at noon"
+   }
+  },
+  {
+   "name": "Coffee delivery",
+   "color": "#4f86c6",
+   "from": [
+    -1,
+    9
+   ],
+   "to": [
+    0,
+    13.5
+   ],
+   "dots": [
+    [
+     0,
+     11
+    ]
+   ]
+  },
+  {
+   "name": "January menu",
+   "color": "#c97b5a",
+   "from": [
+    -2,
+    9
+   ],
+   "to": [
+    1,
+    12.5
+   ],
+   "dots": [
+    [
+     0,
+     15.5
+    ],
+    [
+     1,
+     11.5
+    ]
+   ]
+  },
+  {
+   "name": "Hall rent",
+   "color": "#4fa7b8",
+   "from": [
+    -3,
+    9
+   ],
+   "to": [
+    0,
+    18.5
+   ],
+   "dots": [
+    [
+     0,
+     18
+    ]
+   ]
+  },
+  {
+   "name": "Map reviews",
+   "color": "#c26a94",
+   "from": [
+    -5,
+    9
+   ],
+   "to": [
+    2,
+    12
+   ],
+   "dots": [
+    [
+     0,
+     13
+    ],
+    [
+     1,
+     9.8
+    ]
+   ]
+  },
+  {
+   "name": "New Year party",
+   "color": "#5f78d1",
+   "from": [
+    -1,
+    9
+   ],
+   "to": [
+    0,
+    16
+   ],
+   "dots": [
+    [
+     0,
+     15
+    ]
+   ]
+  },
+  {
+   "name": "Website build",
+   "color": "#b99bff",
+   "from": [
+    -20,
+    10
+   ],
+   "to": [
+    6,
+    12
+   ],
+   "dots": [
+    [
+     0,
+     11.6
+    ],
+    [
+     0,
+     15.5
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     1,
+     13.5
+    ]
+   ],
+   "hero": {
+    "since": "since November 26",
+    "dot": 1,
+    "title": "Booking button twice as big",
+    "sub": "to show today at 3:30 pm"
+   }
+  },
+  {
+   "name": "Window repair",
+   "color": "#b98a4e",
+   "from": [
+    -1,
+    9
+   ],
+   "to": [
+    1,
+    10.5
+   ],
+   "dots": [
+    [
+     0,
+     17
+    ],
+    [
+     1,
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Quarterly taxes",
+   "color": "#4f9e93",
+   "from": [
+    -4,
+    9
+   ],
+   "to": [
+    3,
+    12
+   ],
+   "dots": [
+    [
+     0,
+     14
+    ]
+   ]
+  },
+  {
+   "name": "Barista shifts",
+   "color": "#4f86c6",
+   "from": [
+    -2,
+    9
+   ],
+   "to": [
+    0,
+    12.5
+   ],
+   "dots": [
+    [
+     0,
+     12
+    ]
+   ]
+  },
+  {
+   "name": "Café social media",
+   "color": "#c26a94",
+   "from": [
+    -6,
+    9
+   ],
+   "to": [
+    2,
+    12
+   ],
+   "dots": [
+    [
+     0,
+     12.5
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     1,
+     12.5
+    ]
+   ]
+  },
+  {
+   "name": "Holiday in Lisbon",
+   "color": "#4fa7b8",
+   "from": [
+    -2,
+    9
+   ],
+   "to": [
+    1,
+    9.8
+   ],
+   "dots": [
+    [
+     0,
+     19
+    ]
+   ]
+  },
+  {
+   "name": "Math for my son",
+   "color": "#5f78d1",
+   "from": [
+    -8,
+    9
+   ],
+   "to": [
+    0,
+    17.5
+   ],
+   "dots": [
+    [
+     0,
+     17
+    ]
+   ]
+  },
+  {
+   "name": "Car inspection",
+   "color": "#c97b5a",
+   "from": [
+    -1,
+    9
+   ],
+   "to": [
+    1,
+    11
+   ],
+   "dots": [
+    [
+     1,
+     10.5
+    ]
+   ]
+  },
+  {
+   "name": "A gift for Mom",
+   "color": "#b98a4e",
+   "from": [
+    -1,
+    9
+   ],
+   "to": [
+    0,
+    14.5
+   ],
+   "dots": [
+    [
+     0,
+     14
+    ]
+   ]
+  }
+ ],
+ "fresh": {
+  "name": "Interview with the waiter",
+  "color": "#ffd65c",
+  "dots": [
+   {
+    "at": [
+     0,
+     11.4
+    ],
+    "title": "Created today",
+    "sub": "from your message"
+   },
+   {
+    "at": [
+     1,
+     11
+    ],
+    "title": "Interview",
+    "sub": "tomorrow at 11 am"
+   }
+  ]
+ },
+ "message": {
+  "kind": "notice",
+  "tone": "reminder",
+  "title": "⏰ Reminder · Cherry",
+  "quote": "Interview with the waiter in 15 minutes. The questions are inside.",
+  "buttons": [
+   "💬 To Projects"
+  ]
+ },
+ "twelve": true
+}

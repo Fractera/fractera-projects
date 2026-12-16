@@ -1,0 +1,89 @@
+/* A file of the tool phone-film: the look of the scene «what a matter is made of» (node step 980; Roma 1854). It stands in a .scene of
+   scene.module.css; the card keeps Telegram's dark look (--film-*), the tablet and the sheet are paper-light. */
+.thing { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.turn { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; color: var(--film-text); font-size: 13px; }
+.base { position: absolute; left: 0; top: 0; width: 318px; height: 283.3px; border-radius: 16px; background: var(--film-bubble); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.layer { position: absolute; transform-style: preserve-3d; will-change: transform; }
+.layer > div, .layer > span { position: relative; }
+.layer > div { padding: 0 4px; }
+.layer .gist { margin: 0; height: 44px; padding: 4px 18px 5px 8px; }
+/* a layer in the air is a plate of its own: it gets a body and an edge */
+.plate { position: absolute; inset: 0 -4px; border-radius: 8px; background: #26374c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.34), 0 14px 22px rgba(4, 4, 20, 0.38); opacity: 0; }
+.rim { inset: 0; border-radius: 13px; background: none; }
+.rimKey { border-radius: 10px; background: #2b3b50; }
+.pin { position: absolute; right: -4px; top: 50%; width: 1px; height: 1px; }
+.half { display: block; width: 100%; height: 100%; overflow: hidden; }
+.half img { display: block; width: 312px; max-width: none; height: 163.8px; }
+.titleHalf { border-radius: 13px 0 0 13px; }
+.coverHalf { border-radius: 0 13px 13px 0; }
+.key { width: 100%; height: 100%; overflow: hidden; transition: none; }
+.key b { position: relative; font-weight: 600; }
+.lit { position: absolute; inset: 0; background: var(--film-press); opacity: 0; }
+
+/* the place of the matter, see-through behind everything (Roma 1856); its foot dissolves */
+.backdrop { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(#000 38%, transparent 92%); mask-image: linear-gradient(#000 38%, transparent 92%); will-change: transform, opacity; }
+
+/* the sheets that fly out of the button */
+.leaf { position: absolute; left: 0; top: 0; width: 150px; height: 198px; margin: -99px 0 0 -75px; padding: 18px 16px; border-radius: 6px; background: #fbfaf7; box-shadow: 0 18px 40px rgba(5, 4, 24, 0.4); opacity: 0; will-change: transform, opacity; }
+.leaf i { display: block; height: 8px; margin-bottom: 9px; border-radius: 4px; background: #d9d7e2; }
+
+/* the tablet and the artifact's page on it */
+.slab { padding: 12px; border-radius: 30px; background: #0a0a10; box-shadow: 0 0 0 2.5px #c9ccd8, 0 0 0 4px #7e8396, 10px 12px 0 2px #3b3f52, 0 40px 80px rgba(3, 3, 20, 0.5); }
+.screen { height: 100%; overflow: hidden; display: flex; flex-direction: column; border-radius: 19px; background: #f5f5fa; color: #1b1638; }
+.tabs { flex: none; display: flex; align-items: flex-end; gap: 6px; height: 46px; padding: 0 12px; background: #dddded; }
+.tabs b { padding: 9px 15px 10px; border-radius: 12px 12px 0 0; background: #f5f5fa; font-size: 14.5px; font-weight: 700; line-height: 18px; white-space: nowrap; }
+.tabs i { flex: 1; height: 10px; margin-bottom: 13px; border-radius: 5px; background: #c3c3d6; }
+.view { position: relative; flex: 1; overflow: hidden; }
+.page { padding: 16px 18px 0; will-change: transform; }
+.pageTitle { display: block; margin-bottom: 10px; font-size: 25px; font-weight: 700; line-height: 30px; letter-spacing: -0.02em; white-space: nowrap; }
+.lines { display: flex; flex: 1; flex-direction: column; gap: 8px; }
+.lines i { position: relative; display: block; height: 10px; overflow: hidden; border-radius: 5px; background: #d8d8e5; }
+.lines u { position: absolute; inset: 0; border-radius: 5px; background: #2fbf6b; transform-origin: 0 50%; transform: scaleX(0); }
+.options { height: 356px; padding-top: 22px; }
+.options > b { display: block; margin-bottom: 10px; font-size: 18px; font-weight: 700; line-height: 24px; white-space: nowrap; }
+.option { position: relative; display: flex; align-items: center; gap: 16px; height: 86px; margin-bottom: 9px; padding: 0 18px 0 16px; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgba(30, 24, 70, 0.14); }
+.frame { position: absolute; inset: 0; border-radius: 16px; background: #e6f8ed; box-shadow: inset 0 0 0 2.5px #2fbf6b; opacity: 0; }
+.circle { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px #b9b9cc; }
+.disc { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #2fbf6b; color: #fff; transform: scale(0); }
+
+/* the printed sheet */
+.paper { padding: 30px 26px; border-radius: 3px 3px 34px 3px; background: linear-gradient(160deg, #fffefb 40%, #f0ece2); color: #241a45; box-shadow: -2px 3px 0 #dcd6c8, -4px 6px 0 #cfc8b8, 0 44px 70px rgba(3, 3, 20, 0.5); }
+.paperTitle { display: block; margin-bottom: 20px; font-size: 22.5px; font-weight: 700; line-height: 1.16; letter-spacing: -0.02em; white-space: nowrap; }
+.paperRow { display: block; margin-bottom: 19px; }
+.paperRow b { display: block; margin-bottom: 9px; font-size: 17px; font-weight: 700; line-height: 1.2; }
+.paperRow i { background: #d6d2c8; }
+.curl { position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; border-radius: 10px 0 34px 0; background: linear-gradient(135deg, #cfc8b8 8%, #f6f2e9 52%); box-shadow: -3px -3px 7px rgba(60, 50, 90, 0.16); }
+
+/* the matter's own chat */
+.chatHead { flex-direction: column; justify-content: center; gap: 1px; padding: 6px 0 7px; border-radius: 17px; background: rgba(255, 255, 255, 0.13); line-height: 1.2; }
+.chatHead b { font-size: 19px; font-weight: 700; }
+.chatHead span { font-size: 12.5px; color: var(--film-muted); }
+.talk { position: absolute; left: 11px; right: 11px; top: 110px; bottom: 60px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; will-change: transform; }
+.them, .mine { display: flex; flex-direction: column; gap: 8px; padding: 13px 14px; border-radius: 17px; will-change: transform, opacity; }
+.them { align-self: flex-start; border-bottom-left-radius: 6px; background: var(--film-bubble); }
+.mine { align-self: flex-end; border-bottom-right-radius: 6px; background: var(--film-me); }
+.them i, .mine i { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.3); }
+.photo svg { width: 170px; height: 96px; border-radius: 10px; background: rgba(255, 255, 255, 0.12); fill: rgba(255, 255, 255, 0.26); }
+.fresh { box-shadow: 0 0 0 2.5px var(--own), 0 0 26px 2px color-mix(in srgb, var(--own) 55%, transparent); }
+.fresh i { height: 12px; background: var(--own); }
+.field { position: absolute; left: 10px; right: 10px; bottom: 14px; height: 36px; border-radius: 18px; background: #2a3647; }
+
+/* one message about several matters */
+.common { position: absolute; left: 0; top: 0; width: 248px; margin: -44px 0 0 -124px; will-change: transform, opacity; }
+.common > span { display: block; margin: 0 4px 6px; text-align: right; font-size: 15px; font-weight: 700; line-height: 1.2; color: var(--scene-gold); }
+.mixed { display: flex; flex-wrap: wrap; gap: 9px 8px; padding: 15px 16px; border-radius: 19px 19px 6px 19px; background: #2b5278; box-shadow: 0 18px 36px rgba(4, 4, 22, 0.42); }
+.mixed i { height: 13px; }
+.mixed i:nth-child(1) { width: 112px; }
+.mixed i:nth-child(2) { width: 92px; }
+.mixed i:nth-child(3) { width: 156px; }
+.mixed u { display: block; height: 100%; border-radius: 6.5px; transform-origin: 0 50%; }
+.fly { position: absolute; left: 0; top: 0; width: 100px; height: 13px; margin: -6.5px 0 0 -50px; border-radius: 6.5px; box-shadow: 0 8px 18px rgba(4, 4, 22, 0.4); opacity: 0; will-change: transform, opacity; }
+.home { position: absolute; left: 0; top: 0; width: 70px; height: 104px; margin: -52px 0 0 -35px; padding: 20px 8px 10px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; border-radius: 17px; background: #131a30; box-shadow: 0 0 0 2.5px var(--own), 0 14px 30px rgba(4, 4, 22, 0.5); opacity: 0; }
+.home i { height: 11px; border-radius: 5.5px; background: rgba(255, 255, 255, 0.24); }
+.home i + i { align-self: flex-end; width: 38px; background: var(--own); opacity: 0; }
+.home::before { content: ""; position: absolute; left: 50%; top: 6px; width: 24px; height: 6px; margin-left: -12px; border-radius: 3px; background: #000; }
+
+/* the names of the layers */
+.name { position: absolute; z-index: 7; }
+.name b { position: absolute; left: 0; right: 0; bottom: 4px; font-weight: 700; line-height: 1.12; color: var(--scene-gold); }
+.name span { position: absolute; left: 0; right: 0; top: 5px; line-height: 1.2; color: var(--scene-text); opacity: 0.9; }

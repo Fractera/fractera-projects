@@ -2,27 +2,28 @@
 // its own set gets English (`words.ts`). Facts about Claude Duet — from claude.com/product/claude-duet, read 2026-12-16; nothing here
 // is a number we did not measure.
 export type Step = { kicker: string; title: string; how: string; gain: string; recipe: string; caption?: string }
+export type Row = [sign: "+" | "-" | "=", point: string, line: string]
+export type Column = { name: string; tag: string; items: Row[] }
 export type Words = {
   brand: string
   pill: string
   hero: { title: string; sub: string; lead: string; primary: string; second: string; site: string; recipeLabel: string; recipe: string; caption: string }
   /** `pult`, `hq` — the words of the two callouts */
   hub: Step & { pult: string; hq: string }
-  matter: Step & { card: string; steps: [string, string][]; statuses: [string, string, string]; schema: string }
-  clock: Step & { points: [string, string][]; schema: string }
-  router: Step & { phrase: string; chips: [string, string, string][]; up: string; schema: string }
-  artifact: Step & { url: string; crumbs: string; cover: string; contents: string[]; pdf: string; schema: string }
+  /** the four steps; `caption` stands under the scene */
+  route: Step
+  fork: Step
+  plan: Step
+  anatomy: Step
   compare: {
-    kicker: string; title: string; duetHow: string; ourHow: string; source: string
-    duet: { name: string; tag: string; items: string[] }
-    both: { name: string; tag: string; items: string[] }
-    ours: { name: string; tag: string; items: string[] }
+    kicker: string; title: string; text: string[]; source: string
+    duet: Column; both: Column; ours: Column
   }
   quality: Step & { schema: string; signals: [string, string][] }
   scripts: Step & { schema: string; runs: string[]; script: string }
   two: { kicker: string; title: string; lead: string; easy: { name: string; text: string }; thrifty: { name: string; text: string }; friend: string }
-  end: { title: string; text: string; cta: string; hint: string; limit: string; note: string }
-  library: { kicker: string; title: string; lead: string; tallA: string; tallB: string; cards: { section: string; title: string; line: string }[]; foot: string }
+  end: { title: string; text: string; cta: string; hint: string; lead: string; ways: { name: string; tag: string; text: string }[]; note: string }
+  library: { kicker: string; title: string; lead: string; chat: { title: string; sub: string; mark: string }; tallA: string; tallB: string; cards: { section: string; title: string; line: string }[]; foot: string }
   made: { title: string; steps: string[]; sign: string }
   alt: { project: string; core: string; hq: string }
   ui: { how: string; gain: string; skip: string; scroll: string }
@@ -52,59 +53,67 @@ export const en: Words = {
     pult: "Your server's Pult",
     hq: "Personal HQ",
   },
-  matter: {
-    kicker: "Step 1 · The matter",
-    title: "Every matter is a file",
-    how: "A matter has a card and steps with a status: planned, in progress, done. A step can fork. The result is kept next to it as an artifact with its own address. A trifle stays one line in a list and does not get a card.",
-    gain: "In a week you do not have to remember where you stopped: the history of the matter lies in the matter.",
-    recipe: "from the Tuesday phrase the agent makes three: the shop, the brochures, the car. The shop is a line in a list. The brochures and the car need steps.",
-    card: "Brochures at the print shop",
-    steps: [["Choose a print shop", "done"], ["Layout and print run", "doing"], ["Pick up the order", "planned"]],
-    statuses: ["planned", "in progress", "done"],
-    schema: "Schema: how a matter looks. Not a screenshot.",
+  route: {
+    kicker: "Step 1 · Routing and matters",
+    title: "One message, several matters",
+    how: "Write the way you think, everything at once. The agent sorts the message into matters: it opens a new one, finds and continues an old one, closes a finished one, and sends a change to the site into development.",
+    gain: "You don’t have to remember where each matter lives or open them one by one. There is one chat, and every matter keeps its own history.",
+    recipe: "this message turned into three matters: the interview is created, the business card is updated, the button on the site has gone into development.",
+    caption: "The cards are as in your Telegram, the matters are examples.",
   },
-  clock: {
-    kicker: "Step 2 · The calendar",
-    title: "A matter does not go quiet",
-    how: "A newly made matter gets its first check tomorrow at 10:00. Want another time, name it. If a check brought nothing new, the agent comes back after 1, 3, 7 and 30 days. Only the words “stop reminding me” or closing the matter stop it.",
-    gain: "Forgotten matters do not happen: the reminder arrives with a button that opens the matter itself.",
-    recipe: "you did not get to the brochures by evening. Tomorrow at 10:00 a reminder comes: “Print shop: the layout is needed”. One button and you are inside the matter.",
-    points: [["today", "the matter is made"], ["tomorrow, 10:00", "first check"], ["+3 days", "if nothing new"], ["+7 days", "again"], ["+30 days", "and again"]],
-    schema: "Schema: when the reminders come.",
+  fork: {
+    kicker: "Step 2 · Optimization",
+    title: "Each matter gets its own model",
+    how: "Before any work starts, the agent looks at how hard the matter is and picks a model. Quick Haiku will remind you of the meeting, Sonnet will write to the printer, and Opus at maximum effort will build the page.",
+    gain: "Your plan’s limit goes where a strong model is really needed. The card shows its name, and one tap raises it to a stronger one.",
+    recipe: "one message went to three models: Haiku keeps the interview, Sonnet the business card, and Opus builds the button on the site.",
+    caption: "The cards are as in your Telegram, the matters are examples.",
   },
-  router: {
-    kicker: "Step 3 · The model",
-    title: "A model sized to the task",
-    how: "A phrase in the feed sorts itself into matters. For each matter the router picks the smallest model that is enough, and says so aloud: a hint goes to Haiku, texts to Sonnet, a build to Opus at maximum. Your own choice always wins: the arrow ⬆️ raises the model with one tap.",
-    gain: "Your subscription goes to what really needs a strong model, and you always know who is working.",
-    recipe: "a short hint takes Haiku, the text of the brochure takes Sonnet, building a page takes Opus at maximum. If that feels too light, you tap ⬆️ and take a stronger one.",
-    phrase: "Bread, milk, brochures, the car",
-    chips: [["Shop list", "Haiku", "a hint"], ["Brochure text", "Sonnet", "texts"], ["A page for the order", "Opus · max", "a build"]],
-    up: "⬆️ stronger",
-    schema: "Schema: how the router answers.",
+  plan: {
+    kicker: "Step 3 · Planning",
+    title: "Every matter has its own time",
+    how: "All your matters live on one timeline. Say “tomorrow at 11\u00a0am” and the matter takes its place. If you name no time, the agent checks the matter itself tomorrow at\u00a010:00, and if there is nothing new it comes back after 1, 3, 7 and 30\u00a0days.",
+    gain: "You no longer have to keep matters in your head. At the right minute the agent wakes up and writes to you in Telegram, and a button in the message opens the matter itself.",
+    recipe: "the interview is set for tomorrow, the agent will ask about the business card at noon and show the button on the site today at 3:30\u00a0pm.",
+    caption: "The matters and the hours are examples.",
   },
-  artifact: {
-    kicker: "Step 4 · The result",
-    title: "A result has its own address",
-    how: "What is done, a text, a page, a PDF, is kept as an artifact and opens by its own link. A public artifact reads like an article: breadcrumbs, a cover, contents, the text, questions, a PDF. A private one only you see.",
-    gain: "You can share the result with a link instead of retelling it.",
-    recipe: "the comparison of three print shops lies at an address on your site. You send the link to a partner in one message.",
-    url: "your-domain / en / artifacts / three-print-shops",
-    crumbs: "Home › Artifacts",
-    cover: "Three print shops",
-    contents: ["Prices", "Terms", "Questions"],
-    pdf: "PDF",
-    schema: "Schema: a public artifact. Not a screenshot.",
+  anatomy: {
+    kicker: "Step 4 · A matter",
+    title: "What a matter is made of",
+    how: "A matter comes to you as a card: where it lives, how many steps it has taken, which model runs it and what is important now. Under the picture there are two buttons. One opens the finished results, a page or a PDF, the other opens this matter’s own chat.",
+    gain: "Write into one common chat, about everything at once. The agent carries each part of the message to the chat it belongs to, even when a trip, an interview and a website are mixed in it.",
+    recipe: "the Barcelona matter keeps the options for flights, hotels and tours, and the talk about it does not mix with the rest.",
+    caption: "The cards are as in your Telegram, the matters are examples.",
   },
   compare: {
     kicker: "An honest comparison",
     title: "Claude Duet and Fractera projects",
-    duetHow: "Claude Duet is a proactive agent in Anthropic’s own app: a morning brief, preparation for meetings, drafts for follow-ups you forgot, long goals worked on while you are away. For that it has more than 15,000 connectors, its own cloud computer and your Chrome when you allow it. It comes with the Pro, Max, Ultra and Team plans, runs on Claude Opus 5.5 by default and spends the plan’s limits, proactive work included.",
-    ourHow: "Fractera projects are a different choice. Your data is on your computer or server, your sites and clients stand next to your matters, and you lead everything from Telegram. We are weaker where thousands of connections and a computer that never sleeps are needed: ours is yours and private, but it sleeps with the laptop unless the node runs on a server.",
+    text: ["Both run on Claude and both write to you first. Duet is easier to start: you open the app and work. With Fractera more is in your hands: which model runs a matter, what stands next to it and how much it spends.", "Each has its pluses and minuses, here they are side by side."],
     source: "About Duet: claude.com/product/claude-duet, read on 2026-12-16.",
-    duet: { name: "Claude Duet", tag: "Stronger in", items: ["15,000+ connectors", "Its own cloud computer, always on", "Nothing to set up on your side"] },
-    both: { name: "The same", tag: "Both", items: ["A proactive agent, not only a chat", "Memory and skills", "Run on your Claude plan"] },
-    ours: { name: "Fractera", tag: "Stronger in", items: ["Everything on your own computer or server and domain", "Your sites and clients next to the matters", "A model sized to the task, said aloud"] },
+    duet: { name: "Claude Duet", tag: "A ready service", items: [
+      ["+", "Easy start", "Open the app and work, nothing to install."],
+      ["+", "Cloud computer", "Always on, even when your laptop is closed."],
+      ["+", "Strong brand", "Anthropic stands behind it and needs no introduction."],
+      ["-", "Control over the processes", "They run in someone else’s cloud, by its rules."],
+      ["-", "Cost of use", "Opus 5.5 works by default, and even the work done without you spends the plan’s limit."],
+      ["-", "Room to scale", "More matters spend more: the next step is a higher plan."],
+    ] },
+    both: { name: "The same", tag: "Both", items: [
+      ["=", "A proactive agent", "It writes to you first."],
+      ["=", "Memory and skills", "It remembers what you said and takes ready skills."],
+      ["=", "Your Claude plan", "No separate payment for the model."],
+      ["=", "Long matters", "They move while you are away."],
+      ["=", "Your Chrome", "It opens it when you allow."],
+      ["=", "The last word is yours", "It asks before any payment."],
+    ] },
+    ours: { name: "Fractera", tag: "A node of your own", items: [
+      ["+", "Constant optimization", "Each matter gets its own model, and what repeats moves into a script and stops spending the limit."],
+      ["+", "Heavy apps built in", "A shop, a database or your own program lives next to the matters."],
+      ["+", "Savings", "The strong model comes in only where nothing else will do. Fractera itself is free."],
+      ["-", "Needs your own computer or a VPS", "Close the laptop and the node sleeps. On a server it works all the time."],
+      ["-", "Needs Telegram", "Almost everything is run through it."],
+      ["-", "More responsibility", "The computer, the data and the keys are yours, and so is looking after them."],
+    ] },
   },
   quality: {
     kicker: "Step 5 · Quality",
@@ -128,9 +137,9 @@ export const en: Words = {
   two: {
     kicker: "Two people",
     title: "Who each one is for",
-    lead: "Some people spend limits easily and want things done for them. Others are talented and count their resources. Both can be right.",
-    easy: { name: "Spends easily", text: "Wants the agent to do it all and does not count the limits. Claude Duet is built for this person." },
-    thrifty: { name: "Talented and economical", text: "Wants a computer of their own, a model sized to the task and their data at home. Fractera is for this person, and they still pay Anthropic: our agents run on a Claude plan." },
+    lead: "Some people want everything done for them. Others want their data to stay at home. Both are right.",
+    easy: { name: "Spends easily", text: "Wants the agent to do it all and does not count the limits. Is fine with keeping matters and documents in Anthropic’s cloud and would rather not install anything. Claude Duet is made for this person." },
+    thrifty: { name: "Keeps what is theirs", text: "Wants matters, documents and the client base stored at home, on their own computer or server. Counts what is spent and decides which model gets which job. Fractera is made for this person." },
     friend: "We are a friend of Claude, not a rival. If Duet suits you, take Duet.",
   },
   end: {
@@ -138,14 +147,19 @@ export const en: Words = {
     text: "Fractera is free and its source is open. The agent works on your own Claude plan. To begin, sign in to the plan and connect a Telegram bot.",
     cta: "Sign in and begin",
     hint: "The sign-in page of your own agent.",
-    limit: "While the laptop is closed, the node sleeps. On a server it works all the time.",
+    lead: "Start the project on your own laptop, and take a server when you need one.",
+    ways: [
+      { name: "On a laptop", tag: "Free", text: "Works while the laptop is on and online. It gets its address on the internet by itself through Cloudflare, and you can connect your own domain later." },
+      { name: "On a server", tag: "Around the clock", text: "Always works, even with the laptop closed. You buy the server and the domain, the certificate comes by itself." },
+    ],
     note: "A real screen: the node panel, with sample data.",
   },
   library: {
     kicker: "The map",
     title: "Where the matters go",
     lead: "Matters are sorted by sections and groups. This is a part of the map; you add your own lines to it, and no build is needed.",
-    tallA: "The node panel",
+    chat: { title: "Telegram bot chat", sub: "bot", mark: "🍒" },
+    tallA: "Common chat",
     tallB: "The projects menu",
     cards: [
       { section: "Business", title: "Sales", line: "The catalog and the client’s way from interest to payment." },
@@ -162,11 +176,11 @@ export const en: Words = {
   made: {
     title: "How this page was made",
     steps: [
-      "The rhythm and the order of the screens come from design.fractera.ai, which is our own site. The code is ours.",
-      "The page is static and reads without JavaScript.",
-      "The motion is a small layer that exists only on a wide screen with a mouse. On a phone the page stands still.",
-      "The phones show real screens, with sample matters. The other pictures are schemas, and each one says so.",
-      "The words are written by hand. The numbers are only the ones we checked. Duet is described by its product page of 2026-12-16.",
+      "Someone opened a matter in Telegram, “Page development”, and told which screens they wanted to see. The matter was split into parts, one for each screen.",
+      "Two agents worked. One, at maximum effort, kept the conversation and drew the scenes. The other built the page from its tasks.",
+      "It took about five hours on a Pro plan. Nobody opened a terminal, a phone was enough.",
+      "All that time the person was on Fañabé beach, in Tenerife.",
+      "The matters on the screens are examples, the cards are real. Duet is described by its product page of 2026-12-16.",
     ],
     sign: "Fractera",
   },
@@ -198,59 +212,67 @@ export const ru: Words = {
     pult: "Пульт вашего сервера",
     hq: "Личный Штаб",
   },
-  matter: {
-    kicker: "Шаг 1 · Дело",
-    title: "Каждое дело — это файл",
-    how: "У дела есть карточка и шаги со статусом: запланирован, в работе, готов. Шаг может ветвиться. Результат лежит рядом как артефакт со своим адресом. Мелочь остаётся строкой в списке и карточки не получает.",
-    gain: "Через неделю не нужно вспоминать, на чём вы остановились: история дела лежит в самом деле.",
-    recipe: "из фразы про Вторник агент делает три дела: магазин, буклеты, машина. Магазин — строка в списке. Буклетам и машине нужны шаги.",
-    card: "Буклеты в типографии",
-    steps: [["Выбрать типографию", "done"], ["Макет и тираж", "doing"], ["Забрать заказ", "planned"]],
-    statuses: ["запланирован", "в работе", "готов"],
-    schema: "Схема: как выглядит дело. Не снимок экрана.",
+  route: {
+    kicker: "Шаг 1 · Маршрутизация и задачи",
+    title: "Одно сообщение, несколько дел",
+    how: "Пишите как думаете, обо всём сразу. Агент сам разложит сообщение по делам: новое заведёт, старое найдёт и продолжит, законченное закроет, а правку сайта отдаст в разработку.",
+    gain: "Не нужно помнить, где лежит какое дело, и открывать их по одному. Чат один, а история у каждого дела своя.",
+    recipe: "из этого сообщения вышло три дела: собеседование создано, визитка дополнена, кнопка на сайте ушла в разработку.",
+    caption: "Карточки как в вашем Telegram, дела примерные.",
   },
-  clock: {
-    kicker: "Шаг 2 · Календарь",
-    title: "Дело не молчит",
-    how: "Новое дело получает первую проверку на завтра в 10:00. Хотите другое время, назовите его. Если проверка ничего нового не принесла, агент вернётся через 1, 3, 7 и 30 дней. Остановить это можно только словами «не напоминай» или закрытием дела.",
-    gain: "Забытых дел не бывает: напоминание приходит с кнопкой, которая открывает само дело.",
-    recipe: "до буклетов вы за вечер не добрались. Завтра в 10:00 приходит напоминание: «Типография: нужен макет». Одна кнопка, и вы внутри дела.",
-    points: [["сегодня", "дело заведено"], ["завтра, 10:00", "первая проверка"], ["+3 дня", "если нового нет"], ["+7 дней", "ещё раз"], ["+30 дней", "и ещё раз"]],
-    schema: "Схема: когда приходят напоминания.",
+  fork: {
+    kicker: "Шаг 2 · Оптимизация",
+    title: "Каждому делу своя модель",
+    how: "Перед работой агент смотрит, насколько дело сложное, и подбирает модель. О встрече напомнит быстрая Haiku, письмо в типографию напишет Sonnet, страницу сайта соберёт Opus на максимальном усилии.",
+    gain: "Лимит подписки уходит туда, где сильная модель и правда нужна. Её имя видно на карточке, а поднять модель можно одним нажатием.",
+    recipe: "одно сообщение разошлось на три модели: собеседование ведёт Haiku, визитку Sonnet, кнопку на сайте делает Opus.",
+    caption: "Карточки как в вашем Telegram, дела примерные.",
   },
-  router: {
-    kicker: "Шаг 3 · Модель",
-    title: "Модель по размеру задачи",
-    how: "Фраза в ленте сама раскладывается по делам. Для каждого дела роутер берёт самую маленькую модель, которой хватит, и говорит об этом вслух: подсказка идёт на Haiku, тексты на Sonnet, сборка на Opus на максимуме. Ваш выбор главнее: стрелка ⬆️ поднимает модель одним нажатием.",
-    gain: "Подписка тратится на то, что правда требует сильной модели, и вы всегда знаете, кто работает.",
-    recipe: "короткую подсказку берёт Haiku, текст буклета — Sonnet, сборку страницы — Opus на максимуме. Если кажется, что слабовато, нажимаете ⬆️ и берёте сильнее.",
-    phrase: "Хлеб, молоко, буклеты, машина",
-    chips: [["Список для магазина", "Haiku", "подсказка"], ["Текст буклета", "Sonnet", "тексты"], ["Страница для заказа", "Opus · максимум", "сборка"]],
-    up: "⬆️ сильнее",
-    schema: "Схема: как отвечает роутер.",
+  plan: {
+    kicker: "Шаг 3 · Планирование",
+    title: "У каждого дела своё время",
+    how: "Все дела живут на одной ленте времени. Сказали «завтра в\u00a011:00», и дело встало на своё место. Не назвали время, агент сам проверит дело завтра в\u00a010:00, а если нового нет, вернётся через 1, 3, 7 и 30\u00a0дней.",
+    gain: "Держать дела в голове больше не нужно. В нужную минуту агент просыпается и пишет вам в Telegram, а кнопка в сообщении открывает само дело.",
+    recipe: "собеседование встало на завтра, о визитке агент спросит в полдень, а кнопку на сайте покажет сегодня в\u00a015:30.",
+    caption: "Дела и часы примерные.",
   },
-  artifact: {
-    kicker: "Шаг 4 · Результат",
-    title: "У результата свой адрес",
-    how: "Что готово, будь то текст, страница или PDF, сохраняется как артефакт и открывается по своей ссылке. Публичный артефакт читается как статья: хлебные крошки, обложка, оглавление, текст, вопросы, PDF. Закрытый видите только вы.",
-    gain: "Результатом можно поделиться ссылкой, а не пересказывать его.",
-    recipe: "сравнение трёх типографий лежит по адресу вашего сайта. Ссылку вы отправляете партнёру одним сообщением.",
-    url: "ваш-домен / ru / artifacts / tri-tipografii",
-    crumbs: "Главная › Артефакты",
-    cover: "Три типографии",
-    contents: ["Цены", "Сроки", "Вопросы"],
-    pdf: "PDF",
-    schema: "Схема: публичный артефакт. Не снимок экрана.",
+  anatomy: {
+    kicker: "Шаг 4 · Дело",
+    title: "Из чего состоит дело",
+    how: "Дело приходит вам карточкой: где оно лежит, сколько шагов пройдено, какая модель его ведёт и что сейчас важно. Под картинкой две кнопки. Одна открывает готовые результаты, страницу или PDF, другая чат этого дела.",
+    gain: "Пишите в один общий чат и сразу обо всём. Агент сам разнесёт сообщение по чатам дел, даже если в нём вперемешку поездка, собеседование и сайт.",
+    recipe: "в деле о поездке в Барселону лежат варианты билетов, отелей и экскурсий, а переписка о ней не мешается с остальными.",
+    caption: "Карточки как в вашем Telegram, дела примерные.",
   },
   compare: {
     kicker: "Честное сравнение",
     title: "Claude Duet и проекты Fractera",
-    duetHow: "Claude Duet — проактивный агент в собственном приложении Anthropic: утренняя сводка, подготовка к встречам, черновики забытых ответов, долгие цели, над которыми он работает, пока вас нет. Для этого у него больше 15 000 коннекторов, свой облачный компьютер и ваш Chrome, когда вы разрешите. Он входит в тарифы Pro, Max, Ultra и Team, по умолчанию работает на Claude Opus 5.5 и тратит лимиты тарифа, в том числе на проактивную работу.",
-    ourHow: "Проекты Fractera — другой выбор. Ваши данные на вашем компьютере или сервере, ваши сайты и клиенты стоят рядом с делами, а вести всё можно из Telegram. Мы слабее там, где нужны тысячи подключений и компьютер, который не спит: наш принадлежит вам и закрыт от посторонних, но засыпает вместе с ноутбуком, если узел не стоит на сервере.",
+    text: ["Оба работают на Claude и оба пишут вам первыми. С Duet проще начать: открыли приложение и работаете. С Fractera больше в ваших руках: какая модель ведёт дело, что стоит рядом с ним и сколько это расходует.", "Плюсы и минусы есть у каждого, вот они рядом."],
     source: "О Duet: claude.com/product/claude-duet, страница прочитана 16.12.2026.",
-    duet: { name: "Claude Duet", tag: "Сильнее в", items: ["Больше 15 000 коннекторов", "Свой облачный компьютер, всегда включён", "На вашей стороне ничего не нужно ставить"] },
-    both: { name: "Одинаково", tag: "У обоих", items: ["Проактивный агент, а не только чат", "Память и навыки", "Работают на вашем тарифе Claude"] },
-    ours: { name: "Fractera", tag: "Сильнее в", items: ["Всё на вашем компьютере или сервере и домене", "Ваши сайты и клиенты рядом с делами", "Модель по размеру задачи, названная вслух"] },
+    duet: { name: "Claude Duet", tag: "Готовый сервис", items: [
+      ["+", "Лёгкий старт", "Открыли приложение и работаете, ставить ничего не нужно."],
+      ["+", "Облачный компьютер", "Всегда включён, даже когда ваш ноутбук закрыт."],
+      ["+", "Сильный бренд", "За ним стоит Anthropic, представлять её не нужно."],
+      ["-", "Контроль над процессами", "Они идут в чужом облаке и по его правилам."],
+      ["-", "Стоимость использования", "По умолчанию работает Opus 5.5, и даже работа без вас тратит лимит тарифа."],
+      ["-", "Возможность масштабирования", "Больше дел, больше расход: дальше только тариф выше."],
+    ] },
+    both: { name: "Одинаково", tag: "У обоих", items: [
+      ["=", "Проактивный агент", "Пишет вам первым."],
+      ["=", "Память и навыки", "Помнит, что вы говорили, и берёт готовые навыки."],
+      ["=", "Ваш тариф Claude", "Отдельно за модель платить не нужно."],
+      ["=", "Долгие дела", "Двигаются, пока вас нет."],
+      ["=", "Ваш Chrome", "Открывает его, когда вы разрешите."],
+      ["=", "Последнее слово за вами", "Перед оплатой спросит."],
+    ] },
+    ours: { name: "Fractera", tag: "Свой узел", items: [
+      ["+", "Непрерывная оптимизация", "Каждому делу своя модель, а повторы уходят в скрипт и лимит не тратят."],
+      ["+", "Встраивание тяжёлых приложений", "Магазин, база данных или ваша программа живут рядом с делами."],
+      ["+", "Экономия", "Сильная модель включается там, где без неё никак. Сама Fractera бесплатна."],
+      ["-", "Требуется свой компьютер или VPS", "Ноутбук закрыт, и узел спит. На сервере он работает всегда."],
+      ["-", "Требуется Telegram", "Почти всё управление идёт в нём."],
+      ["-", "Больше ответственности", "Компьютер, данные и ключи ваши, и следить за ними вам."],
+    ] },
   },
   quality: {
     kicker: "Шаг 5 · Качество",
@@ -274,9 +296,9 @@ export const ru: Words = {
   two: {
     kicker: "Двое людей",
     title: "Кому что подходит",
-    lead: "Одни легко тратят лимиты и хотят, чтобы всё делали за них. Другие талантливы и считают ресурсы. Правы оба.",
-    easy: { name: "Тратит легко", text: "Хочет, чтобы агент делал всё, и не считает лимиты. Claude Duet сделан для такого человека." },
-    thrifty: { name: "Талантлив и бережлив", text: "Хочет свой компьютер, модель по размеру задачи и свои данные дома. Для такого человека Fractera, и он всё равно платит Anthropic: наши агенты работают на тарифе Claude." },
+    lead: "Одни хотят, чтобы всё делали за них. Другим важно, чтобы данные оставались дома. Правы оба.",
+    easy: { name: "Тратит легко", text: "Хочет, чтобы агент делал всё, и не считает лимиты. Хранить дела и документы в облаке Anthropic ему спокойно, а ставить что-то у себя не хочется. Claude Duet сделан для такого человека." },
+    thrifty: { name: "Бережёт своё", text: "Хочет, чтобы дела, документы и база клиентов хранились у него, на своём компьютере или сервере. Считает расходы и сам решает, какой модели что доверить. Fractera сделана для такого человека." },
     friend: "Мы друг Claude, а не соперник. Если вам подходит Duet, берите Duet.",
   },
   end: {
@@ -284,14 +306,19 @@ export const ru: Words = {
     text: "Fractera бесплатна, исходный код открыт. Агент работает на вашем тарифе Claude. Чтобы начать, войдите в тариф и подключите бота в Telegram.",
     cta: "Войти и начать",
     hint: "Страница входа вашего собственного агента.",
-    limit: "Пока ноутбук закрыт, узел спит. На сервере он работает всегда.",
+    lead: "Сначала разверните проект на своём ноутбуке, а сервер возьмёте, когда понадобится.",
+    ways: [
+      { name: "На ноутбуке", tag: "Бесплатно", text: "Работает, пока ноутбук включён и в сети. Адрес в интернете получает сам через Cloudflare, а свой домен можно подключить позже." },
+      { name: "На сервере", tag: "Круглые сутки", text: "Работает всегда, даже когда ноутбук закрыт. Сервер и домен покупаете вы, сертификат приходит сам." },
+    ],
     note: "Настоящий экран: панель узла, с примерными данными.",
   },
   library: {
     kicker: "Карта",
     title: "Куда ложатся дела",
     lead: "Дела раскладываются по разделам и группам. Это часть карты: свои строки вы добавляете сами, пересборка не нужна.",
-    tallA: "Панель узла",
+    chat: { title: "Чат Telegram-бота", sub: "бот", mark: "🍒" },
+    tallA: "Общий чат",
     tallB: "Меню проектов",
     cards: [
       { section: "Дело", title: "Продажи", line: "Каталог и путь клиента от интереса до оплаты." },
@@ -308,11 +335,11 @@ export const ru: Words = {
   made: {
     title: "Как сделана эта страница",
     steps: [
-      "Ритм и порядок экранов взяты у design.fractera.ai, это наш же сайт. Код свой.",
-      "Страница статичная и читается без JavaScript.",
-      "Движение — маленький слой, который есть только на широком экране с мышью. На телефоне страница стоит неподвижно.",
-      "На телефонах настоящие экраны с примерными делами. Остальные картинки — схемы, и каждая это говорит.",
-      "Тексты написаны вручную. Цифры только те, что мы проверили. Duet описан по странице продукта от 16.12.2026.",
+      "Человек открыл в Telegram дело «Разработка страницы» и рассказал, какие экраны хочет увидеть. Дело разбили на части, по одной на каждый экран.",
+      "Работали два агента. Один, на максимальном усилии, вёл переписку и рисовал сцены. Второй собирал страницу по его заданиям.",
+      "Это заняло около пяти часов на подписке Pro. Терминал не открывали, хватило телефона.",
+      "Человек всё это время был на пляже Фаньябе, на Тенерифе.",
+      "Дела на экранах примерные, карточки настоящие. Duet описан по странице продукта от 16.12.2026.",
     ],
     sign: "Fractera",
   },

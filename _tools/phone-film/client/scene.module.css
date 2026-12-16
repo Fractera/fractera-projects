@@ -1,0 +1,98 @@
+/* A file of the tool phone-film: the look of its scenes (node step 980; Roma 1817, 1822). A scene stands on the page's own sky: its words
+   take the page's font and colour, the phone and the cards keep Telegram's (phone-film.module.css, the roles --film-*). Each matter brings
+   its colour as --mark; --scene-ok is the green of «done», --scene-gold the thin drawing lines. */
+.scene { --scene-ok: #4ade80; --scene-gold: #ffd9a4; --scene-text: #fff; position: relative; width: 100%; aspect-ratio: var(--scene-wide); margin: 0 auto; color: var(--scene-text); -webkit-font-smoothing: antialiased; }
+/* before its first draw the scene only keeps its room: on a phone — the narrow layout's */
+@media (max-width: 519px) { .scene { aspect-ratio: var(--scene-narrow); } }
+.scene:not([data-ready]) .box { visibility: hidden; }
+.box { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.scene p { margin: 0; }
+
+/* ── the phone: metal, glass, a Telegram chat ── */
+.place { position: absolute; left: 0; top: 0; z-index: 5; width: 304px; height: 646px; transform-origin: 0 0; perspective: 1650px; perspective-origin: 50% 42%; will-change: transform; }
+.tilt { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.metal { position: absolute; inset: 0; padding: 3px; border-radius: 55px; background: linear-gradient(125deg, #6d7285 0%, #e9ebf4 28%, #8b90a4 52%, #f4f5fa 78%, #9aa0b4 100%); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 2px 2px #5a6075, 4px 4px #4b5064, 6px 6px #3f4457, 8px 8px #343849, 0 2.4rem 4rem rgba(0, 0, 0, 0.5), 0 0.6rem 1.4rem rgba(0, 0, 0, 0.35); }
+.bezel { height: 100%; padding: 9px; border-radius: 52px; background: #07070c; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
+.glass { position: relative; height: 100%; overflow: hidden; border-radius: 43px; background: var(--film-screen); color: var(--film-text); }
+.island { position: absolute; top: 9px; left: 50%; z-index: 3; width: 87px; height: 24px; margin-left: -43.5px; border-radius: 99px; background: #000; }
+.glare { position: absolute; inset: 0; z-index: 4; background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.1) 44%, transparent 58%); }
+.head { position: absolute; top: 41px; left: 9px; right: 9px; display: flex; align-items: center; justify-content: space-between; }
+.round { width: 33px; height: 33px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.13); font-size: 17px; line-height: 1; }
+.who { display: flex; flex-direction: column; align-items: center; padding: 4px 18px 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.13); line-height: 1.15; }
+.who b { font-size: 12.5px; font-weight: 600; }
+.who i { font-size: 9.5px; font-style: normal; color: var(--film-muted); }
+.day { position: absolute; top: 88px; left: 50%; transform: translateX(-50%); padding: 2px 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.09); font-size: 10px; color: var(--film-muted); }
+.earlier { position: absolute; top: 114px; left: 10px; max-width: 196px; padding: 7px 11px; border-radius: 15px 15px 15px 5px; background: var(--film-bubble); font-size: 12px; line-height: 16px; color: #e8eef5; }
+.wait { position: absolute; left: 10px; bottom: 104px; display: flex; gap: 6px; padding: 12px 14px; border-radius: 16px 16px 16px 5px; background: var(--film-bubble); }
+.wait i { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: 0.8; }
+
+/* the field and the keyboard go down together */
+.low { position: absolute; left: 0; right: 0; bottom: 0; height: 214px; will-change: transform; }
+.field { position: absolute; left: 8px; right: 8px; bottom: calc(100% + 8px); display: flex; align-items: flex-end; gap: 6px; }
+.clip { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.13); color: rgba(255, 255, 255, 0.8); }
+.typed { position: relative; flex: 1; min-width: 0; min-height: 32px; padding: 7px 12px 7px; border-radius: 17px; background: var(--film-bubble); font-size: 13px; line-height: 18px; overflow-wrap: break-word; }
+.hint { position: absolute; left: 12px; color: var(--film-muted); opacity: 0.6; }
+.caret { display: inline-block; width: 2px; height: 14px; margin-left: 1px; vertical-align: -2px; background: var(--film-accent); }
+.send { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.13); }
+.send { color: rgba(255, 255, 255, 0.8); }
+.send[data-on="1"] { background: #2f8df5; color: #fff; }
+.arrow, .send[data-on="1"] .voiceKey { display: none; }
+.send[data-on="1"] .arrow { display: block; }
+.keyboard { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 7px; padding: 9px 3px 30px; border-radius: 16px 16px 0 0; background: #141a2c; }
+.row { flex: 1; display: flex; justify-content: center; gap: 3.4px; }
+.row i { flex: 0 1 21.6px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: rgba(255, 255, 255, 0.17); font-size: 14px; font-style: normal; }
+.row i.dark { flex: 1 1 27px; background: rgba(255, 255, 255, 0.07); font-size: 11.5px; }
+.row i.wide { flex: 0 0 58px; }
+.row i.space { flex: 1 1 100px; }
+.row i[data-hot] { background: rgba(255, 255, 255, 0.85); color: #141a2c; transform: scale(1.12); }
+
+/* the message: words a marker can find */
+.bubble { position: absolute; right: 22px; bottom: 170px; width: 238px; padding: 9px 12px 8px; border-radius: 18px 18px 6px 18px; background: var(--film-me); color: #fff; font-size: 14.5px; line-height: 21.5px; will-change: transform, opacity; }
+.bubble[data-up="1"] { box-shadow: 0 26px 50px rgba(0, 0, 0, 0.5); }
+.word { padding: 1.5px 0; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 50% / 0% 88%; border-radius: 3px; }
+.time { float: right; margin: 3px 0 0 10px; font-size: 10px; line-height: 18px; font-style: normal; opacity: 0.7; }
+
+/* ── the callouts (the letters' sizes come with the layout) ── */
+.lines { position: absolute; left: 0; top: 0; z-index: 6; overflow: visible; pointer-events: none; }
+.label { position: absolute; z-index: 6; }
+.label b { position: absolute; left: 0; right: 0; bottom: 6px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.label span { position: absolute; left: 0; right: 0; top: 8px; line-height: 1.2; color: var(--scene-text); opacity: 0.88; white-space: nowrap; }
+
+/* ── a matter's card as a thing ── */
+.card { position: absolute; left: 0; top: 0; width: 318px; will-change: transform, opacity; }
+.shade { position: absolute; inset: 7%; border-radius: 30px; background: rgba(3, 4, 18, 0.55); box-shadow: 0 0 34px 26px rgba(3, 4, 18, 0.55); will-change: transform, opacity; }
+.face { position: relative; padding: 13px 6px 6px; border-radius: 22px; background: #111a2b; color: var(--film-text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.tab { position: absolute; top: 5px; left: 22px; right: 22px; height: 4px; border-radius: 4px; background: var(--mark); }
+.turn { position: relative; }
+.now { position: absolute; inset: 0; }
+.cover { position: absolute; right: 9px; bottom: 44px; width: calc((100% - 18px) * 0.4); aspect-ratio: 480 / 630; overflow: hidden; border-radius: 0 13px 13px 0; }
+.cover img { display: block; width: 100%; height: 100%; will-change: transform; }
+.badge { position: absolute; top: -13px; right: -13px; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--scene-ok); color: #06351a; box-shadow: 0 0 0 5px #111a2b; }
+
+/* ── what became of it ── */
+.title { position: absolute; z-index: 9; display: flex; overflow: hidden; font-weight: 700; line-height: 1.16; letter-spacing: -0.02em; color: var(--mark); }
+.title span { display: inline-block; will-change: transform; }
+.stage { position: absolute; z-index: 9; display: flex; align-items: center; gap: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.notches { display: inline-flex; gap: 5px; }
+.notches i { width: 22px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); }
+.notches b { display: block; height: 100%; border-radius: 4px; background: var(--mark); }
+.stripes { position: relative; width: 104px; height: 10px; overflow: hidden; border-radius: 5px; background: rgba(255, 255, 255, 0.14); }
+.stripes b { position: absolute; inset: 0 -22px 0 0; background: repeating-linear-gradient(-45deg, var(--mark) 0 7.78px, transparent 7.78px 15.56px); }
+.check { position: absolute; z-index: 9; display: flex; align-items: center; gap: 12px; color: var(--scene-ok); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.ring { position: relative; width: 1.4em; height: 1.4em; }
+.ring i { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--scene-ok); opacity: 0; }
+
+/* ── the fork: matters, the track, the models ── */
+.track { position: absolute; left: 0; top: 0; overflow: visible; }
+.pill { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.unroll { position: relative; }
+.veil { position: absolute; inset: 0; background: var(--mark); }
+.name { position: absolute; left: 50%; top: 0; width: 160px; margin-left: -80px; height: 38px; line-height: 38px; text-align: center; font-size: 17px; font-weight: 700; color: #1a1230; }
+.model { position: absolute; width: 190px; margin-left: -95px !important; text-align: center; color: var(--mark); }
+.model b { display: block; height: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+/* names of different sizes stand on one line */
+.model b::before { content: ""; display: inline-block; height: 30px; }
+.model span { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--scene-text); }
+.model .bars { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
+.bars i { width: 15px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.bars u { display: block; height: 100%; border-radius: 3px; background: var(--mark); transform-origin: 0 50%; }

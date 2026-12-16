@@ -1,0 +1,43 @@
+/* A file of the tool phone-film: the look of the scene «every matter has its own time» (node step 980; Roma 1836, 1840). It stands in a
+   .scene of scene.module.css and takes its roles; each matter brings its colour as --mark. */
+.glass { position: absolute; left: 0; right: 0; overflow: hidden; border-radius: 18px; background: rgba(17, 13, 48, 0.56); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+/* what leaves the tape fades at its ends */
+.mask { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 34px), transparent); }
+.tape { position: absolute; left: 0; top: 0; bottom: 0; width: 0; will-change: transform; }
+.night { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; background: rgba(3, 2, 18, 0.5); font-size: 13px; font-style: normal; }
+.tick { position: absolute; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.4); }
+.hour { position: absolute; bottom: 13px; width: 50px; margin-left: -25px; text-align: center; font-size: 12px; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--scene-text); opacity: 0.85; }
+.day { position: absolute; left: 0; top: 8px; font-size: 13.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+
+.rows { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+.lane { position: absolute; left: 0; right: 0; will-change: opacity; }
+.name { position: absolute; top: 0; transform-origin: 0 100%; font-size: 14.5px; font-weight: 600; line-height: 21px; white-space: nowrap; color: var(--scene-text); }
+.own { color: var(--mark); font-weight: 700; }
+.strip { position: absolute; top: 24px; height: 30px; border-radius: 15px; background: var(--mark); }
+.calm { opacity: 0.62; }
+.light { position: absolute; inset: 0; border-radius: 15px; background: #fff; box-shadow: 0 0 30px 10px var(--mark); opacity: 0; }
+.since { position: absolute; top: 24px; line-height: 30px; font-size: 13.5px; font-weight: 700; white-space: nowrap; color: #1a1230; }
+/* a dot — something planned: white on the strip; passed by the line it gets its tick */
+.dot { position: absolute; top: 28px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #fff; border: 5px solid #1a1230; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--mark); }
+.dot svg { opacity: 0; }
+.dot[data-done="1"] { background: #1a1230; border-color: #1a1230; box-shadow: inset 0 0 0 1.5px var(--mark); color: #fff; }
+.dot[data-done="1"] svg { opacity: 1; }
+.small { width: 14px; height: 14px; margin: 4px 0 0 -7px; border-width: 3.5px; opacity: 0.6; }
+.ring { position: absolute; top: 28px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; box-shadow: 0 0 0 4px #fff, 0 0 0 12px color-mix(in srgb, var(--mark) 45%, transparent), 0 0 40px 18px color-mix(in srgb, var(--mark) 60%, transparent); opacity: 0; }
+/* the place of a new matter, kept while it is being made */
+.hold { position: absolute; left: 0; right: 0; top: 0; height: 54px; }
+.hold i { position: absolute; overflow: hidden; background: rgba(255, 255, 255, 0.16); }
+.hold b { position: absolute; inset: 0; width: 55%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent); }
+/* what the line has passed goes dark */
+.past { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(14, 11, 42, 0.62); }
+
+.line { position: absolute; width: 2.5px; margin-left: -1.25px; border-radius: 2px; background: #fff; box-shadow: 0 0 12px 1px rgba(255, 255, 255, 0.6); transform-origin: 50% 0; }
+.clock { position: absolute; top: 0; width: 70px; height: 27px; margin-left: -35px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #fff; color: #1a1230; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.spark { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 7px var(--mark); opacity: 0; }
+.message { position: absolute; will-change: transform, opacity; }
+.message > div { border-radius: 19px; box-shadow: 0 0 0 2px var(--mark), 0 24px 50px rgba(0, 0, 0, 0.5); background: #111a2b; padding: 3px; }
+.call { position: absolute; z-index: 6; white-space: nowrap; }
+.call b { position: absolute; left: 0; right: 0; bottom: 5px; font-weight: 700; line-height: 1.1; color: var(--mark); }
+.call span { position: absolute; left: 0; right: 0; top: 6px; line-height: 1.2; color: var(--scene-text); opacity: 0.92; }
+.call[data-under] b { top: 7px; bottom: auto; }
+.call[data-under] span { top: 28px; }

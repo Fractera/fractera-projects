@@ -33,3 +33,4 @@ Decisions: (1) map screen: head in dark ink, lead after kicker and heading on mo
 
 ## 2026-12-16 — landing: hero phone higher, no scroll snap, two phones with callouts on screen 2 (core, Roma)
 Committed after a green prebuild; not deployed, not seen live — the core deploys and checks. The right phone is the Mini App Projects home drawn by its own components with sample numbers (nothing invented).
+Core review fixes applied (sunset seams, beach seam, sheet column and title, caption, way tags, markdown twins); seams measured <=0.7 levels at 390/1440/1920 on a local dev server. Not deployed.
