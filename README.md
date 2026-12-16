@@ -1,49 +1,50 @@
-# fractera-custom-item-starter
+# Fractera Projects: a self-hosted alternative to Claude Duet
 
-The reference starter template of a Fractera custom element (WEB4 ITEM). The node's button «Create WEB4 ITEM» births every new
-custom element from it by a pinned tag. Native elements — the root ones of every node — have their own template, `fractera-native-item-starter`. This one is a mirror of the
-standard custom element without anyone's data: the home page shows
-the landing of a new element (node step 660, after the Stripe sample: `widget-static-custom-landing`, its words in `_data/en.json` and
-`ru.json`) — how an element is born, what it has, how to start — and the yellow starter sign says what to do next.
+**The same job on your side: your matters run by Claude Code on your own computer or server, from Telegram.** One phrase, and every matter gets its own steps, calendar and executor. The last word is yours.
 
-An element is a **replaceable element**, like the node's auth and data elements: its own repository, its own port, a pinned tag
-in the node's `WEB4-ITEMS-REGISTRY/web4-items.json`.
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white) ![Self-hosted](https://img.shields.io/badge/Self--hosted-1F6FEB?style=flat-square) ![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white) ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 
-## In the Fractera project
+[![One phrase in Telegram, and every matter goes its own way](public/repo/snippet.png)](https://kub97.throughsongs.com/en)
 
-Every new custom element of a node is born from this repository. The core reads its address and tag from
-`WEB4-ITEMS-REGISTRY/item-template.json`, copies the tagged tree into a new folder and gives it its own history. An element that is
-already born keeps its copy: a newer template version changes only elements born after the core points to it.
+[See the page](https://kub97.throughsongs.com/en) · [Get Fractera free](https://fractera.ai) · [Main repository](https://github.com/Fractera/web4-node-starter-kit)
 
-You can change the template in your own fork. To make your node use it, set `repo` and `version` in `item-template.json` of your core
-to your fork and its tag. An element born from this template starts with this README; its owner rewrites it to describe the element.
+## What it does
 
-## Your stores (node step 654-6)
+- One message can hold several matters: the agent opens, continues or closes each.
+- A model per matter: Haiku, Sonnet or Opus, one tap to change it.
+- Time for each matter: say "tomorrow at 11"; without a time the agent comes back after 1, 3, 7 and 30 days.
+- A matter is a card with its steps, its results (a page or a PDF) and its own chat.
+- With your permission it works in your Chrome: answers letters, fills in forms.
 
-The node installer writes this element's own key `ELEMENT_KEY` into `.env.local`; the template's helpers send it (header
-`X-Element-Key`, one resolver — `lib/fractera/store-key.mjs`), and every store of the node answers with this element's space only:
-its own database file (data), its own files and the node's public ones (storage; a private file never leaves through a page), its own
-vector collections by its own names (vectors), its own graph spaces `el-<id>` and `el-<id>.<name>` (graph, `GRAPH_URL`), its own space
-of the deep memory. A neighbour's data is never reached; the node's main agent sees everything. A custom element no longer receives the
-node's data key `DATA_SECRET`. `npm run stores` names what the key opens in each store and how much of its own lies there (`--probe`
-writes a marker into each and removes it). The agent's skill — `use-own-stores`.
+## Claude Duet or Fractera
 
-## The contract a replacement must keep
+| | Claude Duet | Fractera Projects |
+|---|---|---|
+| Runs | Anthropic's cloud, always on | your computer or server |
+| Start | open the app | install a node, connect Telegram |
+| Model | Opus by default | picked for each matter |
+| Matters and documents | in Anthropic's cloud | stay with you |
 
-- `OWN-SERVICE-PROPS/` — the passport, the element's main door (`GET /api/own-service-props`); `NODE-CONTRACT.json` — what the node needs to install it.
-- The port comes from the `PORT` environment variable.
-- `GET /api/health` answers 200 without a session.
-- Sign-in only through the node's auth element; stored data only through the node's data element.
-- Public pages stay static.
+Both are proactive, remember, use skills, run on your Claude plan and ask before paying. Duet is easier to start: if it suits you, take Duet. About Duet: claude.com/product/claude-duet, read on 2026-12-16.
 
-A repository that does not keep this contract is refused; the node does not bend to it.
+## Start
 
-## Run on its own
+1. Install a node from the [main repository](https://github.com/Fractera/web4-node-starter-kit).
+2. Sign in to your Claude plan and connect a Telegram bot.
+3. Write what you need.
 
-```
-npm install
-npm run build
-PORT=24683 node .next/standalone/server.js
-```
+## FAQ
 
-License: MIT.
+**Is it free?** Fractera is free and open source. The agent works on your own Claude plan; a server and a domain, if you want them, are yours to buy.
+
+**Do I need a server?** No. Start on your laptop; it works while the laptop is on. A server keeps it working around the clock.
+
+**Is it made by Anthropic?** No. Claude, Claude Code and Claude Duet are Anthropic's. Fractera is an independent open-source project, not affiliated with Anthropic.
+
+## Part of Fractera
+
+This repository is one element of a Fractera node: a server with its own folder, address, passport and agent. The core and the other elements are in the [main repository](https://github.com/Fractera/web4-node-starter-kit).
+
+## License
+
+MIT.

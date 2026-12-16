@@ -1,6 +1,6 @@
 {
   "vision": {
-    "text": "A fresh test bench of the custom template: Roma's own small real matters from Telegram — «сделаем нового roma 2 для теста» — so every gap of a fresh element shows live.",
+    "text": "A test bench of the custom template: small real matters led from Telegram, so every gap of a fresh element shows live.",
     "status": "draft"
   },
   "actors": [
@@ -37,7 +37,7 @@
   "decisions": [
     {
       "date": "2026-12-15",
-      "said": "«Удали старого Roma 2 и потом сделаем нового roma 2 для теста»",
+      "said": "The old test bench is deleted and a new one is born from the current template.",
       "gist": "The old test bench is deleted; this one replaces it, born from the template of today."
     }
   ]
