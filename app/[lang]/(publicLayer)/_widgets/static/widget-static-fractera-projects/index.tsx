@@ -226,7 +226,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           <H2 data-block="fp361" className={s.h3}>{w.end.title}</H2>
           <P data-block="fp362" className={s.body}>{w.end.text}</P>
           <div data-block="fp363" className={s.buttons}>
-            <Link data-block="fp364" href={`/${lang}/admin/agent/subscription`} className={cn(btn, s.btn, s.btnPrimary)}>{w.end.cta}</Link>
+            <Link data-block="fp364" prefetch={false} href={`/${lang}/admin/agent/subscription`} className={cn(btn, s.btn, s.btnPrimary)}>{w.end.cta}</Link>
           </div>
           <p data-block="fp365" className={s.small}>{w.end.hint}</p>
           <p data-block="fp366" className={s.waysLead}>{w.end.lead}</p>

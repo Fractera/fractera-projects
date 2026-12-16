@@ -17,6 +17,15 @@ function withPictures(scenario: unknown): FilmScenario {
   return JSON.parse(JSON.stringify(scenario), (key, value) => (key === "picture" && typeof value === "string" && !value.startsWith("/") ? PICTURES + value : value)) as FilmScenario
 }
 
+// The wide hero's places: the tool's own (HERO_SLOTS), but the near cards to the left of the phone stand to the right of the hero's text
+// column — its buttons end near 48.6 % of the width from 1240 px up (Roma, Telegram 1904: nothing lies on the buttons). The far, blurred
+// ones keep their places behind the words.
+const COLUMN_RIGHT = 51.5
+const WIDE_SLOTS: SwarmSlot[] = HERO_SLOTS.map((s) => {
+  if (s.zone !== "R") return s
+  return s.x < 60 ? { ...s, x: s.x + (COLUMN_RIGHT - 44.4) } : { ...s, x: s.x + 3.5 }
+})
+
 // A phone-width hero: fewer notices, faint, only behind the phone (Roma, Telegram 1751; the brief of step 3).
 const PHONE_SLOTS: SwarmSlot[] = [
   { x: -6, y: 4, scale: 0.62, zone: "L" }, { x: 46, y: 16, scale: 0.6, zone: "L" }, { x: -10, y: 40, scale: 0.7, zone: "L" },
@@ -34,7 +43,7 @@ export function HeroSwarm({ lang }: { lang: string }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
     const narrow = window.matchMedia("(max-width: 68rem)")
-    const pick = () => setSlots(reduce.matches ? null : narrow.matches ? PHONE_SLOTS : HERO_SLOTS)
+    const pick = () => setSlots(reduce.matches ? null : narrow.matches ? PHONE_SLOTS : WIDE_SLOTS)
     pick()
     reduce.addEventListener("change", pick)
     narrow.addEventListener("change", pick)
