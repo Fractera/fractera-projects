@@ -1,6 +1,7 @@
 // A file of the tool phone-film: the swarm of notification cards behind a hero — pure (node step 980; Roma, Telegram 1690, 1700, 1703,
-// 1707: the 20 % variant). Every slot lives its own life: a card stays a random 2–6 s, fades, 2 s of nothing, then a new card appears in
-// its place shifted sideways and turned a few degrees, keeping its zone's look. Seeded, so a still at `t` is the film at `t`.
+// 1707: the 20 % variant; 1758: «как будто это город неоновых огней» — every card lights up by its own script, like a fluorescent tube:
+// one snaps on, one after two blinks, one after three, one after a blink and a long half-bright hum; slow fades made the site look frozen).
+// Seeded, so a still at `t` is the film at `t`. The ignitions are data here; the component writes them as CSS keyframes — one source.
 
 /** One service's look and its five matters: [title, context, text, time]. */
 export type SwarmService = { name: string; color: string; mark: string; cards: [string, string, string, string][] }
@@ -9,10 +10,33 @@ export type SwarmService = { name: string; color: string; mark: string; cards: [
  *  F — far (small, a little soft), E — the edge (big, out of focus). */
 export type SwarmSlot = { x: number; y: number; scale: number; zone: "L" | "R" | "F" | "E" }
 
+/** A light's script: its length and its levels [time 0…1, brightness 0…1] — close points make the snaps of a fluorescent tube. */
+export type Ignition = { ms: number; keys: [number, number][] }
+export const IGNITIONS = {
+  snap: { ms: 160, keys: [[0, 0], [1, 1]] },
+  blink2: { ms: 1000, keys: [[0, 0], [0.05, 1], [0.12, 0], [0.32, 0], [0.37, 1], [0.44, 0.12], [0.6, 0.12], [0.66, 1], [1, 1]] },
+  blink3: { ms: 1300, keys: [[0, 0], [0.04, 1], [0.1, 0], [0.24, 0], [0.28, 1], [0.34, 0], [0.48, 0], [0.52, 1], [0.58, 0.15], [0.7, 0.15], [0.75, 1], [1, 1]] },
+  hum: { ms: 2600, keys: [[0, 0], [0.04, 1], [0.09, 0], [0.16, 0], [0.19, 0.45], [0.8, 0.5], [0.84, 1], [1, 1]] },
+} satisfies Record<string, Ignition>
+export type IgnitionName = keyof typeof IGNITIONS
+const NAMES = Object.keys(IGNITIONS) as IgnitionName[]
+/** Going dark: a short stutter, never a slow fade (1758). */
+export const OFF: Ignition = { ms: 300, keys: [[0, 1], [0.25, 0.3], [0.4, 0.85], [0.55, 0.2], [1, 0]] }
+const GAP = 2000
+
+export type SwarmPhase = "dark" | "ignite" | "on" | "off"
 export type SwarmCardAt = {
   slot: number
+  k: number
   service: SwarmService
   card: [string, string, string, string]
+  phase: SwarmPhase
+  /** ms already spent in the phase, and how long the phase lasts in all */
+  elapsed: number
+  length: number
+  ignition: IgnitionName
+  /** the zone's full brightness, and the brightness at this moment (the script × the zone) */
+  max: number
   opacity: number
   blur: number
   dx: number
@@ -24,12 +48,8 @@ export type SwarmCardAt = {
 
 /** The zones' look (the approved mock, `logs/980-hero/hero-swarm-o0.2.png`): opacity and blur; L's blur grows with the card's size. */
 export const ZONES = { L: { o: 0.2, b: -1 }, R: { o: 1, b: 0 }, F: { o: 0.9, b: 0.7 }, E: { o: 0.7, b: 9 } } as const
-// Roma 1751: «плавную вспыхивающий плавную затухающую чтобы их мерцание не отвлекало» — long, eased fades
-const FADE_IN = 1600
-const FADE_OUT = 1800
-const GAP = 2000
 
-/** A number 0…1 from integers — the same every time (mulberry32 of a mixed seed). */
+/** A number 0…1 from integers — the same every time. */
 export function seeded(...n: number[]): number {
   let a = n.reduce((h, x) => Math.imul(h ^ (x + 0x9e3779b9), 0x85ebca6b) >>> 0, 0x2545f491)
   a = (a + 0x6d2b79f5) | 0
@@ -38,39 +58,59 @@ export function seeded(...n: number[]): number {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296
 }
 
-/** The life of slot `i`'s k-th card: how long it stays (2–6 s) and its whole cycle with the fades and the gap. */
-const lifeOf = (i: number, k: number) => 2000 + Math.round(seeded(i, k, 1) * 4000)
-const cycleOf = (i: number, k: number) => FADE_IN + lifeOf(i, k) + FADE_OUT + GAP
+/** The script's brightness at a fraction of it: straight lines between its points. */
+export function levelAt(keys: [number, number][], f: number): number {
+  if (f <= keys[0][0]) return keys[0][1]
+  for (let j = 1; j < keys.length; j++) {
+    const [t1, v1] = keys[j]
+    const [t0, v0] = keys[j - 1]
+    if (f <= t1) return t1 === t0 ? v1 : v0 + ((v1 - v0) * (f - t0)) / (t1 - t0)
+  }
+  return keys[keys.length - 1][1]
+}
 
-/** Every slot's card at `t` ms: which service and matter, how visible, how shifted and turned. Pure. */
+const ignitionOf = (i: number, k: number): IgnitionName => NAMES[Math.floor(seeded(i, k, 6) * NAMES.length)]
+const lifeOf = (i: number, k: number) => 2000 + Math.round(seeded(i, k, 1) * 4000)
+const phasesOf = (i: number, k: number): [SwarmPhase, number][] => [["ignite", IGNITIONS[ignitionOf(i, k)].ms], ["on", lifeOf(i, k)], ["off", OFF.ms], ["dark", GAP]]
+
+/** Every slot's card at `t` ms: which matter, which phase of its light, how bright, how shifted and turned. Pure. */
 export function swarmAt(slots: SwarmSlot[], services: SwarmService[], t: number): SwarmCardAt[] {
   // mixed once, the same way every time: neighbouring slots do not all start with the messengers
   const pool = services.flatMap((s) => s.cards.map((card) => ({ service: s, card }))).map((c, j) => ({ c, r: seeded(j, 9) })).sort((a, b) => a.r - b.r).map((x) => x.c)
   if (!pool.length) return []
   return slots.map((s, i) => {
-    let at = t - Math.round(seeded(i, 0, 7) * 3000) // the slots never start together
-    let k = 0
-    if (at < 0) return { ...base(s, i, 0, pool, slots.length), opacity: 0 }
-    while (at >= cycleOf(i, k)) { at -= cycleOf(i, k); k += 1 }
-    const life = lifeOf(i, k)
-    const zone = ZONES[s.zone]
-    const ease = (x: number) => x * x * (3 - 2 * x) // smoothstep: no jump at the start or the end of a fade
-    const shown = at < FADE_IN ? ease(at / FADE_IN) : at < FADE_IN + life ? 1 : at < FADE_IN + life + FADE_OUT ? ease(1 - (at - FADE_IN - life) / FADE_OUT) : 0
-    return { ...base(s, i, k, pool, slots.length), opacity: Math.round(zone.o * shown * 1000) / 1000 }
+    const wait = Math.round(seeded(i, 0, 7) * 3000) // the slots never light together
+    if (t < wait) return card(s, i, 0, pool, slots.length, "dark", t, wait)
+    let at = t - wait
+    for (let k = 0; ; k++) {
+      for (const [phase, length] of phasesOf(i, k)) {
+        if (at < length) return card(s, i, k, pool, slots.length, phase, at, length)
+        at -= length
+      }
+    }
   })
 }
 
-function base(s: SwarmSlot, i: number, k: number, pool: { service: SwarmService; card: [string, string, string, string] }[], n: number) {
-  // each slot owns its own share of the pool (every n-th matter), so two slots never show one matter at once (✗ the first still
-  // showed «Пин-магазин» twice); a slot walks its share in turn
+function card(s: SwarmSlot, i: number, k: number, pool: { service: SwarmService; card: [string, string, string, string] }[], n: number, phase: SwarmPhase, elapsed: number, length: number): SwarmCardAt {
+  // each slot owns its own share of the pool (every n-th matter): two slots never show one matter at once; a slot walks its share in turn
   const share = Math.max(1, Math.floor(pool.length / n))
-  const pick = pool[(i % pool.length) + n * (k % share) < pool.length ? (i % pool.length) + n * (k % share) : i % pool.length]
+  const idx = (i % pool.length) + n * (k % share)
+  const pick = pool[idx < pool.length ? idx : i % pool.length]
   const zone = ZONES[s.zone]
+  const ignition = ignitionOf(i, k)
+  const f = length ? elapsed / length : 1
+  const level = phase === "ignite" ? levelAt(IGNITIONS[ignition].keys, f) : phase === "on" ? 1 : phase === "off" ? levelAt(OFF.keys, f) : 0
   // the first card stands where the slot is; every next one is shifted sideways and turned a few degrees (Roma 1690)
   const dx = k === 0 ? 0 : Math.round((seeded(i, k, 3) < 0.5 ? -1 : 1) * (8 + seeded(i, k, 4) * 22))
   const rotate = Math.round((seeded(i, k, 5) * 2 - 1) * 5 * 10) / 10
   const blur = zone.b < 0 ? Math.round((1.2 + (s.scale - 1) * 2.2) * 10) / 10 : zone.b
-  return { slot: i, service: pick.service, card: pick.card, opacity: 0, blur, dx, rotate, scale: s.scale, x: s.x, y: s.y }
+  return { slot: i, k, service: pick.service, card: pick.card, phase, elapsed, length, ignition, max: zone.o, opacity: Math.round(zone.o * level * 1000) / 1000, blur, dx, rotate, scale: s.scale, x: s.x, y: s.y }
+}
+
+/** The ignitions and the going-dark as CSS keyframes (`pf-<name>`), the brightness × the card's `--o`. */
+export function swarmKeyframes(): string {
+  const kf = (name: string, g: Ignition) => `@keyframes pf-${name}{${g.keys.map(([f, v]) => `${Math.round(f * 1000) / 10}%{opacity:calc(var(--o) * ${v})}`).join("")}}`
+  return [...NAMES.map((n) => kf(n, IGNITIONS[n])), kf("off", OFF)].join("")
 }
 
 /** The approved mock's places (1440 × 1075 hero, `logs/980-hero/mock.mjs`) in % — left faint and growing to the edge, right readable. */

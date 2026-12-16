@@ -37,9 +37,14 @@ export function FilmInput({ text, placeholder, className }: { text: string; plac
   )
 }
 
-function Sheet({ mini, pressed, words }: { mini: MiniState; pressed: string | null; words: Words }) {
+/** Roma 1759: a Mini App slides in and out in about 0.7 s, decisively — not a long glide. */
+export const SHEET_MS = 700
+const easeOut = (f: number) => 1 - (1 - f) ** 3
+const easeIn = (f: number) => f * f * f
+
+function Sheet({ mini, pressed, words, stepMs }: { mini: MiniState; pressed: string | null; words: Words; stepMs: number }) {
   const s = mini.screen
-  const shift = mini.closing > 0 ? mini.closing : 1 - Math.min(1, mini.opening / 0.25)
+  const shift = mini.closing > 0 ? easeIn(Math.min(1, (mini.closing * stepMs) / SHEET_MS)) : 1 - easeOut(Math.min(1, (mini.opening * stepMs) / SHEET_MS))
   return (
     <div data-block="phone-film-sheet" className={css.sheet} style={{ transform: `translateY(${Math.round(shift * 100)}%)` }}>
       <div data-block="phone-film-sheet-head" className={css.sheetHead}>
@@ -68,7 +73,7 @@ function Sheet({ mini, pressed, words }: { mini: MiniState; pressed: string | nu
 }
 
 /** The screen at one moment. `zoom` scales the feed (the hero fits a voice note and two cards at 0.78). */
-export function FilmScreen({ state, zoom = 1, words = {}, bare }: { state: FilmState; zoom?: number; words?: Words; bare?: boolean }) {
+export function FilmScreen({ state, zoom = 1, words = {}, bare, stepMs = 2000 }: { state: FilmState; zoom?: number; words?: Words; bare?: boolean; stepMs?: number }) {
   const feedPress = state.pressed && state.pressed.on !== "miniapp" ? state.pressed : null
   const miniPress = state.pressed?.on === "miniapp" ? state.pressed.label : null
   return (
@@ -81,7 +86,7 @@ export function FilmScreen({ state, zoom = 1, words = {}, bare }: { state: FilmS
         </div>
       </div>
       <FilmInput text={state.input} placeholder={words.placeholder} />
-      {state.mini && <Sheet mini={state.mini} pressed={miniPress} words={words} />}
+      {state.mini && <Sheet mini={state.mini} pressed={miniPress} words={words} stepMs={stepMs} />}
     </div>
   )
 }

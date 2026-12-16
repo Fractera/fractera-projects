@@ -2,7 +2,7 @@
 // @part tool-phone-film — an animated phone that plays a scenario of a person's work with their agent in Telegram, in a loop (node step
 // 980; Roma, Telegram 1707–1735). The tool knows nothing of where it stands: the scenario — steps, words, pictures — comes in. The clock
 // lives here; what the screen shows at a moment is the pure stateAt (types/phone-film.ts), so `at` gives the same frame the film plays.
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { checkScenario, stateAt, timelineOf, type FilmCard as FilmCardData, type FilmScenario } from "../types/phone-film"
 import { FilmCardView } from "./film-cards"
 import { FilmScreen } from "./film-screen"
@@ -11,7 +11,6 @@ import css from "./phone-film.module.css"
 export type { FilmCard as FilmCardData, FilmScenario, FilmStep } from "../types/phone-film"
 export { FilmSwarm, type SwarmService, type SwarmSlot } from "./film-swarm.client"
 
-const TICK_MS = 50
 
 /**
  * @param scenario the film (types/phone-film.ts); a broken one draws nothing and says why on the console once
@@ -32,29 +31,42 @@ export default function PhoneFilm({ scenario, at, loop = 0, frame = true, classN
     if (broken) console.warn(`[phone-film] ${broken}`)
   }, [broken])
 
+  const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (at !== undefined || broken) return
-    let start = performance.now()
+    // 1759/1761: a frame per screen frame (the Mini App's 0.7 s slide stays smooth), and the clock stands still while the film is off
+    // screen or the tab is hidden — nothing runs where nobody looks
+    let seen = true
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting })
+    if (box.current) io.observe(box.current)
+    let t = 0
     let round = loop
     let total = timelineOf(scenario, round).total
-    const id = window.setInterval(() => {
-      let t = performance.now() - start
-      if (t >= total) {
-        round += 1
-        start = performance.now()
-        total = timelineOf(scenario, round).total
-        t = 0
+    let last = performance.now()
+    let raf = 0
+    const frame = (now: number) => {
+      const dt = now - last
+      last = now
+      if (seen && !document.hidden) {
+        t += Math.min(dt, 100)
+        if (t >= total) {
+          round += 1
+          t = 0
+          total = timelineOf(scenario, round).total
+        }
+        setClock({ t, loop: round })
       }
-      setClock({ t, loop: round })
-    }, TICK_MS)
-    return () => window.clearInterval(id)
+      raf = requestAnimationFrame(frame)
+    }
+    raf = requestAnimationFrame(frame)
+    return () => { cancelAnimationFrame(raf); io.disconnect() }
   }, [scenario, at, loop, broken])
 
   if (broken) return null
   const state = stateAt(scenario, at ?? clock.t, at !== undefined ? loop : clock.loop)
-  const screen = <FilmScreen state={state} zoom={scenario.zoom} words={scenario.words} bare={!frame} />
+  const screen = <FilmScreen state={state} zoom={scenario.zoom} words={scenario.words} bare={!frame} stepMs={scenario.step} />
   return (
-    <div data-block="phone-film" className={[css.root, className].filter(Boolean).join(" ")} aria-hidden>
+    <div ref={box} data-block="phone-film" className={[css.root, className].filter(Boolean).join(" ")} aria-hidden>
       {frame ? (
         <div data-block="phone-film-phone" className={css.phone}>
           <span className={css.island} />
