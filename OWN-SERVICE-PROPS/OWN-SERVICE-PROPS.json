@@ -38,5 +38,14 @@
     "default": "on",
     "switch": "auto",
     "wakeOnCall": true
+  },
+  "development": {
+    "steps": [
+      "1"
+    ],
+    "current": "1",
+    "state": "planning",
+    "next": "wait for the person; step 1 starts on their word",
+    "at": "2026-12-15T23:52:19.405Z"
   }
 }
