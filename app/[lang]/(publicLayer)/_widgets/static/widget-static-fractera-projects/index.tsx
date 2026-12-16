@@ -10,6 +10,8 @@ import { H1, H2, H3, H4, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import core from "./phone-screen-core.webp"
 import project from "./phone-screen-project.webp"
+import { Callout } from "./callout.client"
+import { HqScreen } from "./hq-screen"
 import { StageMotion } from "./stage-motion.client"
 import { HeroPhoneFilm, HeroSwarm } from "./hero-film.client"
 import { landingWords } from "./words"
@@ -25,7 +27,7 @@ type Side = "l" | "r"
 type PhoneSrc = typeof core
 
 /** A drawn iPhone around a real screenshot: a flat device (no per-slice 3D), tilted by CSS; on a wide screen with a mouse the island turns it with the pointer. */
-function Phone({ shot, alt, side, film, children }: { shot?: PhoneSrc; alt?: string; side: Side; film?: ReactNode; children?: ReactNode }) {
+function Phone({ shot, alt, side, film, screen, children }: { shot?: PhoneSrc; alt?: string; side: Side; film?: ReactNode; screen?: ReactNode; children?: ReactNode }) {
   return (
     <div data-block="fp100" className={`${s.stage} ${side === "l" ? s.stageL : s.stageR}${film ? ` ${s.arrives}` : ""}`}>
       <div data-block="fp101" aria-hidden className={s.plate} />
@@ -34,7 +36,7 @@ function Phone({ shot, alt, side, film, children }: { shot?: PhoneSrc; alt?: str
           <div data-block="fp104" className={s.bezel}>
             <div data-block="fp105" className={s.screenGlass}>
               <span data-block="fp106" aria-hidden className={s.island} />
-              {film ? <div data-block="fp108" aria-hidden className={s.filmFit}>{film}</div> : shot && <Image src={shot} alt={alt ?? ""} width={280} height={606} className={s.shot} />}
+              {screen ?? (film ? <div data-block="fp108" aria-hidden className={s.filmFit}>{film}</div> : shot && <Image src={shot} alt={alt ?? ""} width={280} height={606} className={s.shot} />)}
               <span data-block="fp107" aria-hidden className={s.glare} />
             </div>
           </div>
@@ -124,7 +126,12 @@ export function FracteraProjects({ lang }: { lang: string }) {
 
       {/* 2 · hub */}
       <Screen id="hub" n={2} side="l">
-        <Phone shot={core} alt={w.alt.core} side="l" />
+        <div data-block="fp530" className={s.duo}>
+          <Phone shot={core} alt={w.alt.core} side="l" />
+          <Phone screen={<HqScreen lang={lang} label={w.alt.hq} />} side="r" />
+          <Callout text={w.hub.pult} side="l" delay={0.3} className={s.calloutL} />
+          <Callout text={w.hub.hq} side="r" delay={1.5} className={s.calloutR} />
+        </div>
         <Copy w={w} step={w.hub} icon={<Smartphone />} />
         <p data-block="fp158" className={s.shotCap}>{w.hub.caption}</p>
       </Screen>

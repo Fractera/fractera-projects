@@ -6,7 +6,8 @@ export type Words = {
   brand: string
   pill: string
   hero: { title: string; sub: string; lead: string; primary: string; second: string; site: string; recipeLabel: string; recipe: string; caption: string }
-  hub: Step
+  /** `pult`, `hq` — the words of the two callouts */
+  hub: Step & { pult: string; hq: string }
   matter: Step & { card: string; steps: [string, string][]; statuses: [string, string, string]; schema: string }
   clock: Step & { points: [string, string][]; schema: string }
   router: Step & { phrase: string; chips: [string, string, string][]; up: string; schema: string }
@@ -23,7 +24,7 @@ export type Words = {
   end: { title: string; text: string; cta: string; hint: string; limit: string; note: string }
   library: { kicker: string; title: string; lead: string; tallA: string; tallB: string; cards: { section: string; title: string; line: string }[]; foot: string }
   made: { title: string; steps: string[]; sign: string }
-  alt: { project: string; core: string }
+  alt: { project: string; core: string; hq: string }
   ui: { how: string; gain: string; skip: string; scroll: string }
 }
 
@@ -42,12 +43,14 @@ export const en: Words = {
     caption: "A film of a day in Telegram, drawn from the node’s real matter cards. The matters in it are samples, not anyone’s data.",
   },
   hub: {
-    kicker: "The start",
-    title: "The mini app is already in your Telegram",
-    how: "Every Fractera project has its own bot, and the bot has a mini app. The menu button opens your matters by section: business, voice and audience, knowledge and tools, life. It all runs on your computer or server. There is no Fractera cloud between you and your data.",
-    gain: "A phone is enough. You do not have to open the computer to say a matter or to check it.",
-    recipe: "in the queue at the till you open “Projects” and see your matters by section, each with a counter of what waits for you.",
-    caption: "The node’s panel, a real screen with sample data.",
+    kicker: "Two apps",
+    title: "The Pult and the Personal HQ",
+    how: "Your node has two apps in Telegram. The Pult watches the server: subscriptions, load, the agents' questions. The Personal HQ runs projects: matters, sites and apps. The rest of this page is about the Personal HQ.",
+    gain: "One computer holds up to a thousand Personal HQs: one for every employee and family member, each with a life of its own.",
+    recipe: "in the Personal HQ of the Cherry café you run its purchasing, shifts and orders.",
+    caption: "Left, the Pult; right, a Personal HQ. Sample data.",
+    pult: "Your server's Pult",
+    hq: "Personal HQ",
   },
   matter: {
     kicker: "Step 1 · The matter",
@@ -167,7 +170,7 @@ export const en: Words = {
     ],
     sign: "Fractera",
   },
-  alt: { project: "The projects menu of the Telegram Mini App", core: "The node panel of the Telegram Mini App" },
+  alt: { project: "The projects menu of the Telegram Mini App", core: "The node panel of the Telegram Mini App", hq: "The Projects screen of the Personal HQ in Telegram, sample data" },
   ui: { how: "How it works", gain: "What you gain", skip: "Skip to the content", scroll: "Scroll" },
 }
 
@@ -186,12 +189,14 @@ export const ru: Words = {
     caption: "Фильм о дне в Telegram, нарисованный по настоящим карточкам дел узла. Дела в нём примерные, чужих данных нет.",
   },
   hub: {
-    kicker: "Начало",
-    title: "Мини-приложение уже у вас в Telegram",
-    how: "У каждого проекта Fractera есть свой бот, а у бота мини-приложение. Кнопка меню открывает ваши дела по разделам: дело, голос и аудитория, знания и инструменты, жизнь. Всё работает на вашем компьютере или сервере. Облака Fractera между вами и вашими данными нет.",
-    gain: "Хватает телефона. Компьютер не нужно открывать ни чтобы сказать о деле, ни чтобы его проверить.",
-    recipe: "в очереди к кассе вы открываете «Проекты» и видите дела по разделам, у каждого счётчик того, что ждёт вас.",
-    caption: "Панель узла, настоящий экран с примерными данными.",
+    kicker: "Два приложения",
+    title: "Пульт и Личный Штаб",
+    how: "У вашего узла в Telegram два приложения. Пульт следит за сервером: подписки, нагрузка, вопросы агентов. Личный Штаб ведёт проекты: дела, сайты и приложения. Дальше на этой странице речь о Личном Штабе.",
+    gain: "На одном компьютере живёт до тысячи Личных Штабов: свой у каждого сотрудника и члена семьи, и у каждого своя жизнь.",
+    recipe: "в Личном Штабе кофейни «Вишенка» вы ведёте её закупки, смены и заказы.",
+    caption: "Слева Пульт, справа Личный Штаб. Данные примерные.",
+    pult: "Пульт вашего сервера",
+    hq: "Личный Штаб",
   },
   matter: {
     kicker: "Шаг 1 · Дело",
@@ -311,6 +316,6 @@ export const ru: Words = {
     ],
     sign: "Fractera",
   },
-  alt: { project: "Меню проектов в мини-приложении Telegram", core: "Панель узла в мини-приложении Telegram" },
+  alt: { project: "Меню проектов в мини-приложении Telegram", core: "Панель узла в мини-приложении Telegram", hq: "Экран «Проекты» Личного Штаба в Telegram, данные примерные" },
   ui: { how: "Как это работает", gain: "Что вы получите", skip: "Перейти к содержанию", scroll: "Листайте" },
 }

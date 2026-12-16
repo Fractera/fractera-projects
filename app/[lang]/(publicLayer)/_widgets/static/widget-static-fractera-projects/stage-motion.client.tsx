@@ -10,12 +10,8 @@ export function StageMotion() {
     const gate = window.matchMedia(GATE)
     const root = document.querySelector<HTMLElement>("[data-landing]")
     if (!gate.matches || !root) return
-    const html = document.documentElement
     const screens = Array.from(root.querySelectorAll<HTMLElement>("[data-screen]"))
-    const before = { snap: html.style.scrollSnapType, pad: html.style.scrollPaddingTop }
     root.dataset.motion = "on"
-    html.style.scrollSnapType = "y proximity"
-    html.style.scrollPaddingTop = "4rem"
 
     // the screen that holds the middle of the window plays; while the page is rolling nothing plays (sheet §3.2)
     const settle = () => {
@@ -51,8 +47,6 @@ export function StageMotion() {
       window.removeEventListener("pointermove", onMove)
       window.clearTimeout(timer)
       cancelAnimationFrame(frame)
-      html.style.scrollSnapType = before.snap
-      html.style.scrollPaddingTop = before.pad
       delete root.dataset.motion
       for (const el of screens) delete el.dataset.live
     }

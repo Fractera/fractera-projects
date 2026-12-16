@@ -1,0 +1,19 @@
+/* The drawing callout: gold like the first screen's subtitle. The finished state is the base; motion only under data-state. */
+.box { position: absolute; z-index: 5; pointer-events: none; }
+.svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.svg line { stroke: var(--gold, #ffd9a4); stroke-width: 1.6; stroke-dasharray: 1; }
+.dot { fill: var(--gold, #ffd9a4); }
+.text { position: absolute; bottom: calc(100% + 8px); margin: 0; font-size: 19px; font-weight: 600; line-height: 1.2; color: var(--gold, #ffd9a4); text-wrap: balance; }
+.left .text { left: 0; right: 0; text-align: left; }
+.right .text { left: 0; right: 0; text-align: right; }
+@media (max-width: 44rem) { .text { font-size: 16px; } }
+
+.box[data-state="wait"] .svg, .box[data-state="wait"] .text { opacity: 0; }
+/* !important: the landing stills every animation on phones; a callout draws itself there too */
+.box[data-state="play"] .dot { animation: show 250ms ease-out var(--d) both !important; }
+.box[data-state="play"] .up { animation: draw 340ms ease-in calc(var(--d) + 250ms) both !important; }
+.box[data-state="play"] .shelf { animation: draw 410ms ease-out calc(var(--d) + 590ms) both !important; }
+.box[data-state="play"] .text { animation: show 450ms ease-out calc(var(--d) + 1000ms) both !important; }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+/* the visibility step keeps a not-yet-drawn line from showing its cap */
+@keyframes draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } }

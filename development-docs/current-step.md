@@ -30,3 +30,6 @@ Decisions:
 Decisions: (1) map screen: head in dark ink, lead after kicker and heading on mobile; (2) phone shots: fixed width 280 (1x/2x only), no `sizes` — Next put the 3840 width in `src` whenever `sizes` is set; (3) NOT done — Russian phone screens: the real screens come from the Mini App behind the admin sign-in (`/ru/tg`), and this session's eyes cannot sign in as the admin; a hand-drawn Russian copy would be a fake «real screen», against D2. To do it: the person opens the Mini App in Russian with sample data and sends two screenshots; they replace `phone-screen-*.webp`; (4) hero: third button is a text link.
 
 ## Step 3 (2026-12-16) — film first screen: DONE; the tool phone-film is now this element's own (tool:own), prebuild green. See steps-done/3.md.
+
+## 2026-12-16 — landing: hero phone higher, no scroll snap, two phones with callouts on screen 2 (core, Roma)
+Committed after a green prebuild; not deployed, not seen live — the core deploys and checks. The right phone is the Mini App Projects home drawn by its own components with sample numbers (nothing invented).

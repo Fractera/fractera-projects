@@ -1250,7 +1250,8 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-bots/index.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-cron/index.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/index.tsx",
-        "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-settings/index.tsx"
+        "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-settings/index.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hq-screen.tsx"
       ]
     },
     {
@@ -1560,6 +1561,7 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/near.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/next.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/step-place.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hq-screen.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-cta.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-typewriter.client.tsx",
@@ -2615,6 +2617,7 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/artifact.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/index.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/screens.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hq-screen.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-cta.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/index.tsx",
