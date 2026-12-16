@@ -12,6 +12,9 @@ import homeEn from "@/app/[lang]/(publicLayer)/_data/en.json"
 import homeRu from "@/app/[lang]/(publicLayer)/_data/ru.json"
 import core from "./phone-screen-core.webp"
 import project from "./phone-screen-project.webp"
+import { FilmHeroPause } from "@/_tools/phone-film/client/phone-film.client"
+import heroEn from "@/_tools/phone-film/scenarios/fractera-hero/hero.en.json"
+import heroRu from "@/_tools/phone-film/scenarios/fractera-hero/hero.json"
 import { QrCode } from "./qr-code"
 import ChatCard from "@/_tools/phone-film/client/chat-card"
 import { Callout } from "./callout.client"
@@ -31,7 +34,7 @@ import s from "./landing.module.css"
 type PhoneSrc = typeof core
 
 /** A drawn iPhone around a real screenshot: a flat device (no per-slice 3D), tilted by CSS; on a wide screen with a mouse the island turns it with the pointer. */
-function Phone({ shot, alt, side, film, screen, children }: { shot?: PhoneSrc; alt?: string; side: Side; film?: ReactNode; screen?: ReactNode; children?: ReactNode }) {
+function Phone({ shot, alt, side, film, screen, after, children }: { shot?: PhoneSrc; alt?: string; side: Side; film?: ReactNode; screen?: ReactNode; after?: ReactNode; children?: ReactNode }) {
   return (
     <div data-block="fp100" className={`${s.stage} ${side === "l" ? s.stageL : s.stageR}${film ? ` ${s.arrives}` : ""}`}>
       <div data-block="fp101" aria-hidden className={s.plate} />
@@ -47,6 +50,7 @@ function Phone({ shot, alt, side, film, screen, children }: { shot?: PhoneSrc; a
         </div>
         {children}
       </div>
+      {after}
     </div>
   )
 }
@@ -94,7 +98,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           </div>
           <Recipe label={w.hero.recipeLabel} text={w.hero.recipe} />
         </div>
-        <Phone film={<HeroPhoneFilm lang={lang} />} side="r" />
+        <Phone film={<HeroPhoneFilm lang={lang} />} side="r" after={<FilmHeroPause words={(lang === "en" ? heroEn : heroRu).controls} className={s.heroPause} />} />
         <p data-block="fp157" className={s.shotCap}>{w.hero.caption}</p>
       </Screen>
 

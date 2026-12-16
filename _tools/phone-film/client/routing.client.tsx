@@ -7,6 +7,7 @@ import { beatsOf, checkRouting, NARROW, piecesOf, WIDE, type Matter, type Routin
 import { ChatPhone } from "./chat-phone"
 import { FilmCardView } from "./film-cards"
 import { drawRouting } from "./routing-draw"
+import { FilmPause } from "./film-pause"
 import { layersOf, roomOf, useSceneClock, useSceneLayout, useSceneScale } from "./scene-clock"
 import film from "./phone-film.module.css"
 import css from "./scene.module.css"
@@ -95,12 +96,12 @@ export default function FilmRouting({ scenario, at, layout: fixed, className }: 
     drawRouting(el, layers.current.get, scenario, pieces, layout, t)
   }, [scenario, pieces, layout, broken])
   useSceneScale(root, layout)
-  useSceneClock({ box: root, total: beats?.total ?? 1000, still: beats?.still ?? 0, at, draw })
+  const clock = useSceneClock({ box: root, total: beats?.total ?? 1000, still: beats?.still ?? 0, at, draw })
 
   if (broken) return null
   return (
-    <div ref={root} data-block="phone-film-routing" className={[css.scene, className].filter(Boolean).join(" ")} style={roomOf(WIDE, NARROW, layout) as CSSProperties} aria-hidden>
-      <div data-block="phone-film-routing-box" className={css.box} style={{ width: layout.w, height: layout.h }}>
+    <div ref={root} data-block="phone-film-routing" className={[css.scene, className].filter(Boolean).join(" ")} style={roomOf(WIDE, NARROW, layout) as CSSProperties}>
+      <div data-block="phone-film-routing-box" className={css.box} style={{ width: layout.w, height: layout.h }} aria-hidden>
         <ChatPhone scenario={scenario} pieces={pieces} />
         {scenario.matters.map((m, i) => <TableCard key={m.title} m={m} i={i} />)}
         {scenario.matters.map((m, i) => <Story key={m.title} m={m} i={i} L={layout} />)}
@@ -123,6 +124,7 @@ export default function FilmRouting({ scenario, at, layout: fixed, className }: 
           )
         })}
       </div>
+      {scenario.controls && at === undefined && <FilmPause paused={clock.paused} onToggle={clock.toggle} words={scenario.controls} />}
     </div>
   )
 }

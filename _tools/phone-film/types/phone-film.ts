@@ -38,7 +38,9 @@ export type FilmScene = { name: string; steps: FilmStep[] } | { name: string; va
 
 /** `step` — one action's length, `pause` — the rest after it (Roma 1733: ≈ 2 s and 1 s); `zoom` — the feed's scale on the screen;
  *  `words` — the chrome's own words in the film's language (the Mini App's close, the field's placeholder): the tool has none. */
-export type FilmScenario = { step?: number; pause?: number; zoom?: number; words?: { close?: string; placeholder?: string }; scenes: FilmScene[] }
+/** the words of the round button that stops a film and plays it on (Roma 1908, 1911); without them there is no button */
+export type FilmControls = { pause: string; play: string }
+export type FilmScenario = { step?: number; pause?: number; zoom?: number; words?: { close?: string; placeholder?: string }; controls?: FilmControls; scenes: FilmScene[] }
 
 export type FeedItem = {
   key: string

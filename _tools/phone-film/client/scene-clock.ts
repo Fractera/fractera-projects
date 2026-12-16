@@ -1,7 +1,7 @@
 // A file of the tool phone-film: the clock and the room of a scene (types/routing.ts, types/fork.ts). A scene starts from the beginning
 // when it comes before the eyes, stands still while nobody looks, and writes styles straight into the DOM — React draws it once; in a
-// phone's room it takes its narrow layout (node step 980).
-import { useLayoutEffect, useRef, useState, type RefObject } from "react"
+// phone's room it takes its narrow layout (node step 980). A person may stop it and play it on from the same moment (Roma, Telegram 1908, 1911).
+import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from "react"
 
 type Box = RefObject<HTMLElement | null>
 type Room = { w: number; h: number; grow: number }
@@ -11,10 +11,14 @@ const NARROW_UNDER = 480
  * @param draw puts the scene into its state at `t`
  * @param at a frozen moment — a still; without it the scene runs and loops
  * @param still the moment shown to a person who asked for no motion
+ * @returns whether a person stopped it, and the press that stops it or plays it on
  */
 export function useSceneClock({ box, total, still, at, draw }: { box: Box; total: number; still: number; at?: number; draw: (t: number) => void }) {
   const now = useRef(at ?? 0)
   const latest = useRef(draw)
+  const held = useRef(false)
+  const [paused, setPaused] = useState(false)
+  const wake = useRef<() => void>(() => {})
   // another layout or scenario is drawn at once, at the moment the scene stands at
   useLayoutEffect(() => { latest.current = draw; draw(now.current); box.current?.setAttribute("data-ready", "") }, [draw, box])
   useLayoutEffect(() => {
@@ -28,16 +32,24 @@ export function useSceneClock({ box, total, still, at, draw }: { box: Box; total
       const dt = Math.min(time - last, 1000)
       last = time
       if (!document.hidden) show((now.current + dt) % total)
-      if (seen) raf = requestAnimationFrame(frame)
+      if (seen && !held.current) raf = requestAnimationFrame(frame)
     }
+    // runs while it is seen and nobody stopped it; a stopped scene keeps its moment, also when it leaves the eyes and comes back
+    const go = () => {
+      cancelAnimationFrame(raf)
+      if (seen && !held.current) { last = performance.now(); raf = requestAnimationFrame(frame) }
+    }
+    wake.current = go
     show(0)
     const io = new IntersectionObserver(([e]) => {
-      if (e.intersectionRatio >= 0.35 && !seen) { seen = true; last = performance.now(); raf = requestAnimationFrame(frame) }
-      if (e.intersectionRatio < 0.05 && seen) { seen = false; cancelAnimationFrame(raf); now.current = 0 }
+      if (e.intersectionRatio >= 0.35 && !seen) { seen = true; go() }
+      if (e.intersectionRatio < 0.05 && seen) { seen = false; cancelAnimationFrame(raf); if (!held.current) now.current = 0 }
     }, { threshold: [0, 0.05, 0.35] })
     if (box.current) io.observe(box.current)
-    return () => { io.disconnect(); cancelAnimationFrame(raf) }
+    return () => { io.disconnect(); cancelAnimationFrame(raf); wake.current = () => {} }
   }, [box, total, still, at])
+  const toggle = useCallback(() => { held.current = !held.current; setPaused(held.current); wake.current() }, [])
+  return { paused, toggle }
 }
 
 /** The layout for the room the scene is given: the narrow one on a phone's page; an explicit `layout` wins. */

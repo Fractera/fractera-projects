@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, type CSSProperties } from "rea
 import { checkPlan, planBeats, PLAN_NARROW, PLAN_WIDE, tapeOf, type At, type PlanLayout, type PlanScenario } from "../types/plan"
 import { FilmCardView } from "./film-cards"
 import { drawPlan } from "./plan-draw"
+import { FilmPause } from "./film-pause"
 import { layersOf, roomOf, useSceneClock, useSceneLayout, useSceneScale } from "./scene-clock"
 import film from "./phone-film.module.css"
 import scene from "./scene.module.css"
@@ -114,13 +115,13 @@ export default function FilmPlan({ scenario: s, at, layout: fixed, className }: 
     drawPlan(layers.current.get, s, L, t)
   }, [s, L, broken])
   useSceneScale(root, L)
-  useSceneClock({ box: root, total: beats?.total ?? 1000, still: beats?.still ?? 0, at, draw })
+  const clock = useSceneClock({ box: root, total: beats?.total ?? 1000, still: beats?.still ?? 0, at, draw })
 
   if (broken || !beats) return null
   const calls = [...beats.heroes.map((i) => ({ color: s.lanes[i].color, title: s.lanes[i].hero?.title, sub: s.lanes[i].hero?.sub })), ...s.fresh.dots.map((d) => ({ color: s.fresh.color, title: d.title, sub: d.sub }))]
   return (
-    <div ref={root} data-block="phone-film-plan" className={[scene.scene, className].filter(Boolean).join(" ")} style={roomOf(PLAN_WIDE, PLAN_NARROW, L) as CSSProperties} aria-hidden>
-      <div data-block="phone-film-plan-box" data-p="box" className={scene.box} style={{ width: L.w, height: L.h }}>
+    <div ref={root} data-block="phone-film-plan" className={[scene.scene, className].filter(Boolean).join(" ")} style={roomOf(PLAN_WIDE, PLAN_NARROW, L) as CSSProperties}>
+      <div data-block="phone-film-plan-box" data-p="box" className={scene.box} style={{ width: L.w, height: L.h }} aria-hidden>
         <Scale s={s} L={L} />
         <Canvas s={s} L={L} />
         <i data-p="line" className={css.line} style={{ left: L.line, top: 22, height: L.h - 22 }} />
@@ -144,6 +145,7 @@ export default function FilmPlan({ scenario: s, at, layout: fixed, className }: 
           <div data-block="phone-film-plan-message-card"><FilmCardView card={s.message} /></div>
         </div>
       </div>
+      {s.controls && at === undefined && <FilmPause paused={clock.paused} onToggle={clock.toggle} words={s.controls} />}
     </div>
   )
 }

@@ -1,5 +1,8 @@
 {
- "color": "#7cc4ff",
+ "controls": {
+  "pause": "Остановить анимацию",
+  "play": "Включить анимацию"
+ },
  "backdrop": "sagrada.webp",
  "card": {
   "kind": "matter",
@@ -72,12 +75,5 @@
  "chat": {
   "title": "Чат проекта",
   "sub": "Поездка в Барселону"
- },
- "common": {
-  "title": "Общий чат",
-  "others": [
-   "#ffd65c",
-   "#b99bff"
-  ]
  }
 }

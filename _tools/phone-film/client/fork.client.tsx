@@ -7,6 +7,7 @@ import { FORK_NARROW, FORK_WIDE, forkAt, forkBeats, wayOf, type ForkLayout } fro
 import { mix } from "../types/motion"
 import { checkRouting, type Matter, type RoutingScenario } from "../types/routing"
 import { FilmCardView } from "./film-cards"
+import { FilmPause } from "./film-pause"
 import { layersOf, roomOf, useSceneClock, useSceneLayout, useSceneScale } from "./scene-clock"
 import film from "./phone-film.module.css"
 import css from "./scene.module.css"
@@ -81,12 +82,12 @@ export default function FilmFork({ scenario, at, layout: fixed, className }: { s
     })
   }, [scenario, L, broken])
   useSceneScale(root, L)
-  useSceneClock({ box: root, total: beats?.total ?? 1000, still: beats?.still ?? 0, at, draw })
+  const clock = useSceneClock({ box: root, total: beats?.total ?? 1000, still: beats?.still ?? 0, at, draw })
 
   if (broken) return null
   return (
-    <div ref={root} data-block="phone-film-fork" className={[css.scene, className].filter(Boolean).join(" ")} style={roomOf(FORK_WIDE, FORK_NARROW, L) as CSSProperties} aria-hidden>
-      <div data-block="phone-film-fork-box" className={css.box} style={{ width: L.w, height: L.h }}>
+    <div ref={root} data-block="phone-film-fork" className={[css.scene, className].filter(Boolean).join(" ")} style={roomOf(FORK_WIDE, FORK_NARROW, L) as CSSProperties}>
+      <div data-block="phone-film-fork-box" className={css.box} style={{ width: L.w, height: L.h }} aria-hidden>
         <svg className={css.track} width={L.w} height={L.h} fill="none" strokeLinecap="round" aria-hidden>
           {/* the track: a wide faint bed, a thin gold line, and the light a matter leaves behind */}
           {scenario.matters.map((m, i) => <path key={m.title} data-p={`bed${i}`} d={wayOf(L, i)} stroke="rgba(255, 255, 255, 0.1)" strokeWidth="13" pathLength={1} strokeDasharray={1} />)}
@@ -110,6 +111,7 @@ export default function FilmFork({ scenario, at, layout: fixed, className }: { s
           </p>
         ))}
       </div>
+      {scenario.controls && at === undefined && <FilmPause paused={clock.paused} onToggle={clock.toggle} words={scenario.controls} />}
     </div>
   )
 }

@@ -1,5 +1,8 @@
 {
- "color": "#7cc4ff",
+ "controls": {
+  "pause": "Pause the animation",
+  "play": "Play the animation"
+ },
  "backdrop": "sagrada.webp",
  "card": {
   "kind": "matter",
@@ -72,12 +75,5 @@
  "chat": {
   "title": "Project chat",
   "sub": "Trip to Barcelona"
- },
- "common": {
-  "title": "Common chat",
-  "others": [
-   "#ffd65c",
-   "#b99bff"
-  ]
  }
 }

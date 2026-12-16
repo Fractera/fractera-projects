@@ -1,4 +1,8 @@
 {
+ "controls": {
+  "pause": "Pause the animation",
+  "play": "Play the animation"
+ },
  "days": [
   "Wed, December 16",
   "Thu, December 17",

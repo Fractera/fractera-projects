@@ -1,4 +1,8 @@
 {
+ "controls": {
+  "pause": "Pause the animation",
+  "play": "Play the animation"
+ },
  "chat": {
   "name": "Cherry",
   "sub": "bot",

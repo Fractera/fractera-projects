@@ -1,6 +1,6 @@
 // A file of the tool phone-film: the things of the scene «what a matter is made of» (types/anatomy.ts; node step 980, Roma 1854) — the
-// matter's card cut into its layers, the tablet with the artifact's page, the printed sheet, the phone with the matter's own chat, a mixed
-// message of the common chat. Drawn once; what moves is named (`data-p`) and moved by anatomy-draw.ts. Nothing here is a control.
+// matter's card cut into its layers, the tablet with the artifact's page, the printed sheet, the phone with the matter's own chat. Drawn
+// once; what moves is named (`data-p`) and moved by anatomy-draw.ts. Nothing here is a control.
 import type { CSSProperties, ReactNode } from "react"
 import { CARD, LAYERS, PAPER, PHONE, TABLET, type AnatomyScenario } from "../types/anatomy"
 import film from "./phone-film.module.css"
@@ -112,7 +112,7 @@ export function Paper({ s }: { s: AnatomyScenario }) {
   )
 }
 
-/** The matter's own chat: its talk is a skeleton, the part of the common message comes in as the last word. */
+/** The matter's own chat: its talk is a skeleton. */
 export function ProjectPhone({ s }: { s: AnatomyScenario }) {
   return (
     <div data-block="phone-film-anatomy-phone" data-p="phone" className={cx(film.root, css.thing)} style={middle(PHONE)}>
@@ -132,7 +132,6 @@ export function ProjectPhone({ s }: { s: AnatomyScenario }) {
                 <i style={{ width: 128 }} />
               </span>
               <span data-p="say3" className={css.mine}><i style={{ width: 136 }} /><i style={{ width: 88 }} /></span>
-              <span data-p="sayNew" className={cx(css.mine, css.fresh)} style={{ "--own": s.color } as CSSProperties}><i style={{ width: 112 }} /></span>
             </div>
             <span className={css.field} />
             <span className={scene.glare} />
@@ -140,22 +139,5 @@ export function ProjectPhone({ s }: { s: AnatomyScenario }) {
         </div>
       </div>
     </div>
-  )
-}
-
-/** One message about several matters in the common chat, and the small chats of the other ones. */
-export function Common({ s }: { s: AnatomyScenario }) {
-  const [a, b] = s.common.others
-  return (
-    <>
-      {[a, b].map((color, j) => (
-        <div key={color} data-block="phone-film-anatomy-home" data-p={`home${j}`} className={css.home} style={{ "--own": color } as CSSProperties}><i /><i data-p={`homeNew${j}`} /></div>
-      ))}
-      <div data-block="phone-film-anatomy-common" data-p="common" className={css.common}>
-        <span>{s.common.title}</span>
-        <div data-block="phone-film-anatomy-mixed" className={css.mixed}>{[a, s.color, b].map((color, j) => <i key={color}><u data-p={`word${j}`} style={{ background: color }} /></i>)}</div>
-      </div>
-      {[a, s.color, b].map((color, j) => <i key={color} data-p={`fly${j}`} className={css.fly} style={{ background: color }} />)}
-    </>
   )
 }

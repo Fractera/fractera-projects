@@ -6,6 +6,7 @@
 // Purely decorative: aria-hidden, no pointer events, the page's words stay on top of it.
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { HERO_SLOTS, swarmAt, swarmKeyframes, type SwarmCardAt, type SwarmService, type SwarmSlot } from "../types/swarm"
+import { useHeroHeld } from "./film-pause"
 import css from "./phone-film.module.css"
 
 export type { SwarmService, SwarmSlot } from "../types/swarm"
@@ -73,6 +74,11 @@ export function FilmSwarm({ services, slots = HERO_SLOTS, at, className }: {
   const box = useRef<HTMLDivElement>(null)
   const [clock, setClock] = useState<Clock | null>(null)
   const [paused, setPaused] = useState(false)
+  // the hero's round button holds the swarm together with the film (Roma 1908, 1911)
+  const held = useHeroHeld()
+  const holding = useRef(false)
+  const resync = useRef<() => void>(() => {})
+  useEffect(() => { holding.current = held; resync.current() }, [held])
   useEffect(() => {
     if (at !== undefined) return
     const t0 = performance.now()
@@ -86,7 +92,7 @@ export function FilmSwarm({ services, slots = HERO_SLOTS, at, className }: {
     }
     let seen = true
     const sync = () => {
-      const stop = !seen || document.hidden
+      const stop = !seen || document.hidden || holding.current
       if (stop && stoppedAt === null) stoppedAt = performance.now()
       if (!stop && stoppedAt !== null) { lost += performance.now() - stoppedAt; stoppedAt = null }
       setPaused(stop)
@@ -95,8 +101,9 @@ export function FilmSwarm({ services, slots = HERO_SLOTS, at, className }: {
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync() })
     if (box.current) io.observe(box.current)
     document.addEventListener("visibilitychange", sync)
+    resync.current = sync
     setClock(c)
-    return () => { io.disconnect(); document.removeEventListener("visibilitychange", sync) }
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", sync); resync.current = () => {} }
   }, [at])
   const start = useMemo(() => swarmAt(slots, services, at ?? 0), [slots, services, at])
   return (

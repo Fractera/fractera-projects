@@ -1,6 +1,7 @@
 // A file of the tool phone-film: the scene «every matter has its own time» (node step 980; Roma, Telegram 1836, 1840) — a canvas of many
 // matters under a scale of days and hours. They fly past, the ones this message touched flash, their dots and today's tasks come, the rest
 // makes room for a new matter that reaches through the night, and time runs to its hour under a line that stands still. Pure.
+import type { FilmControls } from "./phone-film"
 import type { FilmCard } from "./phone-film"
 import { back, both, clamp, mix, out, run, wave } from "./motion"
 
@@ -17,6 +18,8 @@ export type Lane = {
   hero?: { since: string; dot: number } & Task
 }
 export type PlanScenario = {
+  /** the words of the round button that stops the scene and plays it on; without them there is no button */
+  controls?: FilmControls
   /** the names of the days on the tape, from today; the hours drawn of each — the night between them is folded into a narrow band */
   days: string[]
   hours: [number, number]

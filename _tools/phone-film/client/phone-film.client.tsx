@@ -3,6 +3,7 @@
 // 980; Roma, Telegram 1707–1735). The tool knows nothing of where it stands: the scenario — steps, words, pictures — comes in. The clock
 // lives here; what the screen shows at a moment is the pure stateAt (types/phone-film.ts), so `at` gives the same frame the film plays.
 import { useEffect, useMemo, useRef, useState } from "react"
+import { useHeroHeld } from "./film-pause"
 import { checkScenario, stateAt, timelineOf, type FilmCard as FilmCardData, type FilmScenario } from "../types/phone-film"
 import { FilmCardView } from "./film-cards"
 import { FilmScreen } from "./film-screen"
@@ -10,6 +11,7 @@ import css from "./phone-film.module.css"
 
 export type { FilmCard as FilmCardData, FilmScenario, FilmStep } from "../types/phone-film"
 export { FilmSwarm, type SwarmService, type SwarmSlot } from "./film-swarm.client"
+export { FilmHeroPause, FilmPause, type FilmControls } from "./film-pause"
 
 
 /**
@@ -26,6 +28,10 @@ export default function PhoneFilm({ scenario, at, loop = 0, frame = true, classN
 }) {
   const broken = useMemo(() => checkScenario(scenario), [scenario])
   const [clock, setClock] = useState({ t: at ?? 0, loop })
+  // Roma 1908, 1911: the page's round button stops the film where it is and plays it on from there
+  const held = useHeroHeld()
+  const holding = useRef(false)
+  useEffect(() => { holding.current = held }, [held])
 
   useEffect(() => {
     if (broken) console.warn(`[phone-film] ${broken}`)
@@ -47,7 +53,7 @@ export default function PhoneFilm({ scenario, at, loop = 0, frame = true, classN
     const frame = (now: number) => {
       const dt = now - last
       last = now
-      if (seen && !document.hidden) {
+      if (seen && !document.hidden && !holding.current) {
         t += Math.min(dt, 1000) // a slow machine keeps real time (✗ live 980: 100 ms played the film at 0.75× at 7 frames a second)
         if (t >= total) {
           round += 1

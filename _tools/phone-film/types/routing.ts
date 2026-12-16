@@ -1,6 +1,7 @@
 // A file of the tool phone-film: the scene «one message, several matters» (node step 980; Roma, Telegram 1817) — a person types a message,
 // a marker finds the words of every matter, its card falls on the table, and each card shows what became of it. Pure: the scenario, its
 // check, the beats, and what every layer does at a moment. The same scenario feeds the second scene, the fork of models (types/fork.ts).
+import type { FilmControls } from "./phone-film"
 import type { FilmCard } from "./phone-film"
 import { back, both, clamp, into, mix, out, run, settle, wave } from "./motion"
 
@@ -25,6 +26,8 @@ export type Matter = {
   model?: { name: string; effort: string; step: number; power: number; line: string }
 }
 export type RoutingScenario = {
+  /** the words of the round button that stops the scene and plays it on; without them there is no button */
+  controls?: FilmControls
   chat: { name: string; sub: string; mark: string; day: string; earlier: string; time: string }
   placeholder: string
   phrase: string
