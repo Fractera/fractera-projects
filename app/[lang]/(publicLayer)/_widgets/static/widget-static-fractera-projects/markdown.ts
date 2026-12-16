@@ -12,7 +12,7 @@ export function markdown(lang: string): string {
     `## ${w.library.title}`, "", w.library.lead, "", `- **${w.library.tallA}** (${w.library.chat.title})`, ...w.library.cards.map((c) => `- **${c.title}** (${c.section}): ${c.line}`), "",
     `## ${w.compare.title}`, "", `*${w.compare.kicker}*`, "", ...w.compare.text.flatMap((p) => [p, ""]), ...list(w.compare.duet), ...list(w.compare.both), ...list(w.compare.ours), w.compare.source, "",
     `## ${w.two.title}`, "", w.two.lead, "", `**${w.two.easy.name}.** ${w.two.easy.text}`, "", `**${w.two.thrifty.name}.** ${w.two.thrifty.text}`, "", w.two.friend, "",
-    `## ${w.end.title}`, "", w.end.text, "", w.end.lead, "", ...w.end.ways.map((c) => `- **${c.name}** (${c.tag}): ${c.text}`), "",
+    `## ${w.end.title}`, "", w.end.text, "", w.end.lead, "", ...w.end.ways.map((c) => `- **${c.name}** (${c.tag}): ${c.text}`), "", w.end.qr.line, "", ...w.end.qr.stores.map((s) => `- [${s.label}](${s.href})`), "",
     `## ${w.made.title}`, "", ...w.made.steps.flatMap((t) => [t, ""]),
   ].join("\n")
 }

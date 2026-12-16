@@ -7,7 +7,7 @@ export type Column = { name: string; tag: string; items: Row[] }
 export type Words = {
   brand: string
   pill: string
-  hero: { title: string; sub: string; lead: string; primary: string; second: string; site: string; recipeLabel: string; recipe: string; caption: string }
+  hero: { title: string; sub: string; lead: string; primary: string; second: string; source: string; recipeLabel: string; recipe: string; caption: string }
   /** `pult`, `hq` — the words of the two callouts */
   hub: Step & { pult: string; hq: string }
   /** the four steps; `caption` stands under the scene */
@@ -22,7 +22,7 @@ export type Words = {
   quality: Step & { schema: string; signals: [string, string][] }
   scripts: Step & { schema: string; runs: string[]; script: string }
   two: { kicker: string; title: string; lead: string; easy: { name: string; text: string }; thrifty: { name: string; text: string }; friend: string }
-  end: { title: string; text: string; cta: string; hint: string; lead: string; ways: { name: string; tag: string; text: string }[]; note: string }
+  end: { title: string; text: string; cta: string; hint: string; lead: string; ways: { name: string; tag: string; text: string }[]; qr: { line: string; stores: { label: string; aria: string; href: string }[] }; note: string }
   library: { kicker: string; title: string; lead: string; chat: { title: string; sub: string; mark: string }; tallA: string; tallB: string; cards: { section: string; title: string; line: string }[]; foot: string }
   made: { title: string; steps: string[]; sign: string }
   alt: { project: string; core: string; hq: string }
@@ -38,9 +38,9 @@ export const en: Words = {
     lead: "Everything lives with you, on your computer and your domain. The agent works in the browser itself: answers letters, fills in forms. The last word is yours.",
     primary: "How it works",
     second: "Compare with Claude Duet",
-    site: "fractera.ai",
+    source: "Source code on GitHub",
     recipeLabel: "For example,",
-    recipe: "on Tuesday you write the agent one phrase: “Buy bread, milk and sour cream, on the way back stop by the print shop to order brochures, and find out what is wrong with the car.” Let’s call that day Tuesday.",
+    recipe: "on Tuesday you write the agent one phrase: “Buy bread, milk and sour cream, on the way back stop by the print shop to order brochures, and plan a trip to Barcelona.” Let’s call that day Tuesday.",
     caption: "A film of a day in Telegram, drawn from the node’s real matter cards. The matters in it are samples, not anyone’s data.",
   },
   hub: {
@@ -152,6 +152,10 @@ export const en: Words = {
       { name: "On a laptop", tag: "Free", text: "Works while the laptop is on and online. It gets its address on the internet by itself through Cloudflare, and you can connect your own domain later." },
       { name: "On a server", tag: "Around the clock", text: "Always works, even with the laptop closed. You buy the server and the domain, the certificate comes by itself." },
     ],
+    qr: { line: "No Telegram yet? Point your phone’s camera at a code or open the store.", stores: [
+      { label: "App Store, for iPhone", aria: "QR code: Telegram on the App Store", href: "https://apps.apple.com/app/telegram-messenger/id686449807" },
+      { label: "Google Play, for Android", aria: "QR code: Telegram on Google Play", href: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
+    ] },
     note: "A real screen: the node panel, with sample data.",
   },
   library: {
@@ -197,9 +201,9 @@ export const ru: Words = {
     lead: "Всё живёт у вас, на вашем компьютере и домене. Агент сам работает в браузере: отвечает на письма, заполняет формы. Последнее слово за вами.",
     primary: "Как это устроено",
     second: "Сравнить с Claude Duet",
-    site: "fractera.ai",
+    source: "Source code on GitHub",
     recipeLabel: "Например,",
-    recipe: "во вторник вы пишете агенту одну фразу: «Купить хлеб, молоко и сметану, на обратном пути заехать в типографию заказать буклеты и посмотреть, что барахлит в машине». Назовём этот день Вторником.",
+    recipe: "во вторник вы пишете агенту одну фразу: «Купить хлеб, молоко и сметану, на обратном пути заехать в типографию заказать буклеты и подготовить поездку в Барселону». Назовём этот день Вторником.",
     caption: "Фильм о дне в Telegram, нарисованный по настоящим карточкам дел узла. Дела в нём примерные, чужих данных нет.",
   },
   hub: {
@@ -311,6 +315,10 @@ export const ru: Words = {
       { name: "На ноутбуке", tag: "Бесплатно", text: "Работает, пока ноутбук включён и в сети. Адрес в интернете получает сам через Cloudflare, а свой домен можно подключить позже." },
       { name: "На сервере", tag: "Круглые сутки", text: "Работает всегда, даже когда ноутбук закрыт. Сервер и домен покупаете вы, сертификат приходит сам." },
     ],
+    qr: { line: "Telegram ещё нет? Наведите камеру телефона на код или откройте магазин.", stores: [
+      { label: "App Store, для iPhone", aria: "QR-код: Telegram в App Store", href: "https://apps.apple.com/app/telegram-messenger/id686449807" },
+      { label: "Google Play, для Android", aria: "QR-код: Telegram в Google Play", href: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
+    ] },
     note: "Настоящий экран: панель узла, с примерными данными.",
   },
   library: {

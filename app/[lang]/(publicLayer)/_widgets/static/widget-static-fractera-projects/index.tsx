@@ -4,7 +4,7 @@ import "@fontsource-variable/shantell-sans/wght.css"
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { ArrowDown, CalendarClock, Equal, FileText, GitBranch, Map as MapIcon, MessageCircle, Minus, Plus, Route, Scale, Smartphone, Sparkles, Users } from "lucide-react"
+import { ArrowDown, CalendarClock, Equal, FileText, Github, Map as MapIcon, MessageCircle, Minus, Plus, Route, Scale, Smartphone, Sparkles, Users } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
@@ -12,6 +12,7 @@ import homeEn from "@/app/[lang]/(publicLayer)/_data/en.json"
 import homeRu from "@/app/[lang]/(publicLayer)/_data/ru.json"
 import core from "./phone-screen-core.webp"
 import project from "./phone-screen-project.webp"
+import { QrCode } from "./qr-code"
 import ChatCard from "@/_tools/phone-film/client/chat-card"
 import { Callout } from "./callout.client"
 import { HqScreen } from "./hq-screen"
@@ -60,6 +61,8 @@ function SceneStage({ caption, children }: { caption?: string; children: ReactNo
   )
 }
 
+const REPO = "https://github.com/Fractera/web4-node-starter-kit"
+
 export function FracteraProjects({ lang }: { lang: string }) {
   const w = landingWords(lang)
   const btn = buttonVariants({ variant: "bare", size: "bare" })
@@ -79,15 +82,15 @@ export function FracteraProjects({ lang }: { lang: string }) {
         <div data-block="fp140" className={s.copy}>
           <p data-block="fp141" className={s.badges}>
             <span data-block="fp142" className={s.badge}><span data-block="fp143" aria-hidden className={s.tile}><Sparkles /></span>{w.brand}</span>
-            <span data-block="fp144" className={s.pill}><GitBranch aria-hidden />{w.pill}</span>
+            <a data-block="fp144" href={REPO} className={s.pill}><Github aria-hidden />{w.pill}</a>
           </p>
           <H1 data-block="fp145" className={s.h1}>{w.hero.title}</H1>
           <p data-block="fp146" className={s.sub}>{w.hero.sub}</p>
           <P data-block="fp147" className={s.lead}>{w.hero.lead}</P>
           <div data-block="fp148" className={s.buttons}>
-            <Link data-block="fp149" href="#hub" className={cn(btn, s.btn, s.btnPrimary)}>{w.hero.primary}<ArrowDown aria-hidden /></Link>
-            <Link data-block="fp150" href="#compare" className={cn(btn, s.btn, s.btnGhost)}>{w.hero.second}</Link>
-            <Link data-block="fp151" href="https://fractera.ai" className={cn(btn, s.btnText)}>{w.hero.site}</Link>
+            <Link data-block="fp149" href="#hub" className={cn(btn, s.heroBtn, s.heroPrimary)}>{w.hero.primary}<svg aria-hidden viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></Link>
+            <Link data-block="fp150" href="#compare" className={cn(btn, s.heroBtn, s.heroGhost)}>{w.hero.second}</Link>
+            <a data-block="fp151" href={REPO} aria-label={w.hero.source} title={w.hero.source} className={cn(btn, s.heroBtn, s.heroGhost, s.heroGit)}><Github aria-hidden /><span data-block="fp152" className={s.heroGitText}>{w.hero.source}</span></a>
           </div>
           <Recipe label={w.hero.recipeLabel} text={w.hero.recipe} />
         </div>
@@ -229,6 +232,15 @@ export function FracteraProjects({ lang }: { lang: string }) {
                 <p data-block="fp545" className={s.wayTag}>{c.tag}</p>
                 <H3 data-block="fp546" className={s.wayName}>{c.name}</H3>
                 <P data-block="fp547" className={s.wayText}>{c.text}</P>
+              </div>
+            ))}
+          </div>
+          <p data-block="fp561" className={s.qrLine}>{w.end.qr.line}</p>
+          <div data-block="fp562" className={s.qrs}>
+            {w.end.qr.stores.map((st) => (
+              <div data-block="fp563" key={st.href} className={s.qr}>
+                <QrCode text={st.href} label={st.aria} />
+                <a data-block="fp564" href={st.href} className={s.qrLink}>{st.label}</a>
               </div>
             ))}
           </div>
