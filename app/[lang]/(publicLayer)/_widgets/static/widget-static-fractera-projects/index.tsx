@@ -27,7 +27,7 @@ type PhoneSrc = typeof core
 /** A drawn iPhone around a real screenshot: a flat device (no per-slice 3D), tilted by CSS; on a wide screen with a mouse the island turns it with the pointer. */
 function Phone({ shot, alt, side, film, children }: { shot?: PhoneSrc; alt?: string; side: Side; film?: ReactNode; children?: ReactNode }) {
   return (
-    <div data-block="fp100" className={`${s.stage} ${side === "l" ? s.stageL : s.stageR}`}>
+    <div data-block="fp100" className={`${s.stage} ${side === "l" ? s.stageL : s.stageR}${film ? ` ${s.arrives}` : ""}`}>
       <div data-block="fp101" aria-hidden className={s.plate} />
       <div data-block="fp102" className={s.group}>
         <div data-block="fp103" className={s.phone}>

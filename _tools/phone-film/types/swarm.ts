@@ -71,7 +71,23 @@ export function levelAt(keys: [number, number][], f: number): number {
 
 const ignitionOf = (i: number, k: number): IgnitionName => NAMES[Math.floor(seeded(i, k, 6) * NAMES.length)]
 const lifeOf = (i: number, k: number) => 2000 + Math.round(seeded(i, k, 1) * 4000)
-const phasesOf = (i: number, k: number): [SwarmPhase, number][] => [["ignite", IGNITIONS[ignitionOf(i, k)].ms], ["on", lifeOf(i, k)], ["off", OFF.ms], ["dark", GAP]]
+/** Roma 1766: «по мере того как идёт переписка в нашем телефоне порядка в нашей жизни становится все больше» — the first round every
+ *  card lights, the second half of them, the third a quarter, the fourth a rare one, the fifth one single card somewhere, then the
+ *  screen stays clean and calm. A round = a slot's k-th card. */
+export const CALM_AFTER = 5
+const SHARE = [1, 0.5, 0.25, 0.1]
+let LAST = -1 // the one slot of the fifth round, set per call by the number of slots
+export function litIn(i: number, k: number, n: number): boolean {
+  if (k < SHARE.length) return k === 0 || seeded(i, k, 8) < SHARE[k]
+  if (k === CALM_AFTER - 1) return i === (LAST >= 0 ? LAST : Math.floor(seeded(n, 11) * n))
+  return false
+}
+const phasesOf = (i: number, k: number, n: number): [SwarmPhase, number][] => {
+  const lit = litIn(i, k, n)
+  const ign = IGNITIONS[ignitionOf(i, k)].ms
+  // a round without light keeps its length in the dark, so the rounds stay in step
+  return lit ? [["ignite", ign], ["on", lifeOf(i, k)], ["off", OFF.ms], ["dark", GAP]] : [["dark", ign + lifeOf(i, k) + OFF.ms + GAP]]
+}
 
 /** Every slot's card at `t` ms: which matter, which phase of its light, how bright, how shifted and turned. Pure. */
 export function swarmAt(slots: SwarmSlot[], services: SwarmService[], t: number): SwarmCardAt[] {
@@ -82,8 +98,11 @@ export function swarmAt(slots: SwarmSlot[], services: SwarmService[], t: number)
     const wait = Math.round(seeded(i, 0, 7) * 3000) // the slots never light together
     if (t < wait) return card(s, i, 0, pool, slots.length, "dark", t, wait)
     let at = t - wait
+    LAST = Math.floor(seeded(slots.length, 11) * slots.length)
     for (let k = 0; ; k++) {
-      for (const [phase, length] of phasesOf(i, k)) {
+      // after the fifth round the slot is dark for good: no more steps, no more timers
+      if (k >= CALM_AFTER) return card(s, i, k, pool, slots.length, "dark", at, Infinity)
+      for (const [phase, length] of phasesOf(i, k, slots.length)) {
         if (at < length) return card(s, i, k, pool, slots.length, phase, at, length)
         at -= length
       }
@@ -98,7 +117,7 @@ function card(s: SwarmSlot, i: number, k: number, pool: { service: SwarmService;
   const pick = pool[idx < pool.length ? idx : i % pool.length]
   const zone = ZONES[s.zone]
   const ignition = ignitionOf(i, k)
-  const f = length ? elapsed / length : 1
+  const f = length && Number.isFinite(length) ? elapsed / length : 1
   const level = phase === "ignite" ? levelAt(IGNITIONS[ignition].keys, f) : phase === "on" ? 1 : phase === "off" ? levelAt(OFF.keys, f) : 0
   // the first card stands where the slot is; every next one is shifted sideways and turned a few degrees (Roma 1690)
   const dx = k === 0 ? 0 : Math.round((seeded(i, k, 3) < 0.5 ? -1 : 1) * (8 + seeded(i, k, 4) * 22))

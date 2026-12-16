@@ -54,7 +54,7 @@ function Slot({ i, first, slots, services, clock }: { i: number; first: SwarmCar
   const [tick, setTick] = useState(0)
   useEffect(() => clock.subscribe(() => setTick((n) => n + 1)), [clock])
   useEffect(() => {
-    if (clock.paused()) return
+    if (clock.paused() || !Number.isFinite(c.length)) return // calm for good (Roma 1766): nothing more to step
     // on a resume the slot asks again where it is: the moment it stood still is where it goes on
     const now = swarmAt(slots, services, clock.now())[i]
     if (now.k !== c.k || now.phase !== c.phase) { setC(now); return }
