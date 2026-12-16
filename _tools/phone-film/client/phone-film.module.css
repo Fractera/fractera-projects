@@ -1,0 +1,125 @@
+/* A file of the tool phone-film: its look. The film draws Telegram's dark chat, so its colours are the film's own ROLES (--film-*),
+   never the site's palette by accident: a page maps them to its tokens on any parent, and without that Telegram's look answers. */
+.root {
+  --film-screen: radial-gradient(120% 70% at 50% 0%, #1d2350 0%, #0b0f24 60%, #070913 100%);
+  --film-bubble: #1f2b3a;
+  --film-me: #2b5278;
+  --film-text: #ffffff;
+  --film-muted: #c6d2e0;
+  --film-accent: #6ab3f3;
+  --film-quote: rgba(100, 170, 255, 0.13);
+  --film-key: rgba(255, 255, 255, 0.12);
+  --film-press: #f28c28;
+  --film-voice: #ffffff;
+  --film-voice-ink: #1a1230;
+  --film-mic: #ef4444;
+  --film-bars: #2f7bea;
+  --film-sheet: #17212b;
+  --film-warn: #f5a524;
+  --film-font: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif;
+  --film-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: var(--film-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* the phone's body — only with frame; a page with its own phone draws the screen alone */
+.phone { position: relative; width: 335px; height: 669px; padding: 9px; border-radius: 52px; background: #0c0d12; box-shadow: 0 0 0 2px #8e95a8, 0 30px 70px rgba(0, 0, 0, 0.55); }
+.island { position: absolute; top: 20px; left: 50%; z-index: 5; width: 92px; height: 27px; margin-left: -46px; border-radius: 14px; background: #000; }
+.screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 43px; background: var(--film-screen); color: var(--film-text); }
+.bare { border-radius: 0; }
+
+/* the feed: anchored to the bottom, new items push the old ones up and out of the top */
+.feed { position: absolute; left: 10px; right: 10px; bottom: 66px; display: flex; flex-direction: column; gap: 10px; transform-origin: center bottom; }
+.item { transition: opacity 400ms var(--film-ease), transform 400ms var(--film-ease), filter 400ms var(--film-ease); }
+.enter { opacity: 0; transform: translateY(14px) scale(0.97); }
+.risen { transform: translateY(-10px); }
+.risen .msg { box-shadow: 0 0 0 2px var(--film-accent), 0 14px 34px rgba(0, 0, 0, 0.45); }
+
+/* the field at the bottom of the chat */
+.inputBar { position: absolute; left: 10px; right: 10px; bottom: 16px; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 14px; border-radius: 20px; background: var(--film-bubble); font-size: 13.5px; }
+.inputText { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.placeholder { flex: 1; color: var(--film-muted); opacity: 0.6; }
+.caret { display: inline-block; width: 2px; height: 15px; margin-left: 1px; vertical-align: -2px; background: var(--film-accent); animation: blink 1s steps(2) infinite; }
+.send { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--film-accent); }
+
+/* bubbles */
+.bubble { max-width: 82%; padding: 8px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.35; }
+.me { align-self: flex-end; background: var(--film-me); border-bottom-right-radius: 6px; }
+.agent { align-self: flex-start; background: var(--film-bubble); border-bottom-left-radius: 6px; }
+.dots { align-self: flex-start; display: flex; gap: 9px; padding: 16px 20px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px 22px 22px 8px; background: rgba(255, 255, 255, 0.14); }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; animation: hop 1.1s var(--film-ease) infinite; }
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* the voice note: a pulsing microphone, a moving equalizer, the words typed in */
+.voice { display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 12px; border-radius: 22px; background: var(--film-voice); color: var(--film-voice-ink); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+.mic { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--film-mic); display: flex; align-items: center; justify-content: center; }
+.mic::before, .mic::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: var(--film-mic); opacity: 0.22; }
+.mic::after { inset: -9px; opacity: 0.12; }
+.live .mic::before, .live .mic::after { animation: pulse 1.2s var(--film-ease) infinite; }
+.bars { flex: none; display: flex; align-items: center; gap: 2px; height: 40px; }
+.bar { display: block; width: 3px; border-radius: 2px; background: var(--film-bars); transform-origin: center; }
+.live .bar { animation: level 0.9s ease-in-out infinite alternate; }
+.voiceText { min-width: 0; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+
+/* a message card: caption above the picture, buttons under it (971) */
+.msg { overflow: hidden; border-radius: 16px; background: var(--film-bubble); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+.cap { padding: 8px 11px 7px; font-size: 13px; line-height: 17.5px; }
+.capLine { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strong { font-weight: 600; }
+.soft { font-style: italic; color: var(--film-muted); }
+.warn { color: var(--film-warn); }
+.quote { position: relative; margin-top: 5px; padding: 4px 18px 5px 8px; border-left: 3px solid var(--film-accent); border-radius: 6px; background: var(--film-quote); color: #e8eef5; }
+.quote::after { content: "\201D"; position: absolute; top: 0; right: 6px; color: var(--film-accent); font-size: 18px; font-weight: 700; line-height: 18px; }
+.pic { display: block; width: calc(100% - 6px); margin: 0 3px 3px; border-radius: 13px; }
+.keys { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.key { flex: 1 1 40%; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--film-key); font-size: 12.5px; font-weight: 600; transition: background-color 160ms var(--film-ease), transform 160ms var(--film-ease); }
+.pressed { background: var(--film-press); transform: scale(0.97); }
+
+/* a choice card: the design's preview, its name, a word about it, one button */
+.choice { overflow: hidden; border-radius: 16px; background: var(--film-bubble); }
+.choicePic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.choiceBody { padding: 7px 11px 9px; font-size: 13px; line-height: 17px; }
+
+/* the Telegram Mini App sliding over the chat */
+.sheet { position: absolute; inset: 52px 0 0; z-index: 4; display: flex; flex-direction: column; border-radius: 18px 18px 0 0; background: var(--film-sheet); box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.5); transition: transform 450ms var(--film-ease); }
+.sheetHead { flex: none; display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; font-weight: 600; }
+.close { padding: 6px 10px; border-radius: 10px; color: var(--film-accent); font-weight: 500; }
+.sheetBody { flex: 1; overflow: hidden; }
+.sheetScroll { display: flex; flex-direction: column; gap: 10px; padding: 12px; transition: transform 1600ms cubic-bezier(0.77, 0, 0.175, 1); }
+.text { font-size: 13.5px; line-height: 1.45; }
+.list { display: flex; flex-direction: column; gap: 4px; }
+.listItem { padding: 10px 12px; border-radius: 10px; background: var(--film-key); font-size: 13px; transition: background-color 160ms var(--film-ease); }
+.confirm { padding: 10px 12px; border-radius: 10px; background: rgba(76, 175, 80, 0.18); color: #b9f6bd; font-size: 13px; font-weight: 600; }
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); opacity: 0.6; } 30% { transform: translateY(-7px); opacity: 1; } }
+@keyframes pulse { 0% { transform: scale(0.9); opacity: 0.3; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes level { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .item, .sheet, .sheetScroll, .key { transition-property: opacity, background-color; }
+  .dot, .live .mic::before, .live .mic::after, .live .bar, .caret { animation: none; }
+}
+
+/* the Mini App's body scrolls by its own height: 100cqh is the window, 100% the content (--film-scroll 0…1 from the scenario) */
+.sheetBody { container-type: size; }
+.sheetScroll { transform: translateY(min(0px, calc((100cqh - 100%) * var(--film-scroll, 0)))); }
+.sheetInput { position: relative; left: auto; right: auto; bottom: auto; flex: none; margin: 8px 10px 14px; }
+.alone { width: 311px; padding: 10px; color: var(--film-text); background: var(--film-screen); border-radius: 22px; }
+.pressed { color: #fff; }
+/* the feed fades out under the island instead of running into it */
+.feedWrap { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 46px, #000 104px); mask-image: linear-gradient(to bottom, transparent 0, transparent 46px, #000 104px); }
+
+/* the swarm behind a hero: notification glass in the look of a phone's lock screen (Roma 1687, 1690) */
+.swarm { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.note { position: absolute; width: 330px; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 20px; background: rgba(242, 242, 246, 0.86); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); transform-origin: left top; transition: opacity 400ms ease-in-out; font-family: var(--film-font); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.noteIcon { flex: none; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 15px; }
+.noteIcon.small { font-size: 12px; }
+.noteBody { min-width: 0; flex: 1; }
+.noteHead { display: flex; justify-content: space-between; gap: 8px; }
+.noteTitle { font-weight: 600; font-size: 13.5px; line-height: 1.25; color: #111; }
+.noteTime { flex: none; font-size: 11px; color: #8a8a90; }
+.noteCtx { display: block; margin-top: 1px; font-size: 12px; line-height: 1.3; color: #6b6b72; }
+.noteText { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.3; color: #2e2e33; }
+@media (prefers-reduced-motion: reduce) { .note { transition: none; } }

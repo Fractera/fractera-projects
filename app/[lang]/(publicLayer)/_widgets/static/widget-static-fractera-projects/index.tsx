@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
 import core from "./phone-screen-core.webp"
 import project from "./phone-screen-project.webp"
 import { StageMotion } from "./stage-motion.client"
+import { HeroPhoneFilm, HeroSwarm } from "./hero-film.client"
 import { landingWords } from "./words"
 import type { Step, Words } from "./landing.i18n"
 import s from "./landing.module.css"
@@ -24,7 +25,7 @@ type Side = "l" | "r"
 type PhoneSrc = typeof core
 
 /** A drawn iPhone around a real screenshot: a flat device (no per-slice 3D), tilted by CSS; on a wide screen with a mouse the island turns it with the pointer. */
-function Phone({ shot, alt, side, children }: { shot: PhoneSrc; alt: string; side: Side; children?: ReactNode }) {
+function Phone({ shot, alt, side, film, children }: { shot?: PhoneSrc; alt?: string; side: Side; film?: ReactNode; children?: ReactNode }) {
   return (
     <div data-block="fp100" className={`${s.stage} ${side === "l" ? s.stageL : s.stageR}`}>
       <div data-block="fp101" aria-hidden className={s.plate} />
@@ -33,7 +34,7 @@ function Phone({ shot, alt, side, children }: { shot: PhoneSrc; alt: string; sid
           <div data-block="fp104" className={s.bezel}>
             <div data-block="fp105" className={s.screenGlass}>
               <span data-block="fp106" aria-hidden className={s.island} />
-              <Image src={shot} alt={alt} width={280} height={606} className={s.shot} />
+              {film ? <div data-block="fp108" aria-hidden className={s.filmFit}>{film}</div> : shot && <Image src={shot} alt={alt ?? ""} width={280} height={606} className={s.shot} />}
               <span data-block="fp107" aria-hidden className={s.glare} />
             </div>
           </div>
@@ -80,9 +81,10 @@ function Recipe({ label, text }: { label: string; text: string }) {
   )
 }
 
-function Screen({ id, n, side, day, children }: { id: string; n: number; side?: Side; day?: boolean; children: ReactNode }) {
+function Screen({ id, n, side, day, behind, children }: { id: string; n: number; side?: Side; day?: boolean; behind?: ReactNode; children: ReactNode }) {
   return (
     <section data-block={`fp${200 + n}`} id={id} data-screen className={`${s.screen} ${s[`sky${n}`]} ${day ? s.day : ""} ${side === "l" ? s.sl : side === "r" ? s.sr : ""}`}>
+      {behind}
       <div data-block={`fp${230 + n}`} data-app-column className={s.inner}>{children}</div>
     </section>
   )
@@ -100,7 +102,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
       <StageMotion />
 
       {/* 1 · hero: night, the film's place is the phone */}
-      <Screen id="top" n={1} side="r">
+      <Screen id="top" n={1} side="r" behind={<div data-block="fp400" aria-hidden className={s.swarmLayer}><HeroSwarm /></div>}>
         <div data-block="fp140" className={s.copy}>
           <p data-block="fp141" className={s.badges}>
             <span data-block="fp142" className={s.badge}><span data-block="fp143" aria-hidden className={s.tile}><Sparkles /></span>{w.brand}</span>
@@ -116,14 +118,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           </div>
           <Recipe label={w.hero.recipeLabel} text={w.hero.recipe} />
         </div>
-        <Phone shot={project} alt={w.alt.project} side="r">
-          <div data-block="fp152" className={`${s.float} ${s.voice}`}>
-            <span data-block="fp153" aria-hidden className={s.wave}>{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ height: `${28 + ((i * 37) % 60)}%` }} />)}</span>
-            <span data-block="fp154">{w.hero.voice}</span>
-          </div>
-          <div data-block="fp155" className={`${s.float} ${s.chipA}`}>{w.hero.chipA}</div>
-          <div data-block="fp156" className={`${s.float} ${s.chipB}`}>{w.hero.chipB}</div>
-        </Phone>
+        <Phone film={<HeroPhoneFilm />} side="r" />
         <p data-block="fp157" className={s.shotCap}>{w.hero.caption}</p>
       </Screen>
 

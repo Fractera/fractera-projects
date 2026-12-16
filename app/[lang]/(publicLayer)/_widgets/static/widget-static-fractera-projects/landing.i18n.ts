@@ -5,7 +5,7 @@ export type Step = { kicker: string; title: string; how: string; gain: string; r
 export type Words = {
   brand: string
   pill: string
-  hero: { title: string; sub: string; lead: string; primary: string; second: string; site: string; recipeLabel: string; recipe: string; voice: string; chipA: string; chipB: string; caption: string }
+  hero: { title: string; sub: string; lead: string; primary: string; second: string; site: string; recipeLabel: string; recipe: string; caption: string }
   hub: Step
   matter: Step & { card: string; steps: [string, string][]; statuses: [string, string, string]; schema: string }
   clock: Step & { points: [string, string][]; schema: string }
@@ -32,17 +32,14 @@ export const en: Words = {
   pill: "Open source",
   hero: {
     title: "Matters an agent carries to the end",
-    sub: "One phrase in Telegram, and every matter gets its steps, its calendar and its address",
-    lead: "Everything lives with you: on your own computer or server, on your own domain. The agent does not let a matter go until you close or cancel it.",
+    sub: "One phrase in Telegram, and every matter goes its own way: its steps, its calendar, its executor",
+    lead: "Everything lives with you, on your computer and your domain. The agent works in the browser itself: answers letters, fills in forms. The last word is yours.",
     primary: "How it works",
     second: "Compare with Claude Duet",
     site: "fractera.ai",
     recipeLabel: "For example,",
     recipe: "on Tuesday you write the agent one phrase: “Buy bread, milk and sour cream, on the way back stop by the print shop to order brochures, and find out what is wrong with the car.” Let’s call that day Tuesday.",
-    voice: "Bread, milk, brochures, the car",
-    chipA: "Projects",
-    chipB: "your domain",
-    caption: "A real screen of the Telegram Mini App. The matters on it are samples, not anyone’s data.",
+    caption: "A film of a day in Telegram, drawn from the node’s real matter cards. The matters in it are samples, not anyone’s data.",
   },
   hub: {
     kicker: "The start",
@@ -179,17 +176,14 @@ export const ru: Words = {
   pill: "Открытый исходный код",
   hero: {
     title: "Дела, которые агент ведёт до конца",
-    sub: "Одна фраза в Telegram, и у каждого дела свои шаги, свой календарь и свой адрес",
-    lead: "Всё живёт у вас: на вашем компьютере или сервере, на вашем домене. Агент не отпускает дело, пока вы его не закроете или не отмените.",
+    sub: "Одна фраза в Telegram, и каждое дело идёт своим путём: свои шаги, свой календарь, свой исполнитель",
+    lead: "Всё живёт у вас, на вашем компьютере и домене. Агент сам работает в браузере: отвечает на письма, заполняет формы. Последнее слово за вами.",
     primary: "Как это устроено",
     second: "Сравнить с Claude Duet",
     site: "fractera.ai",
     recipeLabel: "Например,",
     recipe: "во вторник вы пишете агенту одну фразу: «Купить хлеб, молоко и сметану, на обратном пути заехать в типографию заказать буклеты и посмотреть, что барахлит в машине». Назовём этот день Вторником.",
-    voice: "Хлеб, молоко, буклеты, машина",
-    chipA: "Проекты",
-    chipB: "ваш домен",
-    caption: "Настоящий экран мини-приложения в Telegram. Дела на нём примерные, чужих данных нет.",
+    caption: "Фильм о дне в Telegram, нарисованный по настоящим карточкам дел узла. Дела в нём примерные, чужих данных нет.",
   },
   hub: {
     kicker: "Начало",
