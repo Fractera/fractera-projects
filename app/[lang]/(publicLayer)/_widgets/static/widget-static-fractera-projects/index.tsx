@@ -33,7 +33,7 @@ function Phone({ shot, alt, side, children }: { shot: PhoneSrc; alt: string; sid
           <div data-block="fp104" className={s.bezel}>
             <div data-block="fp105" className={s.screenGlass}>
               <span data-block="fp106" aria-hidden className={s.island} />
-              <Image src={shot} alt={alt} sizes="(min-width: 68rem) 20rem, 70vw" className={s.shot} />
+              <Image src={shot} alt={alt} width={280} height={606} className={s.shot} />
               <span data-block="fp107" aria-hidden className={s.glare} />
             </div>
           </div>
@@ -112,7 +112,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           <div data-block="fp148" className={s.buttons}>
             <Link data-block="fp149" href="#hub" className={cn(btn, s.btn, s.btnPrimary)}>{w.hero.primary}<ArrowDown aria-hidden /></Link>
             <Link data-block="fp150" href="#compare" className={cn(btn, s.btn, s.btnGhost)}>{w.hero.second}</Link>
-            <Link data-block="fp151" href="https://fractera.ai" className={cn(btn, s.btn, s.btnGhost, s.btnSite)}>{w.hero.site}</Link>
+            <Link data-block="fp151" href="https://fractera.ai" className={cn(btn, s.btnText)}>{w.hero.site}</Link>
           </div>
           <Recipe label={w.hero.recipeLabel} text={w.hero.recipe} />
         </div>
@@ -289,7 +289,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
         </div>
         <ul data-block="fp376" className={s.grid}>
           <li data-block="fp377" className={`${s.gcard} ${s.tall}`}>
-            <Image src={core} alt={w.alt.core} sizes="20rem" className={s.tallShot} />
+            <Image src={core} alt={w.alt.core} width={280} height={606} className={s.tallShot} />
             <span data-block="fp378" className={s.gname}>{w.library.tallA}</span>
           </li>
           {w.library.cards.slice(0, 4).map((c) => (
@@ -300,7 +300,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
             </li>
           ))}
           <li data-block="fp383" className={`${s.gcard} ${s.tall}`}>
-            <Image src={project} alt={w.alt.project} sizes="20rem" className={s.tallShot} />
+            <Image src={project} alt={w.alt.project} width={280} height={606} className={s.tallShot} />
             <span data-block="fp384" className={s.gname}>{w.library.tallB}</span>
           </li>
           {w.library.cards.slice(4).map((c) => (

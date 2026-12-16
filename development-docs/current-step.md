@@ -25,3 +25,7 @@ Decisions:
 ## The person's latest decisions (verbatim)
 
 - 2026-12-15: «Удали старого Roma 2 и потом сделаем нового roma 2 для теста» — The old test bench is deleted; this one replaces it, born from the template of today.
+
+## Step 2 follow-up (2026-12-16, core's eyes on the live page) — four fixes
+Decisions: (1) map screen: head in dark ink, lead after kicker and heading on mobile; (2) phone shots: fixed width 280 (1x/2x only), no `sizes` — Next put the 3840 width in `src` whenever `sizes` is set; (3) NOT done — Russian phone screens: the real screens come from the Mini App behind the admin sign-in (`/ru/tg`), and this session's eyes cannot sign in as the admin; a hand-drawn Russian copy would be a fake «real screen», against D2. To do it: the person opens the Mini App in Russian with sample data and sends two screenshots; they replace `phone-screen-*.webp`; (4) hero: third button is a text link.
+
