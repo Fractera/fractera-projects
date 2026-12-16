@@ -200,15 +200,9 @@
       "id": "phone-film",
       "entry": "client/phone-film.client.tsx",
       "dir": "_tools/phone-film",
-      "version": "1.2.0",
+      "version": "1.0.0",
       "parts": [],
       "scope": "any",
-      "source": {
-        "from": "core",
-        "tool": "tool-phone-film",
-        "version": "1.2.0",
-        "bodyHash": "11b4e7d1e6457212"
-      },
       "needs": [
         "browser"
       ],

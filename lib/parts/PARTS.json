@@ -304,15 +304,9 @@
         "en": "Phone film",
         "ru": "Телефон-фильм"
       },
-      "version": "1.2.0",
+      "version": "1.0.0",
       "parts": [],
       "scope": "any",
-      "source": {
-        "from": "core",
-        "tool": "tool-phone-film",
-        "version": "1.2.0",
-        "bodyHash": "11b4e7d1e6457212"
-      },
       "what": {
         "en": "An animated phone that plays a scenario of a person's work with their agent in Telegram, step by step, in a loop: a voice note (a pulsing microphone, a moving equalizer, the words typed in), text typed into the field and sent, the bouncing dots of a reply being written, the agent's words, matter cards with their snippet and buttons, choice cards that the person picks from while the others dissolve, reminders and warnings with a picture, a press that lights a button, and the Telegram Mini App sliding over the chat with its buttons, a list, a confirmation, a scrolled message and a matter's chat. The feed scrolls bottom → up like a messenger. Every card can also be drawn alone, without the phone (node step 980; Roma, Telegram 1707–1735).",
         "ru": "Анимированный телефон, который по сценарию проигрывает работу человека со своим агентом в Telegram, шаг за шагом и по кругу: голосовая запись (пульсирующий микрофон, движущийся эквалайзер, печатающиеся слова), текст, набранный в поле и отправленный, прыгающие точки пишущегося ответа, слова агента, карточки дел со сниппетом и кнопками, карточки выбора, из которых человек выбирает, а остальные растворяются, напоминания и предупреждения с картинкой, нажатие, которое подсвечивает кнопку, и мини-приложение Telegram поверх чата — с кнопками, списком, подтверждением, прокручиваемым сообщением и чатом дела. Лента едет снизу вверх, как в мессенджере. Любую карточку можно нарисовать и отдельно, без телефона (шаг узла 980; Рома, Telegram 1707–1735)."

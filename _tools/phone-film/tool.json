@@ -1,7 +1,7 @@
 {
   "id": "phone-film",
   "entry": "client/phone-film.client.tsx",
-  "version": "1.2.0",
+  "version": "1.0.0",
   "parts": [],
   "scope": "any",
   "needs": [
@@ -33,10 +33,9 @@
       "макет телефона с точками карточками и мини-приложением"
     ]
   },
-  "source": {
+  "origin": {
     "from": "core",
-    "tool": "tool-phone-film",
-    "version": "1.2.0",
-    "bodyHash": "11b4e7d1e6457212"
+    "id": "tool-phone-film",
+    "version": "1.0.0"
   }
 }
