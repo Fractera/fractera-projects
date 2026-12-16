@@ -1,13 +1,27 @@
 # Current step
 
-**Active step:** none.
+**Active step:** none (step 2 landing is DONE, see steps-done/2.md; next in the queue: take template v0.3.306, pre-steps/16-12-2026_take-template-v0.3.306.md) — step 1 «analyse the product quiz» is PLANNED (`development-docs/steps-new/1-analyse-the-product-quiz.md`) and waits for your person's word.
 
-**Last change:** the element was born from the template `fractera-custom-item-starter`; nothing has been built in it yet.
+**Last change:** born 2026-12-15 from the template; the core's main agent drafted the product quiz and this first step.
 
-**Next action:** wait for the person's task.
+**Study done 2026-12-16 (Roma, Telegram 1656):** home page of design.fractera.ai studied; pattern sheet `study/2026-12-16-design-fractera-ai/notes.md` (13 screens, desktop+390 shots, tokens, motion). Next task: build the landing from it (main pass, three confirming lines first).
+
+**Next action:** wait for your person's words; answer them and offer in one line what you can start (the quiz above); step 1 starts
+only when they ask for it.
 
 **Queue:** empty.
 
+## Step 2 (active, 2026-12-16) — landing «what Fractera projects are» on the home page
+
+Asked by the core's main agent for Roma (Telegram 1656, 02:10), who sleeps: decide alone, write each decision here. Pass: main.
+Plan: widget `widget-static-fractera-projects` replaces `widget-static-hello-agentic` as the home body; 13 screens by `study/2026-12-16-design-fractera-ai/notes.md`; desktop motion = a small island gated by hover+width+no-reduced-motion; mobile still; texts ru+en, honest (Duet stronger: 15,000+ connectors, always-on cloud computer); done = eyes 1440 + 390, review-page, commit, prebuild green, reply-core.
+Decisions:
+- D1 Running example: Roma's own test phrase (bread, milk, sour cream, print brochures, car trouble) called «Вторник»; an example, never a result.
+- D2 Real phones only where a real screen exists (core Pult and Projects menu of the Mini App, sample data, in the hello widget); other pictures are drawn schemas, labelled.
+- D3 Skill `humanizer` is denied in this session by the node's rules: texts written by hand to its rules; said in the report.
+- D4 Fonts: Geologica (+ Shantell Sans for the recipe card), OFL, from @fontsource-variable.
+- D5 No GitHub link (repo not connected); CTA goes to this element's own sign-in page.
+
 ## The person's latest decisions (verbatim)
 
-(none yet)
+- 2026-12-15: «Удали старого Roma 2 и потом сделаем нового roma 2 для теста» — The old test bench is deleted; this one replaces it, born from the template of today.

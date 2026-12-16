@@ -1,0 +1,44 @@
+{
+  "vision": {
+    "text": "A fresh test bench of the custom template: Roma's own small real matters from Telegram — «сделаем нового roma 2 для теста» — so every gap of a fresh element shows live.",
+    "status": "draft"
+  },
+  "actors": [
+    {
+      "id": "A-01",
+      "name": "Roma",
+      "text": "The owner of the node and of Fractera; the only person of this element; works from his iPhone in Telegram."
+    }
+  ],
+  "modules": [],
+  "openQuestions": [
+    {
+      "id": "Q-01",
+      "text": "Which real matter does Roma test first on the fresh element?",
+      "about": []
+    }
+  ],
+  "notNow": [
+    {
+      "id": "N-01",
+      "text": "Payments, other people, a public site beyond the public artifacts."
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "name": "A matter from one phrase",
+      "works": "Roma writes a phrase with several troubles; each real matter gets its card with «В работу / Позже / Обсудить», one card per matter in the chat, its cover, its artifact",
+      "ready": "Roma's own test passes on his phone",
+      "items": [],
+      "status": "draft"
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-15",
+      "said": "«Удали старого Roma 2 и потом сделаем нового roma 2 для теста»",
+      "gist": "The old test bench is deleted; this one replaces it, born from the template of today."
+    }
+  ]
+}

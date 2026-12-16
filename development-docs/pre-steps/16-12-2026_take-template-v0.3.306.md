@@ -1,0 +1,7 @@
+# Request
+- Received: 2026-12-16, from the core's main agent (core step 859), while step 2 (landing) was running
+- Asked: take the custom template's pinned release v0.3.306 (born from it, last took v0.3.305; the core never writes into a born element).
+  19 paths changed. Brings: 970-4 «raise to …» under a matter's card (nextRung Haiku → Sonnet → Opus high → Opus max); 970-3 the router (main-feed phrase sorted into talk / new matters / parts of existing ones, `npm run projects -- hand`); 970-2 who chose a matter's model (by: person only after a touch on the picker, else by: default).
+- How: git fetch https://github.com/Fractera/fractera-custom-item-starter.git tag v0.3.305 tag v0.3.306 --no-tags; for each path of `git diff --name-only v0.3.305 v0.3.306`: unchanged by me since v0.3.305 → take the template's; changed by me → git merge-file (mine, base v0.3.305, theirs v0.3.306); new → add; deleted → delete unless used. Conflicts: mine where it is my product, the template's where it is the node's machinery; name each. A changed skill that changes the form of my data (quiz `tree`) → bring data to that form, commit separately «Bring <what> to the form of <skill>».
+- Then: prebuild RC=0, commit «Take the custom template v0.3.306», do NOT deploy. Report with `npm run reply-core` in ≤6 lines: commit hash, prebuild result, conflicts and resolutions. Language of the person: ru.
+- Status: queued behind step 2 (landing).
