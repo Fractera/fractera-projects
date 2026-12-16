@@ -548,6 +548,7 @@
   .duo .stage { flex-basis: 10rem; }
   .duo .phone { width: 10rem; }
   .appFit { --fs: 0.37; }
+}
 @media (prefers-reduced-motion: reduce) {
   .arrives { animation: none; }
   .root, .root * { transition: none !important; }
