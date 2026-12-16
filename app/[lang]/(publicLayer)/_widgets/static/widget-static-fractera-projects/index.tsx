@@ -6,8 +6,10 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import { ArrowDown, CalendarClock, Equal, FileText, GitBranch, Map as MapIcon, MessageCircle, Minus, Plus, Route, Scale, Smartphone, Sparkles, Users } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
-import { H1, H2, H3, H4, P } from "@/components/ui/typography"
+import { H1, H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
+import homeEn from "@/app/[lang]/(publicLayer)/_data/en.json"
+import homeRu from "@/app/[lang]/(publicLayer)/_data/ru.json"
 import core from "./phone-screen-core.webp"
 import project from "./phone-screen-project.webp"
 import ChatCard from "@/_tools/phone-film/client/chat-card"
@@ -61,7 +63,12 @@ function SceneStage({ caption, children }: { caption?: string; children: ReactNo
 export function FracteraProjects({ lang }: { lang: string }) {
   const w = landingWords(lang)
   const btn = buttonVariants({ variant: "bare", size: "bare" })
-  const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: `${w.brand}: ${w.hero.title}`, description: w.hero.lead, inLanguage: lang })
+  const meta = lang === "ru" ? homeRu : homeEn
+  const ld = JSON.stringify({
+    "@context": "https://schema.org", "@type": "WebPage", name: meta.title, description: meta.description, inLanguage: lang,
+    about: { "@type": "Thing", name: "Fractera", sameAs: "https://github.com/Fractera/web4-node-starter-kit" },
+    mentions: { "@type": "Thing", name: "Claude Duet", sameAs: "https://claude.com/product/claude-duet" },
+  })
   return (
     <div data-block="fp001" className={`${s.root} dark`} data-landing>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -164,7 +171,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
         <div data-block="fp300" className={s.cmpHead}>
           <div data-block="fp301" className={s.copy}>
             <p data-block="fp302" className={s.kicker}><span data-block="fp303" aria-hidden className={s.tile}><Scale /></span>{w.compare.kicker}</p>
-            <H3 data-block="fp304" className={s.h3}>{w.compare.title}</H3>
+            <H2 data-block="fp304" className={cn("font-sans", s.h3)}>{w.compare.title}</H2>
           </div>
           <div data-block="fp305" className={s.cmpText}>
             {w.compare.text.map((p) => <P data-block="fp306" key={p} className={s.body}>{p}</P>)}
@@ -196,12 +203,12 @@ export function FracteraProjects({ lang }: { lang: string }) {
       <Screen id="two" n={10} day>
         <div data-block="fp340" className={s.centered}>
           <p data-block="fp341" className={s.kicker}><span data-block="fp342" aria-hidden className={s.tile}><Users /></span>{w.two.kicker}</p>
-          <H3 data-block="fp343" className={s.h3}>{w.two.title}</H3>
+          <H2 data-block="fp343" className={cn("font-sans", s.h3)}>{w.two.title}</H2>
           <P data-block="fp344" className={s.lead}>{w.two.lead}</P>
         </div>
         <div data-block="fp345" className={s.pair}>
-          <div data-block="fp346" className={s.pairCard}><H4 data-block="fp347" className={s.h4}>{w.two.easy.name}</H4><P data-block="fp348" className={s.body}>{w.two.easy.text}</P></div>
-          <div data-block="fp349" className={`${s.pairCard} ${s.pairOurs}`}><H4 data-block="fp350" className={s.h4}>{w.two.thrifty.name}</H4><P data-block="fp351" className={s.body}>{w.two.thrifty.text}</P></div>
+          <div data-block="fp346" className={s.pairCard}><H3 data-block="fp347" className={s.h4}>{w.two.easy.name}</H3><P data-block="fp348" className={s.body}>{w.two.easy.text}</P></div>
+          <div data-block="fp349" className={`${s.pairCard} ${s.pairOurs}`}><H3 data-block="fp350" className={s.h4}>{w.two.thrifty.name}</H3><P data-block="fp351" className={s.body}>{w.two.thrifty.text}</P></div>
         </div>
         <p data-block="fp352" className={s.friend}>{w.two.friend}</p>
       </Screen>
@@ -220,7 +227,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
             {w.end.ways.map((c) => (
               <div data-block="fp369" key={c.name} className={s.way}>
                 <p data-block="fp545" className={s.wayTag}>{c.tag}</p>
-                <H4 data-block="fp546" className={s.wayName}>{c.name}</H4>
+                <H3 data-block="fp546" className={s.wayName}>{c.name}</H3>
                 <P data-block="fp547" className={s.wayText}>{c.text}</P>
               </div>
             ))}
@@ -237,7 +244,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           <img className={s.beach} src="/film/fractera-beach/beach.webp" alt="" loading="lazy" />
         </picture>
         <article data-block="fp391" className={s.made}>
-          <p data-block="fp392" className={s.madeTitle}>{w.made.title}</p>
+          <H2 data-block="fp392" className={s.madeTitle}>{w.made.title}</H2>
           <div data-block="fp393" className={s.madeList}>{w.made.steps.map((t) => <p data-block="fp394" key={t}>{t}</p>)}</div>
           <p data-block="fp395" className={s.madeSign}>{w.made.sign}</p>
         </article>

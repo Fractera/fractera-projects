@@ -5,5 +5,10 @@ import { WIDGETS } from './_widgets'
 const page = rootPage({ segments: ['(publicLayer)'], subPath: '', titleInBody: true, crumbs: false, widgets: WIDGETS })
 
 export const revalidate = 300
-export const generateMetadata = page.generateMetadata
+// The home page's title already carries the brand, so the shared «title | site» suffix is left off (Roma, Telegram 1884).
+export async function generateMetadata(props: Parameters<typeof page.generateMetadata>[0]) {
+  const meta = await page.generateMetadata(props)
+  const title = meta.openGraph?.title
+  return typeof title === "string" && title ? { ...meta, title: { absolute: title } } : meta
+}
 export default page.Page

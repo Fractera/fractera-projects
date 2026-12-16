@@ -1,8 +1,7 @@
 import { artifactSurfaces } from "@/lib/artifacts/public";
 import { buildLlmsTxt } from "@/lib/aio/llms";
-import { DEFAULT_LANGUAGE } from "@/config/translations/translations.config";
 
-// `/llms.txt` — карта сайта для модели, на языке по умолчанию (шаг 505).
+// `/llms.txt` — карта сайта для модели, по-английски (шаг 505).
 //
 // Прежде здесь стояла ЗАГОТОВКА: она называла сайт «self-hosted AI workspace»,
 // рассказывала про архитектуру Fractera и перечисляла ровно одну ссылку — на
@@ -20,7 +19,7 @@ export const dynamic = "force-static";
 export const revalidate = 86_400;
 
 export async function GET() {
-  return new Response(buildLlmsTxt(DEFAULT_LANGUAGE, await artifactSurfaces(DEFAULT_LANGUAGE)), {
+  return new Response(buildLlmsTxt("en", await artifactSurfaces("en")), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

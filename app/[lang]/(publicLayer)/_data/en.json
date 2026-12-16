@@ -1,7 +1,7 @@
 {
-  "title": "Fractera projects: matters an agent carries to the end",
-  "description": "What Fractera projects are: every matter is a file with steps, a calendar and an address, led from Telegram on your own computer or server. An honest comparison with Claude Duet.",
-  "keywords": "Fractera, Claude Code, Claude Duet, personal AI agent, Telegram Mini App, own server, proactive agent, matters, reminders",
+  "title": "AI assistant in Telegram: Fractera vs Claude Duet",
+  "description": "Two AI assistants compared. Fractera runs your matters from Telegram on your own computer or server, Claude Duet works in Anthropic's cloud. Pros and cons.",
+  "keywords": "AI assistant in Telegram, Claude Duet, Claude Duet alternative, Fractera vs Claude Duet, personal AI agent, proactive AI agent, self-hosted AI agent, Claude Code in Telegram, open source AI agent, Fractera",
   "body": [
     {
       "kind": "widget-static-fractera-projects",

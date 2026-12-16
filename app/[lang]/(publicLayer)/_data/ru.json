@@ -1,7 +1,7 @@
 {
-  "title": "Проекты Fractera: дела, которые агент ведёт до конца",
-  "description": "Что такое проекты Fractera: каждое дело — файл с шагами, календарём и адресом, всё ведётся из Telegram на вашем компьютере или сервере. Честное сравнение с Claude Duet.",
-  "keywords": "Fractera, Claude Code, Claude Duet, личный ИИ-агент, мини-приложение Telegram, свой сервер, проактивный агент, дела, напоминания",
+  "title": "ИИ-ассистент в Telegram: Fractera против Claude Duet",
+  "description": "Сравнение двух ИИ-ассистентов. Fractera ведёт дела в Telegram на вашем компьютере или сервере, Claude Duet работает в облаке Anthropic. Плюсы и минусы рядом.",
+  "keywords": "ИИ-ассистент в Telegram, Claude Duet, альтернатива Claude Duet, сравнение с Claude Duet, личный ИИ-агент, проактивный ИИ-агент, ИИ-агент на своём компьютере, Claude Code в Telegram, Fractera",
   "body": [
     {
       "kind": "widget-static-fractera-projects",

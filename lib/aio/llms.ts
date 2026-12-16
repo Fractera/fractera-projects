@@ -1,8 +1,14 @@
 import { publicSurfaces, mdUrlFor, type Surface } from './surfaces'
 import { urlFor } from '@/lib/seo/alternates'
-import { getAppConfig, metaForLang } from '@/config/app-config'
+import { getAppConfig } from '@/config/app-config'
 import { SUPPORTED_LANGUAGES, SINGLE_LANG_MODE } from '@/config/translations/translations.config'
 import LLMS_EXTRA_JSON from './llms-extra.generated.json'
+import HOME_EN from '@/app/[lang]/(publicLayer)/_data/en.json'
+
+// Roma (Telegram 1884): both files are English only, with these words over them; the home entry carries the page's own title and
+// description, not the site's.
+const LLMS_H1 = 'Fractera projects'
+const LLMS_QUOTE = "An AI assistant in Telegram that runs on your own computer or server. Free and open source, works on your own Claude plan. The page explains how it works and compares it with Claude Duet by Anthropic."
 
 // 451-5: документы для llms-full.txt, собранные `scripts/build-llms-extra.mjs` из `assets/llms-extra/<язык>/`.
 const LLMS_EXTRA = LLMS_EXTRA_JSON as Record<string, { file: string; text: string }[]>
@@ -43,25 +49,19 @@ function sectionTitle(section: Surface['section'], lang: string): string {
 /** Карта сайта для модели: H1, цитата, разделы со ссылками. */
 export function buildLlmsTxt(lang: string, more: Surface[] = []): string {
   const cfg = getAppConfig()
-  const meta = metaForLang(lang)
   // 968-G1a-1: `more` — the public artifacts (`lib/artifacts/public.ts`): they live in the database, so the route reads them and hands them in
   const surfaces = [...publicSurfaces(lang), ...more]
   // 🔒 ЗАГОЛОВОК КАРТЫ — ИМЯ САЙТА, А НЕ ЗАГОЛОВОК СТРАНИЦЫ. `metaForLang().title`
   // пропущен через шаблон (`%s | Сайт`), и на живом сайте H1 карты вышел как
   // «Fractera — … | Fractera»: имя дважды. Тот же класс ошибки уже был в манифесте.
-  const out: string[] = [`# ${meta.siteName}`, '', `> ${meta.description}`, '']
+  const out: string[] = [`# ${LLMS_H1}`, '', `> ${LLMS_QUOTE}`, '']
 
   // Абзацы без заголовков — по спецификации здесь можно дать ориентиры, которые
   // не являются ссылками. Даём ровно два факта, которые агенту нужны раньше
   // остального: где полная версия и на каких языках существует сайт.
   const full = `${urlFor(lang, '').replace(/\/$/, '')}/llms-full.txt`
   out.push(`Full text of every page listed below: ${full}`, '')
-  if (!SINGLE_LANG_MODE) {
-    const others = SUPPORTED_LANGUAGES.filter(l => l !== lang)
-      .map(l => `${urlFor(l, '').replace(/\/$/, '')}/llms.txt`)
-      .join(', ')
-    if (others) out.push(`This site also exists in other languages: ${others}`, '')
-  }
+  if (!SINGLE_LANG_MODE && SUPPORTED_LANGUAGES.includes('ru')) out.push(`The page itself is also in Russian: ${mdUrlFor('ru', '')}`, '')
 
   for (const section of ['main', 'articles', 'legal'] as const) {
     const rows = surfaces.filter(s => s.section === section)
@@ -70,7 +70,8 @@ export function buildLlmsTxt(lang: string, more: Surface[] = []): string {
     for (const s of rows) {
       // Ссылка ведёт на markdown-версию: спецификация просит давать машине
       // разметку, а не HTML со всей обвязкой сайта.
-      out.push(`- [${s.title}](${mdUrlFor(lang, s.subPath)}): ${s.description}`)
+      const home = s.section === 'main' && s.subPath === ''
+      out.push(`- [${home ? HOME_EN.title : s.title}](${mdUrlFor(lang, s.subPath)}): ${home ? HOME_EN.description : s.description}`)
     }
     out.push('')
   }
@@ -81,12 +82,11 @@ export function buildLlmsTxt(lang: string, more: Surface[] = []): string {
 
 /** Полные тексты тех же страниц, одним документом. */
 export function buildLlmsFullTxt(lang: string, more: Surface[] = []): string {
-  const meta = metaForLang(lang)
   const surfaces = [...publicSurfaces(lang), ...more]
   const out: string[] = [
-    `# ${meta.siteName}`,
+    `# ${LLMS_H1}`,
     '',
-    `> ${meta.description}`,
+    `> ${LLMS_QUOTE}`,
     '',
     // Происхождение формата названо прямо: `llms-full.txt` — практика, а не
     // спецификация. Мы не имеем права выдавать одно за другое даже умолчанием.

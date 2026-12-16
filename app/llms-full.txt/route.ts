@@ -1,8 +1,7 @@
 import { artifactSurfaces } from "@/lib/artifacts/public";
 import { buildLlmsFullTxt } from "@/lib/aio/llms";
-import { DEFAULT_LANGUAGE } from "@/config/translations/translations.config";
 
-// `/llms-full.txt` — полные тексты страниц одним документом, язык по умолчанию.
+// `/llms-full.txt` — полные тексты страниц одним документом, по-английски.
 //
 // 🔒 ЭТОГО ФАЙЛА В СПЕЦИФИКАЦИИ llmstxt.org НЕТ. Он — сложившаяся практика
 // сообщества, и внутри самого файла это сказано прямо. Выдавать практику за
@@ -11,7 +10,7 @@ export const dynamic = "force-static";
 export const revalidate = 86_400;
 
 export async function GET() {
-  return new Response(buildLlmsFullTxt(DEFAULT_LANGUAGE, await artifactSurfaces(DEFAULT_LANGUAGE, true)), {
+  return new Response(buildLlmsFullTxt("en", await artifactSurfaces("en", true)), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

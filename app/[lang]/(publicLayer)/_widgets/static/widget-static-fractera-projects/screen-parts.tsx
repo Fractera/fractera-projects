@@ -1,6 +1,7 @@
 // @local — the pieces every screen of the landing is made of: the screen itself, its words and the recipe card.
 import type { ReactNode } from "react"
-import { H3, H4, P } from "@/components/ui/typography"
+import { cn } from "@/lib/utils"
+import { H2, H3, P } from "@/components/ui/typography"
 import type { Step, Words } from "./landing.i18n"
 import s from "./landing.module.css"
 
@@ -11,10 +12,10 @@ export function Copy({ w, step, icon }: { w: Words; step: Step; icon: ReactNode 
   return (
     <div data-block="fp120" className={s.copy}>
       <p data-block="fp121" className={s.kicker}><span data-block="fp122" aria-hidden className={s.tile}>{icon}</span>{step.kicker}</p>
-      <H3 data-block="fp123" className={s.h3}>{step.title}</H3>
-      <H4 data-block="fp124" className={s.h4}>{w.ui.how}</H4>
+      <H2 data-block="fp123" className={cn("font-sans", s.h3)}>{step.title}</H2>
+      <H3 data-block="fp124" className={s.h4}>{w.ui.how}</H3>
       <P data-block="fp125" className={s.body}>{step.how}</P>
-      <H4 data-block="fp126" className={s.h4}>{w.ui.gain}</H4>
+      <H3 data-block="fp126" className={s.h4}>{w.ui.gain}</H3>
       <P data-block="fp127" className={s.body}>{step.gain}</P>
       <Recipe label={w.hero.recipeLabel} text={step.recipe} />
     </div>

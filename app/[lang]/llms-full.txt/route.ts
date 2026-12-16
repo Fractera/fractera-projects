@@ -14,7 +14,9 @@ export function generateStaticParams() {
 
 export async function GET(_req: Request, { params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return new Response(buildLlmsFullTxt(lang, await artifactSurfaces(lang, true)), {
+  // Roma (Telegram 1884): this file is English only — every other language is sent to the root one
+  if (lang !== "en") return new Response(null, { status: 308, headers: { Location: "/llms-full.txt" } });
+  return new Response(buildLlmsFullTxt("en", await artifactSurfaces("en", true)), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }
