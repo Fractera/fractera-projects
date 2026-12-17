@@ -2,11 +2,23 @@
 
 **The same job on your side: your matters run by Claude Code on your own computer or server, from Telegram.** One phrase, and every matter gets its own steps, calendar and executor. The last word is yours.
 
-![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white) ![Self-hosted](https://img.shields.io/badge/Self--hosted-1F6FEB?style=flat-square) ![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white) ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Self--hosted-1F6FEB?style=for-the-badge" alt="Self-hosted">
+  <img src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/License-MIT-FACC15?style=for-the-badge" alt="MIT license">
+</p>
 
-[![One phrase in Telegram, and every matter goes its own way](public/repo/snippet.png)](https://kub97.throughsongs.com/en)
+<p align="center">
+  <a href="https://kub97.throughsongs.com/en"><img src="public/repo/snippet.png" alt="One phrase in Telegram, and every matter goes its own way" width="100%"></a>
+</p>
 
-[See the page](https://kub97.throughsongs.com/en) · [Get Fractera free](https://fractera.ai) · [Main repository](https://github.com/Fractera/web4-node-starter-kit)
+<p align="center">
+  <a href="https://kub97.throughsongs.com/en"><b>See the page</b></a> ·
+  <a href="https://fractera.ai"><b>Get Fractera free</b></a> ·
+  <a href="https://github.com/Fractera/web4-node-starter-kit"><b>Main repository</b></a>
+</p>
 
 ## What it does
 
@@ -44,6 +56,10 @@ Both are proactive, remember, use skills, run on your Claude plan and ask before
 ## Part of Fractera
 
 This repository is one element of a Fractera node: a server with its own folder, address, passport and agent. The core and the other elements are in the [main repository](https://github.com/Fractera/web4-node-starter-kit).
+
+<p align="center">
+  <a href="https://github.com/Fractera/fractera-projects"><img src="public/video/git-star.gif" alt="Star the project on GitHub" width="400"></a>
+</p>
 
 ## License
 
