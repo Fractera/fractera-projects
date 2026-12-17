@@ -37,3 +37,6 @@ Core review fixes applied (sunset seams, beach seam, sheet column and title, cap
 
 ## 2026-12-16 — the repository made ready for publication (core, Roma)
 Audit of tracked files and history: only test fixtures and placeholders; verbatim messages removed from tracked documents (history keeps them). Home snippet.png is now a real screenshot per language (public/repo/), README replaced. Not pushed, not deployed.
+
+## Working rule
+- A dev server is stopped in the same turn its pages have been looked at (core, 2026-12-17: one left running kept writing into this folder during a node build).
