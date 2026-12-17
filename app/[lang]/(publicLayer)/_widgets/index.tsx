@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { FracteraProjects } from './static/widget-static-fractera-projects'
+import { Geochron } from './static/widget-static-geochron'
 import { PolicyAnalytics } from './static/widget-static-policy-analytics'
 import { ReferenceTitle } from './static/widget-static-reference-title'
 
@@ -10,6 +11,7 @@ import { ReferenceTitle } from './static/widget-static-reference-title'
 export const WIDGETS: Record<string, (lang: string) => ReactNode> = {
   // Step 2 (Roma, Telegram 1656): the home is the landing «what Fractera projects are».
   'widget-static-fractera-projects': (lang) => <FracteraProjects lang={lang} />,
+  'widget-static-geochron': (lang) => <Geochron lang={lang} />,
   // Policy pages — the Google Analytics section, only while it is on (node step 449-2).
   'widget-static-policy-analytics': (lang) => <PolicyAnalytics lang={lang} />,
   'widget-static-reference-title': (lang) => <ReferenceTitle lang={lang} />,

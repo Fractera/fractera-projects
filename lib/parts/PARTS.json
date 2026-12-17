@@ -345,7 +345,8 @@
       "usedBy": [
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hero-film.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/index.tsx",
-        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/scenes.client.tsx"
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/scenes.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/plan-scene.client.tsx"
       ],
       "body": [
         "_tools/phone-film/client/anatomy-draw.ts",
@@ -1599,6 +1600,8 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/step-place.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hq-screen.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/index.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/eye-peek.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-cta.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-typewriter.client.tsx",
         "app/[lang]/(publicLayer)/artifacts/_components/artifact-copy.client.tsx",
@@ -2656,6 +2659,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hq-screen.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/screen-parts.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-cta.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-policy-analytics/index.tsx",

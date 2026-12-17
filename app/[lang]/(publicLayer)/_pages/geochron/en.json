@@ -1,0 +1,8 @@
+{
+  "title": "Geochron: time, places and people in one plan",
+  "description": "Geochron folds the matters of a year into one plan. Part 1 of the landing; its words are Russian for now.",
+  "keywords": "",
+  "body": [
+    { "kind": "widget-static-geochron", "bid": "gcw00" }
+  ]
+}
