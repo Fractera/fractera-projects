@@ -260,8 +260,22 @@ export function FracteraProjects({ lang }: { lang: string }) {
         <Phone shot={core} alt={w.alt.core} side="r" />
       </Screen>
 
+      {/* 13 */}
+      <section data-block="fp390" id="made" className={s.madeWrap}>
+        <picture>
+          <source media="(max-width: 68rem)" srcSet="/film/fractera-beach/beach-phone.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- decoration with its own phone crop */}
+          <img className={s.beach} src="/film/fractera-beach/beach.webp" alt="" loading="lazy" />
+        </picture>
+        <article data-block="fp391" className={s.made}>
+          <H2 data-block="fp392" className={s.madeTitle}>{w.made.title}</H2>
+          <div data-block="fp393" className={s.madeList}>{w.made.steps.map((t) => <p data-block="fp394" key={t}>{t}</p>)}</div>
+          <p data-block="fp395" className={s.madeSign}>{w.made.sign}</p>
+        </article>
+      </section>
+
       {/* 13 · how this page was made: a sheet from a notebook */}
-      {/* the questions, drawn as on design.fractera.ai; the story still ends on the beach */}
+      {/* the questions, drawn as on design.fractera.ai; the questions now close the page, just above the footer */}
       <section data-block="fp580" id="faq" aria-labelledby="faq-heading" className={s.faqWrap}>
         <div data-block="fp581" className={s.faq}>
           <H2 data-block="fp582" id="faq-heading">{w.faq.title}</H2>
@@ -278,20 +292,6 @@ export function FracteraProjects({ lang }: { lang: string }) {
             ))}
           </dl>
         </div>
-      </section>
-
-      {/* 13 */}
-      <section data-block="fp390" id="made" className={s.madeWrap}>
-        <picture>
-          <source media="(max-width: 68rem)" srcSet="/film/fractera-beach/beach-phone.webp" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- decoration with its own phone crop */}
-          <img className={s.beach} src="/film/fractera-beach/beach.webp" alt="" loading="lazy" />
-        </picture>
-        <article data-block="fp391" className={s.made}>
-          <H2 data-block="fp392" className={s.madeTitle}>{w.made.title}</H2>
-          <div data-block="fp393" className={s.madeList}>{w.made.steps.map((t) => <p data-block="fp394" key={t}>{t}</p>)}</div>
-          <p data-block="fp395" className={s.madeSign}>{w.made.sign}</p>
-        </article>
       </section>
     </div>
   )
