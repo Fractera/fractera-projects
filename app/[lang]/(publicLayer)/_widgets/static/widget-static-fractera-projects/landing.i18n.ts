@@ -5,6 +5,9 @@ export type Step = { kicker: string; title: string; how: string; gain: string; r
 export type Row = [sign: "+" | "-" | "=", point: string, line: string]
 export type Column = { name: string; tag: string; items: Row[] }
 export type Words = {
+  /** an answer of three parts carries a link in the middle one */
+  faq: { title: string; items: { q: string; a: string[] }[] }
+  cookie: { message: string; policyLinkLabel: string; accept: string; reject: string }
   brand: string
   pill: string
   hero: { title: string; sub: string; lead: string; primary: string; second: string; source: string; recipeLabel: string; recipe: string; caption: string }
@@ -30,6 +33,15 @@ export type Words = {
 }
 
 export const en: Words = {
+  faq: {
+    title: "Questions and answers",
+    items: [
+      { q: "What are Fractera projects?", a: ["Your matters in Telegram: from one message the agent opens, runs and closes them, each with its own steps, calendar and chat. Everything lives on your computer or server."] },
+      { q: "Do I need a server?", a: ["No. Start on your laptop: it works while the laptop is on. Take a server when matters should run around the clock."] },
+      { q: "What does it cost and how do I start?", a: ["Fractera is free and open source, and the agent works on your own Claude plan. ", "Get Fractera free", ", sign in to the plan and connect a Telegram bot."] },
+    ],
+  },
+  cookie: { message: "This site keeps in your browser only what it needs to work: the theme you chose and your answer here. See our {policy}.", policyLinkLabel: "Cookie Policy", accept: "Accept", reject: "Decline" },
   brand: "Fractera projects",
   pill: "Open source",
   hero: {
@@ -193,6 +205,15 @@ export const en: Words = {
 }
 
 export const ru: Words = {
+  faq: {
+    title: "Вопросы и ответы",
+    items: [
+      { q: "Что такое проекты Fractera?", a: ["Ваши дела в Telegram: из одного сообщения агент заводит, ведёт и закрывает их, у каждого свои шаги, календарь и чат. Всё живёт на вашем компьютере или сервере."] },
+      { q: "Нужен ли сервер?", a: ["Нет. Начните на своём ноутбуке: он работает, пока включён. Сервер нужен, когда дела должны идти круглосуточно."] },
+      { q: "Сколько это стоит и с чего начать?", a: ["Fractera бесплатна, исходный код открыт, агент работает на вашей подписке Claude. ", "Получите Fractera бесплатно", ", войдите в подписку и подключите бота в Telegram."] },
+    ],
+  },
+  cookie: { message: "Сайт хранит в вашем браузере только то, что нужно для его работы: выбранную тему и ваш ответ здесь. Подробнее — {policy}.", policyLinkLabel: "Политика использования файлов cookie", accept: "Принять", reject: "Отклонить" },
   brand: "Проекты Fractera",
   pill: "Открытый исходный код",
   hero: {

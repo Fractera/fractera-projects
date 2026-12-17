@@ -13,6 +13,7 @@ export function markdown(lang: string): string {
     `## ${w.compare.title}`, "", `*${w.compare.kicker}*`, "", ...w.compare.text.flatMap((p) => [p, ""]), ...list(w.compare.duet), ...list(w.compare.both), ...list(w.compare.ours), w.compare.source, "",
     `## ${w.two.title}`, "", w.two.lead, "", `**${w.two.easy.name}.** ${w.two.easy.text}`, "", `**${w.two.thrifty.name}.** ${w.two.thrifty.text}`, "", w.two.friend, "",
     `## ${w.end.title}`, "", w.end.text, "", w.end.lead, "", ...w.end.ways.map((c) => `- **${c.name}** (${c.tag}): ${c.text}`), "", w.end.qr.line, "", ...w.end.qr.stores.map((s) => `- [${s.label}](${s.href})`), "",
+    `## ${w.faq.title}`, "", ...w.faq.items.flatMap((it) => [`### ${it.q}`, "", it.a.length === 3 ? `${it.a[0]}[${it.a[1]}](https://fractera.ai/${lang === "ru" ? "ru" : "en"})${it.a[2]}` : it.a[0], ""]),
     `## ${w.made.title}`, "", ...w.made.steps.flatMap((t) => [t, ""]),
   ].join("\n")
 }

@@ -15,6 +15,10 @@ import project from "./phone-screen-project.webp"
 import { FilmHeroPause } from "@/_tools/phone-film/client/phone-film.client"
 import heroEn from "@/_tools/phone-film/scenarios/fractera-hero/hero.en.json"
 import heroRu from "@/_tools/phone-film/scenarios/fractera-hero/hero.json"
+import { CookieBanner } from "@/app/[lang]/_components/cookie-banner/cookie-banner.client"
+import { getAppConfig } from "@/config/app-config"
+import { featureOn } from "@/config/platform-config"
+import { needsCookieBanner } from "@/lib/policy-tools"
 import { QrCode } from "./qr-code"
 import ChatCard from "@/_tools/phone-film/client/chat-card"
 import { Callout } from "./callout.client"
@@ -71,6 +75,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
   const w = landingWords(lang)
   const btn = buttonVariants({ variant: "bare", size: "bare" })
   const meta = lang === "ru" ? homeRu : homeEn
+  const cfg = getAppConfig()
   const ld = JSON.stringify({
     "@context": "https://schema.org", "@type": "WebPage", name: meta.title, description: meta.description, inLanguage: lang,
     about: { "@type": "Thing", name: "Fractera", sameAs: "https://github.com/Fractera/web4-node-starter-kit" },
@@ -79,6 +84,9 @@ export function FracteraProjects({ lang }: { lang: string }) {
   return (
     <div data-block="fp001" className={`${s.root} dark`} data-landing>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: w.faq.items.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a.join("") } })) }) }} />
+      {/* the template's banner, on this page whether or not the site's switch is on (the layout draws it when it is) */}
+      {!(featureOn("cookieBanner") || needsCookieBanner(cfg)) && <CookieBanner lang={lang} strings={w.cookie} href={`https://fractera.ai/${lang === "ru" ? "ru" : "en"}/cookies`} />}
       <StageMotion />
 
       {/* 1 · hero: night, the film's place is the phone */}
@@ -253,6 +261,26 @@ export function FracteraProjects({ lang }: { lang: string }) {
       </Screen>
 
       {/* 13 · how this page was made: a sheet from a notebook */}
+      {/* the questions, drawn as on design.fractera.ai; the story still ends on the beach */}
+      <section data-block="fp580" id="faq" aria-labelledby="faq-heading" className={s.faqWrap}>
+        <div data-block="fp581" className={s.faq}>
+          <H2 data-block="fp582" id="faq-heading">{w.faq.title}</H2>
+          <dl data-block="fp583" className="mt-6 flex flex-col gap-4">
+            {w.faq.items.map((it) => (
+              <div data-block="fp584" key={it.q} className="rounded-2xl border border-border bg-muted/40 p-5">
+                <dt data-block="fp585" className="text-base font-semibold text-foreground">{it.q}</dt>
+                <dd data-block="fp586" className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                  {it.a.length === 3
+                    ? <>{it.a[0]}<a data-block="fp587" href={`https://fractera.ai/${lang === "ru" ? "ru" : "en"}`} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2">{it.a[1]}</a>{it.a[2]}</>
+                    : it.a[0]}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* 13 */}
       <section data-block="fp390" id="made" className={s.madeWrap}>
         <picture>
           <source media="(max-width: 68rem)" srcSet="/film/fractera-beach/beach-phone.webp" />

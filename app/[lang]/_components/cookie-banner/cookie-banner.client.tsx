@@ -13,8 +13,11 @@ import { readStored, writeStored } from "@/lib/safe-storage";
 export function CookieBanner({
   lang,
   strings,
+  href,
 }: {
   lang: string;
+  /** an outside policy page; without it the site's own `/<lang>/cookies` */
+  href?: string;
   strings: { message: string; policyLinkLabel: string; accept: string; reject: string };
 }) {
   const [visible, setVisible] = useState(false);
@@ -44,7 +47,7 @@ export function CookieBanner({
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center">
         <p className="text-sm leading-relaxed text-muted-foreground">
           {before}
-          <Link href={`/${lang}/cookies`} className="text-foreground underline hover:no-underline">
+          <Link href={href ?? `/${lang}/cookies`} className="text-foreground underline hover:no-underline">
             {strings.policyLinkLabel}
           </Link>
           {after}

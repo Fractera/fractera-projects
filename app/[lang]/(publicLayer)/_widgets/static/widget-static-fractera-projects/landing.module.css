@@ -22,6 +22,20 @@
   overflow-x: clip;
 }
 
+/* ───────── header and footer of this page are night, as on design.fractera.ai (its visitor sees the dark theme) ───────── */
+:global(:root:has([data-landing]) [data-project-header]),
+:global(:root:has([data-landing]) [data-project-footer]) {
+  --background: #060919; --foreground: #ffffff; --card: #0e1121; --card-foreground: #ffffff; --popover: #0e1121; --popover-foreground: #ffffff;
+  --muted: #171a33; --muted-foreground: #b9b5d3; --accent: #1e2142; --accent-foreground: #ffffff; --border: rgb(255 255 255 / 0.14); --primary: #8ab4ff;
+  color: #ffffff;
+}
+
+:global(:root:has([data-landing]) [data-project-header]) { background-color: #060919; }
+
+/* the questions stand on the night between «start» and the beach, in the colour of their edges */
+.faqWrap { scroll-margin-top: 4rem; padding: clamp(56px, 6vw, 88px) clamp(20px, 5vw, 72px); background: #0e1121; }
+.faq { max-width: 46rem; margin: 0 auto; }
+
 /* ───────── a screen ───────── */
 .screen {
   --a: #050716;
