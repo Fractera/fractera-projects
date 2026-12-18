@@ -32,6 +32,16 @@ Decisions: the engine is loaded lazily only after the press; below 1024 px the s
 `title=` hints are not used (law: Tooltip, never title) — aria-label only. Not deployed: the core deploys.
 Checks planned: full `npm run prebuild`; own screenshots with `npm run eyes` at 1440 and 390 (screen one, after the press: events 08:55, 10:12, map, person card); console errors read.
 
+
+## Step 5 (2026-12-18) — Geochron landing round 3: the phone plays Claire's day — BLOCKED, NOT STARTED IN CODE
+Order: core for Roma (Telegram 2369, 2375, 2376, 2382, 2383); spec: «Round 3» at the end of `data/services/kub97/geochron-landing/SPEC.md`.
+Done: `scenes-ru.json` (25 scenes) copied into the widget folder; the 12 trip maps copied to `public/geochron/maps/` (data only, uncommitted).
+Blocked: a hook refuses any new code in the main folder («this element has a builder, node step 983»), while `npm run builder -- status` answers `no-agent-kit` and
+`npm run projects -- build` needs a Telegram chat id this task did not bring. Nothing of the player, the covers script or the test was written.
+Covers DONE 2026-12-18 (core's answer: script in tmp, pictures in data): 25 SVG/PNG covers + 25 snippets + manifest in `data/services/kub97/geochron-landing/{covers,snippets}`, drawn by Haiku through `lib/covers`; the builder copies them into `public/geochron/`. The order for the builder: `development-docs/steps-new/5-geochron-phone-plays-the-day.md` (8 substeps). Waits for the core's word that the builder's door works, then `npm run projects -- build … --chat 9296863226`.
+Next when unblocked: (1) `scripts/geochron-covers.mjs` — 25 covers by the covers pipeline with Haiku → snippets + manifest in `public/geochron/`; (2) the player island (Telegram iOS light
+chat, scene engine with a pure history, sheet 0.7 s, self-reading document, keyboard sessions, one matter = one card); (3) the Playwright test of the SPEC; (4) prebuild, commit, reply-core.
+
 ## The person's latest decisions (verbatim)
 
 - 2026-12-15: the old test bench is deleted; this element replaces it, born from the template of that day (the verbatim message is not kept in a public repository).
