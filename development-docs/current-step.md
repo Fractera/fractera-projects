@@ -1,6 +1,6 @@
 # Current step
 
-**Active step:** none (step 2 landing is DONE, see steps-done/2.md; next in the queue: take template v0.3.306, pre-steps/16-12-2026_take-template-v0.3.306.md) — step 1 «analyse the product quiz» is PLANNED (`development-docs/steps-new/1-analyse-the-product-quiz.md`) and waits for your person's word.
+**Active step:** none (step 4 Geochron landing DONE, committed after a green prebuild, not deployed; step 2 landing is DONE, see steps-done/2.md; next in the queue: take template v0.3.306, pre-steps/16-12-2026_take-template-v0.3.306.md) — step 1 «analyse the product quiz» is PLANNED (`development-docs/steps-new/1-analyse-the-product-quiz.md`) and waits for your person's word.
 
 **Last change:** born 2026-12-15 from the template; the core's main agent drafted the product quiz and this first step.
 
@@ -21,6 +21,16 @@ Decisions:
 - D3 Skill `humanizer` is denied in this session by the node's rules: texts written by hand to its rules; said in the report.
 - D4 Fonts: Geologica (+ Shantell Sans for the recipe card), OFL, from @fontsource-variable.
 - D5 No GitHub link (repo not connected); CTA goes to this element's own sign-in page.
+
+
+## Step 4 (2026-12-18) — Geochron landing /ru/geochron: new first screen + interlude + screen two (the day engine) — DONE, see steps-done/4.md
+Asked by the core for Roma (Telegram 2300, 2324); spec and data: `data/services/kub97/geochron-landing/` (SPEC.md). Pass: main. Serves: no quiz item (a page).
+Plan: (1) screen one = README hero (first-screen.md); the old live-film hero moved aside to `hero-film.tsx` (+ its own css/words), unmounted, not deleted;
+(2) the interlude with «Взглянуть одним глазком» stays and now reveals + smooth-scrolls to (3) screen two: client island `day-engine.client.tsx`,
+all its texts in ONE file `day-ru.json` (swap = new texts), map with maplibre-gl 4.7.1 + OpenFreeMap, phone drawn once and static.
+Decisions: the engine is loaded lazily only after the press; below 1024 px the scroll film turns into stacked manual controls (nothing overlaps);
+`title=` hints are not used (law: Tooltip, never title) — aria-label only. Not deployed: the core deploys.
+Checks planned: full `npm run prebuild`; own screenshots with `npm run eyes` at 1440 and 390 (screen one, after the press: events 08:55, 10:12, map, person card); console errors read.
 
 ## The person's latest decisions (verbatim)
 
