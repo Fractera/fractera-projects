@@ -1,5 +1,4 @@
 import { markdown as fracteraProjects } from "./static/widget-static-fractera-projects/markdown"
-import { markdown as geochron } from "./static/widget-static-geochron/markdown"
 import { markdown as policyAnalytics } from "./static/widget-static-policy-analytics/markdown"
 import { markdown as referenceTitle } from "./static/widget-static-reference-title/markdown"
 
@@ -8,7 +7,6 @@ import { markdown as referenceTitle } from "./static/widget-static-reference-tit
 // копии не должен тянуть компоненты и островки. Ключи обязаны совпадать с `WIDGETS` — `npm run check:aio` сверяет.
 export const WIDGET_MARKDOWN: Record<string, (lang: string) => string> = {
   "widget-static-fractera-projects": fracteraProjects,
-  "widget-static-geochron": geochron,
   "widget-static-policy-analytics": policyAnalytics,
   "widget-static-reference-title": referenceTitle,
 }

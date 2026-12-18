@@ -45,7 +45,7 @@
     ],
     "current": "1",
     "state": "planning",
-    "next": "step 5 (Geochron landing round 3) done and merged, not deployed: waits for «разверни»; step 1 waits for the person's word",
-    "at": "2026-12-18T08:12:16.513Z"
+    "next": "wait for the person; step 1 starts on their word",
+    "at": "2026-12-15T23:52:19.405Z"
   }
 }

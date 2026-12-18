@@ -1,8 +1,12 @@
 # Current step
 
-**Active step:** none (step 5 Geochron landing round 3 DONE in the builder's copy, see steps-done/5.md; merged by the node, NOT deployed — the person says «разверни»). Before it: step 4 Geochron landing DONE, committed after a green prebuild, not deployed; step 2 landing is DONE, see steps-done/2.md; next in the queue: take template v0.3.306, pre-steps/16-12-2026_take-template-v0.3.306.md) — step 1 «analyse the product quiz» is PLANNED (`development-docs/steps-new/1-analyse-the-product-quiz.md`) and waits for your person's word.
+**Active step:** none (step 6 DONE: the Geochron landing moved out of this element to Geochron's own element — one commit reverts steps 4–5, see steps-done/6.md; merged by the node, NOT deployed on purpose).
 
-**Last change:** born 2026-12-15 from the template; the core's main agent drafted the product quiz and this first step.
+**Hold:** no deploy («разверни») until the core says Geochron stands at its own address — a deploy now takes the live `/ru/geochron` down (the core's order on Roma's «да», 2026-12-18).
+
+Before it: steps 4–5 Geochron landing DONE, their code now lives only in git history (e108a75); step 2 landing is DONE, see steps-done/2.md; next in the queue: take template v0.3.306, pre-steps/16-12-2026_take-template-v0.3.306.md) — step 1 «analyse the product quiz» is PLANNED (`development-docs/steps-new/1-analyse-the-product-quiz.md`) and waits for your person's word.
+
+**Last change:** 2026-12-18, step 6: the Geochron landing moved out by one revert commit of steps 4–5 (born 2026-12-15 from the template; the core's main agent drafted the product quiz and the first step).
 
 **Study done 2026-12-16 (Roma, Telegram 1656):** home page of design.fractera.ai studied; pattern sheet `study/2026-12-16-design-fractera-ai/notes.md` (13 screens, desktop+390 shots, tokens, motion). Next task: build the landing from it (main pass, three confirming lines first).
 
@@ -37,6 +41,10 @@ Checks planned: full `npm run prebuild`; own screenshots with `npm run eyes` at 
 Built by the builder (build mxsgbb89f06e142c) for Roma (Telegram 2369, 2375, 2376, 2382, 2383); unit test 16/16, Playwright 28/28, guards OK. Commits f3ed7ce (round 3)
 and bf67da6 (the artifact key «parts» for the word guard), merged by the node as bf67da6 after the whole prebuild and a real build (132 s). Screenshots: `data/services/kub97/geochron-landing/mine/r3-*.png`. Not deployed: the person says «разверни».
 Decisions D1–D5 in steps-done/5.md (the kit's artifact tool drawn once and ticked by attributes; the 22:00 quote whole; round 2's narrow flag fixed).
+
+## Step 6 (2026-12-18) — the Geochron landing moved out to Geochron's own element — DONE, see steps-done/6.md
+The core's task on Roma's «да» (Telegram 2426, 2432; card 458a1878), built by the builder (build mxsvvcj10245fc86). One commit reverts the seven commits of steps 4–5
+(649dd1d..e108a75): everything outside `development-docs/` is byte for byte as in 6e268f6; the records of steps 4–5 stay, their code lives in git history. Not deployed on purpose (the hold above).
 
 ## The person's latest decisions (verbatim)
 
