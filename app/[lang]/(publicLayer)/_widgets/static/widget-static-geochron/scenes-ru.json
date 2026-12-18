@@ -31,7 +31,7 @@
           },
           "artifact": {
             "title": "Модуль 8 · трудные разговоры",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -136,7 +136,7 @@
           },
           "artifact": {
             "title": "Сборы · день свитеров",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -259,7 +259,7 @@
           },
           "artifact": {
             "title": "Турнир Авы · суббота, 19 декабря",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "0800",
@@ -401,7 +401,7 @@
           },
           "artifact": {
             "title": "Кофе по четвергам · тайный Санта",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "0815",
@@ -509,7 +509,7 @@
           },
           "artifact": {
             "title": "Просмотр №16 · Highbury Hill",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "0855",
@@ -703,7 +703,7 @@
           },
           "artifact": {
             "title": "Зимние колёса · Holloway Road",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "0925",
@@ -820,7 +820,7 @@
           },
           "artifact": {
             "title": "Созвон с CEO · план Q1",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -991,7 +991,7 @@
           },
           "artifact": {
             "title": "Мастер по шкафу · звонок маме",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -1125,7 +1125,7 @@
           },
           "artifact": {
             "title": "Разбор Q1 · план квартала",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "1045",
@@ -1248,7 +1248,7 @@
           },
           "artifact": {
             "title": "1:1 с Томом · онбординг",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -1374,7 +1374,7 @@
           },
           "artifact": {
             "title": "Съёмка для LinkedIn · Клеркенуэлл",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "1230",
@@ -1530,7 +1530,7 @@
           },
           "artifact": {
             "title": "Ретушь · 12 кадров",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -1624,7 +1624,7 @@
           },
           "artifact": {
             "title": "Юрист · офер за Albion Road",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "1350",
@@ -1904,7 +1904,7 @@
           },
           "artifact": {
             "title": "Уборка и посылка · звонок маме",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -2002,7 +2002,7 @@
           },
           "artifact": {
             "title": "Забрать детей · ворота в 15:30",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "1530",
@@ -2115,7 +2115,7 @@
           },
           "artifact": {
             "title": "Волейбол Авы · Холлоуэй",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "1555",
@@ -2216,7 +2216,7 @@
           },
           "artifact": {
             "title": "Карпул · двое детей, два кружка",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "1600",
@@ -2363,7 +2363,7 @@
           },
           "artifact": {
             "title": "Борьба Лео · Финсбери",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -2494,7 +2494,7 @@
           },
           "artifact": {
             "title": "Финал · Амара Эзе",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -2707,7 +2707,7 @@
           },
           "artifact": {
             "title": "Оценка · Амара Эзе",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -2860,7 +2860,7 @@
           },
           "artifact": {
             "title": "Забрать Лео · домой",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "1800",
@@ -2953,7 +2953,7 @@
           },
           "artifact": {
             "title": "Вечер дома",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [
@@ -3055,7 +3055,7 @@
           },
           "artifact": {
             "title": "Танцы · Ковент-Гарден",
-            "blocks": [
+            "parts": [
               {
                 "type": "map",
                 "id": "2000",
@@ -3230,7 +3230,7 @@
           },
           "artifact": {
             "title": "Сторис и ответы в LinkedIn",
-            "blocks": [
+            "parts": [
               {
                 "type": "facts",
                 "items": [

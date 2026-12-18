@@ -1,10 +1,10 @@
 // The phone of screen two plays Claire's day (round 3, Roma: Telegram 2369, 2375, 2382, 2383). Pure: the shapes of `scenes-ru.json`, the feed of
-// the chat «Личный Штаб» before a scene (its history) and an artifact's blocks as the Markdown the kit's tool «Артефакт Markdown» draws.
+// the chat «Личный Штаб» before a scene (its history) and an artifact's parts as the Markdown the kit's tool «Артефакт Markdown» draws.
 // No imports: the node test runs this file as it is (node feed.test.mts), the island bundles it.
 
 export type Card = { emoji: string; section: string; path: string[]; matter: string; created: string; steps: number; quote: string }
 export type Fact = { k: string; v: string }
-export type Block =
+export type Part =
   | { type: "map"; id: string; src: string; caption: string; ratio?: string }
   | { type: "heading"; text: string }
   | { type: "paragraph"; text: string }
@@ -14,7 +14,8 @@ export type Block =
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "quote"; text: string }
   | { type: "checklist"; items: { check: boolean; text: string }[] }
-export type Artifact = { title: string; blocks: Block[] }
+// an artifact's document: its title and its parts in order (the key is `parts`: this element keeps «block» for a container's address)
+export type Artifact = { title: string; parts: Part[] }
 export type Line = { who: "claire" | "agent"; text: string }
 export type Step =
   | { kind: "reminder"; at: string; text: string }
@@ -78,14 +79,14 @@ export function mdText(s: string): string {
 }
 
 /** How many ☑ of the document's checklists stand ticked when `ticked` of them are (the reading ticks them one by one). */
-export const checksOf = (a: Artifact) => a.blocks.reduce((n, b) => n + (b.type === "checklist" ? b.items.filter((i) => i.check).length : 0), 0)
+export const checksOf = (a: Artifact) => a.parts.reduce((n, b) => n + (b.type === "checklist" ? b.items.filter((i) => i.check).length : 0), 0)
 
-/** The artifact's blocks as the body of the kit's Markdown artifact. `ticked` — how many ☑ are ticked yet (all by default); a ☐ stays empty.
+/** The artifact's parts as the body of the kit's Markdown artifact. `ticked` — how many ☑ are ticked yet (all by default); a ☐ stays empty.
  *  `src` — where a map picture is served from (this site's own path). */
 export function markdownOf(a: Artifact, src: (b: { src: string }) => string, ticked = Infinity): string {
   let left = ticked
   const cell = (s: string) => mdText(s).replace(/\n/g, " ") || " "
-  return a.blocks.map((b) => {
+  return a.parts.map((b) => {
     switch (b.type) {
       case "map": return `![${mdText(b.caption)}](${src(b)})`
       case "heading": return `## ${mdText(b.text)}`

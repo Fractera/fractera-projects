@@ -65,8 +65,8 @@ function makeRun() {
 }
 type Run = ReturnType<typeof makeRun>
 
-/** The text blocks of the document with where they stand in it and how many words they hold (no transform is measured: offsets only). */
-function blocksOf(doc: HTMLElement) {
+/** The text parts of the document with where they stand in it and how many words they hold (no transform is measured: offsets only). */
+function partsOf(doc: HTMLElement) {
   const out: { mid: number; words: number }[] = []
   doc.querySelectorAll<HTMLElement>("h2, h3, h4, p, li, tr, img").forEach((n) => {
     if (n.parentElement?.closest("li, tr, p")) return
@@ -131,7 +131,7 @@ export function PhonePlayer({ index, words }: { index: number; words: PhoneWords
       const c = st.kind === "session" ? st.card : st.kind === "card" ? st.card : undefined
       const snip = c && snippetOf(c.matter)
       if (snip) new Image().src = snip
-      if (st.kind === "card" && st.artifact) for (const b of st.artifact.blocks) if (b.type === "map") new Image().src = MAP(b)
+      if (st.kind === "card" && st.artifact) for (const b of st.artifact.parts) if (b.type === "map") new Image().src = MAP(b)
     }
 
     async function read(art: Artifact) {
@@ -139,8 +139,8 @@ export function PhonePlayer({ index, words }: { index: number; words: PhoneWords
       if (!doc) return
       const V = doc.clientHeight
       const max = Math.max(0, doc.scrollHeight - V)
-      const blocks = blocksOf(doc)
-      const wordsIn = (y: number) => blocks.reduce((n, b) => n + (b.mid >= y && b.mid < y + V ? b.words : 0), 0)
+      const parts = partsOf(doc)
+      const wordsIn = (y: number) => parts.reduce((n, b) => n + (b.mid >= y && b.mid < y + V ? b.words : 0), 0)
       const pause = (y: number) => clamp(1.2 + wordsIn(y) * 0.024, 1.2, 2.5) * 1000
       const checks = checksOf(art)
       const stopsAt = (f: number) => {
