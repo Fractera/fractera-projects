@@ -1,5 +1,5 @@
 // @local — the landing of Geochron (Roma, Telegram 2300, 2324): screen one = the README hero (first-screen.md), the interlude with the peek button,
-// screen two = the day engine (a client island, opened by the button). A look of its own over shadcn behaviour. The old live-film hero is aside: hero-film.tsx.
+// screen two = the day engine (a client island, always on the page, right under screen one), then the interlude without its button. A look of its own over shadcn behaviour. The old live-film hero is aside: hero-film.tsx.
 import "@fontsource-variable/geologica/wght.css"
 import "@fontsource-variable/shantell-sans/wght.css"
 import Image from "next/image"
@@ -8,7 +8,7 @@ import { ArrowDown, Compass, Github } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
-import { Reveal } from "./reveal.client"
+import { DayEngine } from "./day-engine.client"
 import { REPO, WHY, geochronWords } from "./words"
 import s from "./geochron.module.css"
 
@@ -28,7 +28,7 @@ export function Geochron({ lang }: { lang: string }) {
             <P data-block="gc026" className={s.lead1}>{w.lead1}</P>
             <P data-block="gc027" className={s.lead2}>{w.lead2}</P>
             <div data-block="gc028" className={s.buttons}>
-              <Link data-block="gc029" href="#peek" className={cn(btn, s.btn, s.btnPrimary)}>{w.primary}<ArrowDown aria-hidden /></Link>
+              <Link data-block="gc029" href="#day" className={cn(btn, s.btn, s.btnPrimary)}>{w.primary}<ArrowDown aria-hidden /></Link>
               <a data-block="gc032" href={WHY} className={cn(btn, s.btn, s.btnGhost)}>{w.why}</a>
               <a data-block="gc030" href={REPO} aria-label={w.source} className={cn(btn, s.btn, s.btnGhost, s.btnGit)}><Github aria-hidden /></a>
             </div>
@@ -43,10 +43,16 @@ export function Geochron({ lang }: { lang: string }) {
         </div>
       </section>
 
-      <Reveal open={w.open} close={w.close} area={w.area}>
-        <P data-block="gc052" className={s.honest}>{w.honest}</P>
-        <P data-block="gc053" className={s.peekLine}>{w.peek}</P>
-      </Reveal>
+      <DayEngine />
+
+      {/* Roma's interlude lives under the engine now. His button «Взглянуть одним глазком» is not shown until there is something to open
+          (the big Geochron display): a button that opens nothing is never on the page. Its words wait in words.ts (open). */}
+      <section data-block="gc050" id="peek" className={s.peek}>
+        <div data-block="gc051" className={s.peekInner}>
+          <P data-block="gc052" className={s.honest}>{w.honest}</P>
+          <P data-block="gc053" className={s.peekLine}>{w.peek}</P>
+        </div>
+      </section>
     </div>
   )
 }

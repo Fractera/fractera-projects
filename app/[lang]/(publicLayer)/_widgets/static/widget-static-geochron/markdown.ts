@@ -7,7 +7,7 @@ export function markdown(lang: string): string {
   const day = DAY.events.map((e) => `### ${e.t} · ${e.h}\n\n${e.p}`).join("\n\n")
   return [
     `# ${w.title}`, "", `*${w.brand} · [${w.pill}](${REPO})*`, "", w.lead1, "", w.lead2, "", `> ${w.exampleLabel} ${w.example}`, "",
-    w.honest, "", w.peek, "",
     `## ${DAY.intro.title}`, "", DAY.intro.text, "", day, "",
+    w.honest, "", w.peek, "",
   ].join("\n")
 }

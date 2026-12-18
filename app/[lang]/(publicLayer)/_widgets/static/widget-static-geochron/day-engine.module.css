@@ -16,14 +16,14 @@
 
 .intro {
   position: relative; padding: 112px 120px 84px;
-  background: radial-gradient(992px 640px at 72% 50%, rgba(255, 176, 60, 0.36), rgba(0, 0, 0, 0) 70%), linear-gradient(#171a5c, #33207a);
+  background: linear-gradient(#0d1140, rgba(23, 26, 92, 0) 180px), radial-gradient(992px 640px at 72% 50%, rgba(255, 176, 60, 0.36), rgba(0, 0, 0, 0) 70%), linear-gradient(#171a5c, #33207a);
 }
 .kicker { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15.5px; font-weight: 560; line-height: 23px; color: #dcd8f3; }
 .kicker i { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; background: rgba(255, 255, 255, 0.1); font-style: normal; font-size: 16px; }
 .introTitle { position: relative; margin: 18px 0 0; max-width: 920px; text-wrap: balance; font-family: "Geist Variable", sans-serif; font-size: 52px; font-weight: 740; line-height: 1.04; letter-spacing: -2px; color: #fff; }
 .introText { position: relative; margin: 22px 0 0; max-width: 760px; font-size: 18.5px; font-weight: 350; line-height: 29px; color: #dcd8f3; }
 
-.day { position: relative; background: linear-gradient(#33207a, #5f2a82); }
+.day { position: relative; height: calc(var(--n) * 100vh); background: linear-gradient(#33207a, #5f2a82); }
 .stage {
   position: sticky; top: 0; height: 100vh; overflow: hidden;
   background: radial-gradient(992px 640px at 30% 52%, rgba(255, 96, 160, 0.45), rgba(0, 0, 0, 0) 70%), radial-gradient(700px 520px at 88% 46%, rgba(255, 176, 60, 0.22), rgba(0, 0, 0, 0) 70%);
@@ -89,12 +89,22 @@
 
 /* the map */
 .mapbox { border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(20, 5, 40, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
-.map { position: absolute; inset: 0; background: #e9e4dc; }
+/* two classes: the stylesheet of MapLibre arrives later and its .maplibregl-map { position: relative } must not win (the box fell to height 0) */
+.mapbox .map { position: absolute; inset: 0; background: #e9e4dc; }
 .map :global(.maplibregl-ctrl-attrib) { font-size: 11px; }
-.pin { width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px #2a1450, 0 0 0 7px #ffd65c, 0 0 26px 10px rgba(255, 214, 92, 0.6); }
-.pinPt { width: 11px; height: 11px; background: #fff; box-shadow: 0 0 0 3px #6d28d9, 0 1px 4px rgba(0, 0, 0, 0.35); }
+.fitBtn { position: absolute; top: 10px; left: 10px; z-index: 2; height: 34px; padding: 0 14px; border: 0; border-radius: 99px; background: rgba(42, 20, 80, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); color: #fff; font: 600 13px "Geologica Variable", sans-serif; cursor: pointer; transition: background-color 160ms, transform 160ms var(--ease); }
+.fitBtn:hover { background: rgba(70, 34, 128, 0.95); }
+.fitBtn:active { transform: scale(0.97); }
+.fitBtn:focus-visible { outline: 3px solid #ffd65c; outline-offset: 2px; }
+.pin { pointer-events: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px #2a1450, 0 0 0 7px #ffd65c, 0 0 26px 10px rgba(255, 214, 92, 0.6); }
+/* a place of the day is a button: a hit area of 28 px around a small dot */
+.dotBtn { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.dotMark { display: block; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #6d28d9, 0 1px 4px rgba(0, 0, 0, 0.35); transition: transform 160ms var(--ease); }
+.dotBtn:hover .dotMark, .dotBtn:focus-visible .dotMark { transform: scale(1.35); }
+.dotBtn:active .dotMark { transform: scale(1.1); }
+.dotBtn:focus-visible { outline: 3px solid #6d28d9; outline-offset: -2px; }
 .pinPrev { width: 14px; height: 14px; border-radius: 50%; background: #e9e4ff; box-shadow: 0 0 0 4px #2a1450; }
-.lab { width: max-content; white-space: nowrap; padding: 5px 10px; border-radius: 9px; background: rgba(42, 20, 80, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); font: 600 13px "Geologica Variable", sans-serif; color: #fff; }
+.lab { pointer-events: none; width: max-content; white-space: nowrap; padding: 5px 10px; border-radius: 9px; background: rgba(42, 20, 80, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); font: 600 13px "Geologica Variable", sans-serif; color: #fff; }
 .labLeg { background: #ffd65c; color: #2a1450; }
 .labCall { background: #f9a8d4; color: #3b0a2a; }
 
@@ -114,7 +124,8 @@
 
 /* the phone: drawn once, the same slide on every scroll; no animation, no interaction */
 .place3d { align-self: center; perspective: 1650px; }
-.tilt { transform-style: preserve-3d; transform: rotateY(-14deg) rotateX(5deg) rotateZ(1deg); }
+.tilt { transform-style: preserve-3d; transform: rotateY(calc(-14deg + var(--mx, 0) * 7deg)) rotateX(calc(5deg + var(--my, 0) * -5deg)) rotateZ(1deg); transition: transform 0.35s var(--ease); }
+.glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.16) 44%, transparent 58%); transform: translateX(calc(var(--mx, 0) * 24%)); transition: transform 0.35s var(--ease); }
 .metal { width: 340px; height: 720px; border-radius: 55px; padding: 3px; background: linear-gradient(125deg, #6d7285 0%, #e9ebf4 28%, #8b90a4 52%, #f4f5fa 78%, #9aa0b4 100%); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 2px 2px 0 #5a6075, 4px 4px 0 #4b5064, 6px 6px 0 #3f4457, 8px 8px 0 #343849, 0 38px 64px rgba(0, 0, 0, 0.5), 0 10px 22px rgba(0, 0, 0, 0.35); }
 .bezel { height: 100%; border-radius: 52px; padding: 9px; background: #07070c; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
 .screen { position: relative; height: 100%; border-radius: 43px; overflow: hidden; background: radial-gradient(120% 70% at 50% 0%, #1d2350 0%, #0b0f24 60%, #070913 100%); font-family: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; }
@@ -137,7 +148,7 @@
 .key { flex: 1; display: grid; place-items: center; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, 0.12); font-size: 13px; font-weight: 600; }
 .dayChip { align-self: center; margin-bottom: 4px; padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); font-size: 12px; font-weight: 600; color: #cfd8e6; }
 .input { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 40px; border-radius: 20px; background: #17212b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
-.tail { height: 40vh; background: #0a0d30; }
+.tail { height: 24vh; background: linear-gradient(#5f2a82, #0a0d30); }
 
 /* 1280–1439: the same film, a little tighter */
 @media (max-width: 1439px) {
@@ -170,8 +181,9 @@
   .body { font-size: 16.5px; line-height: 26px; }
   .tags { max-width: none; }
   .place3d { zoom: 0.92; justify-self: center; }
+  .day { height: auto; }
   .tail { height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .view, .dot { transition: none; }
+  .view, .dot, .tilt, .glare { transition: none; }
 }
