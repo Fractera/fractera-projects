@@ -157,6 +157,7 @@
       "usedBy": [
         "_tools/artifact-design/client/artifact-design.client.tsx",
         "_tools/artifact-design/types/artifact-design.ts",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/phone-player.client.tsx",
         "lib/artifacts/contents.ts"
       ],
       "body": [
@@ -2665,6 +2666,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/day-engine.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/hero-film.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/index.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/phone-player.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-cta.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-policy-analytics/index.tsx",

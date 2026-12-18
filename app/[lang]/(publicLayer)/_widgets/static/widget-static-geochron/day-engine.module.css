@@ -122,32 +122,15 @@
 .pBody p { margin: 6px 0 0; font-size: 16.5px; font-weight: 350; line-height: 26px; color: #dcd8f3; }
 .pBody .pNote { margin-top: 18px; font-size: 13.5px; color: #a9a4cf; }
 
-/* the phone: drawn once, the same slide on every scroll; no animation, no interaction */
+/* the phone: its frame, tilt and glare (round 2); its screen plays the scenes (phone.module.css, round 3) */
 .place3d { align-self: center; perspective: 1650px; }
 .tilt { transform-style: preserve-3d; transform: rotateY(calc(-14deg + var(--mx, 0) * 7deg)) rotateX(calc(5deg + var(--my, 0) * -5deg)) rotateZ(1deg); transition: transform 0.35s var(--ease); }
 .glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.16) 44%, transparent 58%); transform: translateX(calc(var(--mx, 0) * 24%)); transition: transform 0.35s var(--ease); }
 .metal { width: 340px; height: 720px; border-radius: 55px; padding: 3px; background: linear-gradient(125deg, #6d7285 0%, #e9ebf4 28%, #8b90a4 52%, #f4f5fa 78%, #9aa0b4 100%); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 2px 2px 0 #5a6075, 4px 4px 0 #4b5064, 6px 6px 0 #3f4457, 8px 8px 0 #343849, 0 38px 64px rgba(0, 0, 0, 0.5), 0 10px 22px rgba(0, 0, 0, 0.35); }
 .bezel { height: 100%; border-radius: 52px; padding: 9px; background: #07070c; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
-.screen { position: relative; height: 100%; border-radius: 43px; overflow: hidden; background: radial-gradient(120% 70% at 50% 0%, #1d2350 0%, #0b0f24 60%, #070913 100%); font-family: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; }
-.screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 32%); }
+.screen { position: relative; height: 100%; border-radius: 43px; overflow: hidden; background: #d3e6ae; }
+.screen::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 32%); }
 .island { position: absolute; top: 11px; left: 50%; width: 104px; height: 31px; margin-left: -52px; border-radius: 20px; background: #000; z-index: 3; }
-.chatHead { display: flex; align-items: center; gap: 11px; padding: 52px 16px 11px; background: rgba(23, 33, 43, 0.6); border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-.back { color: #6ab3f3; font-size: 26px; line-height: 1; }
-.ava { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #ff6aa0, #7c3aed); font-size: 19px; }
-.who b { display: block; font-size: 15.5px; font-weight: 600; color: #fff; }
-.who span { font-size: 12.5px; color: #8fa1b6; }
-.feed { position: absolute; left: 0; right: 0; bottom: 66px; display: flex; flex-direction: column; gap: 13px; padding: 0 12px; }
-.tc { border-radius: 19px; padding: 3px; background: #111a2b; color: #fff; font-size: 13.5px; line-height: 18.5px; }
-.tcNow { box-shadow: 0 0 0 2px #ffd65c, 0 24px 50px rgba(0, 0, 0, 0.5); }
-.tcOld { opacity: 0.45; transform: scale(0.97); }
-.msg { background: #1f2b3a; border-radius: 16px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
-.cap { padding: 9px 12px 8px; }
-.capl { font-weight: 600; }
-.quote { margin-top: 5px; padding: 5px 16px 6px 9px; border-radius: 6px; border-left: 3px solid #6ab3f3; background: rgba(100, 170, 255, 0.13); color: #e8eef5; }
-.keys { display: flex; gap: 3px; margin-top: 3px; }
-.key { flex: 1; display: grid; place-items: center; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, 0.12); font-size: 13px; font-weight: 600; }
-.dayChip { align-self: center; margin-bottom: 4px; padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); font-size: 12px; font-weight: 600; color: #cfd8e6; }
-.input { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 40px; border-radius: 20px; background: #17212b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
 .tail { height: 24vh; background: linear-gradient(#5f2a82, #0a0d30); }
 
 /* 1280–1439: the same film, a little tighter */

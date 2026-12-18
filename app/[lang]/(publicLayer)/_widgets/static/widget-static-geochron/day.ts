@@ -1,5 +1,7 @@
-// The data of screen two, typed. ALL its texts are in day-ru.json: a new version of the texts is that one file swapped.
+// The data of screen two, typed. ALL its texts are in day-ru.json: a new version of the texts is that one file swapped (the phone's scenes:
+// scenes-ru.json, the same rule).
 import raw from "./day-ru.json"
+import type { Slide } from "./feed"
 
 export type Tag = [kind: string, label: string, value: string]
 export type Place = { name: string; ll: [number, number] }
@@ -16,11 +18,14 @@ export type DayData = {
   phone: { cap: string; q: string; keys: string[]; cls: "old" | "now" }[]
   events: RawEvent[]
   intro: { kicker: string; title: string; text: string }
-  ui: Record<string, string> & { scaleLabels: string[] }
+  ui: Record<string, string> & { scaleLabels: string[]; kbdRows: string[] }
   person: { name: string; line: string; sections: [string, string][]; note: string }
 }
 
 export const DAY = raw as unknown as DayData
+
+/** The slide the phone's feed opens with (round 3): the morning card at 06:00 and the reminder's caption — the words of `phone`. */
+export const SLIDE: Slide = { morning: { cap: DAY.phone[0].cap, text: DAY.phone[0].q, keys: DAY.phone[0].keys }, reminderCap: DAY.phone[1].cap }
 
 export const EVENTS: DayEvent[] = DAY.events.map((e) => ({ ...e, place: DAY.places[e.at] }))
 // the event whose trip(s) each leg is: the trips before it are «behind her», after it «ahead»

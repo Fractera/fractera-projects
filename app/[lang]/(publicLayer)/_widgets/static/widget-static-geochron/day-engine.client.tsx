@@ -12,11 +12,17 @@ import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-r
 import { Button } from "@/components/ui/button"
 import { H2, H3, H4 } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
-import { DAY, EVENTS, KEY_INDEX, N, T0, T1, TOP, H, fmt, timeAt, tm, yAt } from "./day"
+import { DAY, EVENTS, KEY_INDEX, N, SLIDE, T0, T1, TOP, H, fmt, timeAt, tm, yAt } from "./day"
+import { MORNING_AT, morningOf } from "./feed"
+import { Screen, phoneWords, type ScreenState } from "./phone"
 import s from "./day-engine.module.css"
 
 // the map (MapLibre is heavy) loads when the scene nears the viewport; the page is whole without it
 const DayMap = dynamic(() => import("./day-map.client").then((m) => m.DayMap), { ssr: false })
+// the phone: drawn still on the server (the morning card), its player (the scenes, the kit's artifact tool) loads with the map
+const WORDS = phoneWords(DAY.ui)
+const STILL: ScreenState = { feed: [morningOf(SLIDE)], clock: MORNING_AT }
+const PhonePlayer = dynamic(() => import("./phone-player.client").then((m) => m.PhonePlayer), { ssr: false, loading: () => <Screen st={STILL} w={WORDS} /> })
 const NARROW = "(max-width: 1279px)"
 const MOTION = "(hover: hover) and (min-width: 1280px) and (prefers-reduced-motion: no-preference)"
 const bare = { variant: "bare", size: "bare" } as const
@@ -34,7 +40,7 @@ export function DayEngine() {
   const mapRef = useRef<HTMLDivElement>(null)
 
   const [narrow, setNarrow] = useState(false) // read in an effect: the island is rendered on the server too, the page is whole without JavaScript
-  const [mapOn, setMapOn] = useState(false)
+  const [near, setNear] = useState(false) // the scene is near the viewport: the map and the phone's player load
   const [idx, setIdx] = useState(0)
   const [time, setTime] = useState(T0)
   const [lit, setLit] = useState(0)
@@ -67,8 +73,8 @@ export function DayEngine() {
     if (live.current.narrow) return
     const p = progress()
     const i = Math.min(N - 1, Math.floor(p * N))
-    const near = Math.abs(p - (i + 0.5) / N) < 0.045
-    const t = near ? tm(EVENTS[i].t) : timeAt(p)
+    const onDot = Math.abs(p - (i + 0.5) / N) < 0.045
+    const t = onDot ? tm(EVENTS[i].t) : timeAt(p)
     setIdx(i)
     setTime(Math.floor(t))
     if (ballRef.current) ballRef.current.style.top = `${yAt(t)}px`
@@ -157,6 +163,7 @@ export function DayEngine() {
   useEffect(() => {
     const mq = window.matchMedia(NARROW)
     const on = () => setNarrow(mq.matches)
+    on() // ✗ round 2 read it only on a change: a phone stayed in the film's mode, the scroll picked the event and »» scrolled the page
     mq.addEventListener("change", on)
     return () => mq.removeEventListener("change", on)
   }, [])
@@ -260,14 +267,14 @@ export function DayEngine() {
       cancelAnimationFrame(frame)
     }
   }, [])
-  // the map is loaded when the scene comes near the viewport
+  // the map and the phone's player are loaded when the scene comes near the viewport
   useEffect(() => {
     const root = rootRef.current
-    if (!root || mapOn) return
-    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { setMapOn(true); io.disconnect() } }, { rootMargin: "800px 0px" })
+    if (!root || near) return
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { setNear(true); io.disconnect() } }, { rootMargin: "800px 0px" })
     io.observe(root)
     return () => io.disconnect()
-  }, [mapOn])
+  }, [near])
 
   // a click on the scale: the nearest of all the events
   const onScale = (e: React.MouseEvent) => {
@@ -328,7 +335,7 @@ export function DayEngine() {
                   </div>
                 </div>
                 <div data-block="gx070" ref={mapRef} className={cn(s.view, s.mapbox)}>
-                  {mapOn && <DayMap event={ev} index={idx} visible={view === "map"} onPick={pick} />}
+                  {near && <DayMap event={ev} index={idx} visible={view === "map"} onPick={pick} />}
                 </div>
                 <div data-block="gx080" className={cn(s.view, s.person)}>
                   <div data-block="gx081" className={s.pHead}>
@@ -346,19 +353,9 @@ export function DayEngine() {
             <div data-block="gx100" className={s.place3d} aria-hidden>
               <div data-block="gx101" className={s.tilt}>
                 <div data-block="gx102" className={s.metal}><div data-block="gx103" className={s.bezel}><div data-block="gx104" className={s.screen}>
+                  {near ? <PhonePlayer index={idx} words={WORDS} /> : <Screen st={STILL} w={WORDS} />}
                   <div data-block="wbv1h" className={s.island} />
-                  <div data-block="gx105" className={s.chatHead}><span className={s.back}>‹</span><span className={s.ava}>🧭</span><span className={s.who}><b>{u.phoneName}</b><span>{u.phoneKind}</span></span></div>
-                  <div data-block="gx106" className={s.feed}>
-                    <div data-block="b6c1d" className={s.dayChip}>{u.phoneDay}</div>
-                    {DAY.phone.map((c, i) => (
-                      <div data-block="gd4g0" key={i} className={cn(s.tc, c.cls === "now" ? s.tcNow : s.tcOld)}>
-                        <div data-block="n92v7" className={s.msg}><div data-block="vz741" className={s.cap}><div data-block="ro5qg" className={s.capl}>{c.cap}</div><div data-block="o5no0" className={s.quote}>{c.q}</div></div></div>
-                        {c.keys.length > 0 && <div data-block="hd2m2" className={s.keys}>{c.keys.map((k) => <span key={k} className={s.key}>{k}</span>)}</div>}
-                      </div>
-                    ))}
-                  </div>
                   <span aria-hidden className={s.glare} />
-                  <div data-block="hgq1y" className={s.input} />
                 </div></div></div>
               </div>
             </div>
