@@ -34,8 +34,8 @@ Checks planned: full `npm run prebuild`; own screenshots with `npm run eyes` at 
 
 
 ## Step 5 (2026-12-18) — Geochron landing round 3: the phone plays Claire's day — DONE, see steps-done/5.md
-Built by the builder (build mxsgbb89f06e142c) for Roma (Telegram 2369, 2375, 2376, 2382, 2383); unit test 16/16, Playwright 28/28, guards OK; the whole prebuild
-and a real build run by the node at `builder -- merge`. Screenshots: `data/services/kub97/geochron-landing/mine/r3-*.png`. Not deployed: the person says «разверни».
+Built by the builder (build mxsgbb89f06e142c) for Roma (Telegram 2369, 2375, 2376, 2382, 2383); unit test 16/16, Playwright 28/28, guards OK. Commits f3ed7ce (round 3)
+and bf67da6 (the artifact key «parts» for the word guard), merged by the node as bf67da6 after the whole prebuild and a real build (132 s). Screenshots: `data/services/kub97/geochron-landing/mine/r3-*.png`. Not deployed: the person says «разверни».
 Decisions D1–D5 in steps-done/5.md (the kit's artifact tool drawn once and ticked by attributes; the 22:00 quote whole; round 2's narrow flag fixed).
 
 ## The person's latest decisions (verbatim)
