@@ -119,6 +119,7 @@ const ALLOWED = new Map([
   ['app/[lang]/(protectedLayer)/tg/api/artifact/route.ts', 'дверь картинок артефактов Mini App: только картинка, которую держит артефакт, только администратору элемента и архитектору (ядро, шаг 912-7; Рома, Telegram 3614)'],
   ['app/[lang]/(protectedLayer)/tg/api/level/route.ts', 'дверь дерева Проектов Mini App: уровень любой глубины (три цифры, страница по 10), файл с шагами, «＋ Добавить» папку или чат (ядро, шаг 912-2; Рома, Telegram 3614, 3630, 3635)'],
   ['app/[lang]/(protectedLayer)/tg/api/place/route.ts', 'дверь мест Mini App: точка человека из LocationManager, место шага, режим «где я был», место в чат через свой бот — только администратору элемента и архитектору (ядро, шаг 917; Рома, Telegram 4026, 4030, 4034, «В работу» 4043)'],
+  ['app/[lang]/(protectedLayer)/tg/api/start/route.ts', 'начало ссылки Mini App: t.me/<бот>?startapp=f_<дело> или p_<предложение> открывает именно это дело — только администратору элемента и архитектору (ядро, шаг 974-2; Рома, Telegram 1531)'],
   ['app/[lang]/(protectedLayer)/tg/api/next/route.ts', 'дверь следующего контакта дела в Mini App: «Другое время» переносит его минуту, «Не напоминать» делает дело тихим — только администратору элемента и архитектору (ядро, шаг 917-8; Рома, Telegram 4004, 4056)'],
   ['app/[lang]/(protectedLayer)/tg/api/choice/route.ts', 'дверь окна старта предложенного дела в Mini App: «В работу / Позже / Обсудить» рождают дело нажатием, «Удалить» отклоняет предложение — только администратору элемента и архитектору, нажатие только со своей страницы (ядро, шаг 972; Рома, Telegram 1437, 1478–1483)'],
   ['app/[lang]/(protectedLayer)/tg/api/keys/route.ts', 'дверь «Ключи» Mini App: сторонние ключи, объявленные элементом, и одноразовый адрес защищённой формы ядра — значение ключа через неё не идёт, только администратору элемента и архитектору (ядро, шаг 927; Рома, Telegram 4483)'],
@@ -140,6 +141,8 @@ const ALLOWED = new Map([
   ['app/api/chat/file/route.ts', 'a file of this element\'s conversation for the core\'s Pult, this element\'s own key only (node step 968-A3)'],
   ['app/api/tg-menu/route.ts', 'door tg-menu: the Mini App menu for the core\'s Working process (door:add, node step 548-16)'],
   ['app/api/pages/route.ts', 'door pages: list this element\'s pages and who may open each one (door:add, node step 548-16)'],
+  ['app/api/reminder-done/route.ts', 'door reminder-done: Marks a matter reminder done, or says which reminders are settled (door:add, node step 548-16)'],
+  ['app/api/hq/route.ts', 'door hq: The core finds a matter or proposes one in these Projects (door:add, node step 548-16)'],
 ])
 
 const found = []
