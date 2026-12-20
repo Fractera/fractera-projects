@@ -1,12 +1,15 @@
 # Current step
 
-**Active step:** none (step 6 DONE: the Geochron landing moved out of this element to Geochron's own element — one commit reverts steps 4–5, see steps-done/6.md; merged by the node, NOT deployed on purpose).
+**Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
+the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
+for Roma (Telegram 3030–3045, card feeb9e21); see steps-done/7.md. One commit, then `builder -- merge`; NOT deployed by the builder — live after
+the person's «разверни»). Shots: `data/services/kub97/review-screen/built/`.
 
-**Hold:** no deploy («разверни») until the core says Geochron stands at its own address — a deploy now takes the live `/ru/geochron` down (the core's order on Roma's «да», 2026-12-18).
+**Hold lifted (measured 2026-12-20):** the live `/ru/geochron` already answers 404, so a deploy takes nothing down any more.
 
 Before it: steps 4–5 Geochron landing DONE, their code now lives only in git history (e108a75); step 2 landing is DONE, see steps-done/2.md; next in the queue: take template v0.3.306, pre-steps/16-12-2026_take-template-v0.3.306.md) — step 1 «analyse the product quiz» is PLANNED (`development-docs/steps-new/1-analyse-the-product-quiz.md`) and waits for your person's word.
 
-**Last change:** 2026-12-18, step 6: the Geochron landing moved out by one revert commit of steps 4–5 (born 2026-12-15 from the template; the core's main agent drafted the product quiz and the first step).
+**Last change:** 2026-12-20, step 7: the landing's screen «review» (the Secretary's morning review). Before it, 2026-12-18, step 6: the Geochron landing moved out by one revert commit of steps 4–5 (born 2026-12-15 from the template; the core's main agent drafted the product quiz and the first step).
 
 **Study done 2026-12-16 (Roma, Telegram 1656):** home page of design.fractera.ai studied; pattern sheet `study/2026-12-16-design-fractera-ai/notes.md` (13 screens, desktop+390 shots, tokens, motion). Next task: build the landing from it (main pass, three confirming lines first).
 
@@ -45,6 +48,12 @@ Decisions D1–D5 in steps-done/5.md (the kit's artifact tool drawn once and tic
 ## Step 6 (2026-12-18) — the Geochron landing moved out to Geochron's own element — DONE, see steps-done/6.md
 The core's task on Roma's «да» (Telegram 2426, 2432; card 458a1878), built by the builder (build mxsvvcj10245fc86). One commit reverts the seven commits of steps 4–5
 (649dd1d..e108a75): everything outside `development-docs/` is byte for byte as in 6e268f6; the records of steps 4–5 stay, their code lives in git history. Not deployed on purpose (the hold above).
+
+## Step 7 (2026-12-20) — the landing's screen «review»: the Secretary's morning review — DONE, see steps-done/7.md
+The core's order for Roma (Telegram 3030–3045; his «Да» on the stills, card feeb9e21), built by the builder (build mxv2dgife47a2d09). A new scene
+`review` of phone-film (types/review.ts: checkReview, pure momentAt, fillOf; client/review.client.tsx + review.module.css; scenarios/fractera-review/
+ru and en; the tool's card 1.1.0), Screen 13 `#review` between `#map` and `#compare` with `.sky13`, `Words.review` ru/en, the step in the Markdown
+twin. Eyes at 1440 and 390 on this copy's own server; the whole prebuild and a real build run by the node at merge. Not deployed by the builder.
 
 ## The person's latest decisions (verbatim)
 

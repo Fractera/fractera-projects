@@ -67,8 +67,9 @@ export function useSceneLayout<L>(box: Box, wide: L, narrow: L, fixed?: L): L {
   return fixed ?? (small ? narrow : wide)
 }
 
-/** The scene is drawn in its own measure and takes the width it is given: it shrinks with it, and grows as far as its layout allows. */
-export function useSceneScale(box: Box, { w, h, grow }: Room) {
+/** The scene is drawn in its own measure and takes the width it is given: it shrinks with it, and grows as far as its layout allows.
+ *  `content` — the height is the box's own content, not the layout's: a scene whose words flow (types/review.ts) keeps all of them. */
+export function useSceneScale(box: Box, { w, h, grow }: Room, content = false) {
   useLayoutEffect(() => {
     const el = box.current
     const inner = el?.firstElementChild as HTMLElement | null
@@ -76,13 +77,14 @@ export function useSceneScale(box: Box, { w, h, grow }: Room) {
     const fit = () => {
       const k = Math.min(grow, el.clientWidth / w)
       inner.style.transform = `scale(${k})`
-      el.style.height = `${Math.round(h * k)}px`
+      el.style.height = `${Math.round((content ? inner.offsetHeight : h) * k)}px`
     }
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(el)
+    if (content) ro.observe(inner)
     return () => ro.disconnect()
-  }, [box, w, h, grow])
+  }, [box, w, h, grow, content])
 }
 
 /** The room a scene keeps before its first draw (no jump of the page under it): its two measures for the CSS of `.scene`. */

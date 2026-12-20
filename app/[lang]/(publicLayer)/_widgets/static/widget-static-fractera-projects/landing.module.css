@@ -97,6 +97,8 @@
 .sky11 { --a: #fff3dd; --b: #ffffff; --h: rgb(255 214 170 / 0.45); --hx: 74%; --hy: 50%; --st: 0; }
 /* step 4 ends and the comparison begins in one colour: the map between them is that colour, in light ink */
 .sky12 { --a: #a12f50; --b: #a12f50; --h: rgb(255 138 84 / 0.25); --st: 0.5; }
+/* the morning review stands between the map and the comparison, on the same flat colour */
+.sky13 { --a: #a12f50; --b: #a12f50; --h: rgb(255 138 84 / 0.25); --st: 0.5; }
 /* the sunset of «start with Telegram»: its words stand on the light, the night comes below them */
 .screen.sky11 {
   padding-bottom: 17rem;

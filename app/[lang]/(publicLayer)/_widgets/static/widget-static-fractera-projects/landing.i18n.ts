@@ -18,6 +18,8 @@ export type Words = {
   fork: Step
   plan: Step
   anatomy: Step
+  /** the morning review, after the map (Roma, Telegram 3030–3045); `caption` stands under its scene */
+  review: Step
   compare: {
     kicker: string; title: string; text: string[]; source: string
     duet: Column; both: Column; ours: Column
@@ -96,6 +98,14 @@ export const en: Words = {
     gain: "Write into one common chat, about everything at once. The agent carries each part of the message to the chat it belongs to, even when a trip, an interview and a website are mixed in it.",
     recipe: "the Barcelona matter keeps the options for flights, hotels and tours, and the talk about it does not mix with the rest.",
     caption: "The cards are as in your Telegram, the matters are examples.",
+  },
+  review: {
+    kicker: "Morning review",
+    title: "The Secretary sorts out old matters",
+    how: "Every morning the Secretary of your Personal HQ looks at the matters that are due for a check. The ones that are moving it quietly moves on by a couple of days. About the rest it sends one message: a row per matter and a “✅ Done” button.",
+    gain: "You don’t have to dig through the backlog yourself. And nothing gets closed without your tap.",
+    recipe: "of five old matters the Secretary quietly moved three and asked about the drawer and the business card. One tap, and the drawer is closed.",
+    caption: "The message is as in your Telegram, the matters are examples.",
   },
   compare: {
     kicker: "An honest comparison",
@@ -268,6 +278,14 @@ export const ru: Words = {
     gain: "Пишите в один общий чат и сразу обо всём. Агент сам разнесёт сообщение по чатам дел, даже если в нём вперемешку поездка, собеседование и сайт.",
     recipe: "в деле о поездке в Барселону лежат варианты билетов, отелей и экскурсий, а переписка о ней не мешается с остальными.",
     caption: "Карточки как в вашем Telegram, дела примерные.",
+  },
+  review: {
+    kicker: "Утренний разбор",
+    title: "Старые дела разбирает Секретарь",
+    how: "Каждое утро Секретарь Личного Штаба смотрит дела, по которым подошла проверка. Дела, которые движутся, он молча переносит на пару дней. Про остальные присылает одно сообщение: строка на дело и кнопка «✅ Выполнено».",
+    gain: "Разгребать завалы самому не нужно. А без вашего касания ничего не закрывается.",
+    recipe: "из пяти старых дел три Секретарь тихо передвинул, а про ящик и визитку спросил. Одно касание, и ящик закрыт.",
+    caption: "Сообщение как в вашем Telegram, дела примерные.",
   },
   compare: {
     kicker: "Честное сравнение",

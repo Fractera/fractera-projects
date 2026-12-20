@@ -4,7 +4,7 @@ import "@fontsource-variable/shantell-sans/wght.css"
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { ArrowDown, CalendarClock, Equal, FileText, Github, Map as MapIcon, MessageCircle, Minus, Plus, Route, Scale, Smartphone, Sparkles, Users } from "lucide-react"
+import { ArrowDown, CalendarClock, Equal, FileText, Github, Map as MapIcon, MessageCircle, Minus, Plus, Route, Scale, Smartphone, Sparkles, Sunrise, Users } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
@@ -26,7 +26,7 @@ import { HqScreen } from "./hq-screen"
 import { StageMotion } from "./stage-motion.client"
 import { HeroPhoneFilm, HeroSwarm } from "./hero-film.client"
 import { landingWords } from "./words"
-import { AnatomyScene, ForkScene, PlanScene, RoutingScene } from "./scenes.client"
+import { AnatomyScene, ForkScene, PlanScene, ReviewScene, RoutingScene } from "./scenes.client"
 import { Copy, Recipe, Screen, type Side } from "./screen-parts"
 import s from "./landing.module.css"
 
@@ -179,6 +179,12 @@ export function FracteraProjects({ lang }: { lang: string }) {
           ))}
         </ul>
         <p data-block="fp389" className={`${s.source} ${s.sourceLight}`}>{w.library.foot}</p>
+      </Screen>
+
+      {/* the morning review: the Secretary sorts out old matters (Roma, Telegram 3030–3045), between the map and the comparison */}
+      <Screen id="review" n={13} side="r">
+        <Copy w={w} step={w.review} icon={<Sunrise />} />
+        <SceneStage caption={w.review.caption}><ReviewScene lang={lang} /></SceneStage>
       </Screen>
 
       {/* 7 · the honest comparison: the sun rises, three cards fan out */}

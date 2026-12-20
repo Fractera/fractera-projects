@@ -1,0 +1,110 @@
+/* A file of the tool phone-film: the look of the scene «the morning review» (Roma, Telegram 3030–3045). It stands in a .scene of
+   scene.module.css. The clock writes the moment as data-f on the scene — 0 the chat before the message, 1 the message came, 2 a tap on the
+   first row, 3 that matter closed — and every rule here follows it: what changes is shown, lit or moved by transitions and keyframes of
+   transform and opacity; no script moves a layer. The phone keeps Telegram's dark look (--film-*), the light is the marker's yellow of
+   «one message, several matters», the note a slip of cream paper. */
+.review {
+  --rv-hi: #ffd34d;
+  --rv-glow: rgb(255 211 77 / 0.2);
+  --rv-note: #fff7d1;
+  --rv-note-ink: #3a2d00;
+  --rv-ok: #2fb36b;
+  --rv-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* the box: the phone, and the side column beside it on a wide page, under it on a phone's; the side's letters come with the layout */
+.box { display: flex; align-items: flex-start; gap: 40px; --t1: 52px; --t2: 19px; --t3: 16.5px; --t4: 16px; }
+.box[data-l="n"] { flex-direction: column; align-items: center; gap: 24px; padding-bottom: 44px; --t1: 38px; --t2: 17px; --t3: 15px; --t4: 14.5px; }
+
+/* ── the phone: the tool's metal and glass, the bot's chat with one message ── */
+.phone { position: relative; flex: none; width: 304px; height: 646px; }
+.review .mark { background: linear-gradient(135deg, #7c5cff, #e05d8b); font-size: 14px; font-weight: 700; }
+.feed { position: absolute; left: 10px; right: 10px; bottom: 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.day { align-self: center; padding: 2px 9px; border-radius: 99px; background: rgb(255 255 255 / 0.09); font-size: 10px; color: var(--film-muted); }
+.stack { width: 94%; display: flex; flex-direction: column; gap: 4px; transform-origin: 0 100%; }
+.msg { position: relative; padding: 9px 11px 6px; border-radius: 15px 15px 15px 5px; background: var(--film-bubble); font-size: 13px; line-height: 1.4; }
+.ask { display: block; font-weight: 700; }
+.msg .closed { display: none; margin: 8px 0 9px; padding: 5px 8px; border-radius: 9px; font-weight: 700; }
+.time { display: block; margin-top: 2px; text-align: right; font-size: 10px; font-style: normal; color: var(--film-muted); opacity: 0.75; }
+.keys { display: flex; flex-direction: column; gap: 4px; }
+.row { display: flex; gap: 4px; border-radius: 11px; }
+/* two classes: the film's own .key may come later in the page's CSS (✗ live 1759, phone-film.module.css) */
+.row .key { flex: 1 1 0; min-width: 0; gap: 5px; padding: 0 7px; font-size: 12px; font-weight: 500; overflow: visible; }
+.sign { position: relative; flex: none; }
+.word { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tap { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgb(255 255 255 / 0.35); box-shadow: inset 0 0 0 2px #fff, 0 4px 14px rgb(0 0 0 / 0.3); opacity: 0; pointer-events: none; }
+.field { position: absolute; left: 10px; right: 10px; bottom: 16px; height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 18px; background: var(--film-bubble); font-size: 13px; color: var(--film-muted); }
+
+/* 1 · the message comes with the last line the Secretary ticked (--rv-arrive); 3 → 0 it leaves at once for the next round */
+.day, .stack { opacity: 0; transition: opacity 0.22s ease; }
+.stack { transform: translateY(26px) scale(0.97); transition: opacity 0.22s ease, transform 0s linear 0.22s; }
+.review[data-f]:not([data-f="0"]) .day,
+.review[data-f]:not([data-f="0"]) .stack { opacity: 1; transform: none; }
+.review[data-f="1"] .day { transition-delay: var(--rv-arrive); }
+.review[data-f="1"] .stack { transition: opacity 0.4s ease var(--rv-arrive), transform 0.6s var(--rv-ease) var(--rv-arrive); }
+
+/* the marker's light: the message once it is there, the tapped row, the line of the closed matter */
+.msg, .row, .msg .closed { outline: 2.5px solid transparent; outline-offset: 2px; transition: outline-color 0.3s var(--rv-ease), box-shadow 0.3s var(--rv-ease); }
+.review[data-f="1"] .msg,
+.review[data-f="2"] .row[data-row="0"],
+.review[data-f="3"] .msg .closed { outline-color: var(--rv-hi); box-shadow: 0 0 0 7px var(--rv-glow), 0 0 30px rgb(255 211 77 / 0.24); }
+.review[data-f="1"] .msg { transition-delay: calc(var(--rv-arrive) + 0.45s); }
+
+/* 2 · the phone stands still: a finger lands on «✅» of the lit row and presses */
+.review[data-f="2"] .tap { animation: rv-tap 1.4s var(--rv-ease) 1.1s both; }
+.review[data-f="2"] .row[data-row="0"] .key[data-tap] { animation: rv-press 0.6s ease 1.7s both; }
+@keyframes rv-tap {
+  0% { opacity: 0; transform: scale(1.6); }
+  35% { opacity: 1; transform: scale(1); }
+  50% { transform: scale(0.84); }
+  68%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes rv-press { 0%, 100% { background-color: var(--film-key); } 35% { background-color: rgb(255 255 255 / 0.3); } }
+
+/* 3 · the row of the closed matter is gone, its line with the time stands under the question */
+.review[data-f="3"] .row[data-row="0"] { display: none; }
+.review[data-f="3"] .msg .closed { display: block; animation: rv-line 0.5s var(--rv-ease) 0.05s both; }
+@keyframes rv-line { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── the side: the moment's title, its line and note, then the checklist ── */
+.side { flex: 1; min-width: 0; padding-top: 44px; }
+.box[data-l="n"] .side { flex: none; align-self: stretch; padding-top: 0; }
+/* the three moments stand in one cell: the tallest keeps the room, so the checklist never moves */
+.moments { display: grid; }
+.moment { grid-area: 1 / 1; align-self: end; opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.45s var(--rv-ease); }
+.review:not([data-f]) .moment[data-m="1"],
+.review[data-f="0"] .moment[data-m="1"],
+.review[data-f="1"] .moment[data-m="1"],
+.review[data-f="2"] .moment[data-m="2"],
+.review[data-f="3"] .moment[data-m="3"] { opacity: 1; transform: none; transition-delay: 0.14s; }
+.moment .big { font-family: Georgia, "Times New Roman", serif; font-size: var(--t1); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; color: var(--rv-hi); text-wrap: balance; }
+.moment .sub { margin-top: 8px; font-size: var(--t2); font-weight: 600; line-height: 1.3; }
+.moment .note { position: relative; margin-top: 18px; padding: 11px 14px 12px; border-radius: 13px; background: var(--rv-note); color: var(--rv-note-ink); font-size: var(--t3); line-height: 1.42; box-shadow: 0 10px 30px rgb(0 0 0 / 0.25); text-wrap: pretty; }
+/* the tail points at the phone beside it; under the phone the title stands between them, so the note goes without it */
+.moment .note::before { content: ""; position: absolute; left: -9px; top: 18px; border: 9px solid transparent; border-left: 0; border-right-color: var(--rv-note); }
+.box[data-l="n"] .moment .note::before { display: none; }
+
+/* the checklist fills as the scene goes: each line at its own second (--d) of the moment it belongs to; 3 → 0 all at once */
+.list { margin: 16px 0 0; padding: 14px 16px; list-style: none; display: flex; flex-direction: column; gap: 11px; border-radius: 18px; background: rgb(14 22 33 / 0.82); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); font-size: var(--t4); line-height: 1.36; }
+.line { --dd: 0s; display: flex; align-items: flex-start; gap: 11px; color: #a9b8c6; transition: color 0.3s ease var(--dd); }
+.tick { flex: none; display: grid; place-items: center; width: 1.36em; height: 1.36em; border-radius: 50%; background: rgb(255 255 255 / 0.14); color: #fff; transition: background-color 0.3s ease var(--dd); }
+.tick svg { width: 64%; height: 64%; opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease var(--dd), transform 0.4s var(--rv-ease) var(--dd); }
+.lineText { min-width: 0; text-wrap: pretty; }
+.review[data-f="1"] .line[data-from="1"],
+.review[data-f="2"] .line[data-from="2"],
+.review[data-f="3"] .line[data-from="3"] { --dd: var(--d); }
+.review[data-f="1"] .line[data-from="1"],
+.review[data-f="2"] .line:not([data-from="3"]),
+.review[data-f="3"] .line { color: #eef2f6; }
+.review[data-f="1"] .line[data-from="1"] .tick,
+.review[data-f="2"] .line:not([data-from="3"]) .tick,
+.review[data-f="3"] .line .tick { background: var(--rv-ok); }
+.review[data-f="1"] .line[data-from="1"] .tick svg,
+.review[data-f="2"] .line:not([data-from="3"]) .tick svg,
+.review[data-f="3"] .line .tick svg { opacity: 1; transform: none; }
+
+/* a person stopped it: what is moving stands where it is */
+.review[data-held] *, .review[data-held] *::before { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .review *, .review *::before, .review *::after { transition: none !important; animation: none !important; }
+}

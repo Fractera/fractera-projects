@@ -1,0 +1,21 @@
+{
+  "controls": { "pause": "Pause the animation", "play": "Play the animation" },
+  "chat": { "name": "Roma 2", "sub": "bot", "mark": "R", "day": "Today", "time": "08:05" },
+  "placeholder": "Message",
+  "head": "⏰ 08:05 · Are these two matters still alive?",
+  "done": { "sign": "✅", "text": "Done" },
+  "open": "💬",
+  "rows": ["Drawer repair", "Business card"],
+  "closed": "✅ “Drawer repair”\u00a0— done at 08:12",
+  "moments": [
+    { "title": "Morning, 08:05", "sub": "The Secretary went through five matters", "note": "One message for every matter in question. On top is its question, below it what it has already done by itself." },
+    { "title": "A row per matter", "sub": "One tap decides", "note": "“✅ Done” closes the matter, “💬” opens its chat in the Personal HQ." },
+    { "title": "Done", "sub": "Closed with one tap", "note": "A mark with the time appeared under the question, and the matter’s row is gone. The business card is still waiting for an answer." }
+  ],
+  "checklist": [
+    { "text": "08:00 · 5 matters are due for a check", "from": 1 },
+    { "text": "3 matters are moving\u00a0— their check moved to Friday, no messages", "from": 1 },
+    { "text": "2 matters in question\u00a0— one message", "from": 1 },
+    { "text": "“Drawer repair” closed with one tap", "from": 3 }
+  ]
+}
