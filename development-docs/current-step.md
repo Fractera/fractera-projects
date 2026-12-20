@@ -1,9 +1,5 @@
 # Current step
 
-**Waiting (2026-12-20, Roma 3098, «Геохрон» in the projects header, main pass):** the live header (start/projects/design) is not in this repo —
-`lib/shell/site-shell-data.ts` at d64508e gives section links, while projects.fractera.ai/api/shell/ru gives the sibling links. Asked the core
-(ask-core) who holds the server variant. No code changed. Next: on its answer add the item between projects and design, prebuild, commit,
-1440 + 390 shots (menu open), reply-core; no deploy.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
