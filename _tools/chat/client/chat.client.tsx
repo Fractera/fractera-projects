@@ -8,12 +8,15 @@ import {
   ConversationScrollButton,
 } from "@/components/ai-elements/conversation";
 import { Message, MessageContent } from "@/components/ai-elements/message";
+import { Shimmer } from "@/components/ai-elements/shimmer";
 import type { ReactNode } from "react";
 import { ChatAttachments } from "./chat-attachments.client";
-import { ChatBubbles } from "./chat-bubbles.client";
+import { ChatCardView } from "./chat-card.client";
+import { ChatBubbles, ChatThinkingBubble } from "./chat-bubbles.client";
 import { ChatComposer } from "./chat-composer.client";
+import { ChatKeyboard, keyboardRows } from "./chat-keyboard.client";
 import { ChatPhotos, splitPhotos } from "./chat-photo.client";
-import type { ChatMessage, ChatPicker, ChatSendPayload, ChatUi, ChatVoice } from "../types/chat";
+import type { ChatMessage, ChatPicker, ChatSendPayload, ChatThinking, ChatUi, ChatVoice } from "../types/chat";
 
 // ЧАТ — ЕДИНСТВЕННАЯ РЕАЛИЗАЦИЯ ПЕРЕПИСКИ В ПРОЕКТЕ (шаг 80-4).
 //
@@ -42,6 +45,13 @@ import type { ChatMessage, ChatPicker, ChatSendPayload, ChatUi, ChatVoice } from
 // 1.3.0 (узел 968-B3; Рома 1265: «изучи ai-elements … переключения модели и усилия … микрофон»): поле ввода — свой файл
 // (chat-composer): прикреплённое видно до отправки, `voice` даёт микрофон на движке voice-input, `pickers` — выборы под строкой
 // (модель, усилие), `composerClassName` — место поля у потребителя (прилипает к низу экрана). Без них поле прежнее.
+// 1.4.0 (узел 993-11-1; Рома 3499, макет 3564–3567): `buttons` сообщения — ряды кнопок под ним, встроенная клавиатура Telegram
+// (chat-keyboard): ширина пузыря, кнопки ряда поровну, цвета `--chat-kb-bg` / `--chat-kb-fg`; кнопка — ссылка на свой путь. Без них
+// сообщение прежнее.
+// 1.5.0 (узел 993-11-2; Рома 3499, макет 3564–3567): `thinking` — облачко того, кто сейчас работает: последний пузырь ленты с мерцающей
+// строкой («✨ читает…»); живое состояние потребителя — не сообщение, не хранится. Без него лента прежняя.
+// 1.6.0 (узел 993-11-3; макет 3564–3567): `card` сообщения — карточка работы вверху пузыря (chat-card): состояние, строка модели, полоса
+// Progress, шаги ✅ ⏳ ○; двигается на месте, когда потребитель переписал её у того же сообщения. Без неё сообщение прежнее.
 
 export default function Chat({
   messages,
@@ -58,6 +68,7 @@ export default function Chat({
   voice,
   pickers,
   composerClassName,
+  thinking,
 }: {
   messages: ChatMessage[];
   ui: ChatUi;
@@ -84,6 +95,8 @@ export default function Chat({
   pickers?: ChatPicker[];
   /** 1.3.0: место поля у потребителя (например, прилипает к низу экрана). */
   composerClassName?: string;
+  /** 1.5.0: облачко того, кто сейчас работает; null — его нет. */
+  thinking?: ChatThinking | null;
 }) {
   const large = size === "large";
   const bubbles = look === "bubbles";
@@ -115,16 +128,28 @@ export default function Chat({
                 <Message from={message.from} key={message.id} data-chat-row="">
                   <MessageContent className={message.from === "user" ? userClassName : undefined}>
                     <ChatMeta large={large} message={message} ui={ui} />
+                    {message.card ? <ChatCardView card={message.card} large={large} /> : null}
                     <ChatPhotos photos={split.photos} />
                     {message.text ? (
                       <p className={large ? "whitespace-pre-wrap break-words text-[length:var(--fs-lead)] leading-normal" : "whitespace-pre-wrap break-words"}>{message.text}</p>
                     ) : null}
                     {split.rest.length ? <ChatAttachments items={split.rest} ui={ui} /> : null}
                   </MessageContent>
+                  <ChatKeyboard large={large} rows={keyboardRows(message.buttons)} />
                 </Message>
               );
             })
           )}
+          {thinking ? (
+            bubbles ? <ChatThinkingBubble large={large} thinking={thinking} /> : (
+              <Message data-chat-thinking="" from="assistant">
+                <MessageContent>
+                  {thinking.who ? <div className={large ? "text-muted-foreground text-[length:var(--fs-small)]" : "text-muted-foreground text-xs"} data-chat-meta="">{thinking.who}</div> : null}
+                  <p aria-live="polite"><Shimmer as="span">{thinking.text}</Shimmer></p>
+                </MessageContent>
+              </Message>
+            )
+          ) : null}
           {bottom}
         </ConversationContent>
         <ConversationScrollButton />

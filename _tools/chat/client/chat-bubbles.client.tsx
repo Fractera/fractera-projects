@@ -2,10 +2,13 @@
 // @local — a file of the tool chat, not a part of its own: the messenger's look of its feed (1.2.0, node step 968-B4)
 
 import { Message, MessageContent } from "@/components/ai-elements/message";
+import { Shimmer } from "@/components/ai-elements/shimmer";
 import { cn } from "@/lib/utils";
 import { ChatAttachments } from "./chat-attachments.client";
+import { ChatCardView } from "./chat-card.client";
+import { ChatKeyboard, keyboardRows } from "./chat-keyboard.client";
 import { ChatPhotos, splitPhotos } from "./chat-photo.client";
-import type { ChatMessage, ChatUi } from "../types/chat";
+import type { ChatMessage, ChatThinking, ChatUi } from "../types/chat";
 
 // ВИД МЕССЕНДЖЕРА (узел 968-B4; Рома 1225 со снимком обычного чата Telegram: «стилизовать наш дизайн под Telegram … сообщения одного
 // собеседника сообщения другого собеседника … закругления и какой background … Включая хвостики на углах окошек чатов»).
@@ -37,6 +40,23 @@ function Tail({ out }: { out: boolean }) {
   );
 }
 
+/** 1.5.0: облачко того, кто сейчас работает, — входящий пузырь с хвостиком и мерцающей строкой; живое, в ленту не входит. */
+export function ChatThinkingBubble({ thinking, large }: { thinking: ChatThinking; large: boolean }) {
+  return (
+    <Message className="mt-2 max-w-[85%] gap-0" data-chat-thinking="" from="assistant">
+      <MessageContent className={cn("relative gap-1 overflow-visible rounded-2xl rounded-bl-[4px] px-3 py-1.5", IN)}>
+        {thinking.who ? (
+          <div className="font-semibold text-[length:var(--fs-small)] text-[var(--chat-name,var(--primary))]" data-chat-meta="">{thinking.who}</div>
+        ) : null}
+        <p aria-live="polite" className={large ? "text-[length:var(--fs-lead)] leading-normal" : "text-sm"}>
+          <Shimmer as="span">{thinking.text}</Shimmer>
+        </p>
+        <Tail out={false} />
+      </MessageContent>
+    </Message>
+  );
+}
+
 /** Где кончается и начинается череда одного голоса: другой голос или другой день её рвут. */
 function runOf(list: ChatMessage[], i: number) {
   const m = list[i];
@@ -63,6 +83,37 @@ export function ChatBubbles({ messages, ui, photos, large }: {
         const stamp = time ? (
           <time className={cn("float-right mt-2 ml-2.5 text-[length:var(--fs-eyebrow)] leading-none tabular-nums", meta)} data-chat-time="">{time}</time>
         ) : null;
+        // 1.4.0: a message with buttons — the bubble and its keyboard share one width, the wider of the two (Telegram's own rule)
+        const keys = keyboardRows(m.buttons);
+        const bubble = (
+          <MessageContent
+            className={cn(
+              "relative gap-1 overflow-visible rounded-2xl px-3 py-1.5",
+              out ? OUT : IN,
+              last && (out ? "group-[.is-user]:rounded-br-[4px]" : "rounded-bl-[4px]"),
+              keys.length > 0 && "w-full",
+            )}
+          >
+            {!out && first && (m.who || m.forwardedFrom) ? (
+              <div className="font-semibold text-[length:var(--fs-small)] text-[var(--chat-name,var(--primary))]" data-chat-meta="">
+                {m.who}
+                {m.forwardedFrom ? <span className="block font-normal">{`${ui.forwarded} ${m.forwardedFrom}`}</span> : null}
+              </div>
+            ) : null}
+            {m.card ? <ChatCardView card={m.card} large={large} /> : null}
+            <ChatPhotos photos={split.photos} />
+            {split.rest.length ? <ChatAttachments items={split.rest} ui={ui} /> : null}
+            {m.text ? (
+              <p className={cn("whitespace-pre-wrap break-words", large ? "text-[length:var(--fs-lead)] leading-normal" : "text-sm")}>
+                {m.text}
+                {stamp}
+              </p>
+            ) : stamp ? (
+              <div className="self-end" data-block="chat-time-alone">{stamp}</div>
+            ) : null}
+            {last ? <Tail out={out} /> : null}
+          </MessageContent>
+        );
         return (
           <div className="contents" key={m.id}>
             {newDay ? (
@@ -74,31 +125,12 @@ export function ChatBubbles({ messages, ui, photos, large }: {
               </div>
             ) : null}
             <Message className={cn("max-w-[85%] gap-0", first && "mt-2")} data-chat-row="" from={m.from}>
-              <MessageContent
-                className={cn(
-                  "relative gap-1 overflow-visible rounded-2xl px-3 py-1.5",
-                  out ? OUT : IN,
-                  last && (out ? "group-[.is-user]:rounded-br-[4px]" : "rounded-bl-[4px]"),
-                )}
-              >
-                {!out && first && (m.who || m.forwardedFrom) ? (
-                  <div className="font-semibold text-[length:var(--fs-small)] text-[var(--chat-name,var(--primary))]" data-chat-meta="">
-                    {m.who}
-                    {m.forwardedFrom ? <span className="block font-normal">{`${ui.forwarded} ${m.forwardedFrom}`}</span> : null}
-                  </div>
-                ) : null}
-                <ChatPhotos photos={split.photos} />
-                {split.rest.length ? <ChatAttachments items={split.rest} ui={ui} /> : null}
-                {m.text ? (
-                  <p className={cn("whitespace-pre-wrap break-words", large ? "text-[length:var(--fs-lead)] leading-normal" : "text-sm")}>
-                    {m.text}
-                    {stamp}
-                  </p>
-                ) : stamp ? (
-                  <div className="self-end" data-block="chat-time-alone">{stamp}</div>
-                ) : null}
-                {last ? <Tail out={out} /> : null}
-              </MessageContent>
+              {keys.length > 0 ? (
+                <div className="flex w-fit min-w-[min(15.5rem,100%)] max-w-full flex-col gap-1 group-[.is-user]:ml-auto" data-block="chat-bubble-keys">
+                  {bubble}
+                  <ChatKeyboard large={large} rows={keys} />
+                </div>
+              ) : bubble}
             </Message>
           </div>
         );
