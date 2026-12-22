@@ -9,6 +9,11 @@ and kept as the private artifact `mxzabgxdbd93d831` of the build's file `mxz8hv5
 saved in silence, a field under EVERY task line (typed, or the microphone held), the kept words with their time, a red recording field, the dock
 «2 из 23 · сохранено» with «Готово». **Next:** his «да» → `ask-person -- done 5a69028c`, then the code of part 1; a correction → a new still first.
 
+**Waiting (2026-12-22 23:05):** the still of the tap's screen (card 5a69028c; also sent into the chat, message 204-205) waits for
+Roma's word; his words go to the builder: `npm run projects -- hand mxz8hv5fee9b263a "<his words>" --kind build`. Reported to the core:
+(1) a card with a relative address opens the core's site (the core's queue, next release); (2) an mp4 recording sent under the name
+`speech.webm` is refused by OpenAI (400) — reproduced; the voice-input tool is the kit's, the core fixes it. Not proven on his phone.
+
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
 for Roma (Telegram 3030–3045, card feeb9e21); see steps-done/7.md. One commit, then `builder -- merge`; NOT deployed by the builder — live after
