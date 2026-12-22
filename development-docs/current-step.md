@@ -8,7 +8,8 @@ the builder (Opus max): still of the tap's screen first, then code. No deploy an
 **Waiting (2026-12-22 23:05):** the still of the tap's screen (card 5a69028c; also sent into the chat, message 204-205) waits for
 Roma's word; his words go to the builder: `npm run projects -- hand mxz8hv5fee9b263a "<his words>" --kind build`. Reported to the core:
 (1) a card with a relative address opens the core's site (the core's queue, next release); (2) an mp4 recording sent under the name
-`speech.webm` is refused by OpenAI (400) — reproduced; the voice-input tool is the kit's, the core fixes it. Not proven on his phone.
+`speech.webm` is refused by OpenAI (400) — reproduced; the voice-input tool is the kit's, the core fixes it — it comes with the next template release, nothing in _tools
+is changed here. Not proven on his phone. The plan stays approved until 2026-12-25.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
