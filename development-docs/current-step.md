@@ -1,10 +1,9 @@
 # Current step
 
 
-**Step 8 PLANNED (2026-12-22), waits for Roma's «да» — no code before it:** the living artifact, a place of work that never calls a build
-(`steps-new/8-living-artifact-a-place-of-work-without-builds.md`). Asked by the core (node step 999) on his words of 22 Dec, 13:57 and 14:07; both whole in
-`data/services/kub97/998-artifact/agreed.md`, the frame lab beside it in `lab/` (it becomes the test of part 3). Before part 1: a working OpenAI key —
-the transcription door answered 401 `bad-key` at 14:31 UTC; the account's window is free again at 18:20 UTC. After «да»: part 1 to the builder.
+**Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
+Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
+the builder (Opus max): still of the tap's screen first, then code. No deploy and no restart: the core deploys after the report.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
