@@ -4,6 +4,10 @@
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
 the builder (Opus max): still of the tap's screen first, then code. No deploy and no restart: the core deploys after the report.
+**Where it stands (22:40):** no code yet. The still is drawn outside the code (`data/services/kub97/998-artifact/still/`: `index.html`, `kran.png`)
+and kept as the private artifact `mxzabgxdbd93d831` of the build's file `mxz8hv5fee9b263a`; card `5a69028c` asks Roma for his word. It shows: a tick
+saved in silence, a field under EVERY task line (typed, or the microphone held), the kept words with their time, a red recording field, the dock
+«2 из 23 · сохранено» with «Готово». **Next:** his «да» → `ask-person -- done 5a69028c`, then the code of part 1; a correction → a new still first.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
