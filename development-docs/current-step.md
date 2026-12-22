@@ -4,15 +4,20 @@
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
 the builder (Opus max): still of the tap's screen first, then code. No deploy and no restart: the core deploys after the report.
-**Where it stands (22:40):** no code yet. The still is drawn outside the code (`data/services/kub97/998-artifact/still/`: `index.html`, `kran.png`)
-and kept as the private artifact `mxzabgxdbd93d831` of the build's file `mxz8hv5fee9b263a`; card `5a69028c` asks Roma for his word. It shows: a tick
-saved in silence, a field under EVERY task line (typed, or the microphone held), the kept words with their time, a red recording field, the dock
-«2 из 23 · сохранено» with «Готово». **Next:** his «да» → `ask-person -- done 5a69028c`, then the code of part 1; a correction → a new still first.
-
-**Waiting (2026-12-22 23:05):** the still of the tap's screen (card 5a69028c; also sent into the chat, message 204-205) waits for
-Roma's word; his words go to the builder: `npm run projects -- hand mxz8hv5fee9b263a "<his words>" --kind build`. Reported to the core:
-(1) a card with a relative address opens the core's site (the core's queue, next release); (2) an mp4 recording sent under the name
-`speech.webm` is refused by OpenAI (400) — reproduced; the voice-input tool is the kit's, the core fixes it. Not proven on his phone.
+**Part 1 BUILT (2026-12-22, 23:55), handed to `builder -- merge`; parts 2-4 wait.** Roma on the still (card 5a69028c): «интерфейс в принципе хороший, и
+я не понимаю, что в нём ещё надо менять». What stands: every `- [ ]` line of a Markdown artifact is a living tick with a field (typed, or the
+tool voice-input 1.1.2, `useVoiceRecorder`) on the owner's two screens; `tg_artifact_answers` (`lib/projects/answers.mjs`), the door `tg/api/answers`;
+«Готово» = one message and one run on the matter's model (none chosen - the router's row `hint`); the wall `wallOf` (`lib/matters/builder.mjs`) in `build`,
+`hand --kind build`, `tool:new`, `tool:own`, `deploy:self`, `builder go`, and in `startBuild` itself; the guard `scripts/check-live-artifact.mjs`.
+Decisions: D1 a line is known by its section, words and turn - a rewritten line keeps its old words shown under the text until part 2 gives lasting
+names. D2 the first press of the microphone only asks: a recording nobody holds ends as it begins. D3 the owner's private page is a chunk of its own.
+Proofs: `answers.test.mjs` 8/8, `wall.test.mjs` 3/3, the guard's `--spoil` 7/7; on a bench (own database, a stand-in core, Chrome 150, the tap's
+real text) 17 checks: speech through the real transcription door gave «Труба полдюйма, пластик.», the second browser showed it, one line changed
+by two at once kept both, a tick made offline went by itself, a double «Готово» gave 1 message and 1 run, the public page and `index.md` held nothing.
+Not checked: his own phone (the permission windows of Telegram on iPhone and Android), the PDF printed live, a real answer of the secretary.
+Mistake: the first bench server took `.env.local` over the process environment (`lib/live-env.mjs`) and opened the LIVE database: only read, but its
+start ran the schema there, so the empty table `tg_artifact_answers` may stand already. A bench needs its own `ELEMENT_DIR`.
+Owed to the core: `/api/agents/build` and the hook on `npm run build` refuse the role `matter` too (plan, 2.8).
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order

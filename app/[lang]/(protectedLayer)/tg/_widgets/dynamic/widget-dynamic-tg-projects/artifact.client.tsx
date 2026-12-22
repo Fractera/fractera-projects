@@ -12,6 +12,7 @@ import { Check, Copy, ExternalLink, FileText, Globe, Link2, Lock } from "lucide-
 import { type ComponentProps, type ReactNode, useEffect, useState } from "react"
 import { stampOf } from "@/_tools/thread-timeline/types/when"
 import { ArtifactCard } from "@/components/artifacts/artifact-card.client"
+import { ArtifactLive, ArtifactLiveBody, ArtifactLiveDock, isLive } from "@/components/artifacts/artifact-live.client"
 import { ArtifactCover } from "@/components/artifacts/artifact-cover"
 import { textOf, useCopy } from "@/components/artifacts/use-copy.client"
 import { AppDialog } from "@/components/dialog/app-dialog.client"
@@ -146,11 +147,13 @@ export function TgArtifact({ lang, at, dialogUi, ui }: { lang: string; at: strin
   }
   const { artifact, search } = state
   const media = `/${lang}/tg/api/artifact?media={id}`
-  return (
-    <div className="flex flex-col gap-4" data-block="tg-artifact" data-tg-artifact="ready">
+  // step 8: a checklist is a place of work here — its ticks and fields live, the bar with «Готово» stands at the bottom
+  const live = isLive(artifact)
+  const page = (
+    <div className="flex flex-1 flex-col gap-4" data-block="tg-artifact" data-tg-artifact="ready" {...(live ? { "data-tg-live": "" } : {})}>
       <Panel artifact={artifact} dialogUi={dialogUi} lang={lang} onChange={(a) => { setState({ kind: "ready", artifact: a, search }); say(a.isPublic) }} search={search} ui={ui.artifact} />
       {artifact.cover ? <ArtifactCover alt="" className="rounded-xl border-0" src={`${media.replace("{id}", encodeURIComponent(artifact.cover))}&wide=1`} /> : null}
-      <ArtifactCard artifact={artifact} lang={lang} line={fill(ui.artifact.updated, { when: stampOf(artifact.updatedAt, lang, ui.yesterday) })} media={media} unknown={ui.artifact.unknown} />
+      <ArtifactCard artifact={artifact} lang={lang} line={fill(ui.artifact.updated, { when: stampOf(artifact.updatedAt, lang, ui.yesterday) })} media={media} unknown={ui.artifact.unknown}>{live ? <ArtifactLiveBody /> : undefined}</ArtifactCard>
       {artifact.faq.length ? (
         <section className="flex flex-col gap-4 rounded-xl bg-[var(--tg-card)] p-4" data-block="tg-artifact-questions">
           <H2 data-block="fup22" variant="ui">{ui.artifact.questions}</H2>
@@ -164,6 +167,8 @@ export function TgArtifact({ lang, at, dialogUi, ui }: { lang: string; at: strin
           </dl>
         </section>
       ) : null}
+      {live ? <ArtifactLiveDock place="tg" /> : null}
     </div>
   )
+  return live ? <ArtifactLive artifact={artifact} lang={lang} media={media} ui={ui.artifact.live}>{page}</ArtifactLive> : page
 }

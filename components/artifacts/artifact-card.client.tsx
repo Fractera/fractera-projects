@@ -5,23 +5,25 @@
 // picture with a hole `{id}`: the open media route of a public artifact or the Mini App's locked door (a string, so a server page can
 // hand it in). On the server it draws the kinds that can be drawn there (Markdown), so a public artifact's text is in the page's HTML.
 // 975: `article` — the text of a page of its own: no frame around Markdown, its sections are the page's h2 with their addresses; a kind that
-// is not text keeps its frame there too.
+// is not text keeps its frame there too. Step 8: `children` — what stands in the frame instead of the drawn body: the living checklist of the
+// owner's screens (`artifact-live`); a public page hands none.
 
 import { Artifact, ArtifactContent, ArtifactDescription, ArtifactHeader, ArtifactTitle } from "@/components/ai-elements/artifact"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { ARTIFACT_KINDS } from "@/lib/artifacts/kinds.generated"
 import type { ArtifactView } from "@/lib/artifacts/types"
 import { cn } from "@/lib/utils"
+import type { ReactNode } from "react"
 
-export function ArtifactCard({ artifact, lang, media, line = null, unknown, className, article = false }: {
+export function ArtifactCard({ artifact, lang, media, line = null, unknown, className, article = false, children }: {
   artifact: ArtifactView; lang: string; media: string; line?: string | null
   /** the words for a kind this element does not have, `{tool}` — its name */
-  unknown: string; className?: string; article?: boolean
+  unknown: string; className?: string; article?: boolean; children?: ReactNode
 }) {
   const kind = ARTIFACT_KINDS[artifact.tool]
   const mediaUrl = (id: string) => media.replace("{id}", encodeURIComponent(id))
   if (article && kind && artifact.tool === "artifact-markdown") {
-    return <div className={className} data-artifact-tool={artifact.tool} data-block="artifact-text"><kind.View article artifact={artifact} lang={lang} mediaUrl={mediaUrl} /></div>
+    return <div className={className} data-artifact-tool={artifact.tool} data-block="artifact-text">{children ?? <kind.View article artifact={artifact} lang={lang} mediaUrl={mediaUrl} />}</div>
   }
   return (
     <Artifact className={cn("rounded-xl border-0 bg-[var(--tg-card,var(--card))] shadow-none", className)} data-artifact-tool={artifact.tool} data-block="artifact-card">
@@ -34,11 +36,11 @@ export function ArtifactCard({ artifact, lang, media, line = null, unknown, clas
         </ArtifactHeader>
       )}
       <ArtifactContent data-block="artifact-card-body">
-        {kind ? (
+        {children ?? (kind ? (
           <kind.View artifact={artifact} lang={lang} mediaUrl={mediaUrl} />
         ) : (
           <Alert data-block="artifact-card-unknown" role="status"><AlertDescription>{unknown.replace("{tool}", artifact.tool)}</AlertDescription></Alert>
-        )}
+        ))}
       </ArtifactContent>
     </Artifact>
   )

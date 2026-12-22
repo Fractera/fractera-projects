@@ -2,7 +2,7 @@
 // @local — the page of a PRIVATE artifact (node step 968-G1a-1): its HTML holds not one word of it; after the sign-in its owner's browser
 // asks the Mini App's locked door (the element's administrator and the architect) and draws it here. Anybody else meets the sign-in
 // window of `AccessGate` around it and the door's refusal. 975: the same article everybody will read once it is opened — with its cover, its
-// contents and its questions.
+// contents and its questions. Step 8: a checklist is alive here too — its owner works in it from a computer; the page everybody reads has none.
 
 import { Lock } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -10,13 +10,15 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Skeleton } from "@/components/ui/skeleton"
 import { H1 } from "@/components/ui/typography"
 import { ArtifactArticle } from "@/components/artifacts/artifact-article.client"
+import { ArtifactLive, ArtifactLiveBody, ArtifactLiveDock, isLive } from "@/components/artifacts/artifact-live.client"
+import type { LiveUi } from "@/components/artifacts/artifact-live.i18n"
 import type { ArtifactArticleView } from "@/lib/artifacts/types"
 import { type ArtifactPageUi, dayOf } from "../_libs/artifact-page.i18n"
 import { ArtifactCopy } from "./artifact-copy.client"
 
 type State = { kind: "loading" | "denied" | "gone" | "failed" } | { kind: "ready"; artifact: ArtifactArticleView }
 
-export function ArtifactPrivate({ id, lang, ui }: { id: string; lang: string; ui: ArtifactPageUi }) {
+export function ArtifactPrivate({ id, lang, live: words, ui }: { id: string; lang: string; live: LiveUi; ui: ArtifactPageUi }) {
   const [state, setState] = useState<State>({ kind: "loading" })
   useEffect(() => {
     let live = true
@@ -43,7 +45,9 @@ export function ArtifactPrivate({ id, lang, ui }: { id: string; lang: string; ui
       </div>
     )
   }
-  return (
+  const live = isLive(state.artifact)
+  const media = `/${lang}/tg/api/artifact?media={id}`
+  const page = (
     <div className="flex flex-col gap-5" data-artifact-page="ready" data-block="artifact-private">
       <div className="flex flex-col gap-2" data-block="artifact-private-head">
         <p className="flex items-center gap-1.5 text-[length:var(--fs-small)] text-muted-foreground" data-block="artifact-private-state"><Lock aria-hidden className="size-4 shrink-0" />{ui.closed}</p>
@@ -53,7 +57,9 @@ export function ArtifactPrivate({ id, lang, ui }: { id: string; lang: string; ui
           <ArtifactCopy artifact={state.artifact} ui={ui} />
         </p>
       </div>
-      <ArtifactArticle artifact={state.artifact} lang={lang} media={`/${lang}/tg/api/artifact?media={id}`} words={ui} />
+      <ArtifactArticle artifact={state.artifact} lang={lang} media={media} words={ui}>{live ? <ArtifactLiveBody article /> : undefined}</ArtifactArticle>
+      {live ? <ArtifactLiveDock place="page" /> : null}
     </div>
   )
+  return live ? <ArtifactLive artifact={state.artifact} lang={lang} media={media} ui={words}>{page}</ArtifactLive> : page
 }

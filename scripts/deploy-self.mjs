@@ -12,8 +12,12 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT, env, coreUrl, coreGet } from './core-door.mjs'
+import { wallOf } from '../lib/matters/builder.mjs'
 
 const fail = (msg) => { console.log(`===DEPLOY_SELF_FAIL=== ${msg}`); process.exit(1) }
+// step 8: the wall — a matter's run never puts a version live and never stops the element for it
+const wall = wallOf(process.env, 'deploy:self')
+if (wall) fail(wall)
 const args = process.argv.slice(2)
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] ?? '' : null }
 let id = null

@@ -3,6 +3,7 @@
 import type { Plural } from "../../../_libs/words"
 import type { AddItemUi } from "../../../_components/tg-add-item.client"
 import type { GroupHelpUi } from "../../../_components/tg-help.client"
+import { type LiveUi, liveUi } from "@/components/artifacts/artifact-live.i18n"
 
 /** 912-2 (Roma 3614, 3624): the tree below an item — every level one screen, a file with its steps (their words — the tool
  *  `thread-timeline`, 912-3). */
@@ -110,6 +111,8 @@ export type TreeUi = {
   }
   /** 912-7: an artifact's page — the file's result drawn by its tool */
   artifact: {
+    /** step 8: the living checklist */
+    live: LiveUi
     loading: string
     failed: string
     gone: string
@@ -331,6 +334,7 @@ const en: ProjectsUi = {
       },
     },
     artifact: {
+      live: liveUi("en"),
       loading: "Loading the artifact",
       failed: "The artifact did not load. Open it again — your data is safe.",
       gone: "This artifact is gone. Its file is still here.",
@@ -512,6 +516,7 @@ const ru: ProjectsUi = {
       },
     },
     artifact: {
+      live: liveUi("ru"),
       loading: "Загружаю артефакт",
       failed: "Артефакт не загрузился. Откройте его снова — данные на месте.",
       gone: "Этого артефакта больше нет. Его файл на месте.",

@@ -13,6 +13,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
 import { dirname, join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
+import { wallOf } from "../lib/matters/builder.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const args = process.argv.slice(2)
@@ -20,6 +21,9 @@ const ai = args.indexOf("--as")
 const as = ai >= 0 ? args[ai + 1] : undefined
 const id = args.filter((a, i) => !a.startsWith("--") && (ai < 0 || i !== ai + 1))[0]
 const fail = (msg) => { console.log(`===TOOL_OWN_REFUSED=== ${msg}`); process.exit(1) }
+// step 8: the wall — a matter's run bears no code
+const wall = wallOf(process.env, "tool:own")
+if (wall) fail(wall)
 if (!id) fail("npm run tool:own -- <tool id from your map> [--as <new id>]")
 if (as !== undefined && !/^[a-z0-9][a-z0-9-]*$/.test(as ?? "")) fail(`--as «${as}»: a new id is kebab-case`)
 

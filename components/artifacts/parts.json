@@ -68,6 +68,40 @@
         "ru": ["артефакт статьёй", "оглавление и вопросы", "скелет статьи"]
       },
       "replaces": []
+    },
+    {
+      "id": "artifact-live",
+      "kind": "composite",
+      "title": { "en": "Living checklist of an artifact", "ru": "Живой чек-лист артефакта" },
+      "path": "components/artifacts/artifact-live.client.tsx",
+      "export": "ArtifactLive, ArtifactLiveBody, ArtifactLiveDock, isLive",
+      "what": {
+        "en": "A Markdown artifact with task lines as a place of work: every `- [ ]` line is a living tick with a field under it for typed or spoken words, and a bar at the bottom counts them and holds «Done». For the owner's two screens only — a public page never mounts it.",
+        "ru": "Артефакт Markdown с пунктами как место работы: каждая строка `- [ ]` — живая галочка с полем под ней для слов, набранных или сказанных голосом, а панель внизу считает их и держит «Готово». Только для двух экранов владельца — публичная страница его не ставит."
+      },
+      "how": "isLive(artifact) → <ArtifactLive artifact lang media ui={liveUi(lang)}> around the page; inside — <ArtifactCard …><ArtifactLiveBody /></ArtifactCard> and <ArtifactLiveDock place=\"tg\" />; the words come from the server (artifact-live.i18n.ts).",
+      "words": {
+        "en": ["checklist", "living artifact", "tick with a note", "voice field under a line"],
+        "ru": ["чек-лист", "живой артефакт", "галочка с полем", "голосовое поле под строкой"]
+      },
+      "replaces": []
+    },
+    {
+      "id": "use-live-answers",
+      "kind": "composite",
+      "title": { "en": "Answers of a living artifact", "ru": "Ответы живого артефакта" },
+      "path": "components/artifacts/use-live-answers.client.ts",
+      "export": "useLiveAnswers",
+      "what": {
+        "en": "The person's ticks and words of one artifact on this device: shown at once, sent by themselves, kept on the device while there is no network, read again when the screen comes back and every ten seconds. Two devices never overwrite each other's lines.",
+        "ru": "Галочки и слова человека в одном артефакте на этом устройстве: видны сразу, уходят сами, без сети ждут на устройстве, перечитываются при возвращении на экран и каждые десять секунд. Два устройства не затирают строки друг друга."
+      },
+      "how": "const { state, pending, saving, change, done } = useLiveAnswers(artifact.id, lang) — change({ part, field: \"tick\" | \"words\", value, line, base }); the door is /<lang>/tg/api/answers.",
+      "words": {
+        "en": ["answers of an artifact", "offline queue", "save a tick"],
+        "ru": ["ответы артефакта", "очередь без сети", "сохранить галочку"]
+      },
+      "replaces": []
     }
   ]
 }

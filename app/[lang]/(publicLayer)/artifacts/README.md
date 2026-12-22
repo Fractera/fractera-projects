@@ -63,6 +63,14 @@ The page draws the title and the description itself: the body starts with its te
 words is left out when drawn, `shownBody`). An artifact has ONE language, that of its words: `--lang <code>`, or read from its letters
 when nobody named it (`wordsLang`) — its address, `lang` and what search engines are told go by it.
 
+## A checklist is alive for its owner (step 8, part 1)
+
+Every `- [ ]` line of a Markdown artifact is a living tick with a field for words, typed or spoken, on the owner's two screens: the Mini App's
+artifact screen and the page of a PRIVATE artifact after the sign-in. No mark is needed and the body is never rewritten; the answers live in
+`tg_artifact_answers` (`lib/projects/answers.mjs`, the only store; the door `/<lang>/tg/api/answers`). A tick or words wake nobody; «Готово» leaves
+one message in the matter's talk and starts its executor once; it never closes the matter. **A public page never has any of it** — not the
+page, not `index.md`, not the PDF: the squares stay printed; `scripts/check-live-artifact.mjs` holds it in every build, `--spoil` proves it does.
+
 ## Files
 
 | Path | Role |
@@ -74,7 +82,7 @@ when nobody named it (`wordsLang`) — its address, `lang` and what search engin
 | `[id]/page.pdf/route.ts` | the page as an A4 PDF from the node's printer, kept until the artifact changes (a private one — 404) |
 | `index.md/route.ts` | the list as Markdown, for a machine |
 | `[id]/index.md/route.ts` | the same artifact as Markdown, for a machine |
-| `_components/` | the page's parts: «Copy» in the line of the day, the private page for its owner |
+| `_components/` | the page's parts: «Copy» in the line of the day, the private page for its owner (fetched only when drawn: `artifact-private-lazy`) |
 | `_libs/` | the page's words (en, ru) and its day |
 | `_widgets/` | empty: live parts inside an artifact will come here (968-G1a) |
 | `lib/artifacts/public.ts` | the one reader of all of them — it never receives a private artifact's words |

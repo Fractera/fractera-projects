@@ -17,6 +17,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { findParts } from "../lib/parts/parts-find.mjs"
 import { nodeTools } from "../lib/parts/node-tools.mjs"
+import { wallOf } from "../lib/matters/builder.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const args = process.argv.slice(2)
@@ -25,6 +26,9 @@ const artifact = args.includes("--artifact")
 const partIds = args.flatMap((a, i) => (a === "--part" && args[i + 1] ? [args[i + 1]] : []))
 const [rawName, ...taskWords] = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--part")
 const fail = (msg) => { console.log(`===TOOL_NEW_REFUSED=== ${msg}`); process.exit(1) }
+// step 8: the wall — a matter's run bears no code
+const wall = wallOf(process.env, "tool:new")
+if (wall) fail(wall)
 const name = String(rawName ?? "").replace(/^tool-/, "")
 const task = taskWords.join(" ").trim()
 if (!/^[a-z0-9][a-z0-9-]*$/.test(name) || task.length < 10) fail('npm run tool:new -- <name in kebab-case> "<the task in one sentence>" [--artifact] [--part <tool id>]… [--new-anyway]')

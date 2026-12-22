@@ -18,7 +18,8 @@ import { brand } from '@/lib/brand'
 import { PROTECTED_GROUP_ROLES } from '@/lib/roles'
 import { buildAlternates, urlFor } from '@/lib/seo/alternates'
 import { ArtifactCopy } from '../_components/artifact-copy.client'
-import { ArtifactPrivate } from '../_components/artifact-private.client'
+import { liveUi } from '@/components/artifacts/artifact-live.i18n'
+import { ArtifactPrivateLazy } from '../_components/artifact-private-lazy.client'
 import { artifactPageUi, momentOf } from '../_libs/artifact-page.i18n'
 
 // THE PAGE OF ONE ARTIFACT — `/<lang>/artifacts/<id>` (node step 968-G1a-1; Roma, Telegram 1168, 1288, 1295). The second kind of page in
@@ -74,7 +75,7 @@ export default async function Page({ params }: Params) {
     return (
       <PageShell>
         <AccessGate dialogUi={appDialogUi(lang)} lang={lang} roles={PROTECTED_GROUP_ROLES.admin} ui={accessGateUi(lang)}>
-          <ArtifactPrivate id={id} lang={lang} ui={ui} />
+          <ArtifactPrivateLazy id={id} lang={lang} live={liveUi(lang)} ui={ui} />
         </AccessGate>
       </PageShell>
     )

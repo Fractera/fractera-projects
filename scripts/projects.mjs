@@ -135,7 +135,7 @@ import { loadButton, sizeWords } from '../lib/maps/words.mjs'
 import { renderSnippet } from '../lib/snippet/render.mjs'
 import { runModelOf } from '../lib/chat/run-model.mjs'
 import { studioOpenOf } from '../lib/design/pages.mjs'
-import { roleOf, startWords } from '../lib/matters/builder.mjs'
+import { roleOf, startWords, wallOf } from '../lib/matters/builder.mjs'
 import { addItem, readItems, treeDir, writeItems } from '../app/[lang]/(protectedLayer)/tg/_libs/projects-catalog.mjs'
 import { artifactKinds } from './artifact-kinds.mjs'
 import { keywordsOf, questionsOf, wordsLang } from '../lib/artifacts/text.mjs'
@@ -816,6 +816,7 @@ if (cmd === 'artifact') {
   const kinds = artifactKinds(ROOT)
   const toolId = one('tool') ?? 'artifact-markdown'
   const kind = kinds.find((k) => k.id === toolId)
+  if (!kind && roleOf(env) === 'matter') fail(`no artifact kind «${toolId}» in this element (its kinds: ${kinds.map((k) => k.id).join(', ') || 'none'}). ${wallOf(env, 'A new kind')}`, 2)
   if (!kind) fail(`no artifact kind «${toolId}» in this element (its kinds: ${kinds.map((k) => k.id).join(', ') || 'none'}). A new kind is a TOOL, not data: parts_find first (the core's code-view highlights code, for one) — npm run tool:take -- <id> for a part, npm run tool:new -- <name> "<the task>" --artifact [--part <id>], build its view; it needs a BUILD — say so to the person and ask the build's yes (10–20 minutes) before it`, 2)
   const bodyFile = one('body-file')
   let body = one('body')
@@ -940,6 +941,8 @@ try {
     const project = projectOf(plain[0])
     const words = plain.slice(2).join(' ').trim()
     if (!project || !plain[1] || !words) fail('build <group>/<item> "<title>" "<their words>" --chat <chat id> [--whole "<their whole phrase>"] [--msg <their Telegram message id>] [--pass main|design|texts|study] [--force] — no nearer place: business/product', 2)
+    const wall = wallOf(env, 'projects -- build')
+    if (wall) fail(wall, 2)
     if (roleOf(env) === 'build') fail('you are the builder of one build: another one is an order of the person, given in the talk', 2)
     await itemMustExist(project)
     const r = await bornFile(sql, CAL, { project, parent: one('in'), title: plain[1], text: words, summary: one('summary'), source })

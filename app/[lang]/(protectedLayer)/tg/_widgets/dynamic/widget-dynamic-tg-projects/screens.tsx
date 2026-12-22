@@ -162,9 +162,9 @@ async function ArtifactScreen({ group, item, id, artifact, ui, lang }: { group: 
   if (head === null || head?.kind === "folder" || art === null) notFound()
   return (
     <TgArtifactMode initial={art?.isPublic ?? null}>
-      <div className="flex flex-col gap-4 pb-10" data-block="tg-artifact-screen" data-app-column="">
+      <div className="flex flex-col gap-4 pb-10 has-[[data-tg-live]]:min-h-dvh has-[[data-tg-live]]:pb-0" data-block="tg-artifact-screen" data-app-column="">
         <TgHead back={{ href: `${item.href}/${id}`, label: ui.tree.artifact.back }} badge={<TgArtifactBadge ui={ui.tree.artifact} />} line={head?.title ?? item.title} title={ui.tree.artifact.title} />
-        <div className="px-3" data-block="tg-artifact-body-wrap">
+        <div className="px-3 has-[[data-tg-live]]:flex has-[[data-tg-live]]:flex-1 has-[[data-tg-live]]:flex-col" data-block="tg-artifact-body-wrap">
           <TgArtifact at={`${project}/${id}/${artifact}`} dialogUi={appDialogUi(lang)} lang={lang} ui={ui.tree} />
         </div>
       </div>
