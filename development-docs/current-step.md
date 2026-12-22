@@ -80,8 +80,8 @@ Audit of tracked files and history: only test fixtures and placeholders; verbati
 ## Working rule
 - A dev server is stopped in the same turn its pages have been looked at (core, 2026-12-17: one left running kept writing into this folder during a node build).
 
-## Template v0.3.324 (core's order, 2026-12-22) — NOT merged yet, cut by the usage limit
-Tags v0.3.323 and v0.3.324 are fetched; no file of the release is in the folder. Paths changed here since v0.3.323: only CLAUDE.md,
-package.json, package-lock.json (git merge-file) and lib/parts/PARTS.json (build again); the other 48 are taken from v0.3.324 as they are.
-New dependency maplibre-gl (npm install). Then prebuild RC=0, commit «Take the custom template v0.3.324», reply-core, no deploy.
-No data changes its form. The last releases arrived as fast-forward merges (builder), so consider handing it to the builder.
+## Template v0.3.324 (core's order, 2026-12-22) — TAKEN by the builder (build mxz06h979d07fa8d)
+One commit «Take the custom template v0.3.324»: 48 paths as they are in the tag; CLAUDE.md, package.json and package-lock.json merged with
+git merge-file (base v0.3.323), no conflicts; lib/parts/PARTS.json built again; maplibre-gl installed. New here: the Mini App screen
+«Карты» (`tg/maps`, a row in «Настройки») and the door `/api/maps-ready`. No data changes its form. The whole prebuild and a real build are
+run by the node at `builder -- merge`. Not deployed: live after the person's «разверни».
