@@ -18,6 +18,9 @@ Not checked: his own phone (the permission windows of Telegram on iPhone and And
 Mistake: the first bench server took `.env.local` over the process environment (`lib/live-env.mjs`) and opened the LIVE database: only read, but its
 start ran the schema there, so the empty table `tg_artifact_answers` may stand already. A bench needs its own `ELEMENT_DIR`.
 Owed to the core: `/api/agents/build` and the hook on `npm run build` refuse the role `matter` too (plan, 2.8).
+From the talk's agent (23:05): a card with a relative address opens the core's site (the core's queue, next release); an iPhone's mp4 recording sent under
+the name `speech.webm` is refused by OpenAI (400, reproduced) - the kit's tool, the core fixes it with the next template release, nothing in `_tools`
+is changed here: UNTIL THEN AN iPhone TYPES. The plan stays approved until 2026-12-25.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
