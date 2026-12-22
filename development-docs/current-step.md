@@ -85,3 +85,9 @@ One commit «Take the custom template v0.3.324»: 48 paths as they are in the ta
 git merge-file (base v0.3.323), no conflicts; lib/parts/PARTS.json built again; maplibre-gl installed. New here: the Mini App screen
 «Карты» (`tg/maps`, a row in «Настройки») and the door `/api/maps-ready`. No data changes its form. The whole prebuild and a real build are
 run by the node at `builder -- merge`. Not deployed: live after the person's «разверни».
+
+## Template v0.3.325 (core's order, 2026-12-22) — TAKEN by the builder (build mxz46oju1a086ea2)
+One commit «Take the custom template v0.3.325»: 6 paths as they are in the tag; CLAUDE.md merged with git merge-file (base v0.3.324), no
+conflicts, section 11 kept. New here: on «Карты» a refused location shows the button «Открыть настройки», a square found by words carries
+the town's name, the list credits GeoNames; the instruction has a new law — Claude gives back only text and code. No data changes its
+form. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed: live after the person's «разверни».
