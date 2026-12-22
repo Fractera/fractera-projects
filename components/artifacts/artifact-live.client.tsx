@@ -29,7 +29,7 @@ export { isLive } from "@/lib/artifacts/tasks.mjs"
 
 type Block = ReturnType<typeof blocksOf>[number]
 type Task = Extract<Block, { kind: "task" }>
-type Live = ReturnType<typeof useLiveAnswers> & { artifact: ArtifactView; lang: string; ui: LiveUi; media: string; blocks: Block[]; speaking: RefObject<(() => void) | null> }
+type Live = ReturnType<typeof useLiveAnswers> & { artifact: ArtifactView; lang: string; ui: LiveUi; media: string; pieces: Block[]; speaking: RefObject<(() => void) | null> }
 const LiveContext = createContext<Live | null>(null)
 const WORDS_MAX = 2000
 /** Typed words are kept this long after the last key; a field that is left is kept at once. */
@@ -41,8 +41,8 @@ const LONGEST = "02:00"
 export function ArtifactLive({ artifact, lang, media, ui, children }: { artifact: ArtifactView; lang: string; media: string; ui: LiveUi; children: ReactNode }) {
   const answers = useLiveAnswers(artifact.id, lang)
   const speaking = useRef<(() => void) | null>(null)
-  const blocks = useMemo(() => blocksOf(artifact.body), [artifact.body])
-  const value = useMemo(() => ({ ...answers, artifact, lang, ui, media, blocks, speaking }), [answers, artifact, lang, ui, media, blocks])
+  const pieces = useMemo(() => blocksOf(artifact.body), [artifact.body])
+  const value = useMemo(() => ({ ...answers, artifact, lang, ui, media, pieces, speaking }), [answers, artifact, lang, ui, media, pieces])
   return <LiveContext value={value}>{children}</LiveContext>
 }
 
@@ -57,12 +57,12 @@ function Words({ body, className }: { body: string; className?: string }) {
 export function ArtifactLiveBody({ article = false }: { article?: boolean }) {
   const live = useContext(LiveContext)
   if (!live) return null
-  const { artifact, blocks, state, ui, lang } = live
+  const { artifact, pieces, state, ui, lang } = live
   const heads = article ? headingsOf(artifact.body) : []
   const sections = heads.filter((h) => h.level === 2)
   return (
     <div className={cn("flex min-w-0 flex-col gap-3 break-words", article && "gap-6")} data-artifact-kind="artifact-markdown" data-block="artifact-live" data-live={state ? "ready" : "loading"}>
-      {blocks.map((b, i) => {
+      {pieces.map((b, i) => {
         if (b.kind === "task") return <Line key={b.key} task={b} />
         const head = b.kind === "heading" ? heads.find((h) => h.line === b.line) : undefined
         if (!head) return <Words body={b.text} key={`${b.kind}-${i}`} />
@@ -259,8 +259,8 @@ function Answer({ part, line }: { part: string; line: string }) {
 export function ArtifactLiveDock({ place }: { place: "tg" | "page" }) {
   const live = useContext(LiveContext)
   if (!live) return null
-  const { state, pending, saving, waiting, sending, sent, done, blocks, ui } = live
-  const tasks = blocks.filter((b): b is Task => b.kind === "task")
+  const { state, pending, saving, waiting, sending, sent, done, pieces, ui } = live
+  const tasks = pieces.filter((b): b is Task => b.kind === "task")
   const n = tasks.filter((t) => { const w = pending[`${t.key}:tick`]; return w ? w.value === "1" : state?.parts[t.key]?.tick?.on ?? t.on }).length
   const something = waiting || Boolean(state?.fresh) || Boolean(state?.unheard)
   const hint = sent === "sent" ? ui.sent : sent === "queued" ? ui.queued : sent === "not-run" ? ui.notRun : sent === "not-sent" ? ui.notSent : state?.unheard ? ui.notRun : something ? ui.hint : ui.nothingNew

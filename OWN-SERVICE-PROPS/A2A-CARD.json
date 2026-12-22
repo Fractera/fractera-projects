@@ -437,6 +437,7 @@
             "/[lang]/tg/api/agent",
             "/[lang]/tg/api/context",
             "/[lang]/tg/api/items",
+            "/[lang]/tg/api/answers",
             "/[lang]/tg/api/artifact",
             "/[lang]/tg/api/chat",
             "/api/chat",
