@@ -7,7 +7,8 @@ import type { GroupHelpUi } from "../../../_components/tg-help.client"
 /** 912-2 (Roma 3614, 3624): the tree below an item — every level one screen, a file with its steps (their words — the tool
  *  `thread-timeline`, 912-3). */
 export type TreeUi = {
-  numbers: { records: string; withTasks: string; today: string; loading: string }
+  /** the words follow the number (993-11-4: «1 записей», «2 задач сегодня» stood on the screen) — `Plural` with no `{n}`: the number is the cell's own */
+  numbers: { records: Plural; withTasks: string; today: Plural; loading: string }
   /** 916: the status marks of a row, for a screen reader — `{n}` the count */
   marks: { overdue: string; active: string; done: string; none: string }
   /** 917: «Рядом» — the person's point, the choice of the first or last event, «где я был» */
@@ -54,6 +55,8 @@ export type TreeUi = {
   failed: string
   empty: string
   yesterday: string
+  /** a matter quieted with no words of the person — its row's line (lib/projects/next.mjs quietWords, the same words) */
+  quiet: string
   states: { open: string; waiting: string; done: string; cancelled: string }
   gist: string
   next: string
@@ -65,6 +68,9 @@ export type TreeUi = {
     days: { d1: string; d2: string; d3: string; week: string; month: string }
     /** the story's line of the press; `{when}` — the day the matter comes back */
     closedSaid: string; movedSaid: string
+    /** core step 993-11-4: the question as a message of this chat — who asks, its words when it was not kept (an older core), and what it
+     *  becomes after the press: `{at}` — the minute of the press, `{when}` — the day and hour the matter comes back */
+    who: string; ask: string; closedOut: string; movedOut: string
   }
   /** 968-B1: the matter's chat on top of its screen — the core's chat tool's words plus ours */
   chat: {
@@ -75,6 +81,9 @@ export type TreeUi = {
     voice: { hq: string; secretary: string; builder: string; matter: string; reminder: string; node: string }
     /** core step 993-11-2 (Roma 3499, the mock 3564–3567) — what the matter's executor does now, the words of the core's progress dictionary */
     acts: { think: string; read: string; search: string; web: string; edit: string; run: string; push: string; browse: string; answer: string; remember: string; remind: string }
+    /** core step 993-11-2, round 2 (Roma, 2026-12-22, Telegram 3595, 3596) — the live cloud as Telegram draws it: `head` — `{at}` the time, `{who}` the
+     *  secretary of THIS matter; the steps — the core's closed set, the same words Telegram's draft says; `copy` — the «</>» in their corner */
+    run: { head: string; who: string; copy: string; steps: { think: string; read: string; file: string; note: string; page: string; hand: string; need: string; window: string; answer: string; work: string } }
     /** 968-B3 — the field (Roma 1265): the × of an attached file; the model and effort of this matter's agent; what its run is doing */
     remove: string
     field: {
@@ -89,7 +98,9 @@ export type TreeUi = {
       upAsk: string
     }
     /** 968-B4 — the strip «Шаги | Артефакты» and its sheets (Roma 1209, the mock round 3) */
-    strip: { label: string; planned: string; late: string; none: string }
+    strip: { label: string; planned: string; late: string; none: string; here: string }
+    /** core step 993-11-5 (Roma, 2026-12-22, Telegram 3611) — what stands in the agent's way, at the end of the talk: its button, the account's window */
+    stands: { open: string; openPlan: string; account: string }
     /** 968-D2 — branches (Roma 1151, the mock round 2) */
     branch: {
       tiles: string; variants: string; active: string; closedOn: string; closedHint: string; closedPlain: string; trunk: string
@@ -164,6 +175,8 @@ export type ProjectsUi = {
   tasks: Plural
   today: Plural
   homeEmpty: string
+  /** core step 993-11-4 (Roma 3499): the proposals nobody pressed yet, on top of the home — the same «— уточнить» as in Telegram */
+  waiting: { title: string; clarify: string }
   statPages: string
   statActive: string
   statToday: string
@@ -191,6 +204,7 @@ const en: ProjectsUi = {
   tasks: { one: "{n} task in Cron", other: "{n} tasks in Cron" },
   today: { one: "{n} task today", other: "{n} tasks today" },
   homeEmpty: "No matters yet. Tell the agent about a task or a trouble — it takes it on and it appears here. Or open a direction below.",
+  waiting: { title: "Waiting for your decision", clarify: "Clarify" },
   statPages: "pages on the site",
   statActive: "active in Cron",
   statToday: "tasks today",
@@ -235,7 +249,7 @@ const en: ProjectsUi = {
     ],
   },
   tree: {
-    numbers: { records: "records", withTasks: "with tasks", today: "tasks today", loading: "Loading" },
+    numbers: { records: { one: "record", other: "records" }, withTasks: "with tasks", today: { one: "task today", other: "tasks today" }, loading: "Loading" },
     marks: { overdue: "{n} overdue", active: "{n} in progress", done: "{n} done", none: "nothing yet" },
     near: {
       asking: "Finding where you are…",
@@ -275,6 +289,7 @@ const en: ProjectsUi = {
     failed: "The list did not load. Open the screen again — your data is safe.",
     empty: "Nothing here yet. Press «Add» or tell the agent in the chat — it creates a folder or a chat here.",
     yesterday: "yesterday",
+    quiet: "No reminders until a time is set again",
     states: { open: "in work", waiting: "waiting", done: "done", cancelled: "cancelled" },
     gist: "Gist",
     next: "Next",
@@ -284,6 +299,8 @@ const en: ProjectsUi = {
       close: "✅ Close", later: "⏰ Postpone", when: "Remind me when?", failed: "Did not work — try again",
       days: { d1: "1 day", d2: "2 days", d3: "3 days", week: "a week", month: "a month" },
       closedSaid: "Closed from the morning review", movedSaid: "Postponed from the morning review until {when}",
+      who: "📅 Secretary · the morning question", ask: "⏰ Is this matter still alive?",
+      closedOut: "✅ Closed at {at} — the matter is done. No more reminders of it.", movedOut: "⏰ Postponed until {when}",
     },
     chat: {
       emptyTitle: "No talk kept yet", emptyNote: "Write here — this matter's own agent answers.", placeholder: "Message to this matter…", send: "Send", attach: "Photo, video or file", place: "Place", event: "Event",
@@ -301,7 +318,9 @@ const en: ProjectsUi = {
       who: { you: "You", agent: "Agent", executor: "Executor", clock: "Reminder", node: "Node", party: "{name} · via the agent" },
       voice: { hq: "🗂 Personal HQ", secretary: "📅 Secretary", builder: "🛠 Builder", matter: "📁 Matter", reminder: "⏰ Reminder", node: "⚙️ Node" },
       acts: { think: "is thinking", read: "is reading", search: "is searching", web: "is searching the web", edit: "is making changes", run: "is working", push: "is sending to GitHub", browse: "is working in the browser", answer: "is writing the answer", remember: "is remembering", remind: "is recalling" },
-      strip: { label: "Steps and artifacts of the matter", planned: "the next contact is planned", late: "the next contact is late", none: "No artifacts yet — the matter's results will appear here." },
+      run: { head: "🧠 thinking {at} {who}:", who: "secretary", copy: "Copy the steps", steps: { think: "thinks", read: "reads the matter", file: "looks at the attachment", note: "writes into the matter", page: "prepares a page", hand: "hands it to the builder", need: "looks for who can do it", window: "prepares a window for you", answer: "writes the answer", work: "works" } },
+      strip: { label: "Steps and artifacts of the matter", planned: "the next contact is planned", late: "the next contact is late", none: "No artifacts yet — the matter's results will appear here.", here: "You are in the project:" },
+      stands: { open: "📲 Open", openPlan: "📲 Open the subscription", account: "The agent's subscription" },
       branch: {
         tiles: "Branches · {n}", variants: "Options · {n}", active: "active · {at}", closedOn: "closed {at}", closedHint: "Closed: {reason}",
         closedPlain: "Closed", trunk: "the matter", close: "Close", reopen: "Open again",
@@ -366,6 +385,7 @@ const ru: ProjectsUi = {
   tasks: { one: "{n} задача в Cron", few: "{n} задачи в Cron", many: "{n} задач в Cron", other: "{n} задачи в Cron" },
   today: { one: "{n} задача сегодня", few: "{n} задачи сегодня", many: "{n} задач сегодня", other: "{n} задачи сегодня" },
   homeEmpty: "Дел пока нет. Расскажите агенту о задаче или проблеме — он возьмёт её в работу, и она появится здесь. Или откройте направление ниже.",
+  waiting: { title: "Ждёт вашего решения", clarify: "Уточнить" },
   statPages: "страниц на сайте",
   statActive: "активных в Cron",
   statToday: "задач сегодня",
@@ -410,7 +430,7 @@ const ru: ProjectsUi = {
     ],
   },
   tree: {
-    numbers: { records: "записей", withTasks: "с задачами", today: "задач сегодня", loading: "Загружаю" },
+    numbers: { records: { one: "запись", few: "записи", other: "записей" }, withTasks: "с задачами", today: { one: "задача сегодня", few: "задачи сегодня", other: "задач сегодня" }, loading: "Загружаю" },
     marks: { overdue: "просрочено: {n}", active: "в работе: {n}", done: "завершено: {n}", none: "пока пусто" },
     near: {
       asking: "Узнаю, где ты…",
@@ -450,6 +470,7 @@ const ru: ProjectsUi = {
     failed: "Список не загрузился. Откройте экран снова — данные на месте.",
     empty: "Здесь пока пусто. Нажмите «Добавить» или скажите агенту в чате — он заведёт здесь папку или чат.",
     yesterday: "вчера",
+    quiet: "Без напоминаний — пока не назначено новое время",
     states: { open: "в работе", waiting: "ждёт ответа", done: "готово", cancelled: "отменён" },
     gist: "Суть",
     next: "Дальше",
@@ -459,6 +480,8 @@ const ru: ProjectsUi = {
       close: "✅ Закрыть", later: "⏰ Отложить", when: "Когда напомнить?", failed: "Не получилось — попробуй ещё раз",
       days: { d1: "1 день", d2: "2 дня", d3: "3 дня", week: "неделя", month: "месяц" },
       closedSaid: "Закрыто из утреннего разбора", movedSaid: "Отложено из утреннего разбора до {when}",
+      who: "📅 Секретарь · утренний вопрос", ask: "⏰ Это дело ещё живо?",
+      closedOut: "✅ Закрыто в {at} — дело выполнено. Напоминаний о нём больше не будет.", movedOut: "⏰ Отложено до {when}",
     },
     chat: {
       emptyTitle: "Переписки пока нет", emptyNote: "Напишите сюда — ответит агент этого дела.", placeholder: "Сообщение в дело…", send: "Отправить", attach: "Фото, видео или файл", place: "Место", event: "Событие",
@@ -476,7 +499,9 @@ const ru: ProjectsUi = {
       who: { you: "Вы", agent: "Агент", executor: "Исполнитель", clock: "Напоминание", node: "Узел", party: "{name} · через агента" },
       voice: { hq: "🗂 Личный Штаб", secretary: "📅 Секретарь", builder: "🛠 Строитель", matter: "📁 Дело", reminder: "⏰ Напоминание", node: "⚙️ Узел" },
       acts: { think: "думает", read: "читает", search: "ищет", web: "ищет в интернете", edit: "вносит правки", run: "работает", push: "отправляет в GitHub", browse: "работает в браузере", answer: "пишет ответ", remember: "запоминает", remind: "вспоминает" },
-      strip: { label: "Шаги и артефакты дела", planned: "следующий контакт запланирован", late: "следующий контакт просрочен", none: "Артефактов пока нет — итоги дела появятся здесь." },
+      run: { head: "🧠 thinking {at} {who}:", who: "секретарь", copy: "Скопировать шаги", steps: { think: "думает", read: "читает дело", file: "смотрит вложение", note: "записывает в дело", page: "готовит страницу", hand: "передаёт строителю", need: "ищет, кто это сделает", window: "готовит окно для тебя", answer: "пишет ответ", work: "работает" } },
+      strip: { label: "Шаги и артефакты дела", planned: "следующий контакт запланирован", late: "следующий контакт просрочен", none: "Артефактов пока нет — итоги дела появятся здесь.", here: "Вы находитесь в проекте:" },
+      stands: { open: "📲 Открыть", openPlan: "📲 Открыть подписку", account: "Подписка агента" },
       branch: {
         tiles: "Ветки · {n}", variants: "Варианты · {n}", active: "активна · {at}", closedOn: "закрыта {at}", closedHint: "Закрыта: {reason}",
         closedPlain: "Закрыта", trunk: "дело", close: "Закрыть", reopen: "Открыть снова",

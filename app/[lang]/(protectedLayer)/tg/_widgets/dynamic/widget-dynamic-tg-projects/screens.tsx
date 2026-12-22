@@ -17,9 +17,11 @@ import { TgHead } from "../../../_components/tg-head.client"
 import { TgGroup, TgRow } from "@/components/tg/tg-list"
 import { type ProjectGroup, type ProjectItem, type ProjectSection, projectPlace } from "../../../_libs/projects"
 import { artifactFor, nodeHead } from "../../../_libs/threads"
-import { TgArtifact } from "./artifact.client"
 import { TgArtifactBadge, TgArtifactMode } from "./artifact-mode.client"
-import { TgFile } from "./file.client"
+// 995-2 (Roma 3467): the matter and the artifact load lazily — their code comes with their screen only (lazy.client.tsx says why)
+import { tgClaudeStopUi } from "../../../_components/tg-claude-stop.i18n"
+import { tgWaitUi } from "../../../_components/tg-wait.i18n"
+import { TgArtifactLazy as TgArtifact, TgFileLazy as TgFile } from "./lazy.client"
 import { TgLevel } from "./level.client"
 import { TgPlaceData, TgRowMarks } from "./marks.client"
 import { TgPlaceNumbers } from "./numbers.client"
@@ -47,7 +49,7 @@ function SectionScreen({ section, ui, lang }: { section: ProjectSection; ui: Pro
       <TgHead back={{ href: `/${lang}/tg/projects`, label: ui.title }} line={`${plural(ui.directions, section.groups.length, lang)} · ${fill(ui.started, { n: started, of: section.groups.length })}`} title={section.title} />
       <div className="flex flex-col gap-5 px-3" data-block="tg-section-list">
         <TgPlaceData at={section.slug} lang={lang}>
-          <TgPlaceNumbers ui={ui.tree.numbers} />
+          <TgPlaceNumbers lang={lang} ui={ui.tree.numbers} />
           <TgPlaceSortTabs dialogUi={appDialogUi(lang)} ui={ui.tree} />
           <TgGroup>
             <TgOrderedRows media rows={section.groups.map((g) => ({ key: g.slug, pages: g.pages, node: <TgRow {...groupRow(g, ui, lang)} divided={false} /> }))} />
@@ -64,7 +66,7 @@ function GroupScreen({ section, group, ui, lang }: { section: ProjectSection; gr
       <TgHead back={{ href: section.href, label: section.title }} line={group.line} title={group.title} />
       <div className="flex flex-col gap-5 px-3" data-block="tg-group-body">
         <TgPlaceData at={group.slug} lang={lang}>
-          <TgPlaceNumbers ui={ui.tree.numbers} />
+          <TgPlaceNumbers lang={lang} ui={ui.tree.numbers} />
           <TgPlaceSortTabs dialogUi={appDialogUi(lang)} ui={ui.tree} />
           <TgGroup>
             <TgOrderedRows rows={group.items.map((it) => ({ key: it.slug, pages: it.pages, node: <TgRow divided={false} hint={it.line} href={it.href} marks={<TgRowMarks k={it.slug} ui={ui.tree} />} title={it.title} /> }))} />
@@ -139,7 +141,7 @@ async function NodeScreen({ section, group, item, id, ui, lang }: { section: Pro
       <TgHead back={back} line={isFile && head ? `${line} · ${ui.tree.states[head.state as keyof typeof ui.tree.states] ?? head.state}` : line} title={head?.title ?? item.title} wrap={isFile} />
       <div className="flex flex-col gap-5 px-3 has-[[data-tg-talk=ready]]:flex-1" data-block="tg-node-body">
         {isFile && head ? (
-          <TgFile at={at} dialogUi={appDialogUi(lang)} href={`${item.href}/${id}`} lang={lang} path={[ui.title, section.title, group.title, item.title, ...head.path.map((p) => p.title)]} timeline={threadTimelineUi(lang)} toChat={ui.toChat} ui={ui.tree} />
+          <TgFile at={at} dialogUi={appDialogUi(lang)} href={`${item.href}/${id}`} lang={lang} path={[ui.title, section.title, group.title, item.title, ...head.path.map((p) => p.title)]} timeline={threadTimelineUi(lang)} toChat={ui.toChat} ui={ui.tree} stands={{ wait: tgWaitUi(lang), stop: tgClaudeStopUi(lang) }} />
         ) : (
           <TgLevel at={at} base={item.href} dialogUi={appDialogUi(lang)} lang={lang} place={head?.title ?? item.title} ui={ui.tree} />
         )}

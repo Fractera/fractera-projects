@@ -2,6 +2,9 @@
 // мог быстро посмотреть и найти ответ на вопрос где мы вообще обсуждаем токенизацию активов»; 3614: a tree of any depth below an item).
 //   npm run projects -- find "<the person's words>" [--in <group>/<item>]   which file they mean, by meaning and words (no model)
 //   npm run projects -- show <group>/<item> [--in <folder id>]                 one level: its three numbers, folders and files
+//   npm run projects -- overview [--json]                                       993-13 (Roma 3519): the whole tree in one call, no model —
+//                          every item that holds matters, counted by state (open · waiting · done · cancelled), its live matters newest
+//                          first with their ids; «что у меня в работе», «сколько дел» — this, never `show` level by level
 //   npm run projects -- brief <id>                                              a file's card and its last events — enough to go on
 //   npm run projects -- pull <id>                                               every event of a file in full, oldest first
 //   npm run projects -- folder <group>/<item> "<name>" [--in <folder id>]      a new folder (an account, «Reels») at any depth
@@ -63,6 +66,8 @@
 //                          matter goes into its talk and its own executor starts on the model of `lib/matters/routing.json` for the
 //                          kind (the person's own choice in it wins; a build — Opus max always); the executor answers with its card
 //                          983-5: --kind build goes to the BUILDER (its own copy of the code); more words of a build that runs — the same
+//                          993-10 item 7: `--attrs=<json>` with a time ahead the router read ({ at, wall }) — the matter's next time is set
+//                          by code before its executor runs, and its task says so
 //   npm run projects -- build <group>/<item> "<title>" "<their words>" --chat <chat id> [--whole "<their whole phrase>"] [--msg <id>]
 //                          [--pass main|design|texts|study] [--force]      983-5 (Roma 2004: «сделай кнопку» → «передал строителю»):
 //                          a clear order of a change in the code — its file is born at once and the builder starts; you tell the person
@@ -100,22 +105,24 @@ import { fileURLToPath } from 'node:url'
 import { entryChecks } from '../lib/cron/occurs.mjs'
 import { catalogOf, elementDirOf, entryOf, parseAt, readSchedule, saveSchedule } from '../lib/cron/pen.mjs'
 import { CHECK_TIME, MINUTE_FILES_MAX, agenda, bindExisting, coreDelivered, isCheck, isQuiet, planNext, planStep, switchOff, timeLost } from '../lib/projects/clock.mjs'
-import { addEvent, addEventMedia, addFolder, children, ensureTables, fileNumbers, filesUnder, getNode, isId, listEvents, mediaOfEvents, numbersOf, pathOf, projectOf, setNext, setState, setStep, setSummary } from '../lib/projects/threads.mjs'
+import { STATES, addEvent, addEventMedia, addFolder, children, ensureTables, fileNumbers, filesUnder, getNode, isId, listEvents, mediaOfEvents, newId, numbersOf, pathOf, projectOf, setNext, setState, setStep, setSummary } from '../lib/projects/threads.mjs'
+import { isClosed, overviewOf } from '../lib/projects/overview.mjs'
 import { find, flush, skeletonGraph } from '../lib/projects/mirror.mjs'
-import { NextRefused, quietFile } from '../lib/projects/next.mjs'
+import { NextRefused, quietFile, stateWords } from '../lib/projects/next.mjs'
 import { elementEnv, graphFor, sqlFor, storageFor, vectorsFor } from '../lib/projects/store.mjs'
 import { BUTTONS_MAX, botOf, editCard, keepReply, linkLang, partsOf, rowsOf, sendCard, sendWithButtons } from '../lib/projects/telegram.mjs'
 import { keepCover, matterCover } from '../lib/projects/covers.mjs'
 import { leaveOneCard } from '../lib/projects/one-card.mjs'
 import { armCheck, bornFile } from '../lib/projects/birth.mjs'
 import { askCore, askPlan, askQuestion, selfId } from '../lib/projects/ask.mjs'
+import { keepQuestion } from '../lib/projects/review.mjs'
 import { VALUE_FLAGS, plainOf } from '../lib/projects/args.mjs'
 import { choiceButtonOf, draftOf, proposeMatter, recentDrafts } from '../lib/projects/choices.mjs'
 import { coverStep } from '../lib/covers/step.mjs'
 import { getMessage, lastCard, markCardBuild, replaceParts } from '../lib/chat/store.mjs'
 import { BUILD_COLORS, buildCardOf, labelOf } from '../lib/projects/build-card.mjs'
 import { cardRowsOf, feedButtons, feedCardOf, placeAskOf } from '../lib/projects/feed-card.mjs'
-import { attrsOfArgs, keepNote, shapeAnswer, takeNote } from '../lib/matters/attrs.mjs'
+import { attrsOfArgs, keepNote, shapeAnswer, takeNote, timeOfArgs } from '../lib/matters/attrs.mjs'
 import { askPlace } from '../lib/projects/my-places.mjs'
 import { renderSnippet } from '../lib/snippet/render.mjs'
 import { runModelOf } from '../lib/chat/run-model.mjs'
@@ -204,6 +211,17 @@ const rollback = (plan, entry, back = null) => {
   plan.schedules = plan.schedules.filter((s) => s !== entry)
   if (back) plan.schedules.push(back)
   saveSchedule(CAL, plan)
+}
+/** 912-5, core step 993-10 item 7: the file's next step on the clock — the calendar first, the tables second (the entry rolled back when
+ *  they refuse), and its next contact by place gives way (918). One writer for `next --at` and for a time the router read in the words. */
+async function nextAt(id, step, when, { mode = 'nudge', say = null, repeat = 'once', until = null } = {}) {
+  const plan = readSchedule(CAL)
+  const r = await planNext(sql, plan, id, { step, at: when, mode, say, repeat, until }, { events: catalogOf(CAL) })
+  saveSchedule(CAL, plan)
+  try { await setNext(sql, id, { step, entry: r.entry.id }) } catch (e) { rollback(plan, r.entry, r.dropped); throw e }
+  const ended = (await (await import('../lib/projects/near.mjs')).offReminders(sql, { thread: id, kinds: ['plan'], why: 'time' }))
+    .map((x) => ` · the place plan ${x} gave way`).join('')
+  return { ...r, ended }
 }
 /** 914: the file's check on the clock now — tomorrow at 10:00, the file's unfired next entry gives way; the calendar first, the file
  *  second, the calendar rolled back when the file refuses. Returns the entry. */
@@ -355,6 +373,8 @@ if (cmd === 'find') {
     }
     console.log(`places that fit: ${words.join(' · ')}`)
   }
+  // 993-13: the live files come first; a closed one only fills what they leave
+  if (r.candidates.some((c) => isClosed(c.thread.state))) console.log('a done or cancelled one is closed — say so; it opens again only on their word: npm run projects -- state <id> open')
   if (!r.candidates.length) console.log('nothing close enough: a new file — add it at the place that fits, and say where it went')
   else if (r.candidates.length > 1) console.log('two or more close: ask the person one question with their titles, never guess')
   process.exit(0)
@@ -370,6 +390,25 @@ if (cmd === 'show') {
   console.log(`===PROJECTS_SHOW=== ${folder ? await at(folder) : placeOf(project)} · ${numbers(n)} · page ${href(project, folder)}`)
   for (const t of list) console.log(t.kind === 'folder' ? `▸ ${t.title} · folder · id ${t.id}` : `- ${t.title} · ${t.state} · ${dateOf(t.last_event)} · id ${t.id}`)
   if (!list.length) console.log('empty: npm run projects -- folder … or add …')
+  process.exit(0)
+}
+
+// 993-13 (Roma 3519: «список существующих проектов, сколько там всего было дел, сколько из них совершены сколько в активной фазе»):
+// the whole tree in one call — two queries, no model; the live matters with their ids, newest first (`--json`: every one of them)
+const OVERVIEW_LIVE = 5
+if (cmd === 'overview') {
+  const items = SECTIONS.flatMap((s) => (s.groups ?? []).flatMap((g) => itemsOf(s.slug, g.slug).map((i) => ({ project: `${g.slug}/${i.slug}`, place: `${titleIn(s.title)} › ${titleIn(g.title)} › ${titleIn(i.title)}` }))))
+  let o
+  try { o = await overviewOf(sql, items) } catch (e) { fail(`the database does not answer: ${clip(e.message, 200)}`) }
+  if (has('json')) { console.log(JSON.stringify(o)); process.exit(0) }
+  const by = (c) => STATES.filter((st) => c[st]).map((st) => `${st} ${c[st]}`).join(' · ') || 'none'
+  console.log(`===PROJECTS_OVERVIEW=== ${o.totals.all} matter(s): ${by(o.totals)} · in ${o.items.length} item(s)${o.empty ? `; ${o.empty} of ${o.listed} item(s) hold none` : ''}`)
+  for (const it of o.items) {
+    console.log(`${it.place === it.project ? it.project : `${it.place} (${it.project})`} · ${it.counts.all}: ${by(it.counts)}`)
+    for (const m of it.live.slice(0, OVERVIEW_LIVE)) console.log(`  - «${clip(m.title, 100)}» · ${m.state} · ${dateOf(m.last)}${m.next ? ` · next: ${clip(m.next, 80)}` : ''} · id ${m.id}`)
+    if (it.live.length > OVERVIEW_LIVE) console.log(`  … ${it.live.length - OVERVIEW_LIVE} more live: npm run projects -- show ${it.project}`)
+  }
+  console.log(o.totals.all ? 'a live matter: npm run projects -- brief <id>; an item: show <group>/<item>; every live id: overview --json' : 'no matter yet: a trouble that lives in time — propose it (npm run projects -- propose …)')
   process.exit(0)
 }
 
@@ -536,7 +575,22 @@ if (cmd === 'hand') {
   // waits for this matter's one answer, where code acts on it (lib/matters/attrs.mjs); ONE word `--attrs=<json>`, never glued into the words
   const attrs = attrsOfArgs(rest)
   if (attrs) keepNote(env.SERVICE_DATA_DIR, node.id, attrs, { msg: Number.isSafeInteger(msg) ? msg : null })
-  const r = await handWords(sql, { file: node.id, title: node.title, part, kind, whole: one('whole'), tg, msg: Number.isSafeInteger(msg) ? msg : null, pass: one('pass'), force: rest.includes('--force') }, { env })
+  // core step 993-10 item 7 (Roma 3486: «действия … за счёт функции скриптов»): a time AHEAD the router read in their words → this
+  // matter's next time, set by code before its executor runs; the executor is told and says it — Haiku never judges a time. A build
+  // goes to the builder with no time of its own.
+  const time = kind !== 'build' ? timeOfArgs(rest) : null
+  const when = time ? parseAt(time.at.length === 10 ? `${time.at} ${CHECK_TIME}` : time.at) : null
+  let told = null
+  if (when) {
+    try {
+      const step = clip(part, 200)
+      const t = await nextAt(node.id, step, when)
+      const wall = time.wall.length === 10 ? `${time.wall} ${CHECK_TIME}` : time.wall
+      told = `Code already set this matter's next time from their words: «${step}» — ${wall} on their clock (a reminder at that minute, calendar entry ${t.entry.id}). Say it in your answer in words; never set another unless they ask.`
+      console.log(`===PROJECTS_NEXT=== ${node.id} · next: ${step} · on the clock ${whenOf(t.entry)} (their ${wall}) · calendar entry ${t.entry.id}${t.dropped ? ` (replaced ${t.dropped.id})` : ''}${t.ended} — set by code from the router's reading`)
+    } catch (e) { console.log(`===PROJECTS_TIME_NOT_SET=== ${clip(e?.message ?? e, 160)} — its executor sets the time from the words`) }
+  }
+  const r = await handWords(sql, { file: node.id, title: node.title, part, kind, whole: one('whole'), tg, msg: Number.isSafeInteger(msg) ? msg : null, pass: one('pass'), force: rest.includes('--force'), told }, { env })
   // no executor of the matter answers these words (refused, or a build for the builder) — the note leaves with them
   if (attrs && (!r.ok || r.run?.builder)) takeNote(env.SERVICE_DATA_DIR, node.id)
   if (!r.ok) fail(r.reason, 2)
@@ -960,7 +1014,8 @@ try {
     console.log(`===PROJECTS_STEP=== ${r.id} → ${r.status} · file ${r.thread}${off.length ? ` · calendar entry ${off.join(', ')} off` : ''}${moved ? ' · its build card moved' : ''}`)
   } else if (cmd === 'state') {
     const [id, state, ...why] = plain
-    const r = await setState(sql, id, state, why.join(' '))
+    // no words of the person — the state in their language, never setState's English «state: <state>» on their row (✗ 2026-12-22)
+    const r = await setState(sql, id, state, why.join(' ') || stateWords(LANG, state))
     // 912-5: a file done or cancelled — every entry of it that can still fire goes off (nothing turns them on by itself)
     const plan = state === 'done' || state === 'cancelled' ? readSchedule(CAL) : null
     const off = plan ? switchOff(plan, { thread: r.id }) : []
@@ -1008,7 +1063,15 @@ try {
       }
       mine = sent.length ? ` · the own bot sent it (${sent.length})` : ' · the own bot reached nobody'
     }
-    console.log(`===PROJECTS_ASK=== ${files.length} matter(s) · «${question}» · ${r.detail}${coreDelivered(r) ? ' · the core delivered the card in this chat' : mine}${left}`)
+    // 993-11-4: the same question in each matter's own chat, with its two keys — an older core gives no id, then the question has its own
+    const notice = r.id ?? newId()
+    let kept = 0
+    for (const f of files) {
+      const last = (await listEvents(sql, f.thread)).find((e) => e.text && e.status !== 'planned')
+      const k = await keepQuestion(sql, { notice, file: f.thread, href: f.href, last: last ? { text: last.text, at: last.at } : null, lang: LANG })
+      if (!k.error) kept += 1
+    }
+    console.log(`===PROJECTS_ASK=== ${files.length} matter(s) · «${question}» · ${r.detail}${coreDelivered(r) ? ' · the core delivered the card in this chat' : mine} · kept in ${kept} matter chat(s)${left}`)
   } else if (cmd === 'quiet') {
     // 914 (Roma's approval, card 12ecf0d0): «не напоминай про …» — the file waits, quiet: every entry of it off, no next entry; nothing
     // re-arms it until a time is set again or it is opened
@@ -1016,7 +1079,7 @@ try {
     const [id, ...why] = plain
     if (!isId(id)) fail(`quiet <file id> ["<their words>"] — no file «${clip(id ?? '', 40)}»`, 2)
     let quiet
-    try { quiet = await quietFile(sql, CAL, id, why.join(' ')) } catch (e) {
+    try { quiet = await quietFile(sql, CAL, id, why.join(' '), new Date(), LANG) } catch (e) {
       if (e instanceof NextRefused) fail(e.code === 'no-file' ? `quiet <file id> ["<their words>"] — no file «${clip(id, 40)}»` : e.message, 2)
       throw e
     }
@@ -1044,12 +1107,8 @@ try {
       }
     } else if (when) {
       if (one('entry')) fail('--at writes the entry itself: --at or --entry, not both', 2)
-      const plan = readSchedule(CAL)
-      const r = await planNext(sql, plan, id, { step, at: when, mode: modeOf(), say: one('say'), repeat: one('repeat') ?? 'once', until: one('until') }, { events: catalogOf(CAL) })
-      saveSchedule(CAL, plan)
-      try { await setNext(sql, id, { step, entry: r.entry.id }) } catch (e) { rollback(plan, r.entry, r.dropped); throw e }
-      const ended = await endPlan(id)
-      console.log(`===PROJECTS_NEXT=== ${id} · next: ${clip(step, 120)} · on the clock ${whenOf(r.entry)}: ${MODE_WORDS[modeOf()]} · calendar entry ${r.entry.id}${r.dropped ? ` (replaced ${r.dropped.id})` : ''}${ended} — say the minute to the person in words`)
+      const r = await nextAt(id, step, when, { mode: modeOf(), say: one('say'), repeat: one('repeat') ?? 'once', until: one('until') })
+      console.log(`===PROJECTS_NEXT=== ${id} · next: ${clip(step, 120)} · on the clock ${whenOf(r.entry)}: ${MODE_WORDS[modeOf()]} · calendar entry ${r.entry.id}${r.dropped ? ` (replaced ${r.dropped.id})` : ''}${r.ended} — say the minute to the person in words`)
     } else {
       const entryId = one('entry')
       if (entryId) {

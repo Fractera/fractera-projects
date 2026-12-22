@@ -36,7 +36,7 @@ export function HqScreen({ lang, label }: { lang: string; label: string }) {
           <p data-block="fp506" className="pl-[52px] text-[length:var(--fs-small)] text-muted-foreground">{plural(ui.line, groups.length, lang)}</p>
         </div>
         <div data-block="fp507" className="flex flex-col gap-5 px-3">
-          <TgNumberCells cells={[{ value: 128, label: ui.tree.numbers.records }, { value: 14, label: ui.tree.numbers.withTasks }, { value: 3, label: ui.tree.numbers.today }]} loading={ui.tree.numbers.loading} />
+          <TgNumberCells cells={[{ value: 128, label: plural(ui.tree.numbers.records, 128, lang) }, { value: 14, label: ui.tree.numbers.withTasks }, { value: 3, label: plural(ui.tree.numbers.today, 3, lang) }]} loading={ui.tree.numbers.loading} />
           <HqTabs ui={ui.tree} />
           <TgGroup>
             {rows.map((g, i) => <TgRow key={g.slug} icon={g.icon} title={pick(g.title) ?? g.slug} hint={pick(g.line)} href="#hub" divided={i > 0} marks={<TgMarks marks={SAMPLE[i]} ui={ui.tree.marks} />} />)}
