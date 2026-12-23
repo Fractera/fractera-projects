@@ -4,7 +4,7 @@
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
 the builder (Opus max): still of the tap's screen first, then code. No deploy and no restart: the core deploys after the report.
-**Part 1 MERGED (cb51c9b; prebuild and the node's build green, reported to the core 2026-12-23 00:48; NOT deployed - the core deploys); parts 2-4 wait.** Roma on the still (card 5a69028c): «интерфейс в принципе хороший, и
+**Part 1 MERGED (cb51c9b; prebuild and the node's build green, reported to the core 2026-12-23 00:48; LIVE since 2026-12-23 06:02 UTC with 3e95263); parts 2-4 wait.** Roma on the still (card 5a69028c): «интерфейс в принципе хороший, и
 я не понимаю, что в нём ещё надо менять». What stands: every `- [ ]` line of a Markdown artifact is a living tick with a field (typed, or the
 tool voice-input 1.1.2, `useVoiceRecorder`) on the owner's two screens; `tg_artifact_answers` (`lib/projects/answers.mjs`), the door `tg/api/answers`;
 «Готово» = one message and one run on the matter's model (none chosen - the router's row `hint`); the wall `wallOf` (`lib/matters/builder.mjs`) in `build`,
@@ -19,8 +19,9 @@ Mistake: the first bench server took `.env.local` over the process environment (
 start ran the schema there, so the empty table `tg_artifact_answers` may stand already. A bench needs its own `ELEMENT_DIR`.
 Owed to the core: `/api/agents/build` and the hook on `npm run build` refuse the role `matter` too (plan, 2.8).
 From the talk's agent (23:05): a card with a relative address opens the core's site (the core's queue, next release); an iPhone's mp4 recording sent under
-the name `speech.webm` is refused by OpenAI (400, reproduced) - the kit's tool, the core fixes it with a coming template release (v0.3.326 came without it), nothing in `_tools`
-is changed here: UNTIL THEN AN iPhone TYPES. The plan stays approved until 2026-12-25.
+the name `speech.webm` was refused by OpenAI - FIXED in the core: since 2026-12-23 00:57 it gives a recording its true name by its bytes
+(the core's word: checked at 09:47 through the live door `/ru/tg/api/transcribe`), no template change is needed. An iPhone's voice works.
+The plan stays approved until 2026-12-25.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
@@ -100,13 +101,13 @@ Audit of tracked files and history: only test fixtures and placeholders; verbati
 One commit «Take the custom template v0.3.324»: 48 paths as they are in the tag; CLAUDE.md, package.json and package-lock.json merged with
 git merge-file (base v0.3.323), no conflicts; lib/parts/PARTS.json built again; maplibre-gl installed. New here: the Mini App screen
 «Карты» (`tg/maps`, a row in «Настройки») and the door `/api/maps-ready`. No data changes its form. The whole prebuild and a real build are
-run by the node at `builder -- merge`. Not deployed: live after the person's «разверни».
+run by the node at `builder -- merge`. Live since 2026-12-23 06:02 UTC (with 3e95263).
 
 ## Template v0.3.325 (core's order, 2026-12-22) — TAKEN by the builder (build mxz46oju1a086ea2)
 One commit «Take the custom template v0.3.325»: 6 paths as they are in the tag; CLAUDE.md merged with git merge-file (base v0.3.324), no
 conflicts, section 11 kept. New here: on «Карты» a refused location shows the button «Открыть настройки», a square found by words carries
 the town's name, the list credits GeoNames; the instruction has a new law — Claude gives back only text and code. No data changes its
-form. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed: live after the person's «разверни».
+form. The whole prebuild and a real build are run by the node at `builder -- merge`. Live since 2026-12-23 06:02 UTC (with 3e95263).
 
 ## Template v0.3.326 (core's order, 2026-12-23) — TAKEN by the builder (build mxzfkn6194b37cd7)
 One commit «Take the custom template v0.3.326»: 54 paths as they are in the tag (27 of them new), 7 merged with git merge-file (base v0.3.325):
@@ -118,5 +119,5 @@ the place question shows the street map; the effort the person chose in a matter
 Data: `tg_places.who` comes by the ladder of lib/db at the server's start, `tg_place_cards` by `ensureTables`, an old place gets its owner at the
 first opening of «Мои места» — proven on a copy of the live tables in memory, so no commit of its own. One skill changed: `proactivity`.
 NOT here: the voice fix (a file named by `blob.type`) — `_tools/voice-input` is the same tree in both tags, line 175 of the recorder still says
-`speech.webm`: an iPhone types. Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`.
-Not deployed: live after the person's «разверни».
+`speech.webm`, which no longer matters: the core names a recording by its bytes, so an iPhone's voice works. Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`.
+Live since 2026-12-23 06:02 UTC (with 3e95263).
