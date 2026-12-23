@@ -4,7 +4,7 @@
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
 the builder (Opus max): still of the tap's screen first, then code. No deploy and no restart: the core deploys after the report.
-**Part 1 BUILT (2026-12-22, 23:55), handed to `builder -- merge`; parts 2-4 wait.** Roma on the still (card 5a69028c): «интерфейс в принципе хороший, и
+**Part 1 MERGED (cb51c9b; prebuild and the node's build green, reported to the core 2026-12-23 00:48; NOT deployed - the core deploys); parts 2-4 wait.** Roma on the still (card 5a69028c): «интерфейс в принципе хороший, и
 я не понимаю, что в нём ещё надо менять». What stands: every `- [ ]` line of a Markdown artifact is a living tick with a field (typed, or the
 tool voice-input 1.1.2, `useVoiceRecorder`) on the owner's two screens; `tg_artifact_answers` (`lib/projects/answers.mjs`), the door `tg/api/answers`;
 «Готово» = one message and one run on the matter's model (none chosen - the router's row `hint`); the wall `wallOf` (`lib/matters/builder.mjs`) in `build`,
