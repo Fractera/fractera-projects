@@ -158,6 +158,18 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.329 (core's order, step 859, 2026-12-23) — TAKEN by the builder (build my0bzb9se722683c)
+Commit «Take the custom template v0.3.329» (7da0b4c): 33 paths (base v0.3.328) - 31 are byte for byte the tag's (this element had changed none of
+them; `widget-static-tg-today` is removed, nobody here used it), 2 were mine: `package.json`, the line `prebuild` - the template's new
+`lib/day/ways.test.mjs` stands beside my tests of the living artifact, no textual conflict; `lib/parts/PARTS.json` - generated, built again.
+New here: «Карта дня» (`tg/geochron`) - the stops on the person's own map, when to leave, does the day hold together; the roads are Geochron's count
+(`lib/day/ways.mjs`), only points and hours go to it. Two skills changed (`telegram-mini-app`, the tree's snapshot of `use-element-tree`): no data changes its form.
+Proofs: 12 guards and 6 tests of the touched parts RC=0; on a bench (own ELEMENT_DIR, stand-in data, core and Geochron, a phone asking for the night) at 390 and
+1280 px: 3 roads and 3 pins drawn, no console error, no sideways scroll, always the day theme; without Geochron the screen says so and keeps the order;
+the living artifact 17/17. Not checked: the real Geochron's answer and a real street map from this copy.
+Seen, the template's own: the home's tile counts a place with no point («3 места»), the map shows 2 - told to the core.
+The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.328 (core's order, 2026-12-23) — TAKEN by the builder (build my04onb2254b302b)
 Commit «Take the custom template v0.3.328» (249f644): 109 paths (base v0.3.327) - 59 as in the tag, 35 new, 4 removed (`theme-init.tsx`, `today.tsx`,
 `tg-light-only.mjs`, `check-tg-light.mjs`: nobody here used them), 11 merged with git merge-file; lib/parts/PARTS.json built again (80 parts, the four of
