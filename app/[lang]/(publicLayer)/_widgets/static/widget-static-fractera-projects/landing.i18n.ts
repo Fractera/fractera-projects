@@ -43,7 +43,7 @@ export const en: Words = {
       { q: "What does it cost and how do I start?", a: ["Fractera is free and open source, and the agent works on your own Claude plan. ", "Get Fractera free", ", sign in to the plan and connect a Telegram bot."] },
     ],
   },
-  cookie: { message: "This site keeps in your browser only what it needs to work: the theme you chose and your answer here. See our {policy}.", policyLinkLabel: "Cookie Policy", accept: "Accept", reject: "Decline" },
+  cookie: { message: "This site keeps in your browser only what it needs to work: the page width you chose and your answer here. See our {policy}.", policyLinkLabel: "Cookie Policy", accept: "Accept", reject: "Decline" },
   brand: "Fractera projects",
   pill: "Open source",
   hero: {
@@ -223,7 +223,7 @@ export const ru: Words = {
       { q: "Сколько это стоит и с чего начать?", a: ["Fractera бесплатна, исходный код открыт, агент работает на вашей подписке Claude. ", "Получите Fractera бесплатно", ", войдите в подписку и подключите бота в Telegram."] },
     ],
   },
-  cookie: { message: "Сайт хранит в вашем браузере только то, что нужно для его работы: выбранную тему и ваш ответ здесь. Подробнее — {policy}.", policyLinkLabel: "Политика использования файлов cookie", accept: "Принять", reject: "Отклонить" },
+  cookie: { message: "Сайт хранит в вашем браузере только то, что нужно для его работы: выбранную ширину страницы и ваш ответ здесь. Подробнее — {policy}.", policyLinkLabel: "Политика использования файлов cookie", accept: "Принять", reject: "Отклонить" },
   brand: "Проекты Fractera",
   pill: "Открытый исходный код",
   hero: {

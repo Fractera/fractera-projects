@@ -22,7 +22,7 @@ export function ArtifactPrivate({ id, lang, live: words, ui }: { id: string; lan
   const [state, setState] = useState<State>({ kind: "loading" })
   useEffect(() => {
     let live = true
-    fetch(`/${lang}/tg/api/artifact?id=${encodeURIComponent(id)}`, { cache: "no-store" })
+    fetch(`/${lang}/tg/api/artifact?id=${encodeURIComponent(id)}&live=1`, { cache: "no-store" })
       .then(async (r) => ({ status: r.status, j: (await r.json().catch(() => ({}))) as { ok?: boolean; artifact?: ArtifactArticleView } }))
       .then(({ status, j }) => {
         if (!live) return

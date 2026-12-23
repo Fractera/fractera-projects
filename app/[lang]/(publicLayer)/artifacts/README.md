@@ -74,6 +74,10 @@ artifact screen and the page of a PRIVATE artifact after the sign-in. No mark is
 one message in the matter's talk and starts its executor once; it never closes the matter. **A public page never has any of it** — not the
 page, not `index.md`, not the PDF: the squares stay printed; `scripts/check-live-artifact.mjs` holds it in every build, `--spoil` proves it does.
 
+A screen of the owner that only READS an artifact — the day's «План» — gets the text with his ticks in the squares and his answers after the lines
+(`readText`), no mark and no name. That is what both doors give (`tg/api/level`, `tg/api/artifact`); the two living screens ask for the marks by
+name, `&live=1`.
+
 ## Files
 
 | Path | Role |

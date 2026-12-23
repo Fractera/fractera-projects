@@ -158,7 +158,25 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
-## Template v0.3.328 (core's order, 2026-12-23) — being TAKEN by the builder (build my04onb2254b302b)
-The 109 paths are merged (base v0.3.327): 59 as in the tag, 35 new, 4 removed, 11 merged with git merge-file; 4 textual conflicts settled. Types,
-37 tests and 47 guards green on 2026-12-23 12:52. Next: the new screen «План» gets the artifact's text WITH the marks of step 8 (`liveBody`) and draws
-it as plain reading - to be settled for the living artifact; then the records and `builder -- merge`.
+## Template v0.3.328 (core's order, 2026-12-23) — TAKEN by the builder (build my04onb2254b302b)
+Commit «Take the custom template v0.3.328» (249f644): 109 paths (base v0.3.327) - 59 as in the tag, 35 new, 4 removed (`theme-init.tsx`, `today.tsx`,
+`tg-light-only.mjs`, `check-tg-light.mjs`: nobody here used them), 11 merged with git merge-file; lib/parts/PARTS.json built again (80 parts, the four of
+this element kept); one package installed, `react-day-picker`. Textual conflicts, four:
+- `lib/shell/site-shell-data.ts` - mine: the landing's own header, four legal links, no sign-in; the template's: no `theme` among the switches.
+- `package.json`, the line `prebuild` - both: merged check by check, 117, not one lost; `check-tg-light` gave way to `check-day-theme`.
+- `lib/projects/args.mjs` - both flags, `--drop` (mine) and `--minutes` (the template's).
+- `lib/parts/PARTS.json` - generated, built again.
+One conflict git does not see, settled for my product by a commit of its own: the new «План» draws a matter's artifact as reading and got the checklist
+with its marks («Цена {number: €} {#kjpl}», 15 marks on the screen, every square empty). Now both doors give the owner the text with his ticks and
+answers in it (`readBody` in lib/artifacts/tasks.mjs, `readText` in lib/projects/answers.mjs), and only the two living screens ask for the marks,
+`&live=1`; the guard has that rule, `--spoil` 18/18. The core's files of «План» are untouched. The landing's cookie words no longer speak of a theme.
+New here: «План» and «Дела» on the real day, «Карта дня» (still «Скоро появится»), a calendar on the home; a step says its place and minutes (`--place`,
+`--minutes`); the clock goes through the minutes a restart covered; the day theme only, with no switch and no script.
+Data: nothing changes its form - `minutes`, `place`, `timeless` of a calendar entry are optional, none of the 39 live entries has them; the real days and the
+four artifacts were read with the merged code by SELECT alone, no broken row. Skills read: `telegram-mini-app`, `use-eyes`, `proactivity`.
+Proofs: types; every check of the prebuild by itself; on a bench (own database, stand-in core, Chrome, a phone in its NIGHT mode with the old cookie `dark` and
+Telegram's night colours) the site, 404, the Mini App's home, «План», «Дела», «Проекты», a matter and the living checklist are all day - and the
+live site of the old release under the same eyes is night (the control); the living checklist's whole path 17/17, a stranger 9/9.
+The night is NOT gone from the sign-in: `auth.throughsongs.com/login` and `/register` (the node's own element, not this one) are day with no cookie and
+dark with the old cookie `fractera-theme=dark` (measured 14:55). The landing keeps its night sky: a drawing, not a theme; two of its phones are in backlog.md.
+Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.

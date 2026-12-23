@@ -18,6 +18,8 @@ import { fileMarks, sumMarks } from "@/lib/projects/marks.mjs"
 import { distanceM, placeOfMatter, placesOfEvents } from "@/lib/projects/places.mjs"
 import { placeNextOf } from "@/lib/projects/near.mjs"
 import { liveBody } from "@/lib/artifacts/text.mjs"
+import { readText } from "@/lib/projects/answers.mjs"
+import { photosWord } from "@/components/artifacts/artifact-live.i18n"
 import type { ArtifactArticleView } from "@/lib/artifacts/types"
 import raw from "../_data/projects.json"
 import { DEFAULT_SORT, orderKeys, type RowStats, SORT_KEYS, type SortKey } from "./sort-order"
@@ -281,20 +283,24 @@ export async function fileOf(project: string, id: string): Promise<{ numbers: Nu
 /** 968-G1a-1: an artifact as its owner's screens draw it — with its page on the site: public or not, and the language of its words. 975:
  *  with its questions and its matter's drawn cover — the owner sees the whole article before opening it to everybody. */
 export type OwnArtifact = ArtifactArticleView & { description: string; isPublic: boolean; lang: string | null }
-const ownOf = async (a: Row): Promise<OwnArtifact> => ({ id: a.id, tool: a.tool, version: a.version, title: a.title, body: liveBody(a), updatedAt: a.updated_at, description: a.description, isPublic: Boolean(a.public_at),
+/** Step 8: `live` — the screen makes the lines of a checklist live and needs their marks and names; any other (the day's «План») gets the text with the
+ *  person's own ticks and answers in it. `lang` — of the screen. */
+type Asked = { live?: boolean; lang?: string }
+const ownOf = async (a: Row, { live = false, lang = "en" }: Asked = {}): Promise<OwnArtifact> => ({ id: a.id, tool: a.tool, version: a.version, title: a.title,
+  body: live ? liveBody(a) : await readText(sql, a, (n) => photosWord(lang, n)), updatedAt: a.updated_at, description: a.description, isPublic: Boolean(a.public_at),
   lang: (SUPPORTED_LANGUAGES as readonly string[]).includes(a.lang) ? a.lang : null, faq: a.faq ?? [], cover: ((await matterCover(sql, a.thread)) as Row | null)?.media ?? null })
 
 /** 912-7: an artifact of a file under this item, with its body — what its screen draws; null — no such artifact of that file. */
-export async function artifactFor(project: string, file: string, id: string): Promise<OwnArtifact | null> {
+export async function artifactFor(project: string, file: string, id: string, asked?: Asked): Promise<OwnArtifact | null> {
   const node = await getNode(sql, file)
   const art = node && node.project === project && node.kind === "file" ? await getArtifact(sql, id) : null
-  return art && art.thread === file ? ownOf(art) : null
+  return art && art.thread === file ? ownOf(art, asked) : null
 }
 
 /** 968-G1a-1: an artifact by its id alone — its private page on the site asks for it so. */
-export async function ownArtifact(id: string): Promise<OwnArtifact | null> {
+export async function ownArtifact(id: string, asked?: Asked): Promise<OwnArtifact | null> {
   const art = await getArtifact(sql, id)
-  return art ? ownOf(art) : null
+  return art ? ownOf(art, asked) : null
 }
 
 /** 968-G1a-1: the person's press «Сделать публичным» / «Сделать приватным»; null — no such artifact. `lang` — the page they pressed on. */

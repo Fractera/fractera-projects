@@ -1,7 +1,9 @@
 // GUARD OF THE LIVING ARTIFACT (step 8, parts 1 and 2): a stranger reads the text alone. The person's answers live in `tg_artifact_answers`; this
 // guard walks the imports of everything a stranger can open — the artifact's page, its list, its Markdown, its PDF and pictures, the maps — and
 // refuses a build where one of them reaches the answers, their door, a living field or the text with its marks (`liveBody`). A photo given as an
-// answer lives in the closed register `tg_answer_photos`: both roads to the storage's files must ask it before they fetch.
+// answer lives in the closed register `tg_answer_photos`: both roads to the storage's files must ask it before they fetch. And the person never meets a
+// mark: a screen gets the text with the marks only when it asks for the living lines by name (`live=1`) — ✗ template v0.3.328: the new «План» of the
+// day drew the checklist as «Цена {number: €} {#kjpl}», with every square empty.
 //   node scripts/check-live-artifact.mjs            the element's code
 //   node scripts/check-live-artifact.mjs --spoil    the negative control: each rule is broken in memory and must be caught
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -22,12 +24,15 @@ const DOOR = 'app/[lang]/(protectedLayer)/tg/api/answers/route.ts'
 const FIELD = 'components/artifacts/live-field.client.ts'
 const FIELDS = 'components/artifacts/live-fields.client.tsx'
 const QUEUE = 'components/artifacts/photo-queue.client.ts'
+const LIB = 'app/[lang]/(protectedLayer)/tg/_libs/threads.ts'
+/** The two doors that give an artifact to its owner's screens. */
+const GIVERS = ['app/[lang]/(protectedLayer)/tg/api/level/route.ts', 'app/[lang]/(protectedLayer)/tg/api/artifact/route.ts']
 const CLOSED = [LIVE, FIELD, FIELDS, HOOK, QUEUE, STORE, DOOR]
-/** Who may import what: the living field — the owner's two screens; the store — its door, the agent's command and their tests. */
+/** Who may import what: the living field — the owner's two screens; the store — its door, the owner's library, the agent's command and their tests. */
 const MAY = { [LIVE]: [SCREEN, OWNER], [FIELD]: [LIVE, FIELDS], [FIELDS]: [LIVE], [HOOK]: [LIVE, FIELD, FIELDS], [QUEUE]: [HOOK],
-  [STORE]: [DOOR, 'scripts/projects.mjs', 'lib/projects/answers.test.mjs', 'lib/projects/living-cli.test.mjs'] }
+  [STORE]: [DOOR, LIB, 'scripts/projects.mjs', 'lib/projects/answers.test.mjs', 'lib/projects/living-cli.test.mjs'] }
 /** Who may read the text with its marks — the names and the fields of its lines. */
-const MARKED = ['lib/artifacts/text.mjs', STORE, 'app/[lang]/(protectedLayer)/tg/_libs/threads.ts', 'scripts/projects.mjs', 'lib/artifacts/names.test.mjs', 'lib/projects/living-cli.test.mjs']
+const MARKED = ['lib/artifacts/text.mjs', STORE, LIB, 'scripts/projects.mjs', 'lib/artifacts/names.test.mjs', 'lib/projects/living-cli.test.mjs']
 /** The closed register of the answers' photos, and the two roads from the open side to a file of the storage. */
 const PHOTOS = 'tg_answer_photos'
 const ROADS = ['app/api/media/[id]/file/route.ts', 'app/api/media-proxy/[...path]/route.ts']
@@ -47,6 +52,8 @@ function walk(dir, out = []) {
   }
   return out
 }
+/** A type alone is erased by the build: it carries nothing of its file to a page. */
+const TYPES = /^[ \t]*(?:import|export)\s+type\s+(?:\{[^}]*\}|\*(?:\s+as\s+\w+)?|\w+)\s+from\s*["'][^"']+["']/gm
 const FROM = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|\brequire\s*\(\s*)["']([^"']+)["']/g
 
 function check(read) {
@@ -61,11 +68,11 @@ function check(read) {
   }
   const importsOf = new Map()
   const imports = (f) => {
-    if (!importsOf.has(f)) importsOf.set(f, [...read(f).matchAll(FROM)].map((m) => target(f, m[1])).filter(Boolean))
+    if (!importsOf.has(f)) importsOf.set(f, [...read(f).replace(TYPES, '').matchAll(FROM)].map((m) => target(f, m[1])).filter(Boolean))
     return importsOf.get(f)
   }
 
-  for (const f of [...CLOSED, ...ROADS, PAGE, GATE, OWNER, SCREEN]) if (!isFile(f)) bad.push(`${f} is gone — this guard would watch nothing; correct its list with the move`)
+  for (const f of [...CLOSED, ...ROADS, ...GIVERS, LIB, PAGE, GATE, OWNER, SCREEN]) if (!isFile(f)) bad.push(`${f} is gone — this guard would watch nothing; correct its list with the move`)
   if (bad.length) return { bad, seen: 0 }
 
   // 1. nothing a stranger opens reaches the answers
@@ -110,6 +117,11 @@ function check(read) {
   // 7. the door is locked
   const door = read(DOOR)
   if (!/function GET[\s\S]{0,200}adminOfMiniApp/.test(door) || !/function POST[\s\S]{0,200}adminSessionOfMiniApp/.test(door) || !door.includes('fromOwnPage(req)')) bad.push(`${DOOR}: a reader or a writer without the Mini App's lock`)
+  // 8. the marks go to a screen that draws the lines living and asks for them by name; every other one reads the text with the answers in it
+  for (const f of files) if (![SCREEN, OWNER, ...GIVERS].includes(f) && /[?&]live=1/.test(read(f))) bad.push(`${f} asks for the text with its marks (live=1) — the owner's two living screens alone may; without it the door gives the text with the answers in it`)
+  const lib = read(LIB)
+  if (lib.split('liveBody(').length !== 2 || !lib.includes('{ live = false,') || !/body: live \? liveBody\(a\) : await readText\(/.test(lib)) bad.push(`${LIB}: an artifact leaves with its marks unasked — a screen that only reads would print {photo} and {#k3f9} to the person`)
+  for (const f of GIVERS) if (!read(f).includes('live: req.nextUrl.searchParams.get("live") === "1"')) bad.push(`${f} gives the text with its marks unasked (live=1 is the one way to ask)`)
   return { bad, seen: from.size }
 }
 
@@ -138,6 +150,10 @@ if (process.argv.includes('--spoil')) {
     ['the open media route forgets to ask', swap(ROADS[0], 'await mediaAccess(chatSql, id)', 'null'), /without asking whose/],
     ['the media proxy forgets to ask', swap(ROADS[1], '(await mediaAccess(chatSql, id)) === "private" || ', ''), /without asking whose/],
     ['a dropped artifact opens its photos', add('lib/projects/artifacts.mjs', "const y = 'DELETE FROM tg_answer_photos'"), /opens a photo's id again/],
+    ['the page takes a value from the owner\'s library, its types beside it', add(PAGE, "import type { OwnArtifact } from '@/app/[lang]/(protectedLayer)/tg/_libs/threads'\nimport { ownArtifact } from '@/app/[lang]/(protectedLayer)/tg/_libs/threads'"), /stranger's file reaches/],
+    ['every screen gets the marks', swap(LIB, 'live ? liveBody(a) :', 'liveBody(a) ? liveBody(a) :'), /leaves with its marks unasked/],
+    ['a door gives the marks unasked', swap(GIVERS[0], 'req.nextUrl.searchParams.get("live") === "1"', 'true'), /gives the text with its marks unasked/],
+    ['a screen that only reads asks for the marks', add('components/artifacts/artifact-card.client.tsx', "const at = '/ru/tg/api/level?at=x&live=1'"), /asks for the text with its marks/],
     ['a public widget draws a field', add('components/artifacts/artifact-cover.tsx', 'import { PhotoField } from "./live-fields.client"'), /stranger's file reaches/],
   ]
   let missed = 0

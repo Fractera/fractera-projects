@@ -20,7 +20,8 @@ import { elementRoot } from "@/lib/page-tree"
 //   GET ?at=<group>/<item>[/<folder id>]&sort=actual|last|popular|near&offset=N → { numbers (the first page), rows, total, next } — ten rows
 //                                                a page, sorted here (Roma 3635: «ленивая загрузка например по 10 записей»)
 //   GET ?at=<group>/<item>/<file id>            → { numbers, file, artifacts, steps }  a file, its artifacts (912-7), its steps
-//   GET ?at=<group>/<item>/<file id>/<artifact> → { artifact, search }         912-7: an artifact with its body, for its screen
+//   GET ?at=<group>/<item>/<file id>/<artifact> → { artifact, search }         912-7: an artifact with its body, for its screen; step 8: a checklist
+//                                                with the person's ticks and answers in its text — `&live=1`: with the marks of its living lines
 //   POST { at: "<group>/<item>[/<folder id>]", kind: "folder" | "file", title } → { ok, id, href } — «＋ Добавить» on any level
 // 917: `&near=<lat>,<lon>&from=first|last` — the person's point at the press of «Рядом»: every row gets its distance from the place of its
 // matters' first or last event (Roma, Telegram 4034); the point is used for this answer only and not kept here (the place door keeps it).
@@ -62,9 +63,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ lang
     if (parts.length === 2) return answer({ ok: true, ...(await levelOf(project, null, page)) })
     if (!isId(parts[2])) return answer({ ok: false, error: "bad-at" }, 400)
     if (parts.length === 4) {
-      const artifact = isId(parts[3]) ? await artifactFor(project, parts[2], parts[3]) : null
+      const { lang } = await params
+      const artifact = isId(parts[3]) ? await artifactFor(project, parts[2], parts[3], { live: req.nextUrl.searchParams.get("live") === "1", lang }) : null
       // 968-G1a-1: whether search engines would find it once public — the window of the press tells the person so
-      return artifact ? answer({ ok: true, artifact, search: openToSearch(artifact.lang, (await params).lang) }) : answer({ ok: false, error: "no-artifact" }, 404)
+      return artifact ? answer({ ok: true, artifact, search: openToSearch(artifact.lang, lang) }) : answer({ ok: false, error: "no-artifact" }, 404)
     }
     const head = await nodeHead(project, parts[2])
     if (!head) return answer({ ok: false, error: "no-node" }, 404)

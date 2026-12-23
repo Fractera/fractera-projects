@@ -119,7 +119,7 @@ export function TgArtifact({ lang, at, dialogUi, ui }: { lang: string; at: strin
 
   useEffect(() => {
     let live = true
-    fetch(`/${lang}/tg/api/level?at=${encodeURIComponent(at)}`, { cache: "no-store" })
+    fetch(`/${lang}/tg/api/level?at=${encodeURIComponent(at)}&live=1`, { cache: "no-store" })
       .then(async (r) => ({ status: r.status, j: (await r.json().catch(() => ({}))) as { ok?: boolean; artifact?: OwnArtifact; search?: boolean } }))
       .then(({ status, j }) => {
         if (!live) return

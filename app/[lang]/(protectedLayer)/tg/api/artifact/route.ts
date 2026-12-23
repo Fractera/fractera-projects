@@ -17,7 +17,7 @@ import { artifactMedia, coverForArtifact, coverMedia, ownArtifact, publishArtifa
 // picture at the row's start in the list of matters; the open media route refuses it too. 975: `&wide=1` with a cover's id — the same drawing
 // two to one, the cover of the artifact's article on its owner's screens.
 // 968-G1a-1 (Roma, Telegram 1288: «кнопка сделать публичным»): GET ?id=<artifact> → the artifact with its body, for its private page on the
-// site; POST { id, public } → its page opened to everybody or closed again. 🔒 A PUBLICATION IS THE PERSON'S PRESS: the POST answers only
+// site (step 8: `&live=1` — a checklist with the marks of its living lines, else with the person's ticks and answers in its text); POST { id, public } → its page opened to everybody or closed again. 🔒 A PUBLICATION IS THE PERSON'S PRESS: the POST answers only
 // a page of this very site (its `Origin`), never a command line — the agent may offer it, it never does it — and the same check keeps a
 // foreign site's form away (the Mini App's ticket is a SameSite=None cookie). After the press the page, its card and the maps are drawn
 // anew at once, so a closed artifact is gone from them with the next visit.
@@ -30,14 +30,14 @@ const VIDEO = /^video\/(mp4|quicktime|webm)$/
 const json = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } })
 
 
-export async function GET(req: NextRequest) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ lang: string }> }) {
   const who = await adminOfMiniApp(req)
   if (who !== 200) return new NextResponse(null, { status: who, headers: { "Cache-Control": "no-store" } })
   const id = req.nextUrl.searchParams.get("id")
   if (id !== null) {
     if (!isId(id)) return json({ ok: false, error: "bad-id" }, 400)
     try {
-      const artifact = await ownArtifact(id)
+      const artifact = await ownArtifact(id, { live: req.nextUrl.searchParams.get("live") === "1", lang: (await params).lang })
       return artifact ? json({ ok: true, artifact }) : json({ ok: false, error: "no-artifact" }, 404)
     } catch (err) {
       console.error("[tg] the artifact", id, "is not read:", err)
