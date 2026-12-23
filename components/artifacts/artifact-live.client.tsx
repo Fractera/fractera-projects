@@ -27,9 +27,9 @@ import { useLiveAnswers } from "./use-live-answers.client"
 
 export { isLive } from "@/lib/artifacts/tasks.mjs"
 
-type Block = ReturnType<typeof blocksOf>[number]
-type Task = Extract<Block, { kind: "task" }>
-type Live = ReturnType<typeof useLiveAnswers> & { artifact: ArtifactView; lang: string; ui: LiveUi; media: string; pieces: Block[]; speaking: RefObject<(() => void) | null> }
+type Piece = ReturnType<typeof blocksOf>[number]
+type Task = Extract<Piece, { kind: "task" }>
+type Live = ReturnType<typeof useLiveAnswers> & { artifact: ArtifactView; lang: string; ui: LiveUi; media: string; pieces: Piece[]; speaking: RefObject<(() => void) | null> }
 const LiveContext = createContext<Live | null>(null)
 const WORDS_MAX = 2000
 /** Typed words are kept this long after the last key; a field that is left is kept at once. */
