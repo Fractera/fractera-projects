@@ -157,3 +157,8 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 «Tenerife» ready, 53 MB; the living artifact is whole: its guard, `--spoil` 7/7, answers and wall tests green. No data changes its form.
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
+
+## Template v0.3.328 (core's order, 2026-12-23) — being TAKEN by the builder (build my04onb2254b302b)
+The 109 paths are merged (base v0.3.327): 59 as in the tag, 35 new, 4 removed, 11 merged with git merge-file; 4 textual conflicts settled. Types,
+37 tests and 47 guards green on 2026-12-23 12:52. Next: the new screen «План» gets the artifact's text WITH the marks of step 8 (`liveBody`) and draws
+it as plain reading - to be settled for the living artifact; then the records and `builder -- merge`.

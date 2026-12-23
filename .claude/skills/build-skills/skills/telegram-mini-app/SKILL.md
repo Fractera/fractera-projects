@@ -65,10 +65,14 @@ Inside Telegram the person signs in once with the node's sign-in form, the same 
   — never a new `page.tsx` (skill `use-page-tree`). The branch root (`tg/_data/`) is the start screen.
 - Working parts — cards, lists, a form — are widgets in `tg/_widgets/{static|dynamic}/<name>/` with their door inside the branch
   (skill `build-widget`), built from `components/ui` (skill `use-shadcn`); `parts_find` first.
-- The look is this element's own: its design tokens, light and dark. The site's header, footer and menus are hidden on this branch by
+- The look is this element's own: its design tokens, the day theme only (core step 1004). The site's header, footer and menus are hidden by
   `data-tg-app` (the layout); Telegram's own header takes the element's background (`components/tg/tg-bridge.client.tsx`).
 - A phone first: 390 px, one column, one hand, a 44 px hit area, every state in words (loading, empty, error).
-- A screen is seen before it is shown: `npm run eyes -- <the address>/tg/<slug> --width 390 --telegram` in both themes (skill
+- **Under a moving finger no node is put in or taken out** (core step 1006-4, measured 2026-12-23): each one makes the browser recount the
+  styles of the whole screen (`:root:has([data-tg-app])`) — 23 ms a frame, 70 on a slow phone; after it 1 and 3. What scrolls or runs keeps
+  its nodes: a row that leaves becomes the next one (`board.client.tsx`, `slot`), a mark comes and goes by a class. A long list — ten rows a
+  page and skeleton rows under them, never a lone wheel (Roma, Telegram 3973).
+- A screen is seen before it is shown: `npm run eyes -- <the address>/tg/<slug> --width 390 --telegram` (skill
   `use-eyes`); on this computer you pass every lock — check it as the admin role sees it. A NEW or changed screen goes to your person as
   that screenshot BEFORE any deploy, and is built only after their yes (the owner of the node, 2026-12-08, Telegram 4537: «нельзя мне
   сначала показать скриншот»; a screen checked only at 1440 px ran over itself on his phone).
@@ -104,7 +108,7 @@ Inside Telegram the person signs in once with the node's sign-in form, the same 
   reads the same door): every address with its access — guest, or the roles of its lock (`lib/page-lock.mjs`).
 - **The name at the top** is the element's (`tg/_libs/element-name.ts`): the site name the person gave → the name the core gave the
   element → the passport's name → the site name as it stands.
-- Proofs of a menu change: `npm run test:tg-menu`, `npm run check:tg-menu` and eyes of the drawer open at 390 px in both themes.
+- Proofs of a menu change: `npm run test:tg-menu`, `npm run check:tg-menu` and eyes of the drawer open at 390 px.
 
 ## 3b. Projects — where the person's work lives (node steps 821, 824)
 
@@ -165,7 +169,7 @@ Inside Telegram the person signs in once with the node's sign-in form, the same 
   meaningful step, never per click: a step you will do later is `--status planned` with its calendar entry; one under way — `active`;
   when it is done — `step <id> done --result "…"`. At the end of a turn that moved the file — `summary` and, if it changed, `state`.
 - **Time is the calendar's — and its minute moves the file** (Roma 3602: «крон первичным а про активность вторично»; 3570; 912-5). A
-  time goes with the step itself: `next <id> "<step>" --at "YYYY-MM-DD HH:MM"` (the file's next step; a new one replaces the unfired
+  time goes with the step itself: `next <id> "<step>" --at "YYYY-MM-DD HH:MM" [--place "<where>"] [--minutes <n>]` (the file's next step; a new one replaces the unfired
   one) or `event <id> <kind> "<words>" --status planned --at …` (a sub-task of a branch on its own clock); `--say "<words>"` — what the
   person reads, in their language; `--work` — you wake for it instead, with the file's brief. The entry names the file and the step, they
   hold only its id — never `npm run calendar -- add` for a file (the calendar refuses to change a bound entry). At its minute — the
@@ -348,7 +352,7 @@ Never a table, a status column or a file of your own for branches: the index `ch
 
 ## 4. Telegram's side
 
-- The bridge (`components/tg/tg-bridge.client.tsx`, shared with the design studio) tells Telegram the app is ready, expands it and paints its header; 821 — Telegram's theme
+- The bridge (`components/tg/tg-bridge.client.tsx`, shared with the design studio) tells Telegram the app is ready, expands it and paints its header; 821 — Telegram's day theme
   becomes this element's tokens inside Telegram (`data-tg-theme`, `styles/globals.css`) and Telegram's own Back button walks back
   through the screens. «Перейти в чат» (`tg-to-chat.client.tsx`) closes the Mini App back to the chat. More of Telegram's controls
   (the main button, haptics) — events of core.telegram.org/api/web-events, read there before the code; posted with `tgPost`, no extra

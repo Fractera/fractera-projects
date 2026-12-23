@@ -55,14 +55,11 @@ export function siteShellData(lang: string): ShellData {
     top: sectionLinks(lang),
     footer: legalLinks(lang),
     account: null,
-    toggles: { theme: featureOn("themeToggle"), width: featureOn("widthToggle"), language: featureOn("languageSwitcher") },
+    toggles: { width: featureOn("widthToggle"), language: featureOn("languageSwitcher") },
     words: {
       menu: topMenuUi(lang).menu,
       footerPages: "", // the legal links stand without a heading, as on design.fractera.ai
       rights: ui.rights,
-      system: ui.system,
-      light: ui.light,
-      dark: ui.dark,
       social: ui.social,
       wide: width.wide,
       normal: width.normal,
