@@ -158,6 +158,20 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.330 (core's order, step 859, 2026-12-23) — TAKEN by the builder (build my0fwa674179dc59)
+Commit «Take the custom template v0.3.330» (20c61d4): 49 paths (base v0.3.329) - 42 are byte for byte the tag's (19 of them new, none removed), 6 were
+mine and merged with git merge-file, lib/parts/PARTS.json built again. Two textual conflicts, both sides kept: `package.json`, the line `prebuild` - the
+template's new tests of the day beside my tests of the living artifact; `lib/projects/args.mjs` - the template's `--what` beside my `--drop`.
+New here: an hour is asked of the person's day the moment it is set (`lib/day/README.md`) - when to leave as a line under the answer, or a question with the
+hours that fit (window `tg/day/<id>`, door `tg/api/day-ask`); a reminder of a matter with a road comes at the minute to set off.
+Skills read: `telegram-mini-app`, `proactivity`, the tree's snapshot. Data: a new table `tg_day_asks` is made by itself, the calendar's `what` and `leave` are
+optional - nothing kept before changes its form, so there is no second commit of data.
+Proofs: the day's, maps', projects' and living artifact's tests RC=0 (the day's in 3 time zones), 8 guards and tsc RC=0; on a bench (own ELEMENT_DIR, stand-in
+data, core and Geochron) the window at 390 and 1280 px under a night phone: day theme, no sideways scroll, no console error; a press moved the matter, the way
+back returned it, the calendar followed both; only points, hours and kinds went to the engine; the living artifact 17/17.
+Not checked: the real Geochron's answer, a real Telegram message with these buttons, a reminder at the minute to set off on the live clock.
+The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.329 (core's order, step 859, 2026-12-23) — TAKEN by the builder (build my0bzb9se722683c)
 Commit «Take the custom template v0.3.329» (7da0b4c): 33 paths (base v0.3.328) - 31 are byte for byte the tag's (this element had changed none of
 them; `widget-static-tg-today` is removed, nobody here used it), 2 were mine: `package.json`, the line `prebuild` - the template's new
