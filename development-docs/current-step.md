@@ -22,6 +22,8 @@ From the talk's agent (23:05): a card with a relative address opens the core's s
 the name `speech.webm` was refused by OpenAI - FIXED in the core: since 2026-12-23 00:57 it gives a recording its true name by its bytes
 (the core's word: checked at 09:47 through the live door `/ru/tg/api/transcribe`), no template change is needed. An iPhone's voice works.
 The plan stays approved until 2026-12-25.
+**Part 2 handed to the builder (2026-12-23)** on the core's order (the plan's «Да» of 22 December covers it): anything new on the screen - one
+still at 390 px to Roma before its code. Roma's correction of part 1 (his look: 24 December, 10:00) goes before part 2. No deploy.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order
