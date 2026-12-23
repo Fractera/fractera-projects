@@ -24,20 +24,29 @@ the name `speech.webm` was refused by OpenAI - FIXED in the core: since 2026-12-
 The plan stays approved until 2026-12-25.
 **Part 2 handed to the builder (2026-12-23)** on the core's order (the plan's «Да» of 22 December covers it): anything new on the screen - one
 still at 390 px to Roma before its code. Roma's correction of part 1 (his look: 24 December, 10:00) goes before part 2. No deploy.
-**Part 2 WAITS FOR ROMA (build mxzzlo9z832da14e, 2026-12-23 10:47):** the still of the four fields in the DAY theme is in his feed (message 242) and on card 407e0e21; its
-drawing is the artifact mxzzuzd2b0de9105 (source: `data/services/kub97/998-artifact/still-2/`). NOT ONE LINE OF CODE before his «да»; his words come to this build by
-`npm run projects -- hand mxzzlo9z832da14e "<his words>" --kind build`. No correction of part 1 has come yet.
-The first still was in the night theme; his answer on card 97418a65 was not a «да»: «Не нужно использовать ночную тему все скриншоты которые ты мне создаешь и присылаешь
-должны существовать только в дневной теме». From now on every still and every shot is in the day theme. The night theme itself is taken out by the
-core for all apps (template v0.3.328), never by this build. Decisions made for the code while reading:
-D4 one line - one field: a mark gives the line its field in place of the words' field; words he already gave stay under it and can be mended.
-D5 a name is `{#k3f9}` at the line's end. The name of an old line that holds answers is its part-1 key, so no row of `tg_artifact_answers` moves.
-D6 a body that loses an answered name is refused: the answer quoted, the line to keep written whole; a line he asked to remove goes with `--drop <name>`.
-D7 `artifact-show` prints the answers under their lines with a sign that `artifact` never takes back into a text; a PUBLIC text that would take his words is refused.
-D8 a photo of an answer has a registry of its own, always closed whatever the page is; the open media route and the locked door read it. The route is closed before a photo can be taken.
-D9 this element holds no `secretary.md` (it is the core's): the secretary's line stands in `offerArtifact` and as many words leave it; the core gets the same line in the report.
-D10 the line does not name `--kind widget`: that command is born in part 3. The reference file of `use-tools` for floors 2-3 comes with them.
-D11 a photo is shrunk on the phone (at most 2000 px, no place and no device in it); without a network it waits in the open screen, and the screen says so.
+**Part 2 BUILT (build mxzzlo9z832da14e, 2026-12-23), on its way through `builder -- merge`; not deployed.** Roma on the day still (card 407e0e21): «Согласовано И выглядит
+превосходно». His word on the first, dark one: «Не нужно использовать ночную тему все скриншоты которые ты мне создаешь и присылаешь должны существовать только в дневной
+теме» - every still and shot is in the day theme; the theme itself is taken out by the core (template v0.3.328).
+What stands: a mark at the end of a `- [ ]` line gives it its field - `{photo}`, `{number: €}`, `{choice: a | b}`, `{text: hint}` (`lib/artifacts/marks.mjs`, one grammar for the
+screen, the command and every reader for a stranger); a lasting name `{#k3f9}` written by the command (`lib/artifacts/names.mjs`); the fields
+(`components/artifacts/live-field.client.ts`, `live-fields.client.tsx`), a waiting photo in the device's own database (`photo-queue.client.ts`); the closed register
+`tg_answer_photos`; `artifact` alone or with `--help` prints a sample of eight lines. Decisions:
+D4 one line - one field; words he gave before the mark stay under it and can be mended.
+D5 the name of an old line that holds answers is its part-1 key: not one row of `tg_artifact_answers` moves; other lines get a short name of four characters.
+D6 a body that loses an answered name is refused - the answer quoted, the line to keep written whole; a line he asked to remove goes with `--drop <name>`, its answers stay.
+D7 `artifact-show` prints the answers under their lines in ⟦…⟧, `artifact` never takes them back; a PUBLIC text that would print his words is refused (`--their-word`).
+D8 a photo is written into the register before it is an answer, and its row outlives the artifact; both roads to the storage's files ask it (`api/media/<id>/file`, `api/media-proxy`).
+D9 this element holds no `secretary.md` (the core's): the secretary's line, 30 words, stands in `offerArtifact`, which weighs the same 189 words as before it.
+D10 the line does not name `--kind widget` (born in part 3); the reference file of `use-tools` for floors 2-3 comes with them.
+D11 a photo is shrunk on the phone (2000 px, no place, no device) and drawn again on the server; with no network it outlives a closed screen.
+Proofs, each beside its negative control: `names.test` 9/9, `answers.test` 15/15, `living-cli.test` 3/3 (the real command), the guard's `--spoil` 14/14; the keys of 60 000 random
+bodies and of the tap equal part 1's. On a bench (own ELEMENT_DIR, stand-in data and core, Chrome 150, 390 px): 17 checks of the whole path in two browsers. Sonnet rewrote the
+tap's list on his word: 7 answered lines of 7 kept theirs (without names on the same text 6 texts of 6 fall off). Haiku from the one line, three different requests: 3 right bodies of
+3 at the first call (with the old line - 23 lines, not one field). A stranger: 404 for the photo on both roads while the page is public; the text's own picture opens.
+Not checked: his own phone (Telegram's picker on iPhone and Android), a real answer of the secretary to «Готово» with photos.
+Mistakes: the first measure of Haiku refused a right body for a choice of its own - corrected before the runs that count; a check of the number field met the tick's hidden input.
+Owed to the core: a request that names itself an agent (`x-agent-identity`, `proxy.ts`, `lib/auth/get-session.ts`) gets the role `agent`, and `api/media-proxy` then serves any stored
+file whose id is known - closed here for what a matter holds, open for the rest (seen on the bench); the secretary's line for `secretary.md`.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
 the tool phone-film 1.1.0, between the map and the comparison, ru and en; built by the builder (build `mxv2dgife47a2d09`) on the core's order

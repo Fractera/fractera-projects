@@ -14,3 +14,6 @@ Format, one line per item, address first:
 ```
 - `<path or page>` — <what is missing> · <why it is not done; the person's word if any> · <date>
 ```
+
+- `components/artifacts/live-fields.client.tsx` — a choice can be changed but not taken back from the screen · a radio has no «none», the still showed none; add it when he asks · 2026-12-23
+- `.claude/skills/build-skills/skills/use-tools/` — the reference file for widgets and frames inside an artifact · comes with parts 3 and 4 of step 8, when their commands exist · 2026-12-23

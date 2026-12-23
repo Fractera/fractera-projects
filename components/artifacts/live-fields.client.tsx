@@ -153,7 +153,7 @@ export function PhotoField({ part, line }: { part: string; line: string }) {
         </div>
       ) : (
         <Button aria-label={`${word}: ${line}`} className={cn("h-11 w-full justify-start gap-2.5 rounded-[10px] border-input px-3 font-normal text-muted-foreground hover:text-muted-foreground", BODY)} disabled={!state} onClick={() => pick.current?.click()} type="button" variant="outline">
-          <Camera aria-hidden className="size-5 text-primary" />{word}
+          <Camera aria-hidden className="size-5 text-primary" /><span className="opacity-70">{word}</span>
         </Button>
       )}
       <Mark>{mark}</Mark>

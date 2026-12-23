@@ -94,7 +94,7 @@
 //                          912-7: the file's RESULT at its own address, drawn by an artifact tool of this element (default the kit's
 //                          artifact-markdown); a picture written ![words](<a file path>) is put into your storage and becomes
 //                          media:<id>; --id writes a new body of that artifact. Data: no build. A kind you do not have is a TOOL — a build
-//   npm run projects -- artifact                                               called alone: a checklist of eight lines, every field in it
+//   npm run projects -- artifact [--help]                                      called alone: a checklist of eight lines, every field in it
 //                          step 8: a «- [ ]» line lives on the person's screen — a tick and a field for their words, typed or spoken; a mark at
 //                          its end gives it another one: {photo} · {number: €} · {choice: a | b} · {text: hint}. The command names every line,
 //                          {#k3f9}: rewriting, keep the name at the line that asks the same — a text that lost an answered line is refused;
@@ -837,7 +837,7 @@ const LINES_SAMPLE = `## In the shop
 - [ ] Ask the plumber about the union
 ## At home
 1. Shut the water off, then change the tap.`
-if (cmd === 'artifact' && !rest.length) {
+if (cmd === 'artifact' && (!rest.length || has('help'))) {
   console.log(`===PROJECTS_ARTIFACT_SAMPLE=== a checklist the person works in — ticks it, types or speaks under a line, and it is kept on every device of theirs:\n\n${LINES_SAMPLE}\n\nA «- [ ]» line is a tick with a field for their words. A mark at the END of the line gives it another field — one line, one field. The command names the lines itself; the words are in the person's language, the marks as they are. Data: no build. Write it: npm run projects -- artifact <file id> "<title>" --description "<…>" --body-file <path> --faq none`)
   process.exit(0)
 }
