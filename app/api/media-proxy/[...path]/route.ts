@@ -3,6 +3,10 @@ import { dataUrl as nodeDataUrl, isRemoteData } from "@/lib/microservices/urls"
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth/get-session";
 import { storeHeaders } from "@/lib/fractera/data-service";
+import { chatSql } from "@/lib/chat/server";
+import { isChatFile } from "@/lib/chat/store.mjs";
+import { mediaAccess } from "@/lib/projects/artifacts.mjs";
+import { isCoverMedia } from "@/lib/projects/covers.mjs";
 
 // Media proxy (step 207.18d): image URLs are stored as http://localhost:3300/media/<id>/file — the
 // media service's OWN address, reachable only from the server. The browser cannot fetch it in EITHER
@@ -25,6 +29,14 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ path: strin
   const rel = (path ?? []).join("/");
   if (!rel || !SAFE.test(rel) || rel.includes("..")) {
     return NextResponse.json({ error: "bad path" }, { status: 400 });
+  }
+  // step 8, part 2: what a matter holds — a photo given in a checklist, a closed artifact's picture, a file of a talk, a cover — is shown by the Mini
+  // App's locked doors alone. This road lets in the role `agent`, which a request names by itself (`x-agent-identity`): it never carries them.
+  try {
+    const id = rel.split("/")[0]
+    if ((await mediaAccess(chatSql, id)) === "private" || (await isChatFile(chatSql, id)) || (await isCoverMedia(chatSql, id))) return NextResponse.json({ error: "not found" }, { status: 404 });
+  } catch {
+    return NextResponse.json({ error: "media unreachable" }, { status: 503 });
   }
   try {
     // 654-6: this element's own key — its people see its own files, private ones too (a private file leaves the storage only when asked

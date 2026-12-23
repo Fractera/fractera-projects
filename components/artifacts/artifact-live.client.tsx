@@ -1,13 +1,14 @@
 "use client"
-// @part artifact-live — a checklist artifact as a place of work, on its OWNER'S screens only (step 8, part 1; Roma, 2026-12-22: «открыть артефакт
-// нажать чек бокс и продиктовать: труба моя пол дюйма пластиковая»; the still of this screen — «интерфейс в принципе хороший»). Every task line of the
-// text is a living tick with a field under it that takes typed words or speech; the bar at the bottom says how much is done and holds «Готово».
-// The text itself stays the kit's (`artifact-markdown` draws it) and is never rewritten. The microphone stands inside the field on the right —
-// as on the still he approved. Speech is the voice tool's own mechanics (`useVoiceRecorder`), this file is its third look.
+// @part artifact-live — a checklist artifact as a place of work, on its OWNER'S screens only (step 8, parts 1 and 2; Roma, 2026-12-22: «открыть
+// артефакт нажать чек бокс и продиктовать: труба моя пол дюйма пластиковая»; the stills of this screen — «интерфейс в принципе хороший», «Согласовано
+// И выглядит превосходно»). Every task line of the text is a living tick with a field under it: words, typed or spoken, — or what the line's mark
+// asks for (`live-fields`: a number, a choice, photos); the bar at the bottom says how much is done and holds «Готово». The text itself stays the
+// kit's (`artifact-markdown` draws it) and is never rewritten. The microphone stands inside the field on the right — as on the still he
+// approved. Speech is the voice tool's own mechanics (`useVoiceRecorder`), this file is its third look.
 // 🔒 Never on a public page: `scripts/check-live-artifact.mjs` refuses an import from anywhere but the two owner's screens.
 
 import { Mic } from "lucide-react"
-import { createContext, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react"
+import { type KeyboardEvent, type PointerEvent, type ReactNode, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react"
 import { useVoiceRecorder, VOICE_BAR, type VoiceTargetRef } from "@/_tools/voice-input/client/use-voice-recorder"
 import { headingsOf } from "@/_tools/artifact-markdown/types/artifact-markdown"
 import { stampOf } from "@/_tools/thread-timeline/types/when"
@@ -23,17 +24,13 @@ import { plainText } from "@/lib/artifacts/text.mjs"
 import type { ArtifactView } from "@/lib/artifacts/types"
 import { cn } from "@/lib/utils"
 import type { LiveUi } from "./artifact-live.i18n"
+import { LiveContext, type Task, useField, useLive } from "./live-field.client"
+import { ChoiceField, Earlier, FRAME, NumberField, PhotoField, PhotoRow } from "./live-fields.client"
 import { useLiveAnswers } from "./use-live-answers.client"
 
 export { isLive } from "@/lib/artifacts/tasks.mjs"
 
-type Piece = ReturnType<typeof blocksOf>[number]
-type Task = Extract<Piece, { kind: "task" }>
-type Live = ReturnType<typeof useLiveAnswers> & { artifact: ArtifactView; lang: string; ui: LiveUi; media: string; pieces: Piece[]; speaking: RefObject<(() => void) | null> }
-const LiveContext = createContext<Live | null>(null)
 const WORDS_MAX = 2000
-/** Typed words are kept this long after the last key; a field that is left is kept at once. */
-const PAUSE_MS = 1200
 /** A shorter press is a tap: the recording goes on until the next tap. */
 const HOLD_MS = 350
 const LONGEST = "02:00"
@@ -48,7 +45,7 @@ export function ArtifactLive({ artifact, lang, media, ui, children }: { artifact
 
 /** A piece of the text, drawn by the kit as everywhere else. */
 function Words({ body, className }: { body: string; className?: string }) {
-  const { artifact, lang, media } = useContext(LiveContext)!
+  const { artifact, lang, media } = useLive()
   const View = ARTIFACT_KINDS["artifact-markdown"].View
   return <View artifact={{ ...artifact, body }} className={className} lang={lang} mediaUrl={(id) => media.replace("{id}", encodeURIComponent(id))} />
 }
@@ -77,7 +74,12 @@ export function ArtifactLiveBody({ article = false }: { article?: boolean }) {
       {state?.old.length ? (
         <section className="flex flex-col gap-2 border-t border-border pt-3 text-[length:var(--fs-small)]" data-block="artifact-live-old">
           <p className="font-medium" data-block="artifact-live-old-head">{ui.old}</p>
-          {state.old.map((o) => <p className="whitespace-pre-line text-muted-foreground" data-block="artifact-live-old-line" key={o.part}>{o.line} — <span className="text-foreground">{o.text}</span> · {stampOf(o.at, lang, ui.yesterday)}</p>)}
+          {state.old.map((o) => (
+            <div className="flex flex-col gap-1.5" data-block="artifact-live-old-line" key={o.part}>
+              <p className="whitespace-pre-line text-muted-foreground" data-block="artifact-live-old-words">{o.line}{o.text ? <> — <span className="text-foreground">{o.text}</span></> : null} · {stampOf(o.at, lang, ui.yesterday)}</p>
+              <PhotoRow ids={o.photos} />
+            </div>
+          ))}
         </section>
       ) : null}
     </div>
@@ -85,12 +87,21 @@ export function ArtifactLiveBody({ article = false }: { article?: boolean }) {
 }
 
 function Line({ task }: { task: Task }) {
-  const { state, pending, change } = useContext(LiveContext)!
+  const { state, pending, change, ui } = useLive()
   const id = useId()
-  const tick = state?.parts[task.key]?.tick
+  const p = state?.parts[task.key]
+  const tick = p?.tick
   const waits = pending[`${task.key}:tick`]
   const on = waits ? waits.value === "1" : tick?.on ?? task.on
   const line = useMemo(() => plainText(task.words), [task.words])
+  const field = task.field
+  const kind = field?.kind ?? "text"
+  // words given while the line had no other field stay under it, and stay there while they are mended
+  const said = Boolean(p?.words?.text || pending[`${task.key}:words`])
+  const [spoke, setSpoke] = useState(false)
+  useEffect(() => { if (said) setSpoke(true) }, [said])
+  const chosen = p?.choice?.text
+  const before = [kind === "number" ? null : p?.number?.text, field?.kind === "choice" && chosen && field.options.includes(chosen) ? null : chosen].filter(Boolean)
   return (
     <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 pb-1.5" data-block="artifact-live-line" data-live-on={String(on)} data-live-part={task.key} style={task.depth ? { marginInlineStart: `${task.depth * 1.25}rem` } : undefined}>
       <Checkbox
@@ -101,46 +112,25 @@ function Line({ task }: { task: Task }) {
         onCheckedChange={(v) => change({ part: task.key, field: "tick", value: v ? "1" : "0", line, base: tick?.n ?? 0 })}
       />
       <div data-block="artifact-live-words" id={id}><Words body={task.words} className={on ? "opacity-70" : "[&_p]:text-foreground"} /></div>
-      <Answer line={line} part={task.key} />
+      <div className="col-start-2 flex min-w-0 flex-col gap-2" data-block="artifact-live-given" data-live-field={kind}>
+        {field?.kind === "number" ? <NumberField line={line} part={task.key} unit={field.unit} /> : null}
+        {field?.kind === "choice" ? <ChoiceField line={line} options={field.options} part={task.key} /> : null}
+        {field?.kind === "photo" ? <PhotoField line={line} part={task.key} /> : <PhotoRow ids={p?.photos?.ids ?? []} />}
+        {kind === "text" || said || spoke ? <Answer label={field?.kind === "text" ? field.label : ""} line={line} part={task.key} /> : null}
+        {before.map((text) => <p className="px-1 text-[length:var(--fs-small)] text-muted-foreground" data-block="artifact-live-before" key={text}>{ui.before.replace("{text}", String(text))}</p>)}
+      </div>
     </div>
   )
 }
 
-/** The field under a line: words typed or spoken. What is being written here is never replaced by another device under the person's hands. */
-function Answer({ part, line }: { part: string; line: string }) {
-  const { state, pending, saving, change, lang, ui, speaking } = useContext(LiveContext)!
-  const area = useRef<HTMLTextAreaElement | null>(null)
-  const kept = state?.parts[part]?.words
-  const waits = pending[`${part}:words`]
-  const [draft, setDraft] = useState<string | null>(null)
-  // the words the person saw when they began to write — what another device wrote after them is shown, not lost
-  const base = useRef(0)
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const shown = draft ?? waits?.value ?? kept?.text ?? ""
+const capital = (s: string) => (s ? s[0].toLocaleUpperCase() + s.slice(1) : s)
 
-  const save = useCallback((text: string) => {
-    if (timer.current) { clearTimeout(timer.current); timer.current = null }
-    if (text.trim() !== (waits?.value ?? kept?.text ?? "").trim()) change({ part, field: "words", value: text.trim(), line, base: base.current })
-  }, [change, kept?.text, line, part, waits?.value])
-  const write = useCallback((text: string) => {
-    if (draft === null) base.current = waits?.base ?? kept?.n ?? 0
-    setDraft(text.slice(0, WORDS_MAX))
-  }, [draft, kept?.n, waits?.base])
-  const saveRef = useRef(save)
-  useEffect(() => { saveRef.current = save }, [save])
-  // typed words are kept after a pause; leaving the screen keeps them too
-  useEffect(() => {
-    if (draft === null) return
-    timer.current = setTimeout(() => saveRef.current(draft), PAUSE_MS)
-    return () => { if (timer.current) clearTimeout(timer.current) }
-  }, [draft])
-  const last = useRef<string | null>(null)
-  useEffect(() => { last.current = draft }, [draft])
-  useEffect(() => {
-    const leave = () => { if (document.visibilityState === "hidden" && last.current !== null) saveRef.current(last.current) }
-    document.addEventListener("visibilitychange", leave)
-    return () => { document.removeEventListener("visibilitychange", leave); if (last.current !== null) saveRef.current(last.current) }
-  }, [])
+/** The field for words, typed or spoken. What is being written here is never replaced by another device under the person's hands. `label` — what
+ *  the line's mark says it waits for. */
+function Answer({ part, line, label }: { part: string; line: string; label: string }) {
+  const { lang, ui, speaking } = useLive()
+  const area = useRef<HTMLTextAreaElement | null>(null)
+  const { kept, draft, shown, mark: keeps, ready, begin, write, save, leave, setDraft } = useField(part, "words", line)
   // the field is as tall as its words — older phones do not know `field-sizing`
   useEffect(() => {
     const el = area.current
@@ -156,10 +146,10 @@ function Answer({ part, line }: { part: string; line: string }) {
   }, [])
   const heard = useCallback((text: string) => {
     const words = text.slice(0, WORDS_MAX)
-    if (draft === null) base.current = waits?.base ?? kept?.n ?? 0
-    else setDraft(words)
+    begin()
+    if (draft !== null) setDraft(words)
     save(words)
-  }, [draft, kept?.n, save, waits?.base])
+  }, [begin, draft, save, setDraft])
   const v = useVoiceRecorder({ targetRef: target, value: shown, onChange: heard, lang, apiUrl: `/${lang}/tg/api/transcribe` })
   const { draft: speech, accept, stop, recording } = v
   // the words are put down at once: they stand in a field the person can mend by hand
@@ -201,21 +191,21 @@ function Answer({ part, line }: { part: string; line: string }) {
   const [inTelegram, setInTelegram] = useState(false)
   useEffect(() => setInTelegram("TelegramWebviewProxy" in window), [])
   const note = v.note && inTelegram && v.note === v.strings.micDenied ? ui.micTelegram : v.note
-  const mark = v.busy ? ui.hearing : draft !== null && draft.trim() !== (waits?.value ?? kept?.text ?? "") ? ui.keeping : waits ? (saving === "offline" ? ui.waits : ui.keeping) : kept?.text ? ui.kept.replace("{when}", stampOf(kept.at, lang, ui.yesterday)) : null
+  const mark = v.busy ? ui.hearing : keeps
   const word = recording ? ui.micStop : v.supported ? ui.mic : ui.micOff
 
   return (
-    <div className="col-start-2 flex min-w-0 flex-col gap-1.5" data-block="artifact-live-answer">
-      <InputGroup className={cn("h-auto min-h-11 rounded-[10px] bg-background shadow-none", recording && "border-destructive")} data-block="artifact-live-field">
+    <div className="flex min-w-0 flex-col gap-1.5" data-block="artifact-live-answer">
+      <InputGroup className={cn(FRAME, recording && "border-destructive")} data-block="artifact-live-field">
         <div className={cn("flex min-w-0 flex-1 flex-col", recording && "hidden")} data-block="artifact-live-text">
           <InputGroupTextarea
             aria-label={ui.field.replace("{line}", line)}
             className={cn("min-h-0 px-3 py-2.5 leading-snug placeholder:opacity-70 text-[length:var(--fs-body)] md:text-[length:var(--fs-body)]", mark && "pb-0.5")}
             maxLength={WORDS_MAX}
-            onBlur={() => { if (draft !== null) { save(draft); setDraft(null) } }}
-            onChange={(e) => write(e.target.value)}
-            placeholder={ui.placeholder}
-            readOnly={!state && !waits}
+            onBlur={leave}
+            onChange={(e) => write(e.target.value.slice(0, WORDS_MAX))}
+            placeholder={capital(label) || ui.placeholder}
+            readOnly={!ready}
             ref={area}
             rows={1}
             value={shown}
@@ -235,7 +225,7 @@ function Answer({ part, line }: { part: string; line: string }) {
             aria-label={word}
             aria-pressed={recording}
             className={cn("size-10 touch-none rounded-full text-primary select-none", recording && "size-9 bg-destructive text-(--tg-tile-ink,var(--background)) hover:bg-destructive hover:text-(--tg-tile-ink,var(--background))")}
-            disabled={v.busy || !v.supported || (!state && !waits)}
+            disabled={v.busy || !v.supported || !ready}
             onContextMenu={(e) => e.preventDefault()}
             onKeyDown={byKey}
             onPointerCancel={up}
@@ -249,7 +239,7 @@ function Answer({ part, line }: { part: string; line: string }) {
           </Button>
         </InputGroupAddon>
       </InputGroup>
-      {kept?.earlier.map((e) => <p className="px-1 text-[length:var(--fs-small)] text-muted-foreground" data-block="artifact-live-earlier" key={`${e.at}-${e.text}`}>{ui.earlier.replace("{when}", stampOf(e.at, lang, ui.yesterday)).replace("{text}", e.text)}</p>)}
+      <Earlier list={kept?.earlier} />
       {note ? <p className="px-1 text-[length:var(--fs-small)] text-destructive" data-block="artifact-live-note" role="alert">{note}{v.noteLink ? <> <a className="underline underline-offset-2" href={v.noteLink.href} rel="noopener noreferrer" target="_blank">{v.noteLink.label}</a></> : null}</p> : null}
     </div>
   )

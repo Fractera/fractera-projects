@@ -76,13 +76,30 @@
       "path": "components/artifacts/artifact-live.client.tsx",
       "export": "ArtifactLive, ArtifactLiveBody, ArtifactLiveDock, isLive",
       "what": {
-        "en": "A Markdown artifact with task lines as a place of work: every `- [ ]` line is a living tick with a field under it for typed or spoken words, and a bar at the bottom counts them and holds «Done». For the owner's two screens only — a public page never mounts it.",
-        "ru": "Артефакт Markdown с пунктами как место работы: каждая строка `- [ ]` — живая галочка с полем под ней для слов, набранных или сказанных голосом, а панель внизу считает их и держит «Готово». Только для двух экранов владельца — публичная страница его не ставит."
+        "en": "A Markdown artifact with task lines as a place of work: every `- [ ]` line is a living tick with a field under it — words, typed or spoken, or by a mark at the line's end a number with its unit, a choice, photos — and a bar at the bottom counts them and holds «Done». For the owner's two screens only — a public page never mounts it.",
+        "ru": "Артефакт Markdown с пунктами как место работы: каждая строка `- [ ]` — живая галочка с полем под ней: слова, набранные или сказанные голосом, а по метке в конце строки число с единицей, выбор или фото; панель внизу считает их и держит «Готово». Только для двух экранов владельца — публичная страница его не ставит."
       },
       "how": "isLive(artifact) → <ArtifactLive artifact lang media ui={liveUi(lang)}> around the page; inside — <ArtifactCard …><ArtifactLiveBody /></ArtifactCard> and <ArtifactLiveDock place=\"tg\" />; the words come from the server (artifact-live.i18n.ts).",
       "words": {
         "en": ["checklist", "living artifact", "tick with a note", "voice field under a line"],
         "ru": ["чек-лист", "живой артефакт", "галочка с полем", "голосовое поле под строкой"]
+      },
+      "replaces": []
+    },
+    {
+      "id": "shrink-photo",
+      "kind": "composite",
+      "title": { "en": "A light photo made on the phone", "ru": "Лёгкое фото прямо на телефоне" },
+      "path": "components/artifacts/shrink-photo.client.ts",
+      "export": "shrunk",
+      "what": {
+        "en": "A picture the person picked, drawn again in their browser before it is sent: at most 2000 px, a JPEG, turned as the camera meant it, with nothing of where and by what it was taken. A file that is no picture gives null.",
+        "ru": "Выбранный человеком снимок, перерисованный в браузере до отправки: не больше 2000 px, JPEG, повёрнут как снимали, без места и устройства съёмки. Файл, который не картинка, даёт null."
+      },
+      "how": "const blob = await shrunk(file) — null: say it did not open; the server still draws it again (lib/artifacts/picture.mjs), a browser is never trusted with that.",
+      "words": {
+        "en": ["shrink a photo", "resize before upload", "remove the location from a photo"],
+        "ru": ["уменьшить фото", "сжать перед отправкой", "убрать место съёмки из фото"]
       },
       "replaces": []
     },
@@ -93,10 +110,10 @@
       "path": "components/artifacts/use-live-answers.client.ts",
       "export": "useLiveAnswers",
       "what": {
-        "en": "The person's ticks and words of one artifact on this device: shown at once, sent by themselves, kept on the device while there is no network, read again when the screen comes back and every ten seconds. Two devices never overwrite each other's lines.",
-        "ru": "Галочки и слова человека в одном артефакте на этом устройстве: видны сразу, уходят сами, без сети ждут на устройстве, перечитываются при возвращении на экран и каждые десять секунд. Два устройства не затирают строки друг друга."
+        "en": "The person's ticks, answers and photos of one artifact on this device: shown at once, sent by themselves, kept on the device while there is no network, read again when the screen comes back and every ten seconds. Two devices never overwrite each other's lines.",
+        "ru": "Галочки, ответы и фото человека в одном артефакте на этом устройстве: видны сразу, уходят сами, без сети ждут на устройстве, перечитываются при возвращении на экран и каждые десять секунд. Два устройства не затирают строки друг друга."
       },
-      "how": "const { state, pending, saving, change, done } = useLiveAnswers(artifact.id, lang) — change({ part, field: \"tick\" | \"words\", value, line, base }); the door is /<lang>/tg/api/answers.",
+      "how": "const { state, pending, uploads, saving, change, give, done } = useLiveAnswers(artifact.id, lang) — change({ part, field: \"tick\" | \"words\" | \"number\" | \"choice\" | \"photo\", value, line, base }) · give(part, line, files); the door is /<lang>/tg/api/answers.",
       "words": {
         "en": ["answers of an artifact", "offline queue", "save a tick"],
         "ru": ["ответы артефакта", "очередь без сети", "сохранить галочку"]

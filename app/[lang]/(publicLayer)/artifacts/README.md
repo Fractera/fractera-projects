@@ -63,10 +63,13 @@ The page draws the title and the description itself: the body starts with its te
 words is left out when drawn, `shownBody`). An artifact has ONE language, that of its words: `--lang <code>`, or read from its letters
 when nobody named it (`wordsLang`) — its address, `lang` and what search engines are told go by it.
 
-## A checklist is alive for its owner (step 8, part 1)
+## A checklist is alive for its owner (step 8, parts 1 and 2)
 
 Every `- [ ]` line of a Markdown artifact is a living tick with a field for words, typed or spoken, on the owner's two screens: the Mini App's
-artifact screen and the page of a PRIVATE artifact after the sign-in. No mark is needed and the body is never rewritten; the answers live in
+artifact screen and the page of a PRIVATE artifact after the sign-in. No mark is needed; one at the end of a line gives it another field —
+`{photo}`, `{number: €}`, `{choice: a | b}`, `{text: hint}` (`lib/artifacts/marks.mjs`). The command that writes the text names every line,
+`{#k3f9}`, and the answers hang on the name; a stranger gets neither marks nor names (`shownBody`), and a photo given as an answer stays closed
+(`tg_answer_photos`) while the page is open; the answers live in
 `tg_artifact_answers` (`lib/projects/answers.mjs`, the only store; the door `/<lang>/tg/api/answers`). A tick or words wake nobody; «Готово» leaves
 one message in the matter's talk and starts its executor once; it never closes the matter. **A public page never has any of it** — not the
 page, not `index.md`, not the PDF: the squares stay printed; `scripts/check-live-artifact.mjs` holds it in every build, `--spoil` proves it does.

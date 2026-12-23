@@ -1,6 +1,7 @@
-// GUARD OF THE LIVING ARTIFACT (step 8, part 1): a stranger reads the text alone. The person's ticks and words live in `tg_artifact_answers`; this
+// GUARD OF THE LIVING ARTIFACT (step 8, parts 1 and 2): a stranger reads the text alone. The person's answers live in `tg_artifact_answers`; this
 // guard walks the imports of everything a stranger can open — the artifact's page, its list, its Markdown, its PDF and pictures, the maps — and
-// refuses a build where one of them reaches the answers, their door or a living field.
+// refuses a build where one of them reaches the answers, their door, a living field or the text with its marks (`liveBody`). A photo given as an
+// answer lives in the closed register `tg_answer_photos`: both roads to the storage's files must ask it before they fetch.
 //   node scripts/check-live-artifact.mjs            the element's code
 //   node scripts/check-live-artifact.mjs --spoil    the negative control: each rule is broken in memory and must be caught
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -18,9 +19,18 @@ const LIVE = 'components/artifacts/artifact-live.client.tsx'
 const HOOK = 'components/artifacts/use-live-answers.client.ts'
 const STORE = 'lib/projects/answers.mjs'
 const DOOR = 'app/[lang]/(protectedLayer)/tg/api/answers/route.ts'
-const CLOSED = [LIVE, HOOK, STORE, DOOR]
-/** Who may import what: the living field — the owner's two screens; the store — its door and its test. */
-const MAY = { [LIVE]: [SCREEN, OWNER], [HOOK]: [LIVE], [STORE]: [DOOR, 'lib/projects/answers.test.mjs'] }
+const FIELD = 'components/artifacts/live-field.client.ts'
+const FIELDS = 'components/artifacts/live-fields.client.tsx'
+const QUEUE = 'components/artifacts/photo-queue.client.ts'
+const CLOSED = [LIVE, FIELD, FIELDS, HOOK, QUEUE, STORE, DOOR]
+/** Who may import what: the living field — the owner's two screens; the store — its door, the agent's command and their tests. */
+const MAY = { [LIVE]: [SCREEN, OWNER], [FIELD]: [LIVE, FIELDS], [FIELDS]: [LIVE], [HOOK]: [LIVE, FIELD, FIELDS], [QUEUE]: [HOOK],
+  [STORE]: [DOOR, 'scripts/projects.mjs', 'lib/projects/answers.test.mjs', 'lib/projects/living-cli.test.mjs'] }
+/** Who may read the text with its marks — the names and the fields of its lines. */
+const MARKED = ['lib/artifacts/text.mjs', STORE, 'app/[lang]/(protectedLayer)/tg/_libs/threads.ts', 'scripts/projects.mjs', 'lib/artifacts/names.test.mjs', 'lib/projects/living-cli.test.mjs']
+/** The closed register of the answers' photos, and the two roads from the open side to a file of the storage. */
+const PHOTOS = 'tg_answer_photos'
+const ROADS = ['app/api/media/[id]/file/route.ts', 'app/api/media-proxy/[...path]/route.ts']
 /** Who may name the table: its declaration, its store and its test, and the one line that drops an artifact with its answers. */
 const TABLE = 'tg_artifact_answers'
 const NAMES = ['lib/projects/threads.mjs', STORE, 'lib/projects/answers.test.mjs', 'lib/projects/artifacts.mjs']
@@ -55,7 +65,7 @@ function check(read) {
     return importsOf.get(f)
   }
 
-  for (const f of [...CLOSED, PAGE, GATE, OWNER, SCREEN]) if (!isFile(f)) bad.push(`${f} is gone — this guard would watch nothing; correct its list with the move`)
+  for (const f of [...CLOSED, ...ROADS, PAGE, GATE, OWNER, SCREEN]) if (!isFile(f)) bad.push(`${f} is gone — this guard would watch nothing; correct its list with the move`)
   if (bad.length) return { bad, seen: 0 }
 
   // 1. nothing a stranger opens reaches the answers
@@ -84,7 +94,20 @@ function check(read) {
   // 4. the table has one store
   for (const f of files) if (!NAMES.includes(f) && read(f).includes(TABLE)) bad.push(`${f} names ${TABLE} — the answers are read and written by ${STORE} alone`)
   if (/\b(?:SELECT|JOIN|FROM)\b[^'"`]*\btg_artifact_answers\b/i.test(read('lib/projects/artifacts.mjs').replace(/DELETE FROM tg_artifact_answers/g, ''))) bad.push('lib/projects/artifacts.mjs reads the answers — the public page reads through this file')
-  // 5. the door is locked
+  // 5. the text with its marks is the owner's
+  for (const f of files) if (!MARKED.includes(f) && /\bliveBody\b/.test(read(f))) bad.push(`${f} reads the text with its marks (liveBody) — a page of the site prints shownBody`)
+  if (!/export const shownBody = [^\n]*withoutMarks\(/.test(read('lib/artifacts/text.mjs'))) bad.push('lib/artifacts/text.mjs: shownBody gives a stranger the marks and the names of the lines')
+  // 6. a photo given as an answer is closed on every road, before the file is fetched
+  for (const f of files) if (!NAMES.includes(f) && read(f).includes(PHOTOS)) bad.push(`${f} names ${PHOTOS} — the register is written by ${STORE} and read by lib/projects/artifacts.mjs`)
+  const access = /export async function mediaAccess[\s\S]*?\n}\n/.exec(read('lib/projects/artifacts.mjs'))?.[0] ?? ''
+  if (!(access.indexOf(PHOTOS) > 0 && access.indexOf(PHOTOS) < access.indexOf('public_at'))) bad.push(`lib/projects/artifacts.mjs: mediaAccess asks whether the page is public before the register ${PHOTOS}`)
+  for (const f of ROADS) {
+    const s = read(f)
+    const asks = s.search(/mediaAccess\(chatSql/)
+    if (asks < 0 || asks > s.search(/fetch\(`\$\{DATA_URL\}\/media/) || !/=== "private"[\s\S]{0,260}status: 404/.test(s)) bad.push(`${f} fetches a file of the storage without asking whose it is — a photo of an answer would go to a stranger`)
+  }
+  if (/DELETE FROM tg_answer_photos/.test(read('lib/projects/artifacts.mjs'))) bad.push(`lib/projects/artifacts.mjs opens a photo's id again: the rows of ${PHOTOS} stay for good`)
+  // 7. the door is locked
   const door = read(DOOR)
   if (!/function GET[\s\S]{0,200}adminOfMiniApp/.test(door) || !/function POST[\s\S]{0,200}adminSessionOfMiniApp/.test(door) || !door.includes('fromOwnPage(req)')) bad.push(`${DOOR}: a reader or a writer without the Mini App's lock`)
   return { bad, seen: from.size }
@@ -109,6 +132,13 @@ if (process.argv.includes('--spoil')) {
     ['the public reader joins the table', add('lib/projects/artifacts.mjs', "const x = 'SELECT * FROM tg_artifact_answers'"), /reads the answers/],
     ['another file names the table', add('lib/artifacts/public.ts', '// tg_artifact_answers'), /names tg_artifact_answers/],
     ['the door loses its lock', swap(DOOR, 'await adminOfMiniApp(req)', '200'), /without the Mini App's lock/],
+    ['the public reader takes the text with its marks', swap('lib/artifacts/public.ts', 'import { shownBody } from', 'import { liveBody as shownBody } from'), /with its marks/],
+    ['the text for a stranger keeps its marks', swap('lib/artifacts/text.mjs', "withoutMarks(liveBody(a))", 'liveBody(a)'), /gives a stranger the marks/],
+    ['a photo follows its public page', swap('lib/projects/artifacts.mjs', "if ((await sql('SELECT 1 AS held FROM tg_answer_photos WHERE media = ?', [media])).length) return 'private'", ''), /before the register/],
+    ['the open media route forgets to ask', swap(ROADS[0], 'await mediaAccess(chatSql, id)', 'null'), /without asking whose/],
+    ['the media proxy forgets to ask', swap(ROADS[1], '(await mediaAccess(chatSql, id)) === "private" || ', ''), /without asking whose/],
+    ['a dropped artifact opens its photos', add('lib/projects/artifacts.mjs', "const y = 'DELETE FROM tg_answer_photos'"), /opens a photo's id again/],
+    ['a public widget draws a field', add('components/artifacts/artifact-cover.tsx', 'import { PhotoField } from "./live-fields.client"'), /stranger's file reaches/],
   ]
   let missed = 0
   for (const [name, read, want] of SPOILS) {
