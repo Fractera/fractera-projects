@@ -123,3 +123,14 @@ first opening of «Мои места» — proven on a copy of the live tables i
 NOT here: the voice fix (a file named by `blob.type`) — `_tools/voice-input` is the same tree in both tags, line 175 of the recorder still says
 `speech.webm`, which no longer matters: the core names a recording by its bytes, so an iPhone's voice works. Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`.
 Live since 2026-12-23 06:02 UTC (with 3e95263).
+
+## Template v0.3.327 (core's order, 2026-12-23) — TAKEN by the builder (build mxzzm7vaff346dcd)
+One commit «Take the custom template v0.3.327»: 5 paths as they are in the tag, `scripts/projects.mjs` merged with git merge-file (base v0.3.326),
+no conflicts: it differs from the tag only by the wall of step 8 (`wallOf`, four lines). New here: `npm run projects -- maps` asks the maps engine
+with the element's own key - an agent's shell holds none, so the command said «this node has no maps engine» beside a loaded map (seen live in the
+main folder before the merge); `npm run tell-core` says where the words stand: the architect's Pult, one short line in their chat, and words that
+must come whole at their minute are a `node-notice`. Two skills changed, both read whole: `ask-core` and the calendar's.
+Proofs: test:maps 17/17, and with the old command its new test fails (16/17); the merged command on the real engine with a database of its own:
+«Tenerife» ready, 53 MB; the living artifact is whole: its guard, `--spoil` 7/7, answers and wall tests green. No data changes its form.
+The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
+a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
