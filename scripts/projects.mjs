@@ -94,8 +94,14 @@
 //                          912-7: the file's RESULT at its own address, drawn by an artifact tool of this element (default the kit's
 //                          artifact-markdown); a picture written ![words](<a file path>) is put into your storage and becomes
 //                          media:<id>; --id writes a new body of that artifact. Data: no build. A kind you do not have is a TOOL — a build
+//   npm run projects -- artifact                                               called alone: a checklist of eight lines, every field in it
+//                          step 8: a «- [ ]» line lives on the person's screen — a tick and a field for their words, typed or spoken; a mark at
+//                          its end gives it another one: {photo} · {number: €} · {choice: a | b} · {text: hint}. The command names every line,
+//                          {#k3f9}: rewriting, keep the name at the line that asks the same — a text that lost an answered line is refused;
+//                          [--drop <name>]… — they had that line removed; [--their-word] — a PUBLIC text prints their own words by their word
 //   npm run projects -- artifacts <file id>                                    the file's artifacts and their pages
-//   npm run projects -- artifact-show <artifact id>                            its body as it is kept (to write it again with --id)
+//   npm run projects -- artifact-show <artifact id>                            its body as it is kept (to write it again with --id), the
+//                          person's answers under their lines in ⟦…⟧ — never a part of the text
 //   npm run projects -- artifact-drop <artifact id>                            removed with its pictures
 // Folders and files live in this element's database (`lib/projects/threads.mjs`, the only writer); every write is mirrored into this
 // element's own graph space by functions (`lib/projects/mirror.mjs`) in the same run — the graph asleep, the write stays and the mirror
@@ -126,7 +132,7 @@ import { keepQuestion } from '../lib/projects/review.mjs'
 import { VALUE_FLAGS, plainOf } from '../lib/projects/args.mjs'
 import { choiceButtonOf, draftOf, proposeMatter, recentDrafts } from '../lib/projects/choices.mjs'
 import { coverStep } from '../lib/covers/step.mjs'
-import { getMessage, lastCard, markCardBuild, replaceParts } from '../lib/chat/store.mjs'
+import { getMessage, isChatFile, lastCard, markCardBuild, replaceParts } from '../lib/chat/store.mjs'
 import { BUILD_COLORS, buildCardOf, labelOf } from '../lib/projects/build-card.mjs'
 import { cardRowsOf, feedButtons, feedCardOf, placeAskOf } from '../lib/projects/feed-card.mjs'
 import { attrsOfArgs, keepNote, noteOfArgs, remindLine, shapeAnswer, takeNote, timeOfArgs } from '../lib/matters/attrs.mjs'
@@ -138,7 +144,10 @@ import { studioOpenOf } from '../lib/design/pages.mjs'
 import { roleOf, startWords, wallOf } from '../lib/matters/builder.mjs'
 import { addItem, readItems, treeDir, writeItems } from '../app/[lang]/(protectedLayer)/tg/_libs/projects-catalog.mjs'
 import { artifactKinds } from './artifact-kinds.mjs'
-import { keywordsOf, questionsOf, wordsLang } from '../lib/artifacts/text.mjs'
+import { keywordsOf, liveBody, questionsOf, wordsLang } from '../lib/artifacts/text.mjs'
+import { withoutAnswers, wrongMarks } from '../lib/artifacts/marks.mjs'
+import { nameLines, printedAnswers, withAnswerLines } from '../lib/artifacts/names.mjs'
+import { answeredOf, answersOf, letGo } from '../lib/projects/answers.mjs'
 import { DESCRIPTION_MAX, dropArtifact, getArtifact, listArtifacts, mediaIdOf, mediaOf, PICTURE_MAX, PICTURE_TYPES, pictureKind, picturesOf, rewritePictures, stepMediaType, VIDEO_MAX, writeArtifact } from '../lib/projects/artifacts.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -799,7 +808,12 @@ if (cmd === 'artifact-show') {
   const file = await getNode(sql, a.thread)
   console.log(`===PROJECTS_ARTIFACT_SHOW=== «${a.title}» · ${a.tool} v${a.version} · ${dateOf(a.updated_at)} · file ${a.thread} · page ${file ? pageOf(file, a.id) : '—'} · ${a.public_at ? `PUBLIC at ${siteOfArtifact(a)} — everybody reads what you write into it` : 'private'}`)
   console.log(`description: ${a.description || '—'}\n`)
-  console.log(a.body)
+  const state = await answersOf(sql, a.id)
+  const answered = state ? answeredOf(liveBody(a), state) : []
+  if (answered.length) console.log(`⟦…⟧ — the person's own answers, no part of the text: never copy them into it. Write it again with --id ${a.id}: whatever you change, the name {#…} stays at the line that asks the same — their answer hangs on it.\n`)
+  console.log(withAnswerLines(a, answered, dateOf))
+  const lost = answered.filter((x) => x.where !== 'here')
+  if (lost.length) console.log(`\nanswers whose line left the text — a line that gets the name has them again:\n${lost.map((x) => `  {#${x.part}} «${clip(x.line, 90)}» ⟦${x.says.join(' · ')}⟧${x.where === 'gone' ? ' (removed on the person\'s word)' : ''}`).join('\n')}`)
   process.exit(0)
 }
 
@@ -808,13 +822,27 @@ if (cmd === 'artifact-drop') {
   try { r = await dropArtifact(sql, plain[0]) } catch (e) { fail(e.message, 2) }
   const storage = r.media.length ? storageFor(env) : null
   let gone = 0
-  for (const m of r.media) if (await storage?.drop(m).catch(() => false)) gone++
+  // step 8: a photo they sent with «Готово» stands in the matter's talk too — it stays there, closed as every file of a talk
+  for (const m of r.media) if (!(await isChatFile(sql, m).catch(() => true)) && (await storage?.drop(m).catch(() => false))) gone++
   console.log(`===PROJECTS_ARTIFACT_DROP=== ${r.id} «${clip(r.title, 80)}» removed · ${gone}/${r.media.length} picture(s) removed from the storage${r.wasPublic ? ` · it was public: ${refreshSite()}` : ''}`)
   process.exit(0)
 }
 
+// step 8, part 2 (Roma's plan, 2.9: «called empty it prints a sample of eight lines, and every refusal names the line and writes it right»)
+const LINES_SAMPLE = `## In the shop
+- [ ] Photo of the tap and its price tag {photo}
+- [ ] Which tap it is {text: brand and model}
+- [ ] Price {number: €}
+- [ ] Thread {choice: 1/2 | 3/4 | 1}
+- [ ] Ask the plumber about the union
+## At home
+1. Shut the water off, then change the tap.`
+if (cmd === 'artifact' && !rest.length) {
+  console.log(`===PROJECTS_ARTIFACT_SAMPLE=== a checklist the person works in — ticks it, types or speaks under a line, and it is kept on every device of theirs:\n\n${LINES_SAMPLE}\n\nA «- [ ]» line is a tick with a field for their words. A mark at the END of the line gives it another field — one line, one field. The command names the lines itself; the words are in the person's language, the marks as they are. Data: no build. Write it: npm run projects -- artifact <file id> "<title>" --description "<…>" --body-file <path> --faq none`)
+  process.exit(0)
+}
 if (cmd === 'artifact') {
-  const usage = 'artifact <file id> "<title>" --description "<…>" (--body-file <path> | --body "<…>") (--faq-file <path> | --faq none) [--keywords "<a, b, c>"] [--lang <code>] [--tool <artifact kind>] [--id <artifact id>]'
+  const usage = 'artifact <file id> "<title>" --description "<…>" (--body-file <path> | --body "<…>") (--faq-file <path> | --faq none) [--keywords "<a, b, c>"] [--lang <code>] [--tool <artifact kind>] [--id <artifact id>] [--drop <line name>]…'
   const file = await fileOrFail(plain[0], usage)
   const title = plain.slice(1).join(' ').trim()
   const kinds = artifactKinds(ROOT)
@@ -850,6 +878,21 @@ if (cmd === 'artifact') {
     faq = read.items
   }
   const keywords = one('keywords') === null ? undefined : keywordsOf(one('keywords'))
+  // step 8, part 2: the living lines — the marks read, every line named, nothing the person answered lost, their words not printed for a stranger
+  let living = null
+  if (kind.id === 'artifact-markdown') {
+    const bad = wrongMarks(String(body).replace(/[ \t]*⟦[^⟧\n]*⟧?/g, ''))
+    if (bad.length) fail(`${bad.length} line(s) are written wrong — nothing was written:\n${bad.map((x) => `  line ${x.line}: ${x.why}. Write:\n    ${x.fix.replace(/\n/g, '\n    ')}`).join('\n')}`, 2)
+    const clean = withoutAnswers(body)
+    const state = prior ? await answersOf(sql, prior.id) : null
+    const answered = state ? answeredOf(liveBody(prior), state) : []
+    const named = nameLines({ body: clean.body, title, prior, answered, drop: many('drop') })
+    if (named.errors) fail(`nothing was written:\n${named.errors.map((x) => `  ${x}`).join('\n')}`, 2)
+    const printed = prior?.public_at && !has('their-word') ? printedAnswers(named.body, prior.body, answered.flatMap((x) => x.texts)) : []
+    if (printed.length) fail(`nothing was written: this artifact is PUBLIC and your text prints the person's own answer${printed.length > 1 ? 's' : ''} ${printed.map((x) => `«${clip(x, 80)}»`).join(', ')} — everybody would read it. Leave it out: it lives under its line, for them alone. They asked for exactly these words in the text — add --their-word`, 2)
+    body = named.body
+    living = { ...named, dropped: many('drop') }
+  }
   const speaks = String(env.NEXT_PUBLIC_SUPPORTED_LANGUAGES ?? 'en').split(',').map((l) => l.trim()).filter(Boolean)
   const artLang = wordsLang(`${title}\n${body}`, { asked: one('lang'), kept: prior?.lang || null, person: LANG, speaks }) ?? LANG
   const held = prior ? await mediaOf(sql, prior.id) : []
@@ -899,7 +942,8 @@ if (cmd === 'artifact') {
   }
   let gone = 0
   for (const m of r.dropped) if (await storage?.drop(m).catch(() => false)) gone++
-  console.log(`===PROJECTS_ARTIFACT=== ${r.id} · ${prior ? 'rewritten' : 'new'} · «${clip(title, 80)}» · ${kind.id} v${kind.version} · file «${clip(file.title, 60)}» · ${put.length} picture(s) stored${r.dropped.length ? ` · ${gone}/${r.dropped.length} old picture(s) removed` : ''} · ${(faq ?? prior?.faq ?? []).length} question(s) · page ${pageOf(file, r.id)}`)
+  if (living?.dropped.length) await letGo(sql, { artifact: r.id, parts: living.dropped, author: 'agent' })
+  console.log(`===PROJECTS_ARTIFACT=== ${r.id} · ${prior ? 'rewritten' : 'new'} · «${clip(title, 80)}» · ${kind.id} v${kind.version} · file «${clip(file.title, 60)}» · ${put.length} picture(s) stored${r.dropped.length ? ` · ${gone}/${r.dropped.length} old picture(s) removed` : ''} · ${(faq ?? prior?.faq ?? []).length} question(s)${living?.lines ? ` · ${living.lines} living line(s)${living.kept ? `, the person's answers at ${living.kept} of them kept` : ''}` : ''} · page ${pageOf(file, r.id)}`)
   if (r.isPublic) console.log(`this artifact is PUBLIC: everybody reads the new words at ${siteOfArtifact({ id: r.id, lang: artLang })} — ${refreshSite()}`)
   else console.log(`its own page on the site is ${siteOfArtifact({ id: r.id, lang: artLang })}, private: the person opens it to everybody with «Сделать публичным» on its screen — you may offer it, never do it`)
   console.log(`give it to the person with its button: npm run projects -- reply "<one line about it>" --chat <chat id> --open ${r.id}`)
