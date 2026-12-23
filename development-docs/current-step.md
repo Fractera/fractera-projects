@@ -19,7 +19,7 @@ Mistake: the first bench server took `.env.local` over the process environment (
 start ran the schema there, so the empty table `tg_artifact_answers` may stand already. A bench needs its own `ELEMENT_DIR`.
 Owed to the core: `/api/agents/build` and the hook on `npm run build` refuse the role `matter` too (plan, 2.8).
 From the talk's agent (23:05): a card with a relative address opens the core's site (the core's queue, next release); an iPhone's mp4 recording sent under
-the name `speech.webm` is refused by OpenAI (400, reproduced) - the kit's tool, the core fixes it with the next template release, nothing in `_tools`
+the name `speech.webm` is refused by OpenAI (400, reproduced) - the kit's tool, the core fixes it with a coming template release (v0.3.326 came without it), nothing in `_tools`
 is changed here: UNTIL THEN AN iPhone TYPES. The plan stays approved until 2026-12-25.
 
 **Active step:** none (step 7 DONE, 2026-12-20: the landing's screen 13 `#review` «Старые дела разбирает Секретарь» — a new scene `review` of
@@ -107,3 +107,16 @@ One commit «Take the custom template v0.3.325»: 6 paths as they are in the tag
 conflicts, section 11 kept. New here: on «Карты» a refused location shows the button «Открыть настройки», a square found by words carries
 the town's name, the list credits GeoNames; the instruction has a new law — Claude gives back only text and code. No data changes its
 form. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed: live after the person's «разверни».
+
+## Template v0.3.326 (core's order, 2026-12-23) — TAKEN by the builder (build mxzfkn6194b37cd7)
+One commit «Take the custom template v0.3.326»: 54 paths as they are in the tag (27 of them new), 7 merged with git merge-file (base v0.3.325):
+A2A-CARD.json, check-routes.mjs, projects.mjs, threads.mjs, builder.mjs, its test and hand.mjs; lib/parts/PARTS.json built again (79 parts, the
+three of this element kept). One conflict, the signature of `startBuild` in lib/matters/builder.mjs: the template's `effort` and this element's
+wall of step 8 under it — both stand. The living artifact is whole: its guard, `--spoil` 7/7, answers 8/8, wall 3/3, the screen on a bench.
+New here: «Карты» leads to «Мои места» (`tg/maps/places`, `/new`) and «Дорога» (`tg/maps/road`), their doors `tg/api/places` and `tg/api/road`;
+the place question shows the street map; the effort the person chose in a matter reaches the builder, a build nobody chose for runs on high.
+Data: `tg_places.who` comes by the ladder of lib/db at the server's start, `tg_place_cards` by `ensureTables`, an old place gets its owner at the
+first opening of «Мои места» — proven on a copy of the live tables in memory, so no commit of its own. One skill changed: `proactivity`.
+NOT here: the voice fix (a file named by `blob.type`) — `_tools/voice-input` is the same tree in both tags, line 175 of the recorder still says
+`speech.webm`: an iPhone types. Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`.
+Not deployed: live after the person's «разверни».

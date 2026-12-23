@@ -11,8 +11,10 @@ import { TgGroup, TgNote } from "@/components/tg/tg-list"
 import { Button } from "@/components/ui/button"
 import { sizeWords, whyWords } from "@/lib/maps/words.mjs"
 import { TgHead } from "../../../_components/tg-head.client"
-import { currentPoint, openLocationSettings } from "../../../_components/tg-location.client"
+import { currentPoint } from "../../../_components/tg-location.client"
+import { TgLocationSettings } from "../../../_components/tg-location-settings.client"
 import { fill, plural } from "../../../_libs/words"
+import { AboutYou } from "./about.client"
 import { AreaWindow } from "./area-window.client"
 import { type Area, press, useMine, useSearch } from "./door.client"
 import type { MapsUi } from "./ui.i18n"
@@ -79,7 +81,7 @@ export function TgMaps({ lang, ui, dialogUi }: { lang: string; ui: MapsUi; dialo
   const trouble = error && !window1 ? (
     <div className="flex flex-col items-start gap-2.5 px-4" data-block="tg-maps-error" role="alert">
       <p className={`text-[length:var(--fs-small)] leading-normal ${noPoint ? "text-muted-foreground" : "text-destructive"}`} data-block="tg-maps-error-text">{error}</p>
-      {noPoint ? <Button data-block="tg-maps-settings" onClick={() => openLocationSettings()} size="sm" variant="secondary">{ui.settings}</Button> : null}
+      {noPoint ? <TgLocationSettings className="text-[length:var(--fs-body)]" label={ui.settings} /> : null}
     </div>
   ) : null
 
@@ -116,6 +118,7 @@ export function TgMaps({ lang, ui, dialogUi }: { lang: string; ui: MapsUi; dialo
               <>
                 {field(ui.add)}
                 {trouble}
+                <AboutYou always lang={lang} ui={ui} />
                 {kept.length ? <TgNote>{ui.foot}</TgNote> : null}
               </>
             ) : (
@@ -127,6 +130,7 @@ export function TgMaps({ lang, ui, dialogUi }: { lang: string; ui: MapsUi; dialo
                   {trouble}
                 </div>
                 <Exact ui={ui} />
+                <AboutYou always={false} lang={lang} ui={ui} />
               </>
             )}
             <div className="pb-10" data-block="tg-maps-end" />
