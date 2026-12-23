@@ -24,9 +24,12 @@ the name `speech.webm` was refused by OpenAI - FIXED in the core: since 2026-12-
 The plan stays approved until 2026-12-25.
 **Part 2 handed to the builder (2026-12-23)** on the core's order (the plan's «Да» of 22 December covers it): anything new on the screen - one
 still at 390 px to Roma before its code. Roma's correction of part 1 (his look: 24 December, 10:00) goes before part 2. No deploy.
-**Part 2 WAITS FOR ROMA (build mxzzlo9z832da14e, 2026-12-23 10:37):** the still of the four fields is in his feed (message 236) and on card 97418a65; its drawing is
-the artifact mxzzuzd2b0de9105 (source: `data/services/kub97/998-artifact/still-2/`). NOT ONE LINE OF CODE before his «да»; his words come to this build by
-`npm run projects -- hand mxzzlo9z832da14e "<his words>" --kind build`. No correction of part 1 has come yet. Decisions made for the code while reading:
+**Part 2 WAITS FOR ROMA (build mxzzlo9z832da14e, 2026-12-23 10:47):** the still of the four fields in the DAY theme is in his feed (message 242) and on card 407e0e21; its
+drawing is the artifact mxzzuzd2b0de9105 (source: `data/services/kub97/998-artifact/still-2/`). NOT ONE LINE OF CODE before his «да»; his words come to this build by
+`npm run projects -- hand mxzzlo9z832da14e "<his words>" --kind build`. No correction of part 1 has come yet.
+The first still was in the night theme; his answer on card 97418a65 was not a «да»: «Не нужно использовать ночную тему все скриншоты которые ты мне создаешь и присылаешь
+должны существовать только в дневной теме». From now on every still and every shot is in the day theme. The night theme itself is taken out by the
+core for all apps (template v0.3.328), never by this build. Decisions made for the code while reading:
 D4 one line - one field: a mark gives the line its field in place of the words' field; words he already gave stay under it and can be mended.
 D5 a name is `{#k3f9}` at the line's end. The name of an old line that holds answers is its part-1 key, so no row of `tg_artifact_answers` moves.
 D6 a body that loses an answered name is refused: the answer quoted, the line to keep written whole; a line he asked to remove goes with `--drop <name>`.
