@@ -158,6 +158,20 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.331 (core's order, step 859, 2026-12-24) — TAKEN by the builder (build my17wrbhff3ff3cf)
+Commit «Take the custom template v0.3.331» (22947c7): 37 paths (base v0.3.330) - 32 are byte for byte the tag's (6 of them new, none removed), 4 were
+mine and merged with git merge-file (`package.json`, `scripts/check-routes.mjs`, `scripts/projects.mjs`, `lib/projects/args.mjs`), lib/parts/PARTS.json built
+again. One textual conflict, both sides kept: `lib/projects/args.mjs` - the template's `--wait` beside my `--drop`.
+New here: the day made lighter - a card «Можно проще» on «Карта дня» and one line of the chat; a queue inside a matter (`--wait`); a doctor's hour is asked for
+by code. Skills read: `telegram-mini-app`, `proactivity`, the tree's snapshot. Data: `wait` is optional and what v0.3.330 wrote of a moved hour is read
+by the new code - nothing kept changes its form, so there is no second commit of data.
+Proofs: the day's (4 of them in 3 time zones), projects', matters' and living artifact's tests RC=0, 16 guards RC=0, tsc clean without the old generated
+`.next/dev` types; on a bench (own ELEMENT_DIR, stand-in data, core and Geochron) the card at 390 and 1280 px under a night phone: day theme, no sideways
+scroll, no console error; «Принять» set both matters on the calendar, «Вернуть» gave them their day with no hour, nothing was offered again; only
+points, hours and kinds went to the engine.
+Not checked: the real Geochron's proposals, a real Telegram message with the button, the living artifact's screens on the bench (its code is untouched).
+The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.330 (core's order, step 859, 2026-12-23) — TAKEN by the builder (build my0fwa674179dc59)
 Commit «Take the custom template v0.3.330» (20c61d4): 49 paths (base v0.3.329) - 42 are byte for byte the tag's (19 of them new, none removed), 6 were
 mine and merged with git merge-file, lib/parts/PARTS.json built again. Two textual conflicts, both sides kept: `package.json`, the line `prebuild` - the
