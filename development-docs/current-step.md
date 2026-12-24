@@ -158,6 +158,24 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.332 (core's order, step 859, 2026-12-24) — TAKEN by the builder (build my1l4ztk152b1ffa)
+Commit «Take the custom template v0.3.332» (f7d7055): 107 paths (base v0.3.331) - 92 are byte for byte the tag's (39 of them new, none removed), 14 were mine and
+merged with git merge-file, lib/parts/PARTS.json built again. Six textual conflicts in four files, both sides kept: `package.json`, the line `prebuild` - the template's
+engine, dictionary and one-hand checks beside my tests of the living artifact and the wall; `lib/projects/args.mjs` - the template's `--event`, `--matter`, `--title`, `--unit`
+beside my `--drop`; `development-docs/glossary.md` - the template's new dictionary, my «living artifact» and «mark» of a line in a table of their own; `scripts/projects.mjs`
+(three) - my living artifact (step 8) with the template's words: «matter» for «file».
+New here: a project holds matters, a matter holds events, a record is a line of its history (`event`, `record`, `mark`; the names of before live one release with a hint);
+the engine `lib/engine` - one hand writes the events and their hours; the planner in the general chat (`projects -- plan`, the window `tg/ask/<id>`, the door `tg/api/ask`).
+Skills read: `proactivity`, `telegram-mini-app`, `use-design`, `deploy-element`, the glossary, `lib/engine/README.md`.
+Data: the engine's tables (`tg_facts`, `tg_events`, `tg_questions`, `tg_actions` and others) are new; the server takes the older matters in by itself in its first minute after
+a deploy (`takeInAll`). Nothing in git changes its form, so there is no second commit of data. Checked on a copy of the live base (read by SELECT alone) and of the calendar:
+23 nodes, 6 matters taken in, 13 events born, no fault; the nodes, the records and the calendar stayed the same to the byte; the second time nothing was taken.
+Proofs: the engine's, projects', day's, maps', matters' and living artifact's tests and the guards RC=0, tsc clean; on a bench (own ELEMENT_DIR, stand-in data, core, Geochron
+and a false Telegram) the planner's question at 390 and 1280 px under a night phone: day theme, no sideways scroll, no console error; a press set the matter's event on the
+calendar, the second press found it answered; the living artifact's screen opens with its 23 ticks.
+Not checked: a real thought of the core's planner (`/api/agents/decide`), a real Telegram message with its buttons, letters and natives as instruments.
+The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.331 (core's order, step 859, 2026-12-24) — TAKEN by the builder (build my17wrbhff3ff3cf)
 Commit «Take the custom template v0.3.331» (22947c7): 37 paths (base v0.3.330) - 32 are byte for byte the tag's (6 of them new, none removed), 4 were
 mine and merged with git merge-file (`package.json`, `scripts/check-routes.mjs`, `scripts/projects.mjs`, `lib/projects/args.mjs`), lib/parts/PARTS.json built
