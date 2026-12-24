@@ -158,6 +158,22 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.333 (core's order, step 859, 2026-12-24) - TAKEN by the builder (build my1xqm4f93de41d1)
+Commit «Take the custom template v0.3.333»: 74 paths (base v0.3.332). Ten were mine and merged with git merge-file, the rest are the tag's byte for byte; new ones added; gone with the
+template, used by nobody here: `faces`, `moment` and `ground` of the day's widget (`ground` moved to `_components/tg-ground.client.ts`), `matter-strip` of the projects' widget.
+lib/parts/PARTS.json built again. ONE textual conflict: `README.md` - mine kept whole: it is the page of the published product (Fractera Projects), the template's new one says «this repository is
+the template». Its picture `public/images/readme/` is taken with the release, though my README does not show it.
+New here: a day is a matter - «План» is the chat of the day (`tg/api/plan`, `lib/engine/desk.mjs`, `day-chat.mjs`); every matter has three sides, chat, artifact (a sheet of paper) and map;
+the old keys `?sheet=artifacts` open the artifact side. My living artifact (step 8) is untouched and is opened from that sheet.
+Skills read: `proactivity`, `telegram-mini-app`, the glossary, `lib/engine/README.md`.
+Data: no table and no form of data changes, so there is no second commit. On a copy of the live base (read by SELECT alone): the engine took the matters in with 0 faults, the chat of the day
+and the sheets of all 25 matters were read, and reading changed nothing.
+Proofs: 14 guards and types RC=0, the engine's, projects', living artifact's, wall's and builder's tests RC=0; on a bench (own ELEMENT_DIR, stand-ins) at 390 and 1280 px under a night
+phone: day theme, no sideways scroll; a tick on the paper closed its event, the living artifact kept 23 ticks and the answers of part 1, a new tick outlived a reload, a key of the
+planner's question was taken.
+Not checked: a real thought of the core's planner, the bot's real message «Перейти к планировщику», a map with real points on the matter's side, his own phone.
+The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.332 (core's order, step 859, 2026-12-24) — TAKEN by the builder (build my1l4ztk152b1ffa)
 Commit «Take the custom template v0.3.332» (f7d7055): 107 paths (base v0.3.331) - 92 are byte for byte the tag's (39 of them new, none removed), 14 were mine and
 merged with git merge-file, lib/parts/PARTS.json built again. Six textual conflicts in four files, both sides kept: `package.json`, the line `prebuild` - the template's
