@@ -158,6 +158,17 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.334 (core's order, step 859, 2026-12-24) - TAKEN by the builder (build my22h0iw1f0d1e19)
+Commit «Take the custom template v0.3.334»: 9 paths (base v0.3.333), none new, none removed. Seven were not mine and are the tag's byte for byte; lib/parts/PARTS.json built again.
+ONE textual conflict: `package.json`, the line `prebuild` - both sides kept: my six checks of step 8 stay, the template's `one-keyboard.test.mjs` stands where the template puts it.
+New here: in the chat of a day only the last keyboard lives; a card above it becomes one thin line of what was done that still leads into its matter (`metadata.past`, `lib/chat/one-keyboard.mjs`,
+`cardLine` in `lib/engine/day-chat.mjs`); an open question's keys win; while the planner thinks no keyboard is drawn. My living artifact (step 8) is untouched.
+Skills: no text of a skill changed, only the tree's snapshot of `use-element-tree`. Data: no table changes, so there is no second commit.
+Proofs: types, the tree, the parts map, shadcn, the engine's planner, the one keyboard, the living artifact's guard, answers and wall RC=0; on a bench (own ELEMENT_DIR, stand-ins) under a night phone
+in the day theme, no sideways scroll, no console errors: today at 390 and 1280 px - the card of a draft is a line above the question; tomorrow - the first of two cards is a line, its press opened
+the matter; the living checklist kept its 23 ticks.
+Not checked: the seconds while the planner thinks on a live screen (its test alone), his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.333 (core's order, step 859, 2026-12-24) - TAKEN by the builder (build my1xqm4f93de41d1)
 Commit «Take the custom template v0.3.333»: 74 paths (base v0.3.332). Ten were mine and merged with git merge-file, the rest are the tag's byte for byte; new ones added; gone with the
 template, used by nobody here: `faces`, `moment` and `ground` of the day's widget (`ground` moved to `_components/tg-ground.client.ts`), `matter-strip` of the projects' widget.
