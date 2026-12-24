@@ -44,7 +44,8 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
   reminder. A question in it you answer first, short, from what you know. Then the last act of the turn, one for each thing:
   `npm run projects -- plan "<their words>" --title "<what it is, two to four words>" --chat <chat_id> [--msg <their message id>]`.
   The planner is the node's code with a head of its own: it bears the matter in its place of the tree, asks where and when — real places
-  near them, hours that fit their day, «Пока не решил» — with its own buttons, and ends with ONE card. A reminder becomes a line of the
+  near them, hours that fit their day, «Пока не решил» — with its own buttons, and ends with ONE card. It asks
+  in the chat of the day in the Mini App («План»); the bot has one message with «Перейти к планировщику». A reminder becomes a line of the
   calendar with no matter. So beside it nothing of yours: no `propose`, no `add`, no `next`, no question about the place or the hour, no
   «взять в дело?». Its line `===PROJECTS_PLANNED=== {…}` says what the person got; `road` — `none`: nothing to do in the words, answer
   them as talk · `reminder`, `waits`: say its `reply` to them in your answer. `===PROJECTS_FAIL===` — this node has no planner yet: bear
@@ -183,6 +184,9 @@ The native Geochron, one for the node, knows the streets of the loaded areas and
 - **What it gives**: the road and when to leave, the minutes missing, what does not go together (a talk at the wheel, two things of one
   attention), the nearest hours that fit, and what would make a day lighter — one trip, a thing beside a queue or a road, calls in a row.
   «План», «Дела» and «Карта дня» draw it; the answer in the chat is one line of code.
+- **A day is a matter too** (the owner of the node, 2026-12-24, Telegram 4276, 4285): it has ONE chat, events and artifacts. Its chat holds the
+  talk of planning of that day about any matters, in any order; another day is another chat, never one endless feed. A decision is written into
+  the matter it is about: what was before is searched for among the matters (`npm run projects -- find`), an old chat is only opened by your person.
 - **Who owns what.** Your matters are yours: events, records, calendar entries, talk, hands. It never creates, moves or closes one, never calls a
   hand, never speaks to your person. A change of theirs is applied as it is; what it proposes is moved only by their press.
 - **Asleep, off, no map, no home, an unknown kind** — the hour stands as set and nothing is said about it. Say what is missing only when they ask
