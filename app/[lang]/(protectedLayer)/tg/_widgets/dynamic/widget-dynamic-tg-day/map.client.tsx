@@ -41,7 +41,7 @@ const clock = (m: number) => clockOf(((m % 1440) + 1440) % 1440)
 function Picture({ thread, roads, numbers, lang, ui }: { thread: Thread; roads: Roads | null; numbers: Map<string, number>; lang: string; ui: DayUi }) {
   const ground = useGround(lang)
   const [drawn, setDrawn] = useState(true)
-  const ways = [thread.start, ...thread.rows.map((r) => r.trip)].filter((w): w is Way => w !== null)
+  const ways = [thread.start, ...thread.rows.flatMap((r) => [r.trip, r.home?.trip ?? null])].filter((w): w is Way => w !== null)
   const home = roads?.home && ways.some((w) => !w.from || !w.to) ? roads.home : null
   const points = [...(home ? [home] : []), ...thread.rows.map((r) => r.stop.point as { lat: number; lon: number })]
   if (!ground) return <Skeleton className="h-80 w-full rounded-none" />
@@ -77,10 +77,11 @@ const Counting = ({ label }: { label: string }) => (
   </div>
 )
 
-/** `now` — the minute; −1 for a day ahead, 1441 for one behind. `offer` — a day with nothing of the person's: the way to plan it. */
-export function DayMap({ matters, timeless, roads, wait, away, again, now, today, offer, done, lang, ui }: {
+/** `now` — the minute; −1 for a day ahead, 1441 for one behind. `offer` — a day with nothing of the person's: the way to plan it; `lighter` — what would make it
+ *  simpler, above the map (offer.client.tsx). */
+export function DayMap({ matters, timeless, roads, wait, away, again, now, today, offer, lighter, done, lang, ui }: {
   matters: DayMatter[]; timeless: DayTimeless[]; roads: Roads | null; wait: boolean; away: NoWays["away"] | null; again: () => void
-  now: number; today: boolean; offer: ReactNode; done: (entry: string) => Promise<boolean>; lang: string; ui: DayUi
+  now: number; today: boolean; offer: ReactNode; lighter: ReactNode; done: (entry: string) => Promise<boolean>; lang: string; ui: DayUi
 }) {
   const acting = useActing(done)
   const thread = useMemo(() => threadOf<DayMatter, Trip>(matters, roads, now), [matters, roads, now])
@@ -111,10 +112,14 @@ export function DayMap({ matters, timeless, roads, wait, away, again, now, today
     id: m.id, n: numbers.get(m.id) ?? 0, title: m.title, time: clockOf(m.from), state, now: on ? ui.now : null, moved: m.movedTo, matter: m, open: open(beside),
     hint: m.movedTo ? m.place ?? null : fill(m.assumed ? w.about : w.until, { p: m.place ?? "", t: clock(m.to) }),
   })
-  const back = thread.rows.at(-1)?.trip ?? null
+  const end = thread.rows.at(-1), back = end?.home ? null : end?.trip ?? null
   const rows: ThreadRow[] = [
     ...(thread.start ? [{ stop: { id: "home", n: null, title: roads?.homeName ?? "", hint: null, time: null, state: thread.start.state === "done" ? "done" as const : "ahead" as const }, trip: tripRow(thread.start) }] : []),
-    ...thread.rows.map((r) => ({ stop: stopRow(r), trip: r.trip ? tripRow(r.trip) : null })),
+    ...thread.rows.flatMap((r): ThreadRow[] => [
+      { stop: stopRow(r), trip: r.trip ? tripRow(r.trip) : null },
+      // a long gap is spent at home, and what they do there stands inside
+      ...(r.home ? [{ stop: { id: `home-${r.stop.id}`, n: null, title: w.back, hint: null, time: clock(r.home.from), state: r.home.state, now: r.home.on ? ui.now : null, open: open(r.home.beside) }, trip: tripRow(r.home.trip) }] : []),
+    ]),
     ...(back && !back.to ? [{ stop: { id: "back", n: null, title: w.back, hint: null, time: clock(back.arrive), state: back.state === "done" ? "done" as const : "ahead" as const }, trip: null }] : []),
   ]
   const off = [
@@ -128,6 +133,7 @@ export function DayMap({ matters, timeless, roads, wait, away, again, now, today
   if (!rows.length) {
     return (
       <div className="flex flex-1 flex-col gap-6 px-3 pb-10" data-block="tg-map" data-roads="none">
+        {lighter}
         <EmptyState action={offer ? <div className="mt-2" data-block="tg-map-offer">{offer}</div> : undefined} data-block="n0wh3" {...(now > 1440 ? { title: w.nowherePast } : { title: w.nowhere, hint: w.nowhereHint })} />
         {missed}
       </div>
@@ -143,6 +149,7 @@ export function DayMap({ matters, timeless, roads, wait, away, again, now, today
   const show = (id: string) => document.getElementById(`stop-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" })
   return (
     <div className="flex flex-1 flex-col gap-6 px-3 pb-10" data-block="tg-map" data-roads={roads ? "ready" : away ?? "wait"}>
+      {lighter}
       <TgGroup>
         <Picture lang={lang} numbers={numbers} roads={roads} thread={thread} ui={ui} />
         {wait && !roads ? <Counting label={w.counting} /> : null}
