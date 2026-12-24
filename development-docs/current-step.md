@@ -266,4 +266,4 @@ The night is NOT gone from the sign-in: `auth.throughsongs.com/login` and `/regi
 dark with the old cookie `fractera-theme=dark` (measured 14:55). The landing keeps its night sky: a drawing, not a theme; two of its phones are in backlog.md.
 Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
 
-Open (2026-12-24): Roma asks for a full erase of a matter with all its leftovers; passed to the core beside its `rename` command; nothing built here.
+Open (2026-12-24): Roma asks for a full erase of a matter with all its leftovers; taken by the core for a template release (by the person's own press only); nothing built here, nothing deleted by hand.
