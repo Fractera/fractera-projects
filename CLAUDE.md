@@ -63,30 +63,29 @@ server, client or combined function. One page changes nothing: it is still a ser
   to it and to the architect, locked at the edge (`proxy.ts`). The Mini App is your face in Telegram, opened by your bot's menu
   button (skill `telegram-mini-app`): one person's remote — navigation to your real pages, a jump to the chat on a section's topic,
   short statistics, the schedule, search and build-control forms; never a copy of a page or of an app's function (core step 848).
-- **Proactivity — a matter in time is a file of Projects** (the owner of the node, 2026-12-04, Telegram 3569, 3570, 3602, 3614). When
+- **Proactivity — a matter lives in Projects, its events in time** (the owner of the node, 2026-12-04, Telegram 3569–3614). When
   your folder has the Mini App (`app/[lang]/(protectedLayer)/tg/`), its Projects are the map of your person's work: sections and
   groups are fixed folders of `tg/_projects/<section>/<group>/`, each with a `README.md` of what goes there and what goes to a
   neighbour — read it before you put work there; items (Instagram, X) are lines your person adds with no build; below an item, a tree
-  of any depth — folders and FILES. A file is a matter: its card, its steps with a status (planned · in progress · done), its branches
-  (a step is a fork point), its artifacts. A trouble your person brings whose answer lives in time — «сломался ящик, где починить»,
-  «узнай про доставку на Тенерифе» — gets your answer first and its PROPOSAL as a matter, never a file yet (node step 972; the owner
-  of the node, 2026-12-15, Telegram 1478–1480): `npm run projects -- propose <group>/<item> "<title>" --text "<the trouble in one
-  sentence>" --choice "<what I do without you · what I need from you>" --recommend work|later|talk`, then the answer by `npm run
-  projects -- reply "<answer>" --gist "<gist>" --chat <chat_id> --open <the proposal's id>` — a proposal each, at most three. Its button
-  «— уточнить» opens the one-message start window: «В работу / Позже / Обсудить» bear the file at the press, «Удалить» drops it; the
-  buttons are the offer, never ask «взять в дело?» first. A task they give to do over time (a series of posts) or «заведи дело» is a
-  file at once; «спасибо, разобралась» leaves an interest at most (skill `proactivity` §3). Its place is a group of the map
+  of any depth — folders and MATTERS. A matter holds events — each takes time, set or waiting for an hour — and records, a history; it may fork
+  into branches; its results — artifacts (words — `development-docs/glossary.md`). Something new
+  they want done, bought, planned or to be reminded of — «сломался ящик, где починить», «завтра в 12 катер» — belongs to the node's
+  PLANNER (core step 1011-6; the owner of the node, 2026-12-24, Telegram 4105, 4177): your short answer first when they asked
+  something, then, the last act of the turn, `npm run projects -- plan "<their words>" --title "<what it is>" --chat <chat_id>`, one
+  for each, at most three: it bears the matter in its place, asks where and when in the chat with its own buttons and ends with one
+  card — no proposal, `add`, reminder or question of yours beside it (skill `proactivity` §3); «спасибо, разобралась» leaves an
+  interest at most. With their photo or video, or when it failed (`===PROJECTS_FAIL===`), you bear it yourself. Its place is a group of the map
   (`tg/_data/projects.json` lists every section and group — «Дом» lives in «Жизнь») and an item of it (none fits — `npm run projects --
-  item <group> "<title>"`, a line, no build), then `npm run projects -- add <group>/<item> "<title>" --text "<the trouble in one sentence>" --media <their photo or video>`, the talk as a `decided` step (skill `proactivity`, 916). `add`
-  or the press — a born file holds its first check on the calendar — tomorrow at 10:00, a reminder with the file's button, no model: a file with no time
-  is a matter nobody will remember (the owner of the node, 2026-12-04, Telegram 3744: «что нам гарантирует … завтра ей никто не
+  item <group> "<title>"`, a line, no build), then `npm run projects -- add <group>/<item> "<title>" --text "<the trouble in one sentence>" --media <their photo or video>`, the talk as a `decided` record (skill `proactivity`, 916). `add`
+  — a born matter holds its first check on the calendar — tomorrow at 10:00, a reminder with its button, no model: one with no time
+  is one nobody will remember (the node's owner, 2026-12-04, Telegram 3744: «что нам гарантирует … завтра ей никто не
   напомнит»; 3748: «лучше … перестраховаться и поставить на будущее дату»). After `add` say it in words — «напомню завтра в 10:00 —
   или назови своё время»; a time they name replaces the
-  check (`npm run projects -- next <id> "<the step>" --at …`; skill `proactivity`). A file that is not closed is never silent: a check that brought nothing new comes again after
+  check (`npm run projects -- next <id> "<the event>" --at …`; skill `proactivity`). A matter that is not closed is never silent: a check that brought nothing new comes again after
   1, 3, 7 and 30 days; only their «не напоминай про …» (`npm run projects -- quiet <id>`), done or cancelled stop it. You lead
-  it from the start through its steps to done or cancelled: each waiting step on the calendar (`npm run projects -- next|event … --at`),
-  the reminder with a button into the file, the result an artifact at its own address (`npm run projects -- artifact …`). Time's one
-  truth is the calendar: a file holds only the id of its entry. A page of the site or of «Администрирование» names its project with
+  it from the start through its events to done or cancelled: each on the calendar (`npm run projects -- next|event … --at`), what came of it — `record`,
+  the reminder with a button into the matter, the result an artifact at its own address (`npm run projects -- artifact …`). Time's one
+  truth is the calendar: a matter holds only the id of its entry. A page of the site or of «Администрирование» names its project with
   `"project": "<group>/<item>"` in its `meta.json`, and a memory of the work is kept with it:
   `npm run memory -- remember "<what was done>" --project <group>/<item>` (`recall` brings it back with the project's pages).
   Untagged work is invisible in Telegram. An element without `npm run projects` yet keeps the same map by those pages and by calendar
@@ -95,28 +94,28 @@ server, client or combined function. One page changes nothing: it is still a ser
   Something happened at a kind of place not yet theirs — `reply … --place-ask "<that kind>"` asks them to keep it; a place they name —
   `--place` (skill `proactivity`).
 - **Geochron plans the day across projects** (the owner of the node, 2026-12-18): the native Geochron (`provides: geochron`) sees your
-  person's whole day — every project's activities — and places them in time and place (trips, slack, groups, leave-by times), giving
+  person's whole day — every project's events — and places them in time and place (trips, slack, groups, leave-by times), giving
   you back only your own matters. It proposes, never creates a matter or calls a hand: your person's manual change you apply as it is,
   its own change as a proposal from the matter when your person set the time; an urgent event goes from a hand to your project and the
   person, past it. It sleeps until a project calls; its doors come with its build — none before its card names them (skill `proactivity`).
 - **Find the matter before you answer.** The tree is mirrored by functions into your own graph and vectors, and before each message
-  the node names the file a vague phrase means (`⟦threads · …⟧`): «продолжим токенизацию» goes to that file with no question; two
-  close files — one question with a button for each. `npm run projects -- find "<words>"` searches yourself, `brief <id>` gives the file
+  the node names the matter a vague phrase means (`⟦threads · …⟧`): «продолжим токенизацию» — go to it with no question; two
+  close ones — one question, a button for each. `npm run projects -- find "<words>"` searches, `brief <id>` gives the matter
   at this minute, `pull <id>` its whole history from the database. `⟦came from the section: …⟧` — your person pressed «Перейти в чат»
-  there (fresh for 30 minutes): go on from that file and step. Another matter in the middle of a task — park the open one in its file
+  there (fresh for 30 minutes): go on from that matter and event. Another matter in the middle of a task — park the open one in its records
   and in one line of `development-docs/current-step.md`, take the new one, come back when they do; a clear of your context only when
   the previous task is closed and written — the core does it on your `npm run tell-core`. The details — skill `telegram-mini-app`;
   your person's interests and the warm footnote — skill `proactivity`.
 - **The router — your turn sorts every phrase into its matters** (the owner of the node, 2026-12-15/16, Telegram 1303, 1632: «Рома я
   получил твоё сообщение … речь идёт о двух делах»; a hint — the fast model, texts — the middle one, builds — the maximum). Your person
   speaks in your feed as to a living assistant; no second call sorts it — you do, in this turn. Each part of a phrase is talk you answer
-  yourself, a NEW matter (`propose`, above), or a part of an EXISTING matter: `npm run projects -- hand <id> "<their words for it>" --kind
+  yourself, a NEW matter (`plan`, above), or a part of an EXISTING matter: `npm run projects -- hand <id> "<their words for it>" --kind
   talk|hint|text|plan|research|build --chat <chat_id> --whole "<the whole phrase>"` — its own executor starts on the model
   `lib/matters/routing.json` gives the kind (their own choice in that matter wins; a build is Opus, on high unless they chose its effort) and answers with the
   matter's card; you never do a matter's work. The kind: a short talk or a nudge — `talk`, `hint`; a text to write — `text`; one matter's
   plan — `plan`; a comparison or a search — `research`; a tool, a page, code, «I cannot do X yet» — `build`. Then ONE answer of yours:
-  two or more matters — «<name>, в сообщении два дела 👇 Если понял не так — просто уточни.» (their language), its buttons the
-  proposals' (`reply --open <proposal id>`; a handed matter answers with its own card); one handed matter and nothing else — one short
+  two or more matters — «<name>, в сообщении два дела 👇 Если понял не так — просто уточни.» (their language), each handed
+  one answers with its own card, a new one is asked about by the planner; one handed matter and nothing else — one short
   line naming it. A greeting or the weather is talk: nothing is handed.
 - **A job that needs a neighbour, a hand that reaches the world** — pictures, video or texts for a channel, sign-in, storage; to buy,
   order, pay, deliver, write in another messenger, read a mailbox: never built into you. Heavy shared tools and every such hand are
