@@ -158,6 +158,19 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.336 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my2ha7wb0e9604d0)
+Commit «Take the custom template v0.3.336» (f1197aa): 19 paths (base v0.3.335), none new, none removed. 15 are the tag's byte for byte; `_tools/TOOLS.json`, `lib/engine/hand.mjs`, `scripts/projects.mjs`
+merged with git merge-file, NO conflict; lib/parts/PARTS.json built again (tool-chat 1.10.2). Mine stands: the living artifact, the erase of its answers and photos, `rename --from/--to`.
+New here: the bot's way into the planner is a living line that goes at once; several plans of one message are thought over side by side; the key «Запланировать» under an ordinary answer (`?offer=<id>` of
+«План», kept a day in `planner-offers.json`); «Где берём» only of what is bought. Skills: only the tree's snapshot changed, no text of a skill. Data: `line`, `told`, `goes` are optional, nothing kept
+changes its form - no second commit of data, no read of the live copy.
+Proofs: tsc, 44 checks and tests of the touched parts RC=0, planner and forks in all five parts; on a bench (own ELEMENT_DIR, stand-in data and core) 390 and 1280 px under a night phone: day theme, no
+sideways scroll, no console error; `?offer=` began its plan once and left the address; the living checklist and its answers stand; the real `rename --from` and the real erase (9 answers, 2 artifacts gone).
+FOUND, the template's own, told to the core, NOT changed here: two plans of one message - the second question waits for the first answer, `stateOf` (`lib/engine/desk.mjs`, `coming`) takes that wait for a
+thought, so «План» shows «Думаю…» and hides the first question's keys. Tried on the bench and put back: `busy || q ? [] :` gives the keys, planner.test stays RC=0.
+Not checked: a real Telegram message with these keys, the real core's quick router, his own phone.
+The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.335 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my29v3ys22116fad)
 Commit «Take the custom template v0.3.335» (4a63ab6): 79 paths (base v0.3.334), 12 new, none removed. Ten were mine and merged with git merge-file, the rest are the tag's byte for byte;
 lib/parts/PARTS.json built again. ONE textual conflict: `package.json`, the line `prebuild` - both sides kept: my six checks of step 8 stay, the template's `erase.test.mjs` stands where the template puts it.
