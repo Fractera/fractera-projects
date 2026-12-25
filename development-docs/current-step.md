@@ -158,6 +158,24 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.335 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my29v3ys22116fad)
+Commit «Take the custom template v0.3.335» (4a63ab6): 79 paths (base v0.3.334), 12 new, none removed. Ten were mine and merged with git merge-file, the rest are the tag's byte for byte;
+lib/parts/PARTS.json built again. ONE textual conflict: `package.json`, the line `prebuild` - both sides kept: my six checks of step 8 stay, the template's `erase.test.mjs` stands where the template puts it.
+New here: «сотри дело …» and the person's own «да» erase a matter whole (`npm run projects -- erase`, `lib/engine/erase.mjs`), no button; `rename <id> "<new name>"` or `--from … --to …`; the screen «Почта» (`tg/mail`);
+the day's tick is taken back by a second touch; a matter gets its cover with its first card; the planner asks how long a thing takes and where a matter belongs.
+MY PART (2da44b0): the template's erase knew nothing of the living artifact - the words given in it would have stayed for good, their photos in the storage too. Now the answers go with their matter and
+the photos join its debt to the storage (`eraseAnswers`, `ANSWER_PHOTOS_OF` in `lib/projects/artifacts.mjs`); the closed register `tg_answer_photos` stays (an id alone, D8), so a photo not yet deleted is closed.
+Defect of the template, mended here by one line (`lib/projects/args.mjs`): `rename --from … --to …` was refused, the two flags were missing among those that take a value. At the next release the template's line wins.
+Skills read: `proactivity` (the command `erase`), the tree's snapshot of `use-element-tree`. Data: no table changes its form, so there is no commit of data. The live matters read on a copy (SELECT alone): 29 nodes, faults 0,
+nothing rewritten; the copy is deleted. NOTHING was erased in the live database.
+Proofs: `erase.test` 8/8, `erase-answers.test` 1/1 and red without my line, the living artifact's guard 18 of 18; types; on a bench (own ELEMENT_DIR, stand-ins): the real command asked, «да» with no question did nothing,
+the second «да» erased the matter with its 9 answers, 2 artifacts and 2 hours of the calendar, the other six stand; both forms of `rename`. Screens in the day theme under a night phone, no sideways scroll, no console errors:
+today and «Почта» at 390 and 1280 px, the day's sheet, a matter, the question and the living checklist at 390 px.
+Not checked: «Почта» with a real mailbox (the bench has none: it says the node's mail does not answer), the storage's real deletion of a photo, his own phone.
+Owed to the core: `--from`/`--to` (above); the screen of a question (`tg/ask`) prints the stars of `**Когда?**` as they are; while an erased artifact's picture waits for the storage, its row is gone and the open media route
+no longer knows it for private (its id must be known).
+The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.334 (core's order, step 859, 2026-12-24) - TAKEN by the builder (build my22h0iw1f0d1e19)
 Commit «Take the custom template v0.3.334»: 9 paths (base v0.3.333), none new, none removed. Seven were not mine and are the tag's byte for byte; lib/parts/PARTS.json built again.
 ONE textual conflict: `package.json`, the line `prebuild` - both sides kept: my six checks of step 8 stay, the template's `one-keyboard.test.mjs` stands where the template puts it.
@@ -266,4 +284,4 @@ The night is NOT gone from the sign-in: `auth.throughsongs.com/login` and `/regi
 dark with the old cookie `fractera-theme=dark` (measured 14:55). The landing keeps its night sky: a drawing, not a theme; two of its phones are in backlog.md.
 Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
 
-Open (2026-12-24): Roma asks for a full erase of a matter with all its leftovers; taken by the core for a template release (by the person's own press only); nothing built here, nothing deleted by hand.
+Closed (2026-12-25): the full erase of a matter that Roma asked for came with the template v0.3.335 (by his words and his own «да»); it works for him after a deploy.
