@@ -158,6 +158,17 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.339 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my3b2yzp64f90b87)
+Commit «Take the custom template v0.3.339»: 65 paths with the move counted twice (base v0.3.338) - 60 as in the tag (45 of them new), `scripts/check-routes.mjs` and `A2A-CARD.json` merged with no
+conflict, lib/parts/PARTS.json built again. Removed: `tg/_components/tg-talk-end.client.ts` - it moved to `components/tg/`, nobody here used the old address. Textual conflict, one:
+- `package.json`, the line `prebuild` - both sides: this element's seven checks (the living artifact, its erase, the wall) and the template's new `lib/browser/face.test.mjs`.
+New here: the branch `browser` («Работа в браузере»: the switch, the reasons, the journal, the helper of the connection) and its plate on the Mini App's home. It keeps no data: all is asked of
+the element that gives `browser-gate`; none on the node - no plate. No skill's text changed (only the tree's list of files), no data changes its shape, no second commit.
+Proofs: types; all 140 commands of the prebuild one by one, red 0; on a bench (own database, stand-in core and stand-in «Браузер», Chrome, day theme) the plate's three states and the branch's
+screens at 390 and 1280 px, a press with no Telegram launch refused; the living checklist 17/17, a stranger and the private page green.
+Seen once: the first run of the checklist stopped at «two devices at once» (the earlier number did not show in 14 s); seeded anew, the same check passed. The code of the answers is not touched by this release.
+Not checked: his own phone; the real «Браузер» and the core's signature of a press. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.338 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my36487wb36746b0)
 Commit «Take the custom template v0.3.338»: 86 paths (base v0.3.337) - 83 as in the tag (17 of them new), `screens.tsx` of the projects merged with no conflict
 (the living artifact's height kept, the new link taken), lib/parts/PARTS.json built again. Nothing removed. Textual conflict, one:
