@@ -158,6 +158,19 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.338 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my36487wb36746b0)
+Commit «Take the custom template v0.3.338»: 86 paths (base v0.3.337) - 83 as in the tag (17 of them new), `screens.tsx` of the projects merged with no conflict
+(the living artifact's height kept, the new link taken), lib/parts/PARTS.json built again. Nothing removed. Textual conflict, one:
+- `package.json`, the line `prebuild` - both sides: this element's seven checks (the living artifact, its erase, the wall) and the template's four new ones; `build` is the template's.
+New here: a Mini App screen asks its doors with its first frame, links are `components/tg/tg-link.client`, an island's icons come from `tg-list.client`, the site's frame is not in
+the Mini App at all, `scripts/check-weight.mjs` weighs every build. Skills read: `soft-navigation`, `telegram-mini-app` (one line each) - no data changes its shape, no second commit.
+Weight: tg 289 of 330 KB, design 224 of 285, prototypes 204 of 270. The guard sees only pages made at the build; the living artifact is drawn on request, so it was weighed by the
+guard's own function on the built copy: its two screens name 289 KB in their HTML; in Chrome 315 KB of scripts came at once and 43 more (the Markdown reader) after.
+Proofs: types; all 128 guards and tests of the prebuild one by one; a real build; on a bench (own database, stand-in core, Chrome, day theme) the living checklist's whole path 17/17, a
+stranger 10/10, the private page 4/4, every screen at 390 and 1280 px, the walk matter - living text - site (the frame comes); the landing's sections are as high as the live site's.
+Mistake: a stray line end in a file of the bench broke its stand-in store, and four screens looked empty until it was started again.
+Not checked: his own phone, the second on a phone's network (measured by the core). The whole prebuild and a real build are run again by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.337 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my2uub7z4f2f40e0)
 Commit «Take the custom template v0.3.337» (32ab463): 28 paths (base v0.3.336) - 25 as in the tag (3 of them new), ui.i18n.ts of the projects merged with
 no conflict (the living checklist's words kept), lib/parts/PARTS.json built again. Nothing removed. Textual conflicts, two:
