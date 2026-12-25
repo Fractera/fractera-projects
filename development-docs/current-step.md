@@ -172,7 +172,7 @@ Proofs: `erase.test` 8/8, `erase-answers.test` 1/1 and red without my line, the 
 the second «да» erased the matter with its 9 answers, 2 artifacts and 2 hours of the calendar, the other six stand; both forms of `rename`. Screens in the day theme under a night phone, no sideways scroll, no console errors:
 today and «Почта» at 390 and 1280 px, the day's sheet, a matter, the question and the living checklist at 390 px.
 Not checked: «Почта» with a real mailbox (the bench has none: it says the node's mail does not answer), the storage's real deletion of a photo, his own phone.
-Owed to the core: `--from`/`--to` (above); the screen of a question (`tg/ask`) prints the stars of `**Когда?**` as they are; while an erased artifact's picture waits for the storage, its row is gone and the open media route
+Owed to the core: `--from`/`--to` (above); the screen of a question (`tg/ask`) prints the stars of «**Когда?**» as they are; while an erased artifact's picture waits for the storage, its row is gone and the open media route
 no longer knows it for private (its id must be known).
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
 
