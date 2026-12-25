@@ -298,3 +298,5 @@ dark with the old cookie `fractera-theme=dark` (measured 14:55). The landing kee
 Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
 
 Closed (2026-12-25): the full erase of a matter that Roma asked for came with the template v0.3.335 (by his words and his own «да»); it works for him after a deploy.
+
+Open (2026-12-25): Roma is thinking of a short portfolio site (his words: «Думаю создать короткий сайт Portfolio») and meets a designer tomorrow. Offered: a /portfolio page here (my pick) or an app of its own, and a short designer brief; waiting for his works and his choice. No code yet.
