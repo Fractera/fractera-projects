@@ -13,19 +13,23 @@ export type PlanQuestion = { id: string; kind: string; as?: "home" | "work"; mat
 type Read = { day: string; today: string; messages: StoredMessage[]; before: boolean; thinking: boolean; question: PlanQuestion | null; how?: { model: string; effort: string }; change?: { id: string; title: string } | null }
 export type PlanAnswer = { ok: boolean; error?: string; as?: string; model?: string }
 
-const LOOK_MS = 2_500
+/** While they wait for the first question it is looked for often; a thought that lasts — more seldom. */
+const LOOK_MS = 700
+const LOOK_OFTEN_MS = 12_000
+const LOOK_LATER_MS = 2_500
 /** A thought is over within minutes; after this the screen stops looking — coming back to it reads the talk anyway. */
 const LOOK_MAX_MS = 5 * 60_000
 const kept = new Map<string, Read>()
 let came = false // «they opened it» is said once for a window
 
-export function usePlanTalk(lang: string, day: string, model: string | null, change: string | null) {
+/** `offer` — they came by the key «Запланировать» of an ordinary answer: it is taken up once, right at the opening. */
+export function usePlanTalk(lang: string, day: string, model: string | null, change: string | null, offer: string | null = null) {
   const [, redraw] = useState(0)
   const [failed, setFailed] = useState(false)
   const since = useRef(0)
   const door = `/${lang}/tg/api/plan`
   const read = useCallback(async () => {
-    const r = await fetch(`${door}?${new URLSearchParams({ day, ...(model ? { model } : {}), ...(change ? { change } : {}) })}`, { cache: "no-store" }).then((x) => x.json() as Promise<Read & { ok: boolean }>).catch(() => null)
+    const r = await fetch(`${door}?${new URLSearchParams({ day, ...(document.hidden ? {} : { seen: "1" }), ...(model ? { model } : {}), ...(change ? { change } : {}) })}`, { cache: "no-store" }).then((x) => x.json() as Promise<Read & { ok: boolean }>).catch(() => null)
     if (r?.ok) {
       const had = kept.get(day), first = r.messages[0]?.metadata?.at ?? 0
       // what was opened above stays while the newest page is read again
@@ -43,20 +47,23 @@ export function usePlanTalk(lang: string, day: string, model: string | null, cha
     void read()
     if (!came) {
       came = true
+      if (offer) void post({ do: "offer", offer }).then(() => void read()) // never behind the phone's point: it may take seconds
       // the phone's point is taken only when it is allowed already: nobody is asked for it here
       void currentPoint({ silent: true }).then((p) => post({ do: "in", ...(typeof p === "string" ? {} : { point: { lat: p.lat, lon: p.lon } }) })).then((r) => { if (r.ok) void read() })
     }
     const back = () => { if (!document.hidden) void read() }
     document.addEventListener("visibilitychange", back)
     return () => document.removeEventListener("visibilitychange", back)
-  }, [read, post])
+  }, [read, post, offer])
 
   const now = kept.get(day) ?? null, thinking = Boolean(now?.thinking)
   useEffect(() => {
     if (!thinking) return
     since.current = Date.now()
-    const t = setInterval(() => { if (Date.now() - since.current > LOOK_MAX_MS) clearInterval(t); else if (!document.hidden) void read() }, LOOK_MS)
-    return () => clearInterval(t)
+    let t: ReturnType<typeof setTimeout>, over = false
+    const look = async () => { const lasts = Date.now() - since.current; if (over || lasts > LOOK_MAX_MS) return; if (!document.hidden) await read(); if (!over) t = setTimeout(look, lasts < LOOK_OFTEN_MS ? LOOK_MS : LOOK_LATER_MS) }
+    t = setTimeout(look, LOOK_MS)
+    return () => { over = true; clearTimeout(t) }
   }, [thinking, read])
 
   const earlier = useCallback(async () => {
