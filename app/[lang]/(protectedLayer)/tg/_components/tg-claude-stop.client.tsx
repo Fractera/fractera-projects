@@ -5,10 +5,11 @@
 // switching to another own account stays, with one quiet line about the risk. The mocks S1, S2, S3, S5 — «в целом правильно» (223).
 // The gate asks the branch's door once; while the account works it renders the home as it is.
 
-import { useEffect, useState } from "react"
+import { startTransition, useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Metric, Small } from "@/components/ui/typography"
 import { tgPost } from "@/components/tg/tg-bridge.client"
+import { askDoor } from "@/lib/early-door.mjs"
 import type { TgClaudeStopUi } from "./tg-claude-stop.i18n"
 
 /** `said` (993-11-5) — the very words the element's bot says about it in Telegram; an older core gives none. */
@@ -27,10 +28,10 @@ export function TgStopGate({ lang, ui, children }: { lang: string; ui: TgClaudeS
   const [got, setGot] = useState<ClaudeStopGot | null>(null)
   useEffect(() => {
     let live = true
-    fetch(`/${lang}/tg/api/agent`, { cache: "no-store" })
-      .then((r) => r.json())
-      .then((b: { ok?: boolean; viewer?: ClaudeStopGot["viewer"]; agent?: { stop?: ClaudeStop | null; signIn?: string | null; email?: string | null } }) => {
-        if (live && b?.ok && b.agent?.stop) setGot({ stop: b.agent.stop, signIn: b.agent.signIn ?? null, email: b.agent.email ?? null, viewer: b.viewer ?? null })
+    askDoor<{ ok?: boolean; viewer?: ClaudeStopGot["viewer"]; agent?: { stop?: ClaudeStop | null; signIn?: string | null; email?: string | null } }>(`/${lang}/tg/api/agent`)
+      .then(({ body: b }) => {
+        const a = live && b?.ok ? b.agent : null, stop = a?.stop
+        if (stop) startTransition(() => setGot({ stop, signIn: a.signIn ?? null, email: a.email ?? null, viewer: b.viewer ?? null }))
       })
       .catch(() => {})
     return () => { live = false }

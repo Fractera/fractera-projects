@@ -4,12 +4,13 @@
 // 📍 Рядом); «Все» is gone — the whole catalog is reached by «Все направления», a link per section. Drawn here on the server; the order
 // and the numbers come from the screen's one island (`TgPlaceData`). core step 993-11-4: what waits for the person's decision stands first.
 
-import Link from "next/link"
+import Link from "@/components/tg/tg-link.client"
 import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { buttonVariants } from "@/components/ui/button"
 import { Eyebrow } from "@/components/ui/typography"
 import { TgHead } from "../../../_components/tg-head.client"
 import { TgGroup, TgNote, TgRow } from "@/components/tg/tg-list"
+import { earlyStart } from "@/lib/early-door.mjs"
 import { projects } from "../../../_libs/projects"
 import { plural } from "../../../_libs/words"
 import { TgPlaceData } from "./marks.client"
@@ -25,6 +26,7 @@ export function Widget({ lang }: { lang: string }) {
   const groups = sections.flatMap((s) => s.groups)
   return (
     <div className="flex flex-col gap-4 pb-10" data-block="tg-projects" data-app-column="">
+      <script dangerouslySetInnerHTML={{ __html: earlyStart([{ url: `/${lang}/tg/api/level?at=projects` }, { url: `/${lang}/tg/api/choice?open=1` }]) }} />
       <TgHead line={plural(ui.line, groups.length, lang)} title={ui.title} />
       <div className="flex flex-col gap-5 px-3" data-block="tg-projects-lists">
         <TgWaiting lang={lang} ui={ui.waiting} yesterday={ui.tree.yesterday} />

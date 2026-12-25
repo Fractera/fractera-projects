@@ -148,6 +148,116 @@
         ]
       },
       "replaces": []
+    },
+    {
+      "id": "tg-link",
+      "kind": "composite",
+      "title": {
+        "en": "Mini App link",
+        "ru": "Ссылка Mini App"
+      },
+      "path": "components/tg/tg-link.client.tsx",
+      "export": "default",
+      "what": {
+        "en": "The link of every Mini App and studio screen in place of next/link: its page loads at the touch, and at most four links in sight load quietly once the screen has rested (1013-3).",
+        "ru": "Ссылка каждого экрана Mini App и мастерской вместо next/link: страница грузится от касания, а когда экран отдохнул — тихо, не больше четырёх видимых ссылок (1013-3)."
+      },
+      "how": "import Link from \"@/components/tg/tg-link.client\" · <Link href=…>",
+      "words": {
+        "en": [
+          "mini app link",
+          "prefetch at touch",
+          "next link"
+        ],
+        "ru": [
+          "ссылка мини-приложения",
+          "загрузка от касания",
+          "переход"
+        ]
+      },
+      "replaces": []
+    },
+    {
+      "id": "tg-screen-wait",
+      "kind": "composite",
+      "title": {
+        "en": "Outline of a Mini App screen",
+        "ru": "Скелет экрана Mini App"
+      },
+      "path": "components/tg/tg-screen-wait.tsx",
+      "export": "TgScreenWait",
+      "what": {
+        "en": "The outline of a Mini App or studio screen: the way back, the title and groups of rows in their places and heights; drawn by tg-going from the press until the screen is here (1013-4).",
+        "ru": "Контур экрана Mini App или мастерской: «назад», заголовок и группы строк на своих местах; его рисует tg-going от нажатия до прихода экрана (1013-4)."
+      },
+      "how": "<TgScreenWait /> — drawn by TgGoing; a screen of its own never needs it",
+      "words": {
+        "en": [
+          "screen skeleton",
+          "route loading",
+          "loader"
+        ],
+        "ru": [
+          "скелет экрана",
+          "загрузка маршрута",
+          "лоадер"
+        ]
+      },
+      "replaces": []
+    },
+    {
+      "id": "tg-list-client",
+      "kind": "composite",
+      "title": {
+        "en": "Mini App list for islands",
+        "ru": "Список Mini App для островков"
+      },
+      "path": "components/tg/tg-list.client.tsx",
+      "export": "TgGroup, TgRow, TgNote, TgIcon",
+      "what": {
+        "en": "tg-list for a client file: the same group, row and note, with only the icons the islands name, so a screen does not carry the whole icon set (1013-2). A server file takes tg-list.",
+        "ru": "tg-list для клиентского файла: те же группа, строка и подпись, но только названные иконки, чтобы экран не вёз весь набор (1013-2). Серверный файл берёт tg-list."
+      },
+      "how": "import { TgGroup, TgRow } from \"@/components/tg/tg-list.client\" — a new icon: name it in this file",
+      "words": {
+        "en": [
+          "mini app row in an island",
+          "icons by name",
+          "light list"
+        ],
+        "ru": [
+          "строка в островке",
+          "иконки по имени",
+          "лёгкий список"
+        ]
+      },
+      "replaces": []
+    },
+    {
+      "id": "tg-going",
+      "kind": "composite",
+      "title": {
+        "en": "Frame of Mini App screens",
+        "ru": "Рамка экранов Mini App"
+      },
+      "path": "components/tg/tg-going.client.tsx",
+      "export": "TgGoing",
+      "what": {
+        "en": "Stands around the screens of a branch: from the press on a tg-link until the new screen is here it shows the screen's outline (1013-4).",
+        "ru": "Стоит вокруг экранов ветки: от нажатия на tg-link до прихода нового экрана показывает его контур (1013-4)."
+      },
+      "how": "in the branch's layout: <TgGoing>{children}</TgGoing>",
+      "words": {
+        "en": [
+          "pending navigation",
+          "screen outline at a press"
+        ],
+        "ru": [
+          "ожидание перехода",
+          "контур при нажатии"
+        ]
+      },
+      "replaces": []
     }
   ]
 }
