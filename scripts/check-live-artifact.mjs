@@ -30,7 +30,7 @@ const GIVERS = ['app/[lang]/(protectedLayer)/tg/api/level/route.ts', 'app/[lang]
 const CLOSED = [LIVE, FIELD, FIELDS, HOOK, QUEUE, STORE, DOOR]
 /** Who may import what: the living field — the owner's two screens; the store — its door, the owner's library, the agent's command and their tests. */
 const MAY = { [LIVE]: [SCREEN, OWNER], [FIELD]: [LIVE, FIELDS], [FIELDS]: [LIVE], [HOOK]: [LIVE, FIELD, FIELDS], [QUEUE]: [HOOK],
-  [STORE]: [DOOR, LIB, 'scripts/projects.mjs', 'lib/projects/answers.test.mjs', 'lib/projects/living-cli.test.mjs'] }
+  [STORE]: [DOOR, LIB, 'scripts/projects.mjs', 'lib/projects/answers.test.mjs', 'lib/projects/erase-answers.test.mjs', 'lib/projects/living-cli.test.mjs'] }
 /** Who may read the text with its marks — the names and the fields of its lines. */
 const MARKED = ['lib/artifacts/text.mjs', STORE, LIB, 'scripts/projects.mjs', 'lib/artifacts/names.test.mjs', 'lib/projects/living-cli.test.mjs']
 /** The closed register of the answers' photos, and the two roads from the open side to a file of the storage. */
@@ -38,7 +38,7 @@ const PHOTOS = 'tg_answer_photos'
 const ROADS = ['app/api/media/[id]/file/route.ts', 'app/api/media-proxy/[...path]/route.ts']
 /** Who may name the table: its declaration, its store and its test, and the one line that drops an artifact with its answers. */
 const TABLE = 'tg_artifact_answers'
-const NAMES = ['lib/projects/threads.mjs', STORE, 'lib/projects/answers.test.mjs', 'lib/projects/artifacts.mjs']
+const NAMES = ['lib/projects/threads.mjs', STORE, 'lib/projects/answers.test.mjs', 'lib/projects/erase-answers.test.mjs', 'lib/projects/artifacts.mjs']
 
 const slash = (p) => p.split(sep).join('/')
 const CODE = /\.(tsx?|mjs|jsx?)$/
