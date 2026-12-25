@@ -158,6 +158,18 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.337 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my2uub7z4f2f40e0)
+Commit «Take the custom template v0.3.337» (32ab463): 28 paths (base v0.3.336) - 25 as in the tag (3 of them new), ui.i18n.ts of the projects merged with
+no conflict (the living checklist's words kept), lib/parts/PARTS.json built again. Nothing removed. Textual conflicts, two:
+- `lib/engine/desk.mjs` - the template's form: it carries this element's 4223591 and a comment to it.
+- `lib/projects/args.mjs` - the template's (`--from`, `--to`, `--way`, `--artifact`) with this element's own flag `--drop` kept (the living artifact).
+New here: «Выполнить» asks first - a form says for when the thing is and what the hour is now, only its «Подтвердить» closes; a closed one says when and
+is brought back by the same form; on «Карта дня» what was closed ahead leaves the order and stands under the map. Skill read: `proactivity` (one word of a button).
+Proofs: types; 24 guards; 145 tests of the touched parts and of the living artifact; on a bench (own database, stand-in core and Geochron, Chrome, day theme)
+the form asked, cancelled, confirmed and brought back on «План», «Дела», «Карта дня» and a matter's sheet at 390 px, asked and cancelled on the first three at 1280;
+the living checklist's whole path 17/17. A red of «План» on the way was two runs at once on one day, green by its own matter.
+Not checked: his own phone, a real map picture. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.336 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my2ha7wb0e9604d0)
 Commit «Take the custom template v0.3.336» (f1197aa): 19 paths (base v0.3.335), none new, none removed. 15 are the tag's byte for byte; `_tools/TOOLS.json`, `lib/engine/hand.mjs`, `scripts/projects.mjs`
 merged with git merge-file, NO conflict; lib/parts/PARTS.json built again (tool-chat 1.10.2). Mine stands: the living artifact, the erase of its answers and photos, `rename --from/--to`.
