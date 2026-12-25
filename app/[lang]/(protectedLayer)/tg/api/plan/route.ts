@@ -1,12 +1,12 @@
 // @api the chat of a day in the Mini App: the talk of planning with its live cards, the open question with its keys, the person's words and presses
 import { NextRequest, NextResponse } from "next/server"
-import { turnNow } from "@/lib/cron/events/thread-bound"
+import { sweepNow, turnNow } from "@/lib/cron/events/thread-bound"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
 import { personLang } from "@/lib/cron/telegram"
 import { dayChat } from "@/lib/engine/day-chat.mjs"
 import { comeIn, press, write } from "@/lib/engine/desk-door.mjs"
 import { isDay, seenNow, stateOf } from "@/lib/engine/desk.mjs"
-import { matterSheet, tickEvent } from "@/lib/engine/matter-sheet.mjs"
+import { matterSheet, tickEvent, untickEvent } from "@/lib/engine/matter-sheet.mjs"
 import { personZone } from "@/lib/projects/telegram.mjs"
 import { getNode } from "@/lib/projects/threads.mjs"
 import { adminOfMiniApp, fromOwnPage } from "../../_libs/admin-only"
@@ -19,7 +19,7 @@ import { personOf } from "../../_libs/person"
 //   GET ?matter=<id> → { ok, matter: { id, title, state, today, day, draft, events, people } }   the artifact and the map of ONE matter, counted now (`lib/engine/matter-sheet.mjs`)
 //   POST { do: "tick", matter, event }                     → { ok }   a tick on that sheet: the event is done
 //   POST { do: "in", point? }                              → { ok }   they opened it: the bot's button goes, an unanswered question comes over from the day before
-//   POST { do: "write", text, day?, model?, effort?, by?, change? } → { ok, stopped? }   their words, into the chat of today or of a day ahead; never the router's
+//   POST { do: "write", text, day?, model?, effort?, by?, change? } → { ok, stopped?, erase? }   their words, into the chat of today or of a day ahead; never the router's
 //   POST { do: "press", question, v, place?, keep? }       → { ok, picked?, model? }   one key
 // Refusals: 400 a bad body · 403 not from this very page · 409 `gone`, `nothing`, `no-button`, `need-place` (with `as`: whose place this key wants) and those of `tg/api/ask`. No thought is waited for: `thinking`
 // says that one goes on, the open screen asks again while it does and stops with it. Locked as every door of the Mini App, never cached.
@@ -70,6 +70,7 @@ export async function POST(req: NextRequest) {
     if (b?.do === "write" && text(b.text, 4000)?.trim()) {
       const r = await write(at, { text: b.text as string, model: text(b.model, 12), effort: text(b.effort, 12), by: b.by === "person" ? "person" : null, change: text(b.change, 64), day: text(b.day, 10) })
       if (!r.ok) return say({ ok: false, error: r.why }, 400)
+      if ((r as { erase?: string }).erase === "done") sweepNow()
       turnNow()
       return say(r)
     }
@@ -81,6 +82,10 @@ export async function POST(req: NextRequest) {
     }
     if (b?.do === "tick" && ID.test(text(b.matter, 64) ?? "") && ID.test(text(b.event, 64) ?? "")) {
       const r = await tickEvent(sql, at.dir, { matter: b.matter as string, event: b.event as string, zone: at.zone, lang: at.lang }) as { ok: boolean; why?: string }
+      return r.ok ? say(r) : say({ ok: false, error: r.why ?? "gone" }, 409)
+    }
+    if (b?.do === "untick" && ID.test(text(b.matter, 64) ?? "") && ID.test(text(b.event, 64) ?? "")) {
+      const r = await untickEvent(sql, at.dir, { matter: b.matter as string, event: b.event as string, lang: at.lang }) as { ok: boolean; why?: string }
       return r.ok ? say(r) : say({ ok: false, error: r.why ?? "gone" }, 409)
     }
     return say({ ok: false, error: "bad-body" }, 400)

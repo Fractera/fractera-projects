@@ -17,6 +17,8 @@
 //   THE WORDS (1011-1, development-docs/glossary.md): a project holds MATTERS, a matter holds EVENTS; an event takes time and stands in the
 //                          plan, with its hour or waiting for one; a RECORD is one line of the matter's history. `event` with a kind and
 //                          `step` are the names of before: they work for one release and answer ===PROJECTS_RENAMED=== with the new one
+//   npm run projects -- erase "<their words, as they said them>" --chat <chat id> [--msg <their Telegram message id>]
+//                          1011-12: «сотри дело …», «удали», «уничтожь» and their «да» or «нет» to its question: code reads them, asks once and erases the whole matter; say its `reply` word for word
 //   npm run projects -- plan "<their words>" --title "<what it is>" --chat <chat id> [--msg <their Telegram message id>]
 //                          1011-6: something new to do or to be reminded of — the node's planner takes it: it asks where and when by itself, in this chat, with
 //                          its own buttons, and ends with one card; the matter is born by it. Nothing of yours after it: no proposal, no `add`, no reminder
@@ -38,6 +40,7 @@
 //   npm run projects -- act <action id> done|failed "<what came of it>" [--artifact <id>] [--way "<title · price · when>"]…
 //                          1011-4: the result of an action the engine gave you (its task names it, ⟦action …⟧) — nothing else ends it
 //   npm run projects -- state <id> <open|waiting|done|cancelled> ["<why>"]   914: opened again — its check comes back (tomorrow 10:00)
+//   npm run projects -- rename <id> "<the new name>"  |  rename <id> --from "<a word heard wrong>" --to "<the right one>"   the matter, its events ahead and their bells; the history stays as it was said
 //   npm run projects -- quiet <id> ["<their words>"]
 //                          914: «не напоминай про …» — the matter waits with no next entry, every entry of it off; nothing re-arms it until
 //                          a time is set again (`next … --at`) or it is opened (`state <id> open`)
@@ -138,7 +141,7 @@ import { entryChecks } from '../lib/cron/occurs.mjs'
 import { catalogOf, dayLineOf, elementDirOf, entryOf, parseAt, passed, readSchedule } from '../lib/cron/pen.mjs'
 import { CHECK_TIME, MINUTE_FILES_MAX, agenda, coreDelivered, isCheck, isQuiet, timeLost, timeNamedSince } from '../lib/projects/clock.mjs'
 import { KINDS as RECORD_KINDS, STATES, addEvent, addEventMedia, addFolder, children, ensureTables, fileNumbers, filesUnder, getNode, isId, listEvents, mediaOfEvents, newId, numbersOf, pathOf, projectOf, setSummary } from '../lib/projects/threads.mjs'
-import { addPlanned, leadAt, leadEnds, leadWaits, markEvent, matterState, placeEnds } from '../lib/engine/moves.mjs'
+import { addPlanned, leadAt, leadEnds, leadWaits, markEvent, matterState, placeEnds, renamed } from '../lib/engine/moves.mjs'
 import { isClosed, overviewOf } from '../lib/projects/overview.mjs'
 import { find, flush, skeletonGraph } from '../lib/projects/mirror.mjs'
 import { NextRefused, quietFile, stateWords } from '../lib/projects/next.mjs'
@@ -170,6 +173,7 @@ import { offerFor } from '../lib/day/plan.mjs'
 import { firstAt } from '../lib/day/day.mjs'
 import { coverPicture as coverOf, matterCardOf } from '../lib/projects/matter-card.mjs'
 import { asksNow, forEngine } from '../lib/engine/answer.mjs'
+import { eraseHeard } from '../lib/engine/erase.mjs'
 import { planned, work } from '../lib/engine/loop.mjs'
 import { liveIo } from '../lib/engine/live.mjs'
 import { deskWords, talkedHere } from '../lib/engine/desk.mjs'
@@ -724,10 +728,25 @@ async function planTurn(fact) {
 }
 const stoppedLine = (title, gone = []) => (LANG === 'ru' ? `⏹ «${title}»: остановил.${gone.length ? ` Уже ушло и не вернуть: ${gone.join('; ')}.` : ''}` : `⏹ «${title}»: stopped.${gone.length ? ` Already gone out: ${gone.join('; ')}.` : ''}`)
 
+/** 1011-12 (Roma, Telegram 4370): words that order to erase a matter, or answer that question — read by code on every road of the bot, before a head or a run hears them; `reply` is what the person hears, word for word. */
+async function eraseTurn(text, matter = null) {
+  const id = createHash('sha256').update(`${one('chat') ?? ''}:${one('msg') ?? Date.now()}:${text}`).digest('hex').slice(0, 24), e = await eraseHeard(sql, CAL, { id, matter, text, lang: LANG })
+  if (!e) return
+  console.log(`===PROJECTS_PLANNED=== ${JSON.stringify({ road: 'stopped', erase: e.erase, said: [], reply: e.text.replace(/\*\*/g, '') })}`)
+  process.exit(0)
+}
+if (cmd === 'erase') {
+  const text = plain.join(' ').trim()
+  if (!text) fail('erase "<their words, as they said them>" [--chat <chat id>] [--msg <their Telegram message id>] — it asks them once and erases only by their own «да»', 2)
+  await eraseTurn(text)
+  fail('these words neither order to erase a matter («сотри дело <its name>») nor answer that question — nothing was done', 2)
+}
+
 if (cmd === 'plan') {
   const text = plain.join(' ').trim(), chat = one('chat'), msg = one('msg') ? Number(one('msg')) : NaN
   if (!text || !chat) fail('plan "<their words>" --title "<what it is>" --chat <chat id> [--msg <their Telegram message id>]', 2)
   if (!botOf(env)?.allowed.includes(String(chat))) fail(`chat ${clip(chat, 24)} is not one this bot admitted`, 2)
+  await eraseTurn(text)
   const r = await planned(sql, CAL, { id: Number.isSafeInteger(msg) ? `${chat}:${msg}:${createHash('sha256').update(text).digest('hex').slice(0, 8)}` : newId(), text, title: one('title') ?? text, tg: String(chat), msg: Number.isSafeInteger(msg) ? msg : null })
   await planTurn(r.id)
 }
@@ -741,6 +760,7 @@ if (cmd === 'hand') {
   if (!file || !part || !kind) fail('hand <matter id> "<their words for this matter>" --kind talk|hint|text|plan|research|build --chat <chat id> [--whole "<their whole phrase>"] [--msg <their Telegram message id>]', 2)
   const node = isId(file) ? await getNode(sql, file) : null
   if (!node || node.kind !== 'file') fail(`no matter «${clip(file, 60)}» — a NEW matter is proposed (propose), never handed`, 2)
+  await eraseTurn(part, node.id) // a closed one too: it is the closed ones they do not want to see
   if (node.state === 'done' || node.state === 'cancelled') fail(`«${clip(node.title, 60)}» is ${node.state} — open it again first (state ${node.id} open) if the person goes back to it`, 2)
   const { handWords } = await import('../lib/matters/hand.mjs')
   const msg = one('msg') ? Number(one('msg')) : NaN // «no --msg» was kept as message 0 (983-5)
@@ -1297,6 +1317,13 @@ try {
       if (!k.error) kept += 1
     }
     console.log(`===PROJECTS_ASK=== ${files.length} matter(s) · «${question}» · ${r.detail}${coreDelivered(r) ? ' · the core delivered the card in this chat' : mine} · kept in ${kept} matter chat(s)${left}`)
+  } else if (cmd === 'rename') {
+    // 1011 (kub97, 2026-12-24, need-20261224-f9b7bf): a voice heard «трактор» for «Fractera» — the matter, its events ahead and their bells say the right name; what was said stays as it was said
+    const [id, ...words] = plain, title = words.join(' ').trim() || null, from = one('from') ?? null, to = one('to') ?? null
+    if (!isId(id) || (title ? Boolean(from || to) : !(from && to))) fail('rename <matter id> "<the new name>"  or  rename <matter id> --from "<the wrong word>" --to "<the right one>" (every form of the word, in the matter and its events ahead)', 2)
+    let r
+    try { r = await renamed(sql, CAL, id, { title, from, to }, { lang: LANG }) } catch (e) { fail(String(e?.message ?? e), 2) }
+    console.log(r ? `===PROJECTS_RENAME=== ${id} · «${r.before}» → «${r.title}» · events changed: ${r.events}; what was said before stays in the history as it was` : `===PROJECTS_RENAME=== ${id} · nothing here is called so — read it: npm run projects -- brief ${id}`)
   } else if (cmd === 'quiet') {
     // 914 (Roma's approval, card 12ecf0d0): «не напоминай про …» — the matter waits, quiet: every entry of it off, no next entry; nothing
     // re-arms it until a time is set again or it is opened
@@ -1335,7 +1362,7 @@ try {
     const r = await setSummary(sql, id, words.join(' '))
     console.log(`===PROJECTS_SUMMARY=== ${r.id}`)
   } else if (cmd !== 'mirror') {
-    fail('the first word is find | show | brief | pull | folder | plan | add | propose | drafts | item | event | record | mark | state | quiet | next | near | near-list | near-off | summary | mirror | reply | due | artifact | artifacts | artifact-show | artifact-drop', 2)
+    fail('the first word is find | show | brief | pull | folder | plan | add | propose | drafts | item | event | record | mark | rename | state | quiet | next | near | near-list | near-off | summary | mirror | reply | due | artifact | artifacts | artifact-show | artifact-drop', 2)
   }
 } catch (e) {
   fail(e.message, 2)
