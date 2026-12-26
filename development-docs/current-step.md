@@ -373,3 +373,16 @@ Not checked: his own phone. The whole prebuild and a real build are run by the n
 Closed (2026-12-25): the full erase of a matter that Roma asked for came with the template v0.3.335 (by his words and his own «да»); it works for him after a deploy.
 
 Open (2026-12-25): Roma is thinking of a short portfolio site (his words: «Думаю создать короткий сайт Portfolio») and meets a designer tomorrow. Offered: a /portfolio page here (my pick) or an app of its own, and a short designer brief; waiting for his works and his choice. No code yet.
+
+## Letter to my next session (2026-12-26 14:25 UTC, window reset at 43 %)
+**Where I stand:** nothing of mine is half done. Template v0.3.342 (core's order) was handed to the builder at 14:23 (build my4iekqxf7ae1424,
+chat 9296863226); the builder merges, commits and reports to the core itself - `npm run builder -- status`; never build the code here.
+The route for a release order: `npm run projects -- build product/value "Взять шаблон vX" "<the order in full>" --chat 9296863226`, then the
+done signal, then one short line in Russian.
+**Open with Roma:** the portfolio. His words, 2026-12-25 04:38 (Telegram 300): «Думаю создать короткий сайт Portfolio также я хочу встретиться
+завтра с дизайнером чтобы он представил свою идею». Offered (message 303): a /portfolio page here (my pick) or an app of its own, plus a short
+designer brief; waiting for 3-5 works and his choice. The meeting is in the matter my2b1c4s4a03348e «Ремонт в офисе» (26.12 08:00).
+**Waiting from others:** living artifact parts 3-4 have no order yet (plan approved until 25.12 - ask before starting them).
+**Clues:** every still in the day theme only; Russian to Roma, masculine voice; long foreground commands (110 s+) are refused by the node -
+run them in the background; data of the live element is read by SELECT through `sqlFor(root, elementEnv(root))`.
+**Next action:** wait for the person's or the core's words.
