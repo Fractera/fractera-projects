@@ -158,6 +158,17 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.342 (core's order, step 859, 2026-12-26) - TAKEN by the builder (build my4iekqxf7ae1424)
+Commit «Take the custom template v0.3.342» (c2a7a825): 99 paths (base v0.3.341) - 94 as in the tag (28 of them new), 1 removed (`waits-plate.client.tsx`, nobody here used it), 3 merged with no
+conflict (CLAUDE.md, TOOLS.json, PARTS.json - then built again), 1 with a conflict: `package.json`, the line `prebuild` - both sides kept, this element's seven checks of the living artifact and
+the wall, and the template's new `moved.test.mjs`. Section 11, the living artifact, the landing and the phone's film are untouched by the release.
+New here: the mail's rules and groups (`/mail/rules`, `/mail/groups/<id>`), a reply that goes only after «да», the connection of the mail in five steps, the home's plate «Почта не подключена», a card
+of the browser that is true only by a fresh answer. The law read, CLAUDE.md section 7, «The window is the bill»: at about 250 thousand tokens and after every closed part - the letter here, the
+commit, `npm run reset`. No skill's text changed, only the tree's snapshot. No table changes its form: `draft` and `small` in a message's `metadata` are optional, so no commit of data.
+Proofs: types; 32 guards and tests of the touched parts, red 0; on a bench (own database, stand-in core, mail and browser, invented letters, Chrome, day theme): the living checklist 17/17, a
+stranger 9/9; the home, «Ждут вас», the mail, its rules, a group and the settings at 390 and 1280 px, the browser's screens at 390: no sideways scroll, no console errors, looked at by eye.
+Not checked: his own phone, the real «Почта» and the real browser, the live database (its form does not change). The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.341 (core's order, step 859, 2026-12-26) - TAKEN by the builder (build my4abrysebc7be63)
 Commit «Take the custom template v0.3.341» (ad0f8908): 15 paths (base v0.3.340) - 9 as in the tag (4 of them new, none removed), 4 merged with no conflict (CLAUDE.md, TOOLS.json, the projects'
 `screens.tsx` and `ui.i18n.ts`), 1 with a conflict, lib/parts/PARTS.json built again. The conflict: `package.json`, the line `prebuild` - both sides kept, this element's seven checks and the
