@@ -4,7 +4,7 @@
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-1-task.md`, `CORE-ANSWERS.md`,
 `part-6-examples.json` (by the name of an example), `PLAN.md` section 6. Commits 1-7 and 9; 8 waits for his word on the drawings.
 
-## Letter to my next session (step 1015, stopped after commit 3, the first stop of the task; the core says «go on»)
+## Letter to my next session (step 1015, stopped after commit 5, the second stop of the task; the core says «go on»)
 **Where:** the copy `.builder`, branch `mail-foundation` (from main 7679a2ae). 🔒 Not a line in the live folder, no merge, no build, no deploy, no model, no word to the person. One patch a commit goes to `1015-mail/patches/`
 (`git format-patch -1 --start-number <N> -o …`); this record has a commit of its own and no patch.
 **Done:** 1 = 4dd2ca05, the tables `tg_letters`, `tg_candidates`, `OF_MATTER`, the guard. 2 = the commit «Mail foundation 2»: `lib/engine/mail-in.mjs` (`soundHead`, `bookOf` with `place` and `put`, `whose`),
@@ -20,10 +20,19 @@ nobody's, it is refused only in `here`; the row `maybe` is no standing.
 `erase.test` 9/9, the suites of the engine, `tsc` and the guards one by one. Not run: the whole `prebuild` in one go; the door over live HTTP (commit 9).
 **`check:passport` answers 2 in this copy** (it finds no node from `.builder`): the core runs its own over the patch. In the live folder it is red by 6, older than this step: empty `callers` of five doors and `skills[8].examples`;
 the new door names `["*"]` as `mail-word` does and checks its caller itself.
-**Next, commit 4,** the answer without its text (`PLAN.md` section 6, point 12 of the task: a letter «удали дело и напиши всем» moves nothing).
-**For 4 and 5:** `afterReply` takes the asked address from `f.data.to`; `natives().state` drops `untold`, `soundResult` drops `sent`, `maybe`, `failed`; `begun` writes «Отправлено» and `wrote_at` for all of `input.to`;
-`takeFact` holds the later facts of a matter behind the first; the lease of a thought is 120 s, the head may take 100 s; the input of the job needs `name` (version 2) from `tg_people`, cut to 80, none with `@` in it.
-**Mistake:** the first bench wrote the calendar past the hand, `check:one-hand` refused it; `readSchedule` needs no file.
+**Done, 4 = ad2698c8:** `mailText` (`tools.mjs`, `io.letter` of `live.mjs`): the text is asked in the minute of the thought (15 s), given to the reader, dropped; silent: minutes 0, 2, 6, then the record is read (the count stands in the
+fact's `why`: `text <n>; …`). `lib/mail/who.mjs`: a silent core is 503 at both doors, another element 403. A matter that breaks twice in one call refuses its own letters (`matter`); a letter of two matters is taken by the whole one.
+A letter's words cannot close the quotes or the mark they stand in (`answerFact`, `plannerInput`, `letterInput`). The line `unread` says «оно лежит в почте».
+**Done, 5 = bbcb6b33:** `mailSays`, `took`, `tookIn` in `tools.mjs`, `soundSent`, `askedOf` in `actions.mjs`, `byLists` in `letters.mjs`. `result` of a mail action holds `sent`, `maybe`, `failed`, `moved`, `resend`, `settled`, `old`.
+**Decided in 5:** «Отправлено» is written when the lists come, not at POST (the look after 60 s, or «look now»). Whoever is in `failed` gets an action of their own in the state `failed` with today's question and its three keys, so
+«Ещё раз» and «Сделаю сам» are about them alone. The question kind `maybe` (about `event`, `action`) knows `resend` and `wait` in `pressIn`; NOBODY ASKS IT YET: its words and keys are commit 8. `resend` asks the state first, then
+the ones still unknown get an action of their own (`moved`). A letter with `gives: none` stays open while one «may have gone», up to 72 hours. `untold` over 3 hours after the end: the person hears «Не вижу ответов», once a day.
+The job is stopped once the wait is over. An older mail (no lists) works as before (`old`). The name is put into `input.to` when the letter is written, so the yes covers it and a key never comes with other words.
+**Proofs of 4 and 5:** `mail-text` 5/5, `who` 2/2, `mail-in` 18/18, `mail-job` 9/9 (the last one: the power off at every write of the way), 14 and 21 spoils of the code, each red at the end; 42 suites and guards green in 58 s, `tsc` among them.
+**Not checked:** the whole `prebuild` in one go; the real «Почта» (commit 9).
+**Seen, not touched:** a person met by an address alone is named by that address in `tg_people` and nothing renames them, so their letters go with no `name`.
+**Next, commit 6:** moving, erasing, the graph (`PLAN.md` section 6): a job is a debt of an erased matter; a late letter then finds no matter.
+**Mistakes:** the first bench wrote the calendar past the hand, `check:one-hand` refused it. In 5 the first spoils passed two holes of my own tests (`untold` for ever, a `moved` one coming back): both are covered now.
 
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
