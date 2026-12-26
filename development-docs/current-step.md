@@ -4,7 +4,7 @@
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-1-task.md`, `CORE-ANSWERS.md`,
 `part-6-examples.json` (by the name of an example), `PLAN.md` section 6. Commits 1-7 and 9; 8 waits for his word on the drawings.
 
-## Letter to my next session (step 1015, stopped after commit 6, the window was at 250 thousand; commit 7 is next, the core says «go on»)
+## Letter to my next session (step 1015, stopped after commit 7, the window was at 320 thousand; commit 9 is next, on the real bench of «Почта»: the core gives the port and the key; commit 8 waits for the architect's card)
 **Where:** the copy `.builder`, branch `mail-foundation` (from main 7679a2ae). 🔒 Not a line in the live folder, no merge, no build, no deploy, no model, no word to the person. One patch a commit goes to `1015-mail/patches/`
 (`git format-patch -1 --start-number <N> -o …`); this record has a commit of its own and no patch.
 **Done:** 1 = 4dd2ca05, the tables `tg_letters`, `tg_candidates`, `OF_MATTER`, the guard. 2 = the commit «Mail foundation 2»: `lib/engine/mail-in.mjs` (`soundHead`, `bookOf` with `place` and `put`, `whose`),
@@ -40,11 +40,22 @@ believe the graph about this matter; a graph with no such door holds this matter
 candidate.
 **Proofs of 6:** `mail-move` 9/9 (the power off at every write of five presses; the graph as a stand-in that only adds), 21 spoils of the code, each red; the whole `prebuild` of the copy, `mail-job`, `mail-letters` and `tsc`.
 **Not checked in 6:** `check:passport` (it finds no node from here, the core runs it), the door `tg/api/letters` over live HTTP and the forgetting by the real graph element (commit 9).
-**Next, commit 7** (`PLAN.md` section 6, the core's word of 26 December): `lib/engine/look-back.mjs`, a new matter asks `POST /api/mail-find` once; the candidate by the door. The same id before and after, the letters keep their rows, the lines come into
-the history once, in the order of the letters' own hours, with no message for each; refused — nothing in the graph, the next letter bears nothing. Examples: the three «look back …», «here: it takes several steps and has no matter». Clues: matters
-are born in `afterNew` (`h.bear`), `bornFile` of `scripts/projects.mjs`, `addThread` of the Mini App; `row` and `h.record` with `at` in `settleIn`; `refuse` in `mail-move.mjs` (`none`); the bench is `mail-bench.mjs`, a world with real ids is in `mail-move.test.mjs`.
+**Done, 7 = 1fd962e6:** `lib/engine/look-back.mjs`: `lookBack` (one turn, beside `loopTurn`, never waited for), `mailFind`, `questionOf`, `offered` and `takeOffered`, `bearCandidate`, `refuseCandidate`; `bear` and `refuse` in the door `tg/api/letters`;
+`recordOf` and `refuseIn` in `mail-in.mjs`; the four tests the core asked for in `mail-move.test`.
+**Decided in 7:** the debt is read from the tables and never written beside a birth: a live matter born after `look:since` (`tg_mirror`, written once by the tables themselves) with no fact `look:<matter>`; a letter that stands in a live matter with no line
+and no answer waiting for the reader. A matter with no talk and no person asks by its title; while nobody looks by meaning it asks once more when it gets a talk or a person. By code come the letters of its own talks alone; other letters of its people are
+kept in the answer of `look:<matter>` (`offered`), up to 50. NOBODY ASKS «Добавить 3 письма?» YET: the kind `letters` with `yes` and `no` is known to `pressIn`, its words and keys are commit 8. More than one page: the older letters of its talks are asked for,
+up to ten pages. A silent mail (any answer but 200 in the form or 422) is asked after 1, 2, 4 … 10 minutes; kept in memory alone. A letter the mail does not name for 15 minutes gets a line of who and when. A letter moved before its line came gets it by
+the same debt, so its line is never an address. `born` is a third state of a candidate. Thirty days of silence end a candidate and are no refusal: the next letter may ask at once.
+**Left out of 7, on purpose:** the planner does not think over a matter born of a talk (`PLAN.md` point 16): it stands with its first check, tomorrow at 10:00. It belongs to «Завести дело» on the screen, part 2.
+**Proofs of 7:** `look-back` 17/17 (the power off at every write of a birth with its look back and the answer to its offer, and of the agent's `add`), `mail-move` 12/12, 46 spoils of the code, each red (one more stays green: two locks stand behind it, `fact.deeds` and `fact.why` in `mail-move.mjs`), the whole `prebuild` of the copy with `tsc`, 155 parts of 155.
+**Not checked in 7:** `check:passport` (it finds no node from here, the core runs it); the door over live HTTP; what the real mail answers to `mail-find` when there is no box, and whether `until` takes its own second (both ways are tested here): commit 9.
+**For commit 8 (the core, 26 December):** the words of an answer that was read and then taken out still stand in the talk (`chat_messages`) and in the way (`tg_sides.offer`): the screen must not show them as if nothing had happened. Also: the question of the kind
+`letters` out of `offered`, the question `maybe`.
+**Next, commit 9** (`PLAN.md` section 6, `part-1-task.md` point 8): the whole path against the bench of «Почта», own `ELEMENT_DIR`; a mark-word of a letter's text is looked for in every table, file and log; the forgetting by the real graph.
 **Mistakes:** the first bench wrote the calendar past the hand, `check:one-hand` refused it. In 5 the first spoils passed two holes of my own tests (`untold` for ever, a `moved` one coming back): both are covered now.
 In 6 one spoil of 21 passed (old lines not written again after the forgetting): covered. The new door stood in no card: `check-a2a-card` said it.
+In 7 four spoils of 44 passed: one was a needless line (taken out), three were holes of my tests (covered).
 
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
