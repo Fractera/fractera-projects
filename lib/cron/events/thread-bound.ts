@@ -9,6 +9,7 @@ import { takeInAll } from "../../engine/events.mjs"
 import { finishOwed } from "../../engine/hand.mjs"
 import { work } from "../../engine/loop.mjs"
 import { liveIo } from "../../engine/live.mjs"
+import { lookBack, mailFind } from "../../engine/look-back.mjs"
 import { natives } from "../../engine/tools.mjs"
 import { settleOver, smallInBot } from "../../projects/small-in-bot.mjs"
 import { botOf, removeCard, sendWithButtons, siteOf } from "../../projects/telegram.mjs"
@@ -212,6 +213,8 @@ export async function loopTurn(): Promise<string | null> {
       for (const k of ["thought", "waits", "acts", "shown"] as const) sum[k] += r[k]
       // 1011-11: whom the deep memory knows is asked beside the talk, once for a plan with guests; nobody waits for it
       io.recall().catch(() => null)
+      // core step 1015: a new matter asks the mail for the letters before it; the mail silent — it is asked again, nobody waits
+      lookBack(sql, dir, { find: mailFind(), lang: personLang() }).then((l) => { if (l.lines || l.offers) console.log(`[look-back] ${l.lines} letter(s) came into their matters, ${l.offers} to offer`) }, (e) => console.warn(`[look-back] ${(e as Error).message}`))
     } while (again)
     return sum.thought || sum.waits || sum.acts || sum.shown ? `${sum.thought} thought over, ${sum.waits} wait, ${sum.acts} action(s) moved, ${sum.shown} question(s) asked` : null
   } finally { turning = false }
