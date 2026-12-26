@@ -183,7 +183,7 @@
         "en": "Chat",
         "ru": "Чат"
       },
-      "version": "1.11.0",
+      "version": "1.11.1",
       "parts": [
         {
           "id": "tool-voice-input",
@@ -194,8 +194,8 @@
       "source": {
         "from": "core",
         "tool": "tool-chat",
-        "version": "1.11.0",
-        "bodyHash": "b2c539570e579f4d"
+        "version": "1.11.1",
+        "bodyHash": "a208e8a876f2ce09"
       },
       "what": {
         "en": "One conversation for the whole project, in two states. Given a send handler it is a full chat — a feed plus an input field with file attachment; without one it is a read-only feed, which is exactly what a log needs. A message carries text, who wrote it, when, an optional mark of which channel made it, and up to six kinds of attachment: four the library knows by itself — audio, image, video, document — and two of ours, a place and a calendar event.",
@@ -262,7 +262,7 @@
         "components/ui/spinner",
         "lib/utils"
       ],
-      "bodyHash": "b2c539570e579f4d"
+      "bodyHash": "a208e8a876f2ce09"
     },
     {
       "id": "tool-flow-view",
@@ -1613,8 +1613,8 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/map.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/screen.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-places/places.client.tsx",
-        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/index.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/screens.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/themes.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/browser-plate.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/today.client.tsx"
       ]
@@ -2376,7 +2376,6 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/add-node.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/artifact.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/file.client.tsx",
-        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/index.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/matter-branches.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/matter-chat.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/matter-paper.client.tsx",
@@ -2384,6 +2383,7 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/next.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/review.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/step-place.client.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/themes.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-waits/feed.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/browser-plate.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hq-screen.tsx",
@@ -3568,7 +3568,6 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-place-new/shared.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-places/place-window.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/artifact.client.tsx",
-        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/index.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/screens.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/waiting.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hq-screen.tsx",
