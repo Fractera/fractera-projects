@@ -158,6 +158,17 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.341 (core's order, step 859, 2026-12-26) - TAKEN by the builder (build my4abrysebc7be63)
+Commit «Take the custom template v0.3.341» (ad0f8908): 15 paths (base v0.3.340) - 9 as in the tag (4 of them new, none removed), 4 merged with no conflict (CLAUDE.md, TOOLS.json, the projects'
+`screens.tsx` and `ui.i18n.ts`), 1 with a conflict, lib/parts/PARTS.json built again. The conflict: `package.json`, the line `prebuild` - both sides kept, this element's seven checks and the
+template's new `theme-label.test.mjs`: 146 commands. The living artifact, the landing and the phone's film were not touched by the release; no skill's text changed, only the tree's snapshot.
+New here: a strip of themes under the head of «Проекты» and of every section («Все» first, names of at most ten characters and «…», the open one framed and in sight), the links «Все направления» at
+the bottom are gone; the arrow of a thin card stands at the middle of the card; a line of CLAUDE.md, section 7: a reminder of the calendar comes in this element's own bot. No table changes.
+Proofs: types; all 146 commands, red 0; on a bench (own database, stand-in core, Chrome, day theme) «Проекты», «Жизнь», the last theme and the home at 390 and 1280 px: nothing wider than the screen,
+the open key in sight, no console errors, a press on «Дело» opens it. A thin card with a link: the arrow is 0 px off its middle. The living checklist 17/17 on a warm
+server (the first run lost the first press of the microphone while the dev server was still compiling; a new seed passed whole).
+Not checked: his own phone. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.340 (core's order, step 859, 2026-12-26) - TAKEN by the builder (build my47qlhd06a61220)
 Commit «Take the custom template v0.3.340» (3ce5435c): 201 paths (base v0.3.339) - 192 as in the tag (114 of them new, 4 removed), 5 merged with no conflict (CLAUDE.md, A2A-CARD.json, TOOLS.json,
 the projects' `ui.i18n.ts`, `check-routes.mjs`), 3 with a conflict, lib/parts/PARTS.json built again. Removed: three parts of `browser/_components` and `tg/_components/tg-chat-message.ts` - they moved
