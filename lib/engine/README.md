@@ -22,7 +22,8 @@ the agent's command, a minute of the clock — is a FACT told to one hand (core 
   🔒 A new table that names a matter is a line of `OF_MATTER` (`hand.mjs`): `erase.test.mjs` reads the schema and refuses a forgotten one.
 - `forks.mjs` — where a matter goes several ways (core step 1011-5): `forkIn`, `choose`, `refused`, `settleForks`. A way is a branch of the TALK (`chat_branches`, any depth, written by a message of the hand); `tg_forks`
   and `tg_sides` hold only what the talk does not know. `letters.mjs` — a letter that came back: a fact under its own id, read by the pack `reader`, never by a head that has tools.
-  `tg_letters` — whose a letter of the mail is, `tg_candidates` — a talk that asks for a matter and has none yet: numbers, never a word of the letter (core step 1015).
+  `tg_letters` — whose a letter of the mail is, `tg_candidates` — a talk that asks for a matter and has none yet: numbers, never a word of the letter (core step 1015). `mail-in.mjs` — whose a letter is, by code alone;
+  `live-list.mjs` — the one list of live matters; `mail-examples.json` — the contract with the mail in JSON, a byte copy of the core's file (only the core changes it), `mail-bench.mjs` — its story for the tests.
 - `live.mjs` — the planner in the general chat (core step 1011-6): everything the loop needs of the world while the person waits — `tell`, `choices`, `card`, `close`, `spot`, `tree` — one set for the server's minute, the
   Mini App's doors and `npm run projects -- plan`. `choices.mjs` — the places near and the hours that fit; `answer.mjs` — a press in the window `tg/ask/<question>`, and which words are the planner's (`forEngine`).
 - `moves.mjs` — the command's verbs. The person's presses live by their screens: `lib/projects/next.mjs`, `lib/projects/reminder-done.mjs`, `lib/day/`.
