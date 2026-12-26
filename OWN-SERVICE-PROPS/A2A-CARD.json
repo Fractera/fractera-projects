@@ -367,6 +367,88 @@
               "callers": [
                 "*"
               ]
+            },
+            {
+              "skill": "mail-letters",
+              "protocol": "http",
+              "method": "POST",
+              "path": "/api/mail-letters",
+              "key": "node-key",
+              "input": {
+                "do": "whose",
+                "lang": "ru",
+                "letters": [
+                  {
+                    "id": "k7m2qa-1850001000000000001",
+                    "thread": "k7m2qa-1850001000000000001",
+                    "mine": true,
+                    "at": 1798448520,
+                    "from": {
+                      "address": "anna.example@gmail.com",
+                      "proven": null
+                    },
+                    "to": [
+                      "pedro@carpinteria-santana.example"
+                    ],
+                    "job": "act7f3a0c1b2d"
+                  },
+                  {
+                    "id": "k7m2qa-1850001000000000002",
+                    "thread": "k7m2qa-1850001000000000001",
+                    "mine": false,
+                    "at": 1798458000,
+                    "from": {
+                      "address": "pedro@carpinteria-santana.example",
+                      "proven": true
+                    },
+                    "to": [
+                      "anna.example@gmail.com"
+                    ],
+                    "answers": {
+                      "job": "act7f3a0c1b2d",
+                      "address": "pedro@carpinteria-santana.example"
+                    }
+                  }
+                ]
+              },
+              "output": {
+                "ok": true,
+                "ours": [
+                  {
+                    "id": "k7m2qa-1850001000000000001",
+                    "by": "answer"
+                  },
+                  {
+                    "id": "k7m2qa-1850001000000000002",
+                    "by": "answer",
+                    "asked": "Спрашиваем цену и день ремонта комода"
+                  }
+                ],
+                "matters": [
+                  {
+                    "ref": "mt4f9c2a",
+                    "line": "Ремонт комода · Pedro Santana, Lucía · выбрать мастера"
+                  },
+                  {
+                    "ref": "mt2d6e55",
+                    "line": "Поездка на Лансароте · отель Marina · заезд 3 января"
+                  },
+                  {
+                    "ref": "mt81be07",
+                    "line": "Школа Миши"
+                  }
+                ]
+              },
+              "errors": {
+                "400": "bad_request",
+                "401": "bad_key",
+                "403": "not_the_mail",
+                "422": "bad_input",
+                "503": "busy"
+              },
+              "callers": [
+                "*"
+              ]
             }
           ],
           "consumes": [
@@ -857,6 +939,26 @@
         "The digest of the morning is ready",
         "An urgent letter came",
         "The urgent letter was answered"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "mail-letters",
+      "name": "Hears from the mail which letters came, says whose they are",
+      "description": "hears from the mail which letters came, says whose they are. Not over A2A: an HTTP door — POST /api/mail-letters (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "http-door",
+        "mail",
+        "matters"
+      ],
+      "examples": [
+        "Which of these letters belong to a matter?",
+        "These letters came: put each into its matter"
       ],
       "inputModes": [
         "application/json"

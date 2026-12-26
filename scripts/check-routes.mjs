@@ -169,6 +169,7 @@ const ALLOWED = new Map([
   ['app/api/maps-ready/route.ts', 'door maps-ready: hear from the maps engine that an area is loaded (door:add, node step 548-16)'],
   ['app/api/job-done/route.ts', 'door job-done: hear from an instrument that the job it carried ended (door:add, node step 548-16)'],
   ['app/api/mail-word/route.ts', 'door mail-word: hears from the mail what is to be said to the person (door:add, node step 548-16)'],
+  ['app/api/mail-letters/route.ts', 'door mail-letters: hears from the mail which letters came, says whose they are (door:add, node step 548-16)'],
 ])
 
 const found = []
