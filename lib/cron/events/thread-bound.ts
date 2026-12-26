@@ -9,6 +9,7 @@ import { takeInAll } from "../../engine/events.mjs"
 import { finishOwed } from "../../engine/hand.mjs"
 import { work } from "../../engine/loop.mjs"
 import { liveIo } from "../../engine/live.mjs"
+import { natives } from "../../engine/tools.mjs"
 import { settleOver, smallInBot } from "../../projects/small-in-bot.mjs"
 import { botOf, removeCard, sendWithButtons, siteOf } from "../../projects/telegram.mjs"
 import { readSchedule, scheduleFileOf } from "../pen.mjs"
@@ -170,14 +171,16 @@ export async function smallTurn(): Promise<string | null> {
 /** They have just pressed: the big card goes at once, nobody waits for it. */
 export const smallNow = () => { smallTurn().catch((e) => console.warn(`[engine] the small cards: ${(e as Error).message}`)) }
 
-/** 1011-12: what an erased matter still has outside the tables — files, vectors, the graph, its card in the bot. Beside the minute: it waits for the network. → a line for the log, or null */
+/** 1011-12: what an erased matter still has outside the tables — files, vectors, the graph, its card in the bot, a job at an instrument. Beside the minute: it waits for the network. → a line for the log, or null */
 export async function sweepTurn(): Promise<string | null> {
-  const sql = await executor(), env = process.env, storage = storageFor(env), vectors = vectorsFor(env), graph = graphFor(env)
+  const sql = await executor(), env = process.env, storage = storageFor(env), vectors = vectorsFor(env), graph = graphFor(env), doors = natives({ env })
   const owed = await sweep(sql, elementDir(), {
     media: async (id: string) => storage?.drop(id),
     vectors: async (matter: string) => { if (!vectors) return true; for (const slot of SLOTS.keys()) await vectors.drop(vectorId(matter, slot)).catch((e: Error) => { if (!/^vectors 404 /.test(e.message)) throw e }); return true },
     graph: async (m: { project: string; matter: string }) => { if (!env.GRAPH_URL?.trim()) return true; await graph.forget({ space: SPACE, marks: [threadMark(m.project, m.matter)] }); return true },
     card: async (chat: number, messageId: number) => Boolean((await removeCard(env, { chat, messageId, lang: personLang() })).how),
+    // stopped, or nobody there to be stopped; silent — asked again
+    job: async (tool: string, key: string) => { const r: Row = await doors.stop({ tool, id: key, round: 0 }); return r.ok || r.absent || r.refused },
     busy: async (matter: string) => { const r = await runNow(matter, { env }); return Boolean(r?.running || r?.queued) },
   })
   return owed ? `${owed} erased matter(s) still leave something outside the tables` : null

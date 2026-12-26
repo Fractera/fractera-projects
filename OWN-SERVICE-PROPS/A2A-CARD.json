@@ -613,6 +613,7 @@
             "/[lang]/tg/api/start",
             "/[lang]/tg/api/choice",
             "/[lang]/tg/api/keys",
+            "/[lang]/tg/api/letters",
             "/[lang]/tg/api/mail",
             "/[lang]/tg/api/waits",
             "/[lang]/tg/api/maps",

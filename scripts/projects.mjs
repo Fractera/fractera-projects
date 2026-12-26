@@ -445,7 +445,7 @@ try { await ensureTables(sql) } catch (e) { fail(`the database does not answer (
 
 async function mirror() {
   try {
-    const r = await flush({ sql, learn: graph.learn, vectors, placeOf, skeleton: skeletonGraph(SECTIONS, itemsOf) })
+    const r = await flush({ sql, learn: graph.learn, forget: graph.forget, vectors, placeOf, skeleton: skeletonGraph(SECTIONS, itemsOf) })
     if (r.threads || r.tree) console.log(`===PROJECTS_MIRRORED=== ${r.threads} node(s), ${r.events} event(s)${r.tree ? ', the tree' : ''} → the graph space «projects»${r.cards ? ` · ${r.cards} card(s) → the vectors «threads»` : ''}`)
     return true
   } catch (e) {

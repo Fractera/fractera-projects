@@ -14,6 +14,7 @@ import { artifactOfMedia, getArtifact, listArtifacts, setPublic } from "@/lib/pr
 import { coverStep } from "@/lib/covers/step.mjs"
 import { isCoverMedia, matterCover } from "@/lib/projects/covers.mjs"
 import { matterPhoto } from "@/lib/projects/matter-card.mjs"
+import { graphFor } from "@/lib/projects/store.mjs"
 import { choiceOf, openDrafts } from "@/lib/projects/choices.mjs"
 import { fileMarks, sumMarks } from "@/lib/projects/marks.mjs"
 import { distanceM, placeOfMatter, placesOfEvents } from "@/lib/projects/places.mjs"
@@ -377,5 +378,5 @@ export async function briefFor(thread: unknown, event: unknown): Promise<{ title
 export async function mirrorNow(): Promise<void> {
   const tree = treeDir(elementRoot())
   const vectors = dataServiceReady() ? { put: remember, drop: forget } : null
-  await flush({ sql, learn, vectors, placeOf, skeleton: skeletonGraph(SECTIONS, (s: string, g: string) => readItems(tree, s, g)) })
+  await flush({ sql, learn, forget: graphFor(process.env).forget, vectors, placeOf, skeleton: skeletonGraph(SECTIONS, (s: string, g: string) => readItems(tree, s, g)) })
 }
