@@ -1,5 +1,7 @@
 # Current step
 
+**Step 1015, the letters and the matters (2026-12-26): PLAN ONLY, written, no code.** On the core's order (Roma's «Да» to the card f7fe3028): the HQ's side by section 10 of the contract. The contract and the plan lie in this
+element's data folder, `1015-mail/CONTRACT.md` and `1015-mail/PLAN.md`. Waits for: the core's judgement, the plan of «Почта», Roma's «да» to the price; who writes the code (the template or this element) is decided after it. 🔒 Not a line of code before that.
 
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
