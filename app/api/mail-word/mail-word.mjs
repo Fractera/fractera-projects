@@ -6,6 +6,8 @@
 //   { kind: 'group', rule: { id, name, color }, unread, last: card, at } · with unread 0 { readAt } — the letters of one rule of the person, one message for them all (Roma, 4903)
 //   → 200 { ok, said: true } | { ok, said: false, why: 'already' | 'nobody' } — the end of it · 503 { error: 'silent' } — Telegram did not take it: once more at the next look
 // 🔒 Heard only from the mail itself: these words reach the person as this element's own, so whoever else calls — a neighbour with a good pair key — is refused. Pure: no request, no key — route.ts gives `mail` and `say`.
+import { notTheMail } from '../../../lib/mail/who.mjs'
+
 const refuse = (status, error, reason) => ({ status, body: { ok: false, error, reason } })
 const ID = /^[A-Za-z0-9_-]{1,64}$/, DAY = /^\d{4}-\d{2}-\d{2}$/
 const COLORS = new Set(['red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey'])
@@ -38,10 +40,10 @@ export function wordOfMail(b) {
 }
 
 /** @param {any} input @param {{ kind: string, id?: string } | null | undefined} caller
- *  @param {{ mail?: () => Promise<string | null>, say?: (word: any) => Promise<any> }} [io] `mail` — the id of the element that gives the mailbox */
+ *  @param {{ mail?: () => Promise<string | null>, say?: (word: any) => Promise<any> }} [io] `mail` — the id of the element that gives the mailbox, null — nobody does, a throw — the core did not say */
 export async function handle(input, caller, { mail = async () => null, say = async () => ({ said: false, why: 'nobody' }) } = {}) {
-  if (!caller) return refuse(401, 'bad_key', 'no key of this node')
-  if (caller.kind !== 'node' && (!caller.id || caller.id !== await mail())) return refuse(403, 'not_the_mail', 'only the element that gives `mailbox` says what came to it')
+  const no = await notTheMail(caller, mail)
+  if (no) return refuse(no.status, no.error, no.reason)
   const word = wordOfMail(input)
   if (!word) return refuse(422, 'bad_input', '{ kind: "digest", day, … } | { kind: "urgent" | "settled", letters: [card] } | { kind: "group", rule, unread, at }')
   const r = await say(word)

@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { chatSql } from "@/lib/chat/server"
 import { hearWord } from "@/lib/mail/say.mjs"
-import { neighbourDoor } from "@/lib/neighbour.mjs"
+import { mailElement } from "@/lib/mail/who.mjs"
 import { needNodeKey, nodeCaller, NO_STORE } from "@/lib/node-key"
 import { handle } from "./mail-word.mjs"
 
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "bad_request", reason: "the body must be JSON" }, { status: 400, headers: NO_STORE })
   }
   const { status, body } = await handle(input, caller, {
-    mail: () => neighbourDoor("provides:mailbox").then((d) => d.id, () => null),
+    mail: () => mailElement(),
     say: (word: object) => hearWord({ sql: chatSql, env: process.env }, word),
   })
   return NextResponse.json(body, { status, headers: NO_STORE })

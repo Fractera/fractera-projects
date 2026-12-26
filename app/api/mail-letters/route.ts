@@ -4,7 +4,7 @@ import { chatSql } from "@/lib/chat/server"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
 import { boxCame } from "@/lib/engine/loop.mjs"
 import { here, whose } from "@/lib/engine/mail-in.mjs"
-import { neighbourDoor } from "@/lib/neighbour.mjs"
+import { mailElement } from "@/lib/mail/who.mjs"
 import { needNodeKey, nodeCaller, NO_STORE } from "@/lib/node-key"
 import { handle } from "./mail-letters.mjs"
 
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "bad_request", reason: "the body must be JSON" }, { status: 400, headers: NO_STORE })
   }
   const { status, body } = await handle(input, caller, {
-    mail: () => neighbourDoor("provides:mailbox").then((d) => d.id, () => null),
+    mail: () => mailElement(),
     whose: (letters: unknown[]) => whose(chatSql, letters),
     here: (letters: unknown[], { lang }: { lang: string }) => here(chatSql, elementDirOf(), letters, { lang, wait: WAIT }),
     came: (lang: string) => boxCame(chatSql, elementDirOf(), { lang }),
