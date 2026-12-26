@@ -4,7 +4,7 @@
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-1-task.md`, `CORE-ANSWERS.md`,
 `part-6-examples.json` (by the name of an example), `PLAN.md` section 6. Commits 1-7 and 9; 8 waits for his word on the drawings.
 
-## Letter to my next session (step 1015, stopped after commit 7, the window was at 320 thousand; commit 9 is next, on the real bench of «Почта»: the core gives the port and the key; commit 8 waits for the architect's card)
+## Letter to my next session (step 1015, stopped after commit 7b, the window was at 360 thousand; commit 9 is next, NOW, on the real bench of «Почта»: the core has said go on)
 **Where:** the copy `.builder`, branch `mail-foundation` (from main 7679a2ae). 🔒 Not a line in the live folder, no merge, no build, no deploy, no model, no word to the person. One patch a commit goes to `1015-mail/patches/`
 (`git format-patch -1 --start-number <N> -o …`); this record has a commit of its own and no patch.
 **Done:** 1 = 4dd2ca05, the tables `tg_letters`, `tg_candidates`, `OF_MATTER`, the guard. 2 = the commit «Mail foundation 2»: `lib/engine/mail-in.mjs` (`soundHead`, `bookOf` with `place` and `put`, `whose`),
@@ -52,7 +52,19 @@ the same debt, so its line is never an address. `born` is a third state of a can
 **Not checked in 7:** `check:passport` (it finds no node from here, the core runs it); the door over live HTTP; what the real mail answers to `mail-find` when there is no box, and whether `until` takes its own second (both ways are tested here): commit 9.
 **For commit 8 (the core, 26 December):** the words of an answer that was read and then taken out still stand in the talk (`chat_messages`) and in the way (`tg_sides.offer`): the screen must not show them as if nothing had happened. Also: the question of the kind
 `letters` out of `offered`, the question `maybe`.
-**Next, commit 9** (`PLAN.md` section 6, `part-1-task.md` point 8): the whole path against the bench of «Почта», own `ELEMENT_DIR`; a mark-word of a letter's text is looked for in every table, file and log; the forgetting by the real graph.
+**Done, 7b = 7b1eaddc** (`1015-mail/part-1-commit-7b-and-9.md`, the core's three mends and a fourth it asked to look for). 1: the second question of a matter (one that had only its title before) asks until the hour of asking, the first until the birth.
+2: an idle minute reads seven times at most, whatever the number of matters (`keysFor` reads for all of them at once; a silent mail is not asked about before its hour, two reads). 3: `address` of `mail-in.mjs` cleans the addresses of actions. 4, it WAS so:
+a letter of the matter's own talk found by the look back first and told by `here` after it was never said to the person. Now `tg_letters.quiet = 1` marks a letter found by the look back; `here` says it once and takes the mark off. An answer to a letter of ours
+that is still at work is not taken by the look back at all: `here` brings it, the reader reads it, the plan moves. So of the example «look back by thread and address» the second letter comes by the look back only when its action is long over.
+**Proofs of 7b:** `look-back` 22/22 (five new, all red on the code of commit 7), 14 spoils: 13 red, one green (the narrower SQL of `owing`: `keysFor` guards the same). The whole `prebuild` of the copy, 155 parts of 155.
+**A table changed:** `tg_letters` has the column `quiet`. It is in `CREATE TABLE` alone: no base of a person has this table yet; a bench base made before 7b is made anew.
+**Next, commit 9, the whole path with the real «Почта».** Everything it must show stands in `1015-mail/part-1-commit-7b-and-9.md`, five points; read it and `part-1-task.md` point 8, not the code again. The core's words of 26 December, 23:35: «Write only in the copy,
+never in the live folder»; «Stop after 9 with the record, the patches 0008 and 0009 and a report of at most ten lines». The architect, 22:08, to the price: «Дальше да». 🔒 `1015-mail/bench.json` (mode 600: the port, the header, the key) is read by the script
+at its start alone: never printed, never copied into a file. `GET /bench` with the key tells every control. My server on that bench: a small node server of my own that gives `handle` of `app/api/mail-letters/mail-letters.mjs` with `whose` and `here` over a base
+made by `mailWorld`-like tables in its own `ELEMENT_DIR`; `natives`, `mailText`, `mailFind` take `fetchNeighbour`, so they go to her port with no core; the heads are stand-ins (`io.think`); the clock is a parameter everywhere (`now`, `clock`).
+No `next build`. The real mail, asked by the core: `until` means «not after»; on hold it answers 200; 422 for the whole question at one bad address or talk, 51 of either; it gives back a letter not taken yet (she mends it on her side).
+A mistake of hers: `npm run ask-core` with the call and the answer; a mistake of mine: mended in the same commit. The patch is 0009, `git format-patch -1 --start-number 9`.
+**The report goes by** `npm run -s reply-core -- "…"`, at most 1500 characters. The whole `prebuild` side by side: split the line of `package.json` by `&&`, five at a time, in the background (145 s).
 **Mistakes:** the first bench wrote the calendar past the hand, `check:one-hand` refused it. In 5 the first spoils passed two holes of my own tests (`untold` for ever, a `moved` one coming back): both are covered now.
 In 6 one spoil of 21 passed (old lines not written again after the forgetting): covered. The new door stood in no card: `check-a2a-card` said it.
 In 7 four spoils of 44 passed: one was a needless line (taken out), three were holes of my tests (covered).
