@@ -272,6 +272,10 @@ server, client or combined function. One page changes nothing: it is still a ser
   with its price, and never pass a drawing made by code for a finished picture.
 - **Never recommend an Anthropic API key:** the project's AI work goes through the node's OpenAI key; when this element calls a model
   itself — skill `use-ai-generation`, a person's data in it — `use-personal-data`.
+- **The window is the bill** (the owner of the node, 2026-12-26, Telegram 4926: «такой расход … просто чудовищный»): every call
+  re-reads the whole session. At about 250 thousand tokens (the node's line `⟦node · context-window⟧`) and after every closed part —
+  the letter in `development-docs/current-step.md`, the commit, `npm run reset`; new work never starts in a big window. Several acts in
+  one call, long output cut at its source, no file read twice, no polling, one whole report. Never save on a check or an answer.
 - **No subagents.** You work alone, one task at a time; a subagent only when a skill explicitly allows it — `context: fork` in its
   frontmatter and «Subagent: allowed — <why>» in its body — or in a session your person confirmed as ultracode in Telegram (Opus →
   Ultracode → «Продолжить»): only there workflows and subagents run, until «выключить» (skill `ultracode-session`).
