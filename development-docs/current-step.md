@@ -4,7 +4,7 @@
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-1-task.md`, `CORE-ANSWERS.md`,
 `part-6-examples.json` (by the name of an example), `PLAN.md` section 6. Commits 1-7 and 9; 8 waits for his word on the drawings.
 
-## Letter to my next session (step 1015, stopped after commit 7b, the window was at 360 thousand; commit 9 is next, NOW, on the real bench of «Почта»: the core has said go on)
+## Letter to my next session (step 1015, STOPPED after commit 9, on the core's word: the report is given, nothing is begun; commit 8 waits for the architect's word on the drawings)
 **Where:** the copy `.builder`, branch `mail-foundation` (from main 7679a2ae). 🔒 Not a line in the live folder, no merge, no build, no deploy, no model, no word to the person. One patch a commit goes to `1015-mail/patches/`
 (`git format-patch -1 --start-number <N> -o …`); this record has a commit of its own and no patch.
 **Done:** 1 = 4dd2ca05, the tables `tg_letters`, `tg_candidates`, `OF_MATTER`, the guard. 2 = the commit «Mail foundation 2»: `lib/engine/mail-in.mjs` (`soundHead`, `bookOf` with `place` and `put`, `whose`),
@@ -58,12 +58,17 @@ a letter of the matter's own talk found by the look back first and told by `here
 that is still at work is not taken by the look back at all: `here` brings it, the reader reads it, the plan moves. So of the example «look back by thread and address» the second letter comes by the look back only when its action is long over.
 **Proofs of 7b:** `look-back` 22/22 (five new, all red on the code of commit 7), 14 spoils: 13 red, one green (the narrower SQL of `owing`: `keysFor` guards the same). The whole `prebuild` of the copy, 155 parts of 155.
 **A table changed:** `tg_letters` has the column `quiet`. It is in `CREATE TABLE` alone: no base of a person has this table yet; a bench base made before 7b is made anew.
-**Next, commit 9, the whole path with the real «Почта».** Everything it must show stands in `1015-mail/part-1-commit-7b-and-9.md`, five points; read it and `part-1-task.md` point 8, not the code again. The core's words of 26 December, 23:35: «Write only in the copy,
-never in the live folder»; «Stop after 9 with the record, the patches 0008 and 0009 and a report of at most ten lines». The architect, 22:08, to the price: «Дальше да». 🔒 `1015-mail/bench.json` (mode 600: the port, the header, the key) is read by the script
-at its start alone: never printed, never copied into a file. `GET /bench` with the key tells every control. My server on that bench: a small node server of my own that gives `handle` of `app/api/mail-letters/mail-letters.mjs` with `whose` and `here` over a base
-made by `mailWorld`-like tables in its own `ELEMENT_DIR`; `natives`, `mailText`, `mailFind` take `fetchNeighbour`, so they go to her port with no core; the heads are stand-ins (`io.think`); the clock is a parameter everywhere (`now`, `clock`).
-No `next build`. The real mail, asked by the core: `until` means «not after»; on hold it answers 200; 422 for the whole question at one bad address or talk, 51 of either; it gives back a letter not taken yet (she mends it on her side).
-A mistake of hers: `npm run ask-core` with the call and the answer; a mistake of mine: mended in the same commit. The patch is 0009, `git format-patch -1 --start-number 9`.
+**Done, 9 = 457398c6:** `lib/engine/mail-walk.mjs`, the whole path with the real «Почта» over HTTP, `node lib/engine/mail-walk.mjs <bench.json> [<a folder with the lib of main>]`, 25 seconds. Her real doors; of mine the real `handle` of `mail-letters` and
+`job-done`, the real loop, look back, moving and erasing over a base in memory with its own `ELEMENT_DIR`. The heads are stand-ins, the hour is hers. No code of commits 1-7b had to be mended.
+**Proofs of 9:** 17 checks of mine green, the negative among them (the `letters.mjs` of main keeps the mark-word in `tg_facts`; mine leaves it in her one answer and the one call of the reader). A copy with four spoils (the text kept, the order turned, a refused talk
+asked again, the job of an erased matter not stopped): four red, each on its own check. The whole `prebuild` of the copy on the final text, 155 parts of 155.
+**Known, and expected to be red until her part 2 (the core's answer, 26 December):** several letters of ONE talk thought over in one look all get the `gist` of the LAST one, at all three doors: in part 1 she thinks once for a talk. It is not mended in part 1,
+which never goes live alone; her commit 9.4 gives every letter a thought of its own, and the four letters of the walk are a test of that commit. 🔒 Nothing is built around it here: a guard against equal words would hide a real «Да» said twice. Point 3 of the
+walk holds by the number of the letter; the words are a check beside it, counted apart. `gist: null` of an earlier letter stays legal: the line is then who and when.
+**A stand-in inside the walk:** her judge of part 1 never says `case`, so the walk's own server adds `case` and `about` for the subjects that ask for a matter. Everything after that is real.
+**Not checked in 9:** the routes `route.ts` under a running Next (no build was allowed), the door `tg/api/letters`, the forgetting by the real graph element, `check:passport` (the core runs it).
+**How her bench speaks:** `/bench/letters` answers `letter` (the true name) and `id` (an alias, for `talk` and `refs` alone); `{ appear: true }` goes with no address; she calls `/api/job-done` too.
+**A slip:** the key of the bench got into this session's own log once (it stands inside the lines `begin` and `end` of `bench.json`, printed without the field `key`). It is in no file of mine; the key ends with the bench.
 **The report goes by** `npm run -s reply-core -- "…"`, at most 1500 characters. The whole `prebuild` side by side: split the line of `package.json` by `&&`, five at a time, in the background (145 s).
 **Mistakes:** the first bench wrote the calendar past the hand, `check:one-hand` refused it. In 5 the first spoils passed two holes of my own tests (`untold` for ever, a `moved` one coming back): both are covered now.
 In 6 one spoil of 21 passed (old lines not written again after the forgetting): covered. The new door stood in no card: `check-a2a-card` said it.
