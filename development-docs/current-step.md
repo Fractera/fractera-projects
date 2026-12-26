@@ -158,6 +158,21 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.340 (core's order, step 859, 2026-12-26) - TAKEN by the builder (build my47qlhd06a61220)
+Commit «Take the custom template v0.3.340» (3ce5435c): 201 paths (base v0.3.339) - 192 as in the tag (114 of them new, 4 removed), 5 merged with no conflict (CLAUDE.md, A2A-CARD.json, TOOLS.json,
+the projects' `ui.i18n.ts`, `check-routes.mjs`), 3 with a conflict, lib/parts/PARTS.json built again. Removed: three parts of `browser/_components` and `tg/_components/tg-chat-message.ts` - they moved
+to `components/tg/`, nobody here used the old addresses. Textual conflicts, three, both sides kept in each, none was a choice of one against the other:
+- `lib/engine/hand.mjs`, the import - this element's `eraseAnswers` (the erase of the living artifact's answers) and the template's `settleChat`; `scripts/projects.mjs`, the import - `isChatFile` and `markSmall`;
+- `package.json`, the line `prebuild` - this element's seven checks and the template's five new ones: 145 commands.
+The landing and the phone's film were not touched by the release. New here: the branch `mail` (the letters live in the element that gives `mailbox`), «Ждут вас» on the home with its feed `/tg/waits`, the thin card of what is
+dealt with in every feed and in the bot, the door `POST /api/mail-word`, `npm run mail`. The skill `telegram-mini-app` got two laws: big waits, small is done; no new button on the home.
+No table and no column changes (only new keys in a message's metadata), so no second commit. On a copy of the live database (SELECT only, the copy is deleted): tables the same, 320 messages before and after.
+FOR THE DEPLOY: in the first minutes the server itself makes 12 old cards of finished matters thin in his bot, five a minute, in their place, no sound.
+Proofs: types; all 145 commands of the prebuild, red 0; on a bench (own database, stand-in core, «Браузер» and «Почта», a false Telegram, Chrome, day theme) twelve screens at 390 and 1280 px, seven older ones beside them,
+the living checklist 17/17, a stranger and the private page green, a matter closed by the real command - its card thin in the bot once, an open one left alone.
+Mistake: the first run of the thin card gave the false Telegram in the wrong argument - one call with the made-up token «test» went to Telegram and was refused; the live bot was not touched.
+Not checked: his own phone; the real «Почта» and its letters. The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed.
+
 ## Template v0.3.339 (core's order, step 859, 2026-12-25) - TAKEN by the builder (build my3b2yzp64f90b87)
 Commit «Take the custom template v0.3.339»: 65 paths with the move counted twice (base v0.3.338) - 60 as in the tag (45 of them new), `scripts/check-routes.mjs` and `A2A-CARD.json` merged with no
 conflict, lib/parts/PARTS.json built again. Removed: `tg/_components/tg-talk-end.client.ts` - it moved to `components/tg/`, nobody here used the old address. Textual conflict, one:
