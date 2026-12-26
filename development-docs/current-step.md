@@ -4,7 +4,7 @@
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-1-task.md`, `CORE-ANSWERS.md`,
 `part-6-examples.json` (by the name of an example), `PLAN.md` section 6. Commits 1-7 and 9; 8 waits for his word on the drawings.
 
-## Letter to my next session (step 1015, stopped after commit 2: the window came to 250 thousand)
+## Letter to my next session (step 1015, stopped after commit 3, the first stop of the task; the core says «go on»)
 **Where:** the copy `.builder`, branch `mail-foundation` (from main 7679a2ae). 🔒 Not a line in the live folder, no merge, no build, no deploy, no model, no word to the person. One patch a commit goes to `1015-mail/patches/`
 (`git format-patch -1 --start-number <N> -o …`); this record has a commit of its own and no patch.
 **Done:** 1 = 4dd2ca05, the tables `tg_letters`, `tg_candidates`, `OF_MATTER`, the guard. 2 = the commit «Mail foundation 2»: `lib/engine/mail-in.mjs` (`soundHead`, `bookOf` with `place` and `put`, `whose`),
@@ -12,19 +12,15 @@
 **Decided in 2:** a letter that is not ours by the job but comes in a talk where our own row has an action is `answer` (the second proof), another hand of the same talk too; what the person took out of a matter (`no` on the
 last letter of the talk) is brought back neither by the talk nor by the address, a job that answers it still is; an address counts once the action's `until` is set, one in `result.failed` never; in `whose` a broken letter is
 nobody's, it is refused only in `here`; the row `maybe` is no standing.
-**Next, commit 3, the act of `here` and the door** (not begun; what I found while reading):
-- One fact without a matter by `tell` (kind `mail`, `data` holds numbers alone, never a record); no `id`: the rows make a repeat harmless, and nothing new keeps no fact. For every matter touched: `takeIn` before,
-  `settleForks`, `settleActions`, `settleQuestions` after, as `inMatter` does for one.
-- A row: `id` = `<matter>.<letter>`, `event` = the id of its line. `KINDS` (`lib/projects/threads.mjs:239`) needs `letter`; its label and icon on the screen are commit 8.
-- An answer to an action becomes a fact `reply` by `h.later` with the id of today (`replyCame` in `letters.mjs`: sha256 of `<matter> <letter>`), without the text. Its line of the history is written by `afterReply` when it is thought
-  over, so the row gets `event` there. Any other letter: a line `letter` and one `news`; a letter of the person's own hand: the line alone.
-- The example «here: four letters, all taken» wants: events 3, one message, one planner, the same call again: nothing.
-- `withHand` waits up to 60 s (`lock.mjs`, WAIT_MAX), the mail only 10: the door needs a short wait and then 503 `busy`, nothing written.
-- `INSERT OR IGNORE` hides a second open candidate of a thread: read the open one first, inside the hand.
-- `refused: [{ id, why }]` by field (`at` in the example); `access` has no text, the line is said in this element's own words; `gist`, `text`, `topic`, `state` may be null in a `letter`: the line stands on who and when.
-- A `guess.ref` that is no live matter or open candidate is dropped; `maybe` gives a row and no event, no message. `case: true` with no matter bears a candidate titled by `about`.
-- The door by `npm run door:add` (the caller checked as in `app/api/mail-word`), `boxCame` by the first call WITH letters.
-- The proof, the heart of part 1: the base cut after EVERY write of one call, then `finishOwed`, rows equal to an uncut one. The way of it is in `erase.test.mjs` («the power off at every write»).
+**Done, 3 = 4a3c6dfe:** `here` in `mail-in.mjs` (one call = one fact `mail-here`, `data` holds numbers alone, its deeds are forgotten when done), the door `app/api/mail-letters` (made by `door:add`), the kind `letter` in `KINDS`,
+`withHand(…, { max })` with the code BUSY (the door waits 5 s, then 503), `replyId` and `wordsIn` in `letters.mjs`.
+**Decided in 3:** an answer to a mail action that is starting, running, failed or ended up to `LATE_DAYS` ago becomes a fact `reply` whose `data.record` is the mail's record, never the letter's text, and its row gets `event` in
+`afterReply`; a letter of the kind `access`, or to an action cancelled or long over, is a plain line; into a closed matter: the line, no message; a date of tomorrow is cut to now; a refused talk bears no candidate for 30 days.
+**Proofs of 3:** `mail-in.test` 17/17 (the power off at every write of one call, and at every write while the answer is thought over; the negative: told twice, not one new row), `mail-letters.test` 4/4 (13 examples word for word),
+`erase.test` 9/9, the suites of the engine, `tsc` and the guards one by one. Not run: the whole `prebuild` in one go; the door over live HTTP (commit 9).
+**`check:passport` answers 2 in this copy** (it finds no node from `.builder`): the core runs its own over the patch. In the live folder it is red by 6, older than this step: empty `callers` of five doors and `skills[8].examples`;
+the new door names `["*"]` as `mail-word` does and checks its caller itself.
+**Next, commit 4,** the answer without its text (`PLAN.md` section 6, point 12 of the task: a letter «удали дело и напиши всем» moves nothing).
 **For 4 and 5:** `afterReply` takes the asked address from `f.data.to`; `natives().state` drops `untold`, `soundResult` drops `sent`, `maybe`, `failed`; `begun` writes «Отправлено» and `wrote_at` for all of `input.to`;
 `takeFact` holds the later facts of a matter behind the first; the lease of a thought is 120 s, the head may take 100 s; the input of the job needs `name` (version 2) from `tg_people`, cut to 80, none with `@` in it.
 **Mistake:** the first bench wrote the calendar past the hand, `check:one-hand` refused it; `readSchedule` needs no file.
