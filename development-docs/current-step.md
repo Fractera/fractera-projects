@@ -4,7 +4,7 @@
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-1-task.md`, `CORE-ANSWERS.md`,
 `part-6-examples.json` (by the name of an example), `PLAN.md` section 6. Commits 1-7 and 9; 8 waits for his word on the drawings.
 
-## Letter to my next session (step 1015, stopped after commit 5, the second stop of the task; the core says «go on»)
+## Letter to my next session (step 1015, stopped after commit 6, the window was at 250 thousand; commit 7 is next, the core says «go on»)
 **Where:** the copy `.builder`, branch `mail-foundation` (from main 7679a2ae). 🔒 Not a line in the live folder, no merge, no build, no deploy, no model, no word to the person. One patch a commit goes to `1015-mail/patches/`
 (`git format-patch -1 --start-number <N> -o …`); this record has a commit of its own and no patch.
 **Done:** 1 = 4dd2ca05, the tables `tg_letters`, `tg_candidates`, `OF_MATTER`, the guard. 2 = the commit «Mail foundation 2»: `lib/engine/mail-in.mjs` (`soundHead`, `bookOf` with `place` and `put`, `whose`),
@@ -31,8 +31,20 @@ The job is stopped once the wait is over. An older mail (no lists) works as befo
 **Proofs of 4 and 5:** `mail-text` 5/5, `who` 2/2, `mail-in` 18/18, `mail-job` 9/9 (the last one: the power off at every write of the way), 14 and 21 spoils of the code, each red at the end; 42 suites and guards green in 58 s, `tsc` among them.
 **Not checked:** the whole `prebuild` in one go; the real «Почта» (commit 9).
 **Seen, not touched:** a person met by an address alone is named by that address in `tg_people` and nothing renames them, so their letters go with no `name`.
-**Next, commit 6:** moving, erasing, the graph (`PLAN.md` section 6): a job is a debt of an erased matter; a late letter then finds no matter.
+**Done, 6 = 61640b65:** `lib/engine/mail-move.mjs` (`moveLetter`: `away` · `to` · `none` · `back`), the door `tg/api/letters` (only the person, from this site's own page), a job as a debt of an erased matter (`erase.mjs`, `thread-bound.ts`),
+the graph that forgets (`mirror.mjs`), `letterInput` takes out any mark of the word letter.
+**Decided in 6:** the row turns `no` and keeps its proof; its line says «Письмо убрано из этого дела.» or «Письмо перенесено в другое дело.» and keeps the record in `source.was`, which no search reads, so «Вернуть сюда» needs no mail. The
+last answer to «куда» is the true one: what an earlier one did is taken back. `none` leaves a refused candidate, its talk asks for no matter for 30 days. A message not said yet goes with its letter (`about.letter` of the news); an answer
+nobody read is not read (`why` of its fact), put back it is. What an answer already read has moved in the plan stays: only its line goes. `tg_nodes.mirrored_at = -1` is the debt «forget, then write whole»: until it is paid `find` does not
+believe the graph about this matter; a graph with no such door holds this matter alone. The job of an erased matter is stopped at once and once more after 120 s (a tool may be answering at that moment). A letter that answers a job nobody here knows bears no
+candidate.
+**Proofs of 6:** `mail-move` 9/9 (the power off at every write of five presses; the graph as a stand-in that only adds), 21 spoils of the code, each red; the whole `prebuild` of the copy, `mail-job`, `mail-letters` and `tsc`.
+**Not checked in 6:** `check:passport` (it finds no node from here, the core runs it), the door `tg/api/letters` over live HTTP and the forgetting by the real graph element (commit 9).
+**Next, commit 7** (`PLAN.md` section 6, the core's word of 26 December): `lib/engine/look-back.mjs`, a new matter asks `POST /api/mail-find` once; the candidate by the door. The same id before and after, the letters keep their rows, the lines come into
+the history once, in the order of the letters' own hours, with no message for each; refused — nothing in the graph, the next letter bears nothing. Examples: the three «look back …», «here: it takes several steps and has no matter». Clues: matters
+are born in `afterNew` (`h.bear`), `bornFile` of `scripts/projects.mjs`, `addThread` of the Mini App; `row` and `h.record` with `at` in `settleIn`; `refuse` in `mail-move.mjs` (`none`); the bench is `mail-bench.mjs`, a world with real ids is in `mail-move.test.mjs`.
 **Mistakes:** the first bench wrote the calendar past the hand, `check:one-hand` refused it. In 5 the first spoils passed two holes of my own tests (`untold` for ever, a `moved` one coming back): both are covered now.
+In 6 one spoil of 21 passed (old lines not written again after the forgetting): covered. The new door stood in no card: `check-a2a-card` said it.
 
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
