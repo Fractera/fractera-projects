@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import Chat from "@/_tools/chat/client/chat.client"
-import type { ChatButton, ChatMessage, ChatPicker, ChatSendPayload, ChatVoice } from "@/_tools/chat/types/chat"
+import type { ChatButton, ChatMessage, ChatPicker, ChatSendPayload, ChatSmall, ChatVoice } from "@/_tools/chat/types/chat"
 import { TG_DOCK } from "@/components/tg/tg-dock"
 import { toTalkEnd, useStayAtEnd } from "@/components/tg/tg-talk-end.client"
 import { Badge } from "@/components/ui/badge"
@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { doorOf, press } from "@/lib/browser/door.client"
 import type { BrowserState } from "@/lib/browser/face"
 import { oneKeyboard } from "@/lib/chat/one-keyboard.mjs"
-import { BrowserNotice } from "../../../_components/browser-notice"
+import { TgNotice } from "@/components/tg/tg-notice"
 import { drawing } from "../../../_libs/drawings"
 import { shrink } from "./photo.client"
 import { ConnectTop, type Mark } from "./top.client"
@@ -21,7 +21,7 @@ import type { ConnectUi } from "./ui.i18n"
 
 type Known = { id: string; name?: string | null }
 type Said = { ok?: boolean; error?: string; step?: number; marks?: Mark[]; check?: "look" | "check" | "probe" | null; draw?: number | null; again?: number | null; proven?: boolean; state?: BrowserState; browsers?: Known[]; answer?: string }
-type Line = ChatMessage & { past?: { text: string } | null }
+type Line = ChatMessage & { past?: ChatSmall | null }
 const FRESH: Mark[] = ["now", "next", "next", "next", "next"]
 const MODELS = ["sonnet", "haiku", "opus"], EFFORTS = ["low", "medium", "high"]
 const rest = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -160,10 +160,10 @@ export function Connect({ lang, ui, workWord }: { lang: string; ui: ConnectUi; w
       <div className="flex flex-1 flex-col px-3" data-block="browser-connect-talk" ref={box}>
         <Chat
           bottom={done ? (
-            <BrowserNotice site={ui.done.site} text={ui.done.text} title={ui.done.title} tone="done">
+            <TgNotice about={ui.done.site} text={ui.done.text} title={ui.done.title} tone="done">
               <Button className="h-11 rounded-[11px] text-[length:var(--fs-body)]" onClick={() => router.push(`/${lang}/tg`)} type="button">{ui.done.back}</Button>
               <Button className="h-11 rounded-[11px] text-[length:var(--fs-body)]" disabled type="button" variant="secondary">{ui.done.practise}<Badge data-block="brcs1" variant="outline">{ui.done.soon}</Badge></Button>
-            </BrowserNotice>
+            </TgNotice>
           ) : null}
           className="flex-1"
           composerClassName={TG_DOCK}

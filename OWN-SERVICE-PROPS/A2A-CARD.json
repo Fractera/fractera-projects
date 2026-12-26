@@ -331,6 +331,42 @@
                 "422": "bad_input"
               },
               "callers": []
+            },
+            {
+              "skill": "mail-word",
+              "protocol": "http",
+              "method": "POST",
+              "path": "/api/mail-word",
+              "key": "node-key",
+              "input": {
+                "kind": "urgent",
+                "letters": [
+                  {
+                    "id": "g110",
+                    "who": "Hosting",
+                    "line": "The payment failed, the site stops on 27 December at 18:00",
+                    "state": "act",
+                    "term": "2026-12-27",
+                    "at": 1798272900,
+                    "proven": true,
+                    "links": true
+                  }
+                ]
+              },
+              "output": {
+                "ok": true,
+                "said": true
+              },
+              "errors": {
+                "400": "bad_request",
+                "401": "bad_key",
+                "403": "not_the_mail",
+                "422": "bad_input",
+                "503": "silent"
+              },
+              "callers": [
+                "*"
+              ]
             }
           ],
           "consumes": [
@@ -496,6 +532,7 @@
             "/[lang]/tg/api/choice",
             "/[lang]/tg/api/keys",
             "/[lang]/tg/api/mail",
+            "/[lang]/tg/api/waits",
             "/[lang]/tg/api/maps",
             "/[lang]/tg/api/maps/picture/[...path]",
             "/[lang]/tg/api/build",
@@ -508,7 +545,9 @@
             "/[lang]/tg/api/search",
             "/[lang]/tg/api/transcribe",
             "/[lang]/design/api/studio",
-            "/[lang]/browser/api/browser"
+            "/[lang]/browser/api/browser",
+            "/[lang]/mail/api/mail",
+            "/[lang]/mail/api/talk"
           ],
           "a2aEndpoint": "/api/a2a",
           "a2aSkills": [
@@ -796,6 +835,28 @@
       "examples": [
         "The letters are sent",
         "The browser has the list of excursions"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "mail-word",
+      "name": "Tells the person what came to their mail",
+      "description": "hears from the element that gives `mailbox` that there is something to tell the person: { kind: digest | urgent | settled } with facts, never ready words. This element words them, says each once in its own bot and keeps it in the chat of the mail's day; any other caller is refused. Not over A2A: an HTTP door — POST /api/mail-word (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "mail",
+        "digest",
+        "urgent",
+        "http-door"
+      ],
+      "examples": [
+        "The digest of the morning is ready",
+        "An urgent letter came",
+        "The urgent letter was answered"
       ],
       "inputModes": [
         "application/json"
