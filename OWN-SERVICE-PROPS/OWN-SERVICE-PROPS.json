@@ -41,11 +41,18 @@
   },
   "development": {
     "steps": [
-      "8"
+      "8",
+      "9"
     ],
-    "current": "8",
+    "current": "9",
     "state": "waiting",
-    "next": "The plan of the living artifact waits for Roma's yes",
-    "at": "2026-12-22T14:37:00.709Z"
+    "next": "The plan of matters by words and by voice waits for the core and Roma's yes",
+    "at": "2026-12-27T13:41:58.607Z"
+  },
+  "telegramBots": {
+    "h2a": {
+      "username": "roma_2_840a_bot",
+      "name": "Рома 2"
+    }
   }
 }

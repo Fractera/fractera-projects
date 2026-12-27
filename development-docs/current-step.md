@@ -1,5 +1,10 @@
 # Current step
 
+**Step 9 (core step 1024), matters by words and by voice (2026-12-27): PLAN ONLY, written, no code.** On the core's order. The plan: `steps-new/9-matters-by-words-and-by-voice.md`, whole in this element's data folder,
+`1024/PLAN.md`, beside the contract `1024/task.md`, the drawings and the 87 answers. Waits for: the core's judgement, Roma's word on eight things he has not seen, then his «да». 🔒 Not a line of code before that. Then: the branch
+`w-1024-acts` from `main`, commit a (pure code). `mail-foundation` rests. The six engine suites on `main` were green on 27 December, 59 s side by side.
+Done the same day: the extra matter «Кулинарный мастер» (`my5t4jcx2ceb4d32`) is cancelled on Roma's word, not erased.
+
 **Step 1015, the letters and the matters (2026-12-26): PLAN ONLY, written, no code.** On the core's order (Roma's «Да» to the card f7fe3028): the HQ's side by section 10 of the contract. The contract and the plan lie in this
 element's data folder, `1015-mail/CONTRACT.md` and `1015-mail/PLAN.md`. Waits for: the core's judgement, the plan of «Почта», Roma's «да» to the price; who writes the code (the template or this element) is decided after it. 🔒 Not a line of code before that.
 
