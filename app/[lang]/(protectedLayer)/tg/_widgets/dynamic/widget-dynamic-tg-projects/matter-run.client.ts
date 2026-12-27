@@ -25,6 +25,7 @@ export function useMatterRun({ lang, chat, ui, onStart, onEnd }: {
   const [now, setNow] = useState<Now>(null)
   const ran = useRef(false)
   const seen = useRef(false)   // the first answer: the screen has just loaded the talk — a run already under way needs no second read
+  const last = useRef<string | null | undefined>(undefined)
   const start = useRef(onStart)
   const end = useRef(onEnd)
   useEffect(() => { start.current = onStart; end.current = onEnd }, [onStart, onEnd])
@@ -35,7 +36,7 @@ export function useMatterRun({ lang, chat, ui, onStart, onEnd }: {
       if (stop) return
       if (document.visibilityState === "visible") {
         const r = (await fetch(`/${lang}/tg/api/chat?chat=${encodeURIComponent(chat)}&run=1`, { cache: "no-store" })
-          .then((x) => (x.ok ? x.json() : null)).catch(() => null)) as { run?: Now } | null
+          .then((x) => (x.ok ? x.json() : null)).catch(() => null)) as { run?: Now; last?: string | null } | null
         const run = r?.run ?? null
         if (stop) return
         setNow(run)
@@ -43,6 +44,9 @@ export function useMatterRun({ lang, chat, ui, onStart, onEnd }: {
         if (run?.running && !ran.current && seen.current) start.current()
         // the run ended — its answer is in the talk now
         if (ran.current && run && !run.running) end.current()
+        // core step 1024: an answer about matters comes with no run of the secretary, often between two looks
+        else if (r && last.current !== undefined && last.current !== r.last) end.current()
+        if (r) last.current = r.last
         if (run) { ran.current = run.running; seen.current = true }
       }
       timer = setTimeout(ask, EVERY_MS)

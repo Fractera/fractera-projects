@@ -4,6 +4,14 @@
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-1-task.md`, `CORE-ANSWERS.md`,
 `part-6-examples.json` (by the name of an example), `PLAN.md` section 6. Commits 1-7 and 9; 8 waits for his word on the drawings.
 
+## Letter to my next session (step 1015, 2026-12-27: the next action, start here)
+**The word, a «Build process: AGREED PLAN» of the core (node step 999):** build exactly the task `1015-mail/part-2-task.md` of the element's data folder (read it first) and nothing beside it. A step that turns out impossible, a screen left out or a new one: stop and tell the core before the code. Answer in Russian, masculine; documents and commits in English.
+**Next action, in this order:**
+1. Finish carrying `main` (`18ffb51e`) into `mail-foundation`. The merge is committed with this record, its conflicts resolved (`erase.mjs`, `live.mjs`, `loop.mjs`, `think.mjs`, `package.json`, this file), but **NOT PROVEN**: the run of all checks and `tsc` was stopped before its end. Run all suites of 1024 and of part 1 of the mail (`998-artifact/bench/prebuild-parallel.py` of the data folder from the copy, then `npx tsc --noEmit`, in the background); mend what is red, 1024's behaviour stays.
+2. Commits 10, 11, 12, 13, each with its proof and its negative, one patch a commit into `1015-mail/patches/` (the next number is after 0009).
+3. Stop after 13 (or at the nearest commit when the window nears 250 thousand tokens): record, all committed, patches, one `reply-core` of at most ten lines.
+**Where:** the copy `.builder`, never the live folder. No deploy, no merge into main, no `next build`, no model, no real mailbox, no word to the person. The bench: memory «builder-bench-recipe».
+
 ## Letter to my next session (step 1015, 2026-12-27, 19:10: the core's word to build commits 10-13; nothing of them is begun; the window was cleared first)
 **The word, from the core as a «Build process: AGREED PLAN»** (answer in Russian, masculine; documents and commits in English): the whole task is `1015-mail/part-2-task.md` of the element's data folder, read it first. Build exactly it; a step that turns out impossible, a screen left out or a new one: stop and tell the core before the code (`ask-core` / `reply-core`). Roma's yes: 26 December 18:16 «Да но последовательно … Сначала фундамент потом разбор», 22:08 «Дальше да», 27 December 09:59 card d29df406 «Да».
 **First, a piece of its own:** carry `main` (`18ffb51e`, step 1024 in it, LIVE since 18:58 UTC) into this branch `mail-foundation` (`7fc8255c`, 16 ahead, 25 behind); seven files were changed by both. Where they disagree, 1024 is live and accepted: its behaviour stays. Proof: all suites of 1024 and of part 1 of the mail green. **Then** commits 10, 11, 12, 13, each with its proof and its negative, one patch a commit into `1015-mail/patches/`. Stop after 13, or at the nearest commit when the window nears 250 thousand tokens: record, all committed, patches, one `reply-core` of at most ten lines.
@@ -80,6 +88,25 @@ walk holds by the number of the letter; the words are a check beside it, counted
 In 6 one spoil of 21 passed (old lines not written again after the forgetting): covered. The new door stood in no card: `check-a2a-card` said it.
 In 7 four spoils of 44 passed: one was a needless line (taken out), three were holes of my tests (covered).
 
+**Step 9 ACTIVE (core step 1024), matters by words and by voice (since 2026-12-27).** The plan is agreed: `steps-new/9-matters-by-words-and-by-voice.md`, whole in this element's data folder, `1024/PLAN.md`. Above it stand the
+core's answers, `1024/ANSWERS-1.md` to `1024/ANSWERS-9.md`, word for word. Roma's yes (card 8b980b93): «Да подобное решение выглядит потрясающе, главное чтобы работал также». Commits a to f and «Верни всё» are built, proven and ACCEPTED by the core (its ninth word, 18:01). Left: the core's deploy, then the walk on Roma's own word.
+Done the same day: the extra matter «Кулинарный мастер» (`my5t4jcx2ceb4d32`) is cancelled on Roma's word, not erased.
+
+## Letter to my next session (step 9, 2026-12-27, 18:05: the core's ninth word, the merge into main)
+**The word:** `1024/ANSWERS-9.md` of the data folder: everything is accepted, merge; two small mends; the whole prebuild; a report of a few lines by `reply-core`. «No deploy of yours»: the core builds itself first and deploys this element in the same minutes, because a matter closed «for today only» writes a field (`skip`) the running core does not know yet. Roma's words this work ends: 13:53 «Да пожалуйста начинай строительство этих четырёх экранов». He is away today, no word to him about this step.
+**Done in the copy** (`.builder`, branch `w-1024-acts`): main joined into the branch (`7fcd48cf`, the tree is the branch's), the two mends (`25d72358`), the three gaps of «сотри дело» written down by file and line in `backlog.md`.
+**How main gets it: by the core's hand, asked for in the report** (18:11). Two guards of the node refused this session. The hook of the main folder: «git merge in the main folder: refused … the node puts it into the main code after its checks: npm run builder -- merge». That command: «only the builder merges, from its own copy», because the role of this session is `chat`. 🔒 Not gone around: no role put on by hand, no ref of main moved by another command. An order to the builder (`projects -- build`, `hand --kind build`) was not given either: it starts a run of its own and answers Roma by itself, and no word goes to him today. main is an ancestor of the branch since `7fcd48cf`, so it is one fast-forward: `git merge --ff-only w-1024-acts`.
+**Did it go through?** `git log --oneline -1 main` shows the last commit of the branch: yes. The whole prebuild and the real build of this very tree: `1024/PREBUILD.log`, `1024/BUILD.log` of the data folder.
+**Reported?** `core-report.json` of the data folder names the merge's commit: yes. If not: send the merge's commit, the last line of the prebuild, `git status --short` of the main folder.
+**After the report: stand.** 🔒 Nothing is written in the main folder until the core's deploy is over, a record neither.
+**Next, only on the core's word:** the walk by `1024/WALK.md`, with Roma's own «да» to one card that names both halves, putting in and erasing. 🔒 Not on the live data before it, whoever asks. After the walk: the small piece «сотри дело» (`backlog.md`), then the closing of the step.
+**Not proven:** a phone, the live bot, his voice; of the walk's way out: the live vectors, graph and Telegram, the minute's own call.
+**Clues:** a new flag of `scripts/projects.mjs` with a value goes into `VALUE_FLAGS` (`lib/projects/args.mjs`). A record of an act never begins with «Выполнено». Shell commands that name `.tsx` files wait for the skills `interface-design` and `build-skills:use-shadcn`. The guard of the folder reads a path right before a closing brace as another folder, and refuses a `cd` to the core's root; a command allowed more than two minutes goes to the background. Git here is 2.37: `merge -F -` reads no message from the stream. The whole prebuild runs AFTER the last record: ✗ 2026-12-27, one word in a record written after a green run turned the next one red. The bench: memory «builder-bench-recipe».
+**Still true:** the calendar's entries may carry `skip: [days]`, the core's own calendar page does not know it (written down there). `mail-foundation` rests; it changed seven of the same files, carrying it over is a piece of its own. **Red by itself:** `check:passport`, 6 faults; from `.builder` it finds no node and answers 2. **The house:** Russian to Roma, masculine; documents and commits in English; tests with their own `ELEMENT_DIR`.
+
+**Step 1015, the letters and the matters (2026-12-26): PLAN ONLY, written, no code.** On the core's order (Roma's «Да» to the card f7fe3028): the HQ's side by section 10 of the contract. The contract and the plan lie in this
+element's data folder, `1015-mail/CONTRACT.md` and `1015-mail/PLAN.md`. Waits for: the core's judgement, the plan of «Почта», Roma's «да» to the price; who writes the code (the template or this element) is decided after it. 🔒 Not a line of code before that.
+
 **Step 8 ACTIVE, part 1 of 4 (2026-12-22):** the living artifact (`steps-new/8-living-artifact-a-place-of-work-without-builds.md`).
 Roma's decision, as the core relayed it: «Да» at 21:44 to the plan read on one screen. A working OpenAI key since 14:42. Part 1 handed to
 the builder (Opus max): still of the tap's screen first, then code. No deploy and no restart: the core deploys after the report.
@@ -143,7 +170,7 @@ Before it: steps 4–5 Geochron landing DONE, their code now lives only in git h
 **Next action:** wait for your person's words; answer them and offer in one line what you can start (the quiz above); step 1 starts
 only when they ask for it.
 
-**Queue:** empty.
+**Queue:** after the walk of step 9, the small piece «сотри дело» leaves nothing behind (`backlog.md`, three places by file and line). Not begun.
 
 ## Step 2 (active, 2026-12-16) — landing «what Fractera projects are» on the home page
 

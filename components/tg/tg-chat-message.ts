@@ -2,11 +2,11 @@
 // card, its quote, who spoke and when. Three screens read a talk: a matter's own, «План» of a day (core step 1006-4) and the mail of a day (1015), so the drawing of one
 // message lives here, once. No screen's words in it — they come as `ui`.
 
-import type { ChatAttachment, ChatCard, ChatMessage, ChatQuote, ChatSmall } from "@/_tools/chat/types/chat"
+import type { ChatAttachment, ChatCard, ChatForm, ChatMessage, ChatQuote, ChatSmall } from "@/_tools/chat/types/chat"
 import { settledOf, smallCard } from "@/lib/chat/small-card.mjs"
 
 type Part = { type: string; text?: string; url?: string; mediaType?: string; filename?: string; data?: { rows?: { label: string; href: string }[][] } & Partial<ChatCard> & Partial<ChatQuote> }
-export type StoredMessage = { id: string; role: string; parts: Part[]; metadata?: { at?: number; author?: string; model?: string; effort?: string; sender?: string; review?: string; matter?: string; ask?: string; note?: boolean; below?: boolean; href?: string; past?: ChatSmall; small?: ChatSmall; settled?: unknown; draft?: { state: string; hash?: string }; build?: { state?: string } } }
+export type StoredMessage = { id: string; role: string; parts: Part[]; metadata?: { at?: number; author?: string; model?: string; effort?: string; sender?: string; review?: string; matter?: string; ask?: string; note?: boolean; below?: boolean; href?: string; past?: ChatSmall; small?: ChatSmall; form?: ChatForm; settled?: unknown; draft?: { state: string; hash?: string }; build?: { state?: string } } }
 /** How a matter shows itself on a small card: its title, its drawn cover, without one the sign of its section (`facesOf`, lib/projects/matter-card.mjs). */
 export type MatterFace = { title: string; picture: string | null; sign: string }
 /** The words it needs: who wrote (the store's closed list of authors) and whose voice an agent spoke with. */
@@ -77,5 +77,7 @@ export function toChatMessage(m: StoredMessage, lang: string, ui: ChatMessageWor
     photoBelow: m.metadata?.below === true,
     quote: (m.parts.find((p) => p.type === "data-quote")?.data ?? null) as ChatQuote | null,
     small: smallOf(m, lang, face),
+    // core step 1024: a question or an answer about matters — a card of the whole width (`lib/engine/acts-face.mjs`)
+    form: m.metadata?.form ?? null,
   }
 }

@@ -13,6 +13,14 @@ the agent's command, a minute of the clock — is a FACT told to one hand (core 
 - `loop.mjs` — the loop: `said` (the person's words, kept at once), `work` (thinks what may be thought over, then shows what is to be asked), `pressed`, `stopMatter`.
 - `questions.mjs` — what holds a matter (`heldBy`) and what code asks when nothing does (`hold`); one question at a time, its hour is the matter's check that carries `ask`.
 - `think.mjs` — the core's door `/api/agents/decide` by the pack's name, and the checks of what a model answered: no field of it is believed.
+- `acts-read.mjs` — what the person's words order about the matters that are there, the reading side (core step 1024): the numbered list the head hears them beside (`listFor`, its lines byte for byte those of
+  `acts-cases.json`), and words so plain that they press the open question's key (`plainWord`). What the head answered is cleaned by `soundActs` (`think.mjs`): only the person's own words carry acts.
+- `acts-hand.mjs` — the doing side (core step 1024): close, move, show, back, by one fact, whichever matter the words were said in. Each matter it changed keeps THE IMAGE in a row `acted` of `tg_questions`
+  (what stood, and what the act left); «Вернуть» lays the first where the second still stands. `Unsaid`, thrown inside, does nothing at all: a question comes first. 🔒 A record of an act never begins with «Выполнено».
+  «Верни всё» (`every` of a `back`) takes back a whole walk, or the last act: every row carries its `round`, the rows of one matter are laid back as one image (`oneImage`), from before the first of them.
+- `acts-ask.mjs` — what is asked before an act and after it: `day`, `each`, `shift`, `alike`, `tell`. They stand aside of the matter they hang on (`ASIDE`, `hand.mjs`) and hold nothing in it.
+- `acts.mjs` — an act said in a matter's own chat and in the bot, where somebody else answers: `heardActs` takes the words for acts alone (or presses the question that stands there), `actsCame` says what became of them. No act in
+  them — the secretary, or the bot's router, hears the very same ones. The answer stands where the words were said: `about.where`, compared by `placeKey` (`hand.mjs`). `acts-bot.mjs` — how it looks in the bot.
 - `actions.mjs` — what is done in an event: the instruments (`TOOLS`), the yes to the exact text (its hash), an action follows its event. `people.mjs` — whom we write to and by what: the instrument of a
   talk is where they answered last; an address comes from the person's words, a page a tool read or somebody who wrote, never from a model or from inside a letter.
 - `tools.mjs` — the instruments themselves, outside the hand: `turnActions` begins, asks, stops; a native by its contract (`POST /api/jobs`, found by `provides:<word>`), the secretary by a run of the matter's

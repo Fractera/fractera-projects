@@ -6,7 +6,11 @@ import { inputOf, pageOf, stateOf } from "@/lib/chat/doors.mjs"
 import { linesBefore, personChat, runMatter, runNow, wordsTask } from "@/lib/matters/dispatch.mjs"
 import { elementDir } from "@/lib/cron/due"
 import { personLang } from "@/lib/cron/telegram"
+import { botOf, personZone } from "@/lib/projects/telegram.mjs"
 import { sweepNow, turnNow } from "@/lib/cron/events/thread-bound"
+import { askedAt } from "@/lib/engine/acts-ask.mjs"
+import { actsAt, drawActs } from "@/lib/engine/acts-face.mjs"
+import { heardActs } from "@/lib/engine/acts.mjs"
 import { asksNow } from "@/lib/engine/answer.mjs"
 import { saveMessage } from "@/lib/chat/store.mjs"
 import { eraseHeard } from "@/lib/engine/erase.mjs"
@@ -33,13 +37,17 @@ export async function GET(req: NextRequest) {
   const who = await adminOfMiniApp(req)
   if (who !== 200) return NextResponse.json({ ok: false }, { status: who, headers: NO_STORE })
   if (req.nextUrl.searchParams.get("run") === "1") {
-    const run = await runNow(req.nextUrl.searchParams.get("chat") ?? "")
-    return NextResponse.json({ ok: run !== null, run }, { headers: NO_STORE })
+    // core step 1024: words about matters are heard by the engine, not by the secretary — it is at work here too, and `last` says when a line of its own came
+    const of = req.nextUrl.searchParams.get("chat") ?? "", [run, acts] = await Promise.all([runNow(of), actsAt(chatSql, of).catch(() => null)])
+    const now = acts?.busy && !run?.running ? { running: true, act: null, ...(acts.since ? { since: acts.since } : {}) } : run
+    return NextResponse.json({ ok: now !== null, run: now, last: acts?.last ?? null }, { headers: NO_STORE })
   }
   const { status, body } = (await pageOf(chatSql, Object.fromEntries(req.nextUrl.searchParams))) as Page
   const small = body.messages?.some((m) => m.metadata?.settled || m.metadata?.review) ? await getNode(chatSql, body.chat).catch(() => null) : null
   const face = small ? (await facesOf(chatSql, [small], { root: elementDir(), href: req.nextUrl.pathname.split("/")[1] || "en" }))[small.id] : null
-  return NextResponse.json({ ...body, ...(face ? { face } : {}) }, { status, headers: NO_STORE })
+  // core step 1024: what was done and asked by words stands here as cards, the very ones of the chat of a day
+  const messages = body.messages && body.chat ? await drawActs(chatSql, body.messages, { dir: elementDir(), lang: personLang(), href: req.nextUrl.pathname.split("/")[1] || "en", zone: personZone(process.env), chat: body.chat }) : body.messages
+  return NextResponse.json({ ...body, ...(messages ? { messages } : {}), ...(face ? { face } : {}) }, { status, headers: NO_STORE })
 }
 
 export async function POST(req: NextRequest) {
@@ -80,10 +88,16 @@ export async function POST(req: NextRequest) {
     }
   }
   // core step 1011-6: the engine asked something in this matter — these words are its answer; what it does not find in them goes on to the executor
-  if (said && !files.length && !branch && (await asksNow(chatSql, chat).catch(() => false))) {
-    await heard(chatSql, elementDir(), { id: String(body.id), matter: chat, text: said, lang: personLang(), live: true, talk: { text, model, effort, by, kind: "talk" } })
-    turnNow()
-    return NextResponse.json({ ...body, run: { ok: true, started: true } }, { status, headers: NO_STORE })
+  // core step 1024 (Roma, Telegram 5164): «закрой», «и мастер-класс тоже», «верни» are heard here too, about any matter; nothing of it in the words, and the very same ones go to the secretary
+  if (said && !files.length && !branch) {
+    const where = { matter: chat }, id = String(body.id), lang = personLang(), asks = await asksNow(chatSql, chat).catch(() => false)
+    const talk = { text, model, effort, by, kind: "talk", recent: await linesBefore(chatSql, chat, id, { branch }) }
+    const own = asks && !(await askedAt(chatSql, where).catch(() => null))
+    if (own) await heard(chatSql, elementDir(), { id, matter: chat, text: said, lang, live: true, talk, where })
+    if (own || (await heardActs({ sql: chatSql, dir: elementDir(), lang, person: { who: tg, alone: (botOf(process.env)?.allowed.length ?? 0) < 2 } }, { id, text: said, where, talk }))) {
+      turnNow()
+      return NextResponse.json({ ...body, run: { ok: true, started: true } }, { status, headers: NO_STORE })
+    }
   }
   const run = await runMatter(chatSql, {
     chat,
