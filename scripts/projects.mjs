@@ -726,7 +726,7 @@ async function planTurn(ids, inviting = null, several = false) {
   const outs = await Promise.all(facts.map(async (f) => {
     const a = f?.state === 'done' ? JSON.parse(f.answer ?? '{}') : { road: 'waits' }, file = f?.matter ? await getNode(sql, f.matter) : null
     // 1011-11: what is asked stands in the planner's own chat; in the bot the person has only the way in. A question that waits for the answer to another one is asked there too, after it
-    const asks = file ? Boolean((await sql("SELECT id FROM tg_questions WHERE matter = ? AND live = 1 AND state = 'open' LIMIT 1", [file.id]))[0]) : false
+    const asks = file ? Boolean((await sql("SELECT id FROM tg_questions WHERE matter = ? AND live = 1 AND state = 'open' AND kind NOT IN ('day', 'each', 'tell', 'shift', 'alike') LIMIT 1", [file.id]))[0]) : false
     const reply = a.road === 'reminder' ? io.reminded(a) : a.road === 'waits' ? (LANG === 'ru' ? '🗓 Записал. Подумаю и вернусь с вопросом чуть позже.' : '🗓 Noted. I will think it over and come back with a question a little later.') : null
     return { road: a.road, file, asks, reply, there: file ? await talkedHere(sql, file.id) : false }
   }))
