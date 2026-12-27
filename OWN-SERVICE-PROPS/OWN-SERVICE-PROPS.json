@@ -45,9 +45,9 @@
       "9"
     ],
     "current": "9",
-    "state": "building",
-    "next": "Commits a and b in the copy, branch w-1024-acts; c to f wait for Roma's word",
-    "at": "2026-12-27T13:47:29.389Z"
+    "state": "waiting",
+    "next": "Step 9: a to f built and proven in the copy, branch w-1024-acts; waits for the core's look, then the merge",
+    "at": "2026-12-27T16:16:00.434Z"
   },
   "telegramBots": {
     "h2a": {
