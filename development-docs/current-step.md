@@ -13,7 +13,7 @@ not proven, changed against the plan), the letter, a clean tree, stop.
 `cap`, `whom` (`questions.mjs` WORDS, ru and en), the keys of the models only under where, when, long, guests, near, here, spot (`desk.mjs` `keysOf`), `askSame` never twice in a row. Proof: 87 of 87 by value, the red phrases of `task.md`,
 each rule taken out makes its test red. 🔒 The file `lib/engine/acts.mjs` is the core's mark that the COMMAND `acts` is there (commit d): name the new files of a and b otherwise, and say it in the report.
 **Commit b:** the acts in the hand (close, move, back, show) inside `think()` before `other` and `settle`, the image, «Вернуть». A `move` with no day, two of one name, `day_off` need questions that wait for his word: until then nothing is done and
-the words go their way of today. `every` takes only matters with an event OF that day; what stands on that day's page and was left alone is named in one line («Не трогал: «Помыть машину», у него нет дня»); a matter with live events
+the words go their way of today. `every` takes only matters with an event OF that day; what stands on that day's page and was left alone is named in one line (its words: `1024/ANSWERS-1.md`, point 3); a matter with live events
 on other days too ends only those of this day, the matter goes on.
 **Measured:** the data door takes a body of 12 MB whole in 300 ms (`1024/probes/data-door-body.mjs`, a SELECT): an image of 60 KB is no question. The six engine suites on `main`: green, 59 s side by side (`test:engine loop acts forks
 planner erase`); run them in the background, a foreground command with a timeout of 90 s or more is refused by the node.
