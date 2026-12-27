@@ -4,26 +4,22 @@
 core's answers, `1024/ANSWERS-1.md`, word for word. Roma's yes (card 8b980b93): «Да подобное решение выглядит потрясающе, главное чтобы работал также». It covers commits a and b. Commits c to f WAIT for his word on (a) to (h).
 Done the same day: the extra matter «Кулинарный мастер» (`my5t4jcx2ceb4d32`) is cancelled on Roma's word, not erased.
 
-## Letter to my next session (step 9, 2026-12-27 13:50, the window reset at 40 %: nothing of the code is begun)
-**Where:** the copy `.builder`, branch `w-1024-acts`, made from `main` and clean. 🔒 Not a line of code in the live folder, no merge, no build, no deploy, no word to the person, no paid call of the head in a and b. The branch
-`mail-foundation` rests, its last commit is 7fc8255c, its tree was clean. This record lives in the live folder (documents alone).
-**Next action:** read `1024/ANSWERS-1.md`, `1024/PLAN.md` sections 1, 2, 3 and `1024/acts-model.mjs`; then commit a, then commit b, each with its suites and guards green. After b: ten lines by `npm run reply-core` (proven by effect,
-not proven, changed against the plan), the letter, a clean tree, stop.
-**Commit a, pure code:** the list of the matters for the head (`actsList`, its lines byte for byte as in `acts.json`), `soundActs` beside `soundPlan`, the plain word as a press, the names of the matters in the questions `close`, `next`,
-`cap`, `whom` (`questions.mjs` WORDS, ru and en), the keys of the models only under where, when, long, guests, near, here, spot (`desk.mjs` `keysOf`), `askSame` never twice in a row. Proof: 87 of 87 by value, the red phrases of `task.md`,
-each rule taken out makes its test red. 🔒 The file `lib/engine/acts.mjs` is the core's mark that the COMMAND `acts` is there (commit d): name the new files of a and b otherwise, and say it in the report.
-**Commit b:** the acts in the hand (close, move, back, show) inside `think()` before `other` and `settle`, the image, «Вернуть». A `move` with no day, two of one name, `day_off` need questions that wait for his word: until then nothing is done and
-the words go their way of today. `every` takes only matters with an event OF that day; what stands on that day's page and was left alone is named in one line (its words: `1024/ANSWERS-1.md`, point 3); a matter with live events
-on other days too ends only those of this day, the matter goes on.
-**Measured:** the data door takes a body of 12 MB whole in 300 ms (`1024/probes/data-door-body.mjs`, a SELECT): an image of 60 KB is no question. The six engine suites on `main`: green, 59 s side by side (`test:engine loop acts forks
-planner erase`); run them in the background, a foreground command with a timeout of 90 s or more is refused by the node.
-**Clues, each seen by effect** (`node 1024/probes/today-engine.mjs <element folder>`): a done planned row ends its event again (`takeIn`); a shown `news` becomes `said`, `answer()` refuses it; words in a closed matter never reach the head
-(`loop.mjs:484`); a question waits 15 minutes beside another open one (`showLive`, `takeQuestions`); erasing one matter empties a shared fact, so one `acted` row a matter.
-**Clues read in the code:** a record that begins with «Выполнено» ends its entry for good (`saidDone`, `day.mjs` `closed`); `planCheck` and `letGo` take entries away whole; `h.settled()` makes the cards of a matter thin, back must take the
-mark off and not set it anew; `settleFact` settles only through `hold`, so every other matter of an act needs `takeIn` before and `settleForks`, `settleActions`, `settleQuestions` after; undecided facts of a closed matter end, as in
-`stopMatter`; `fit.mjs` asks the network, never in the hand; `talkedHere` and `tidy` must not count `acted`; `io.tell` writes into the chat of the day alone; `sureIn` takes «Cancel the haircut» for a no.
-**Red before me:** `check:passport`, 6 faults (empty `callers` of five doors, `skills[8].examples`); from `.builder` it finds no node and answers 2.
-**Clues of the house:** Russian to Roma, masculine; documents and commits in English; tests and the bench with their own `ELEMENT_DIR`.
+## Letter to my next session (step 9, 2026-12-27, the window reset at 41 % and the usage limit reached: a is done, b is written and never run)
+**Where:** the copy `.builder`, branch `w-1024-acts`: commit a `26ee3ea1`, on it one WIP commit with all of b. 🔒 No code in the live folder, no merge, no build, no deploy, no word to the person, no paid call of the head in a and b. `mail-foundation` rests.
+**The word:** commits c to f are OPEN too (the core, 13:55, whole in `1024/ANSWERS-2.md` of the data folder, above the plan where they differ). Roma, 13:53, card 951a0ec3: «Да пожалуйста начинай строительство этих четырёх экранов». Four new drawings:
+`when`, `which`, `none`, `back`. Three windows as planned: after b, after d, after f. The chat tool 1.15.0 comes from the core before e. After b: ten lines by `npm run reply-core`.
+**Commit a, proven:** engine, loop, acts, forks, planner (45), erase, acts-read, waits green on an export of that very commit; 96 of 96 real answers by value, the lines byte for byte (`acts.json` grew from 87 to 96).
+NOT done for a: «each rule taken out makes its test red» was never run (the script was lost with a refused command), the suites day, projects, chat and the guards of `prebuild` were not run on the final a (day, projects, chat were green on an earlier state of it).
+**Next action:** 1) `node lib/engine/engine.test.mjs`, `planner.test.mjs`: with b in place both were green but for one missing form of the test, mended since; 2) write `lib/engine/acts-hand.test.mjs` (and `test:acts-hand`, the line in `prebuild`, the README of the engine) and make b work;
+3) the spoiled rules of a and b, each in a copy of `lib`, side by side; 4) the guards of `prebuild`; 5) amend the WIP into commit b, report, letter.
+**What b must prove:** close, move, back, show by words through `write()` of the desk; the power cut at every write; back after a minute, after its hour, after a change of theirs, twice, the next day by words; an event closed alone; `every` with a draft and a matter that has another day; a closed matter named again;
+back with a move in one phrase; a name nobody has; `rest` planned as something new; the red phrases; no `acted` row in `talkedHere` and `tidy`; the answer shown beside another open question; `takeIn` at the next fact changes nothing.
+**How b is built:** `lib/engine/acts-hand.mjs`: `actsIn` (inside `settleFact`), `shotOf` before and after, `imageOf` the difference, `layBack`, `undoAct` for the key, `dropImages` at the minute. `Unsaid` thrown inside the hand keeps nothing at all and the words go on as talk: that is the place where c puts
+its questions (`day_off`, no day, two of one name, a repeating event, an hour behind). `loop.mjs` think() gives the list only to words with `desk`; a matter's chat and the bot are d. `hand.mjs` got `saidOf`, `unsettle`; `store.mjs` `unsettleChat`; `answer.mjs` `openNow`.
+**Decided against the plan, to be told in the report:** `every` out of single numbers only when they are exactly the matters of that day; the same question asked twice already gets a line of its own («Не разобрался…», «Хорошо.»); after an act a question is asked only when nothing holds the matter; the hour that is taken, `skip` of a repeating event: c.
+Open: an erased matter's title stays in the text of the act that closed several.
+**Clues:** «Выполнено» may never begin a record of an act; the file `lib/engine/acts.mjs` is born in d only; a foreground command with a timeout of 85 s is refused whole, nothing of it runs; `git apply --unidiff-zero` puts hunks in wrong places; an export needs `DESIGN-CONFIG/design-config.json` (ignored by git) and `node_modules`.
+**Red before me:** `check:passport`, 6 faults; from `.builder` it finds no node and answers 2. **The house:** Russian to Roma, masculine; documents and commits in English; tests with their own `ELEMENT_DIR`.
 
 **Step 1015, the letters and the matters (2026-12-26): PLAN ONLY, written, no code.** On the core's order (Roma's «Да» to the card f7fe3028): the HQ's side by section 10 of the contract. The contract and the plan lie in this
 element's data folder, `1015-mail/CONTRACT.md` and `1015-mail/PLAN.md`. Waits for: the core's judgement, the plan of «Почта», Roma's «да» to the price; who writes the code (the template or this element) is decided after it. 🔒 Not a line of code before that.
