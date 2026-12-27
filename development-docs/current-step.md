@@ -4,7 +4,13 @@
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-1-task.md`, `CORE-ANSWERS.md`,
 `part-6-examples.json` (by the name of an example), `PLAN.md` section 6. Commits 1-7 and 9; 8 waits for his word on the drawings.
 
-## Letter to my next session (step 1015, STOPPED after commit 9, on the core's word: the report is given, nothing is begun; commit 8 waits for the architect's word on the drawings)
+## Letter to my next session (step 1015, 2026-12-27, 19:10: the core's word to build commits 10-13; nothing of them is begun; the window was cleared first)
+**The word, from the core as a «Build process: AGREED PLAN»** (answer in Russian, masculine; documents and commits in English): the whole task is `1015-mail/part-2-task.md` of the element's data folder, read it first. Build exactly it; a step that turns out impossible, a screen left out or a new one: stop and tell the core before the code (`ask-core` / `reply-core`). Roma's yes: 26 December 18:16 «Да но последовательно … Сначала фундамент потом разбор», 22:08 «Дальше да», 27 December 09:59 card d29df406 «Да».
+**First, a piece of its own:** carry `main` (`18ffb51e`, step 1024 in it, LIVE since 18:58 UTC) into this branch `mail-foundation` (`7fc8255c`, 16 ahead, 25 behind); seven files were changed by both. Where they disagree, 1024 is live and accepted: its behaviour stays. Proof: all suites of 1024 and of part 1 of the mail green. **Then** commits 10, 11, 12, 13, each with its proof and its negative, one patch a commit into `1015-mail/patches/`. Stop after 13, or at the nearest commit when the window nears 250 thousand tokens: record, all committed, patches, one `reply-core` of at most ten lines.
+**Where:** the copy `.builder` (now on `mail-foundation`), never the live folder, not one changed file there. Not yours: a deploy, a merge into main, a `next build`, a call of a model, a real mailbox, a word to the person. Slow checks side by side in one call, in the background when over two minutes. Do not begin the walk of 1024.
+**The bench:** memory «builder-bench-recipe»; her bench of the mail is named by the task.
+
+## The letter before it (step 1015, STOPPED after commit 9, on the core's word: the report is given, nothing is begun; commit 8 waits for the architect's word on the drawings)
 **Where:** the copy `.builder`, branch `mail-foundation` (from main 7679a2ae). 🔒 Not a line in the live folder, no merge, no build, no deploy, no model, no word to the person. One patch a commit goes to `1015-mail/patches/`
 (`git format-patch -1 --start-number <N> -o …`); this record has a commit of its own and no patch.
 **Done:** 1 = 4dd2ca05, the tables `tg_letters`, `tg_candidates`, `OF_MATTER`, the guard. 2 = the commit «Mail foundation 2»: `lib/engine/mail-in.mjs` (`soundHead`, `bookOf` with `place` and `put`, `whose`),
