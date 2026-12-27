@@ -19,7 +19,7 @@ import { elementRoot } from "@/lib/page-tree"
 //   GET ?at=projects                            → { numbers, stats }           917: the home screen — over every group
 //   GET ?at=<group>/<item>[/<folder id>]&sort=actual|last|popular|near&offset=N → { numbers (the first page), rows, total, next } — ten rows
 //                                                a page, sorted here (Roma 3635: «ленивая загрузка например по 10 записей»)
-//   GET ?at=<group>/<item>/<file id>            → { numbers, file, artifacts, steps }  a file, its artifacts (912-7), its steps
+//   GET ?at=<group>/<item>/<file id>            → { numbers, file, artifacts, steps }  a file, its artifacts (912-7), its steps; core step 1015: a letter is a step with its own keys
 //   GET ?at=<group>/<item>/<file id>/<artifact> → { artifact, search }         912-7: an artifact with its body, for its screen; step 8: a checklist
 //                                                with the person's ticks and answers in its text — `&live=1`: with the marks of its living lines
 //   POST { at: "<group>/<item>[/<folder id>]", kind: "folder" | "file", title } → { ok, id, href } — «＋ Добавить» on any level
@@ -71,7 +71,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ lang
     const head = await nodeHead(project, parts[2])
     if (!head) return answer({ ok: false, error: "no-node" }, 404)
     if (head.kind === "folder") return answer({ ok: true, ...(await levelOf(project, head.id, page)) })
-    return answer({ ok: true, ...(await fileOf(project, head.id)) })
+    return answer({ ok: true, ...(await fileOf(project, head.id, (await params).lang)) })
   } catch (err) {
     console.error("[tg] the level", parts.join("/"), "is not read:", err)
     return answer({ ok: false, error: "no-data" }, 503)

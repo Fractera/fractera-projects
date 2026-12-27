@@ -22,6 +22,7 @@
 // 968-B3: every matter opens as its talk with the field, an empty one too.
 // core step 1011-11 (Roma, 2026-12-24, Telegram 4293: «каждое дело именно тут имеет переключатель: чат, артефакт, карта»): the strip and its sheets gave way to the three sides. «Артефакт» — the sheet of paper counted
 // from the matter's events (matter-paper), under it the artifacts it holds and its records; «Карта» — its places (matter-map). The talk stays mounted behind them: what is being written in its field is not lost.
+// core step 1015 (the drawing 1b): a letter is a step of that history; opened, it has its own keys (letter-keys) above «Перейти в чат». What came by mail happened at no place, so nothing is marked there.
 
 import { ChevronDown, FileText, ListChecks } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
@@ -39,6 +40,7 @@ import { type TgSide, TgSides } from "../../../_components/tg-sides.client"
 import { toTalkEnd } from "@/components/tg/tg-talk-end.client"
 import { TgToChat, useInsideTelegram } from "../../../_components/tg-to-chat.client"
 import type { TreeArtifact, TreeFile, TreeStep } from "../../../_libs/threads"
+import { LetterKeys } from "./letter-keys.client"
 import { useBranchHash } from "./matter-branches.client"
 import { type MatterChatState, TgMatterChat } from "./matter-chat.client"
 import { useMatterPaper } from "./matter-door.client"
@@ -65,19 +67,18 @@ export function TgFile({ lang, at, path, title, crumb, where, href, ui, timeline
   const inside = useInsideTelegram()
   const thread = at.split("/").at(-1) ?? ""
 
-  const load = useCallback(() => {
-    let live = true
+  const read = useCallback((live: () => boolean = () => true) => {
     setFailed(false)
-    fetch(`/${lang}/tg/api/level?at=${encodeURIComponent(at)}`, { cache: "no-store" })
+    return fetch(`/${lang}/tg/api/level?at=${encodeURIComponent(at)}`, { cache: "no-store" })
       .then((r) => r.json())
       .then((j: { ok?: boolean } & Partial<Data>) => {
-        if (!live) return
+        if (!live()) return
         if (j.ok && j.file && j.steps) setData({ file: j.file, artifacts: j.artifacts ?? [], steps: j.steps })
         else setFailed(true)
       })
-      .catch(() => { if (live) setFailed(true) })
-    return () => { live = false }
+      .catch(() => { if (live()) setFailed(true) })
   }, [lang, at])
+  const load = useCallback(() => { let live = true; void read(() => live); return () => { live = false } }, [read])
   useEffect(() => load(), [load])
 
   // 916: a step's photo or video through the Mini App's locked door (the same one as an artifact's pictures)
@@ -85,12 +86,12 @@ export function TgFile({ lang, at, path, title, crumb, where, href, ui, timeline
 
   // 912-3: at the bottom of every opened step — the way to the chat about it (drawn only inside Telegram, where the chat is); 917: and
   // «Отметить место здесь» — the person's point becomes the step's place (Telegram's LocationManager, a browser's own outside it)
-  const toStep = useCallback((s: TimelineStep) => (
+  const toStep = useCallback((s: TreeStep) => (
     <div className="flex flex-col gap-2" data-block="tg-file-step-actions">
-      <TgMarkPlace lang={lang} onDone={() => { load() }} step={s} ui={ui.map} />
+      {s.letter ? <LetterKeys {...s.letter} lang={lang} matter={thread} onDone={read} ui={ui.chat.asked} /> : <TgMarkPlace lang={lang} onDone={() => { load() }} step={s} ui={ui.map} />}
       {inside ? <TgToChat compact hint="" label={toChat} lang={lang} section={{ path, href, thread, event: s.id }} /> : null}
     </div>
-  ), [toChat, lang, path, href, thread, inside, ui.map, load])
+  ), [toChat, lang, path, href, thread, inside, ui.map, ui.chat.asked, load, read])
   // 917 (Roma 4030): a step's place on the map — Google Maps, or Telegram's own place in the chat
   const placeAction = useCallback((s: TimelineStep) => <TgStepMap inside={inside} lang={lang} step={s} ui={ui.map} />, [inside, lang, ui.map])
   // 917-8: the next contact's «Другое время» and «Не напоминать»; a press that worked reloads the matter

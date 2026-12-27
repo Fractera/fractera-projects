@@ -1,8 +1,11 @@
 import "server-only"
+import type { ChatButton } from "@/_tools/chat/types/chat"
 import type { TimelineStep } from "@/_tools/thread-timeline/types/thread-timeline"
 import { readPlan } from "@/lib/cron/due"
 import { entryChecks, hm, occursOn } from "@/lib/cron/occurs.mjs"
+import { personLang } from "@/lib/cron/telegram"
 import { db } from "@/lib/db"
+import { letterSteps } from "@/lib/engine/letter-cards.mjs"
 import { dataServiceReady } from "@/lib/fractera/data-service"
 import { learn } from "@/lib/fractera/knowledge"
 import { forget, remember } from "@/lib/fractera/vectors"
@@ -19,6 +22,7 @@ import { choiceOf, openDrafts } from "@/lib/projects/choices.mjs"
 import { fileMarks, sumMarks } from "@/lib/projects/marks.mjs"
 import { distanceM, placeOfMatter, placesOfEvents } from "@/lib/projects/places.mjs"
 import { placeNextOf } from "@/lib/projects/near.mjs"
+import { personZone } from "@/lib/projects/telegram.mjs"
 import { liveBody } from "@/lib/artifacts/text.mjs"
 import { readText } from "@/lib/projects/answers.mjs"
 import { photosWord } from "@/components/artifacts/artifact-live.i18n"
@@ -37,8 +41,8 @@ export type Numbers = { records: number; withTasks: number; today: number }
 /** 916 (Roma, Telegram 3997, 4007): the status marks of a row — every file below it, overdue · active · done. */
 export type Marks = { overdue: number; active: number; done: number }
 export type TreeRow = { id: string; kind: "folder" | "file"; title: string; when: number; state: string; line: string | null; soon: number | null; marks?: Marks; records?: number; distance?: number | null; cover?: string | null }
-/** A step of a file — the shape the timeline tool draws (912-3). */
-export type TreeStep = TimelineStep
+/** A step of a file — the shape the timeline tool draws (912-3). Core step 1015: `letter` — this step is a letter: what is asked about it and its keys, drawn at the bottom of the opened step. */
+export type TreeStep = TimelineStep & { letter?: { ask: string | null; keys: ChatButton[] } }
 /** 916: `late` — the minute of its next step when that minute passed undone (the file is overdue); `soon` — the next minute ahead. */
 export type TreeFile = { id: string; title: string; state: string; summary: string; nextStep: string | null; soon: number | null; late: number | null
   /** 918: the next contact BY PLACE — the file's armed plan (`lib/projects/near.mjs`): its place's name and circle in metres */
@@ -261,23 +265,26 @@ export async function levelOf(project: string, folder: string | null, { sort = D
   return { ...(numbers ? { numbers } : {}), rows: page, total: all.length, next: offset + PAGE < all.length ? offset + PAGE : null }
 }
 
-/** A file with its numbers (its records, steps with a task on, today's), its artifacts (912-7) and its steps, the newest first. */
-export async function fileOf(project: string, id: string): Promise<{ numbers: Numbers; file: TreeFile; artifacts: TreeArtifact[]; steps: TreeStep[] } | null> {
+/** A file with its numbers (its records, steps with a task on, today's), its artifacts (912-7) and its steps, the newest first. `href` — the language of the screen's address: a letter's page is under it. */
+export async function fileOf(project: string, id: string, href: string): Promise<{ numbers: Numbers; file: TreeFile; artifacts: TreeArtifact[]; steps: TreeStep[] } | null> {
   const node = await getNode(sql, id)
   if (!node || node.project !== project || node.kind !== "file") return null
   const events = await listEvents(sql, id)
   const media = (await mediaOfEvents(sql, events.map((e: Row) => e.id))) as Map<string, { id: string; type: string }[]>
   const places = (await placesOfEvents(sql, events as { id: string; at: number; happened_at?: number | null }[])) as Map<string, TreePlace>
+  const letters = await letterSteps(sql, id, { lang: personLang(), href, zone: personZone(process.env) }).catch((e: unknown) => { console.error(`[engine] the letters of ${id} are bare lines of its history now: ${String((e as Error)?.message ?? e).slice(0, 200)}`); return null })
   return {
     numbers: fileNumbers(node, events, checks()) as Numbers,
     artifacts: (await listArtifacts(sql, id)).map((a: Row) => ({ id: a.id, tool: a.tool, title: a.title, updatedAt: a.updated_at })),
     file: { id: node.id, title: node.title, state: node.state, summary: node.summary, nextStep: node.next_step, soon: soonest([node.next_entry]), late: lateOf(node, events),
       nextPlace: await placeNextOf(sql, id).then((r: Row | null) => (r ? { name: r.name, radius: r.radius_m } : null)) },
-    steps: events.map((e: Row) => ({
+    // core step 1015: a letter this matter wrote is not a step of its own, «Отправлено» says it once for them all
+    steps: events.filter((e: Row) => letters?.get(e.id) !== null).map((e: Row) => ({
       id: e.id, kind: e.kind, status: e.status, at: e.at, happened: e.happened_at ?? null, text: e.text, task: e.task, got: e.got, result: e.result, parent: e.parent,
       soon: e.status === "planned" ? soonest([e.entry]) : null,
       media: media.get(e.id) ?? [],
       place: places.get(e.id) ?? null,
+      ...letters?.get(e.id),
     })),
   }
 }
