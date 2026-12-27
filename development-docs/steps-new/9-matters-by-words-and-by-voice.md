@@ -73,3 +73,7 @@ which one of how many and its name in bold, the hour, four keys. (3) The list of
 **The proofs, on a bench of its own:** the walk's 26 phrases between the halves; every table, the calendar, the log, the vectors, the graph and the pictures as before, but for 55 rows of the journal with a kind and a minute alone; stopped at four places and run again, the same end.
 **What the walk's table got wrong:** «Созвон перенеси на среду» said in the plan's chat is the last act there, so «Верни всё» takes back the call alone; said in the call's own chat it gives the drawing. After «Оставь» one more «Верни всё» is needed.
 **Three gaps of «сотри дело»** found on the way, told to the core, not touched: the files of a drawn cover, the names in the clock's log, a phrase about another matter that goes with the erased one.
+## 14. The merge (2026-12-27; the core's ninth word)
+**Accepted whole:** the core laid the patches over the template in its own copy (19 suites green, the types clean, the code read) and walked with the real model and its half of `every: true`: after the walk «Верни всё» brought back both matters with their hours, after «Закрывай всё на сегодня» all three.
+**The way into main:** main joined into the branch in the copy (`7fcd48cf`, the tree is the branch's), the two mends (`25d72358`), then `npm run builder -- merge`: the node's hook takes no `git merge` in the main folder.
+**The deploy is the core's,** in the same minutes as its own build. Then the walk on Roma's own word, then the small piece of `backlog.md` («сотри дело»).

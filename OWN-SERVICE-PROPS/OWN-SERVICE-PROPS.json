@@ -46,8 +46,8 @@
     ],
     "current": "9",
     "state": "waiting",
-    "next": "Step 9: a to f and «верни всё» built and proven in the copy, branch w-1024-acts; waits for the core's check, then the merge",
-    "at": "2026-12-27T17:13:00.408Z"
+    "next": "Step 9 is accepted by the core and goes into main by builder -- merge; then the core's deploy, then the walk on Roma's own word",
+    "at": "2026-12-27T18:05:50.060Z"
   },
   "telegramBots": {
     "h2a": {
