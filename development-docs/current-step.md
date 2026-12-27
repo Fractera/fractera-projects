@@ -1,9 +1,29 @@
 # Current step
 
-**Step 9 (core step 1024), matters by words and by voice (2026-12-27): PLAN ONLY, written, no code.** On the core's order. The plan: `steps-new/9-matters-by-words-and-by-voice.md`, whole in this element's data folder,
-`1024/PLAN.md`, beside the contract `1024/task.md`, the drawings and the 87 answers. Waits for: the core's judgement, Roma's word on eight things he has not seen, then his «да». 🔒 Not a line of code before that. Then: the branch
-`w-1024-acts` from `main`, commit a (pure code). `mail-foundation` rests. The six engine suites on `main` were green on 27 December, 59 s side by side.
+**Step 9 ACTIVE (core step 1024), matters by words and by voice (since 2026-12-27).** The plan is agreed: `steps-new/9-matters-by-words-and-by-voice.md`, whole in this element's data folder, `1024/PLAN.md`. Above it stand the
+core's answers, `1024/ANSWERS-1.md`, word for word. Roma's yes (card 8b980b93): «Да подобное решение выглядит потрясающе, главное чтобы работал также». It covers commits a and b. Commits c to f WAIT for his word on (a) to (h).
 Done the same day: the extra matter «Кулинарный мастер» (`my5t4jcx2ceb4d32`) is cancelled on Roma's word, not erased.
+
+## Letter to my next session (step 9, 2026-12-27 13:50, the window reset at 40 %: nothing of the code is begun)
+**Where:** the copy `.builder`, branch `w-1024-acts`, made from `main` and clean. 🔒 Not a line of code in the live folder, no merge, no build, no deploy, no word to the person, no paid call of the head in a and b. The branch
+`mail-foundation` rests, its last commit is 7fc8255c, its tree was clean. This record lives in the live folder (documents alone).
+**Next action:** read `1024/ANSWERS-1.md`, `1024/PLAN.md` sections 1, 2, 3 and `1024/acts-model.mjs`; then commit a, then commit b, each with its suites and guards green. After b: ten lines by `npm run reply-core` (proven by effect,
+not proven, changed against the plan), the letter, a clean tree, stop.
+**Commit a, pure code:** the list of the matters for the head (`actsList`, its lines byte for byte as in `acts.json`), `soundActs` beside `soundPlan`, the plain word as a press, the names of the matters in the questions `close`, `next`,
+`cap`, `whom` (`questions.mjs` WORDS, ru and en), the keys of the models only under where, when, long, guests, near, here, spot (`desk.mjs` `keysOf`), `askSame` never twice in a row. Proof: 87 of 87 by value, the red phrases of `task.md`,
+each rule taken out makes its test red. 🔒 The file `lib/engine/acts.mjs` is the core's mark that the COMMAND `acts` is there (commit d): name the new files of a and b otherwise, and say it in the report.
+**Commit b:** the acts in the hand (close, move, back, show) inside `think()` before `other` and `settle`, the image, «Вернуть». A `move` with no day, two of one name, `day_off` need questions that wait for his word: until then nothing is done and
+the words go their way of today. `every` takes only matters with an event OF that day; what stands on that day's page and was left alone is named in one line («Не трогал: «Помыть машину», у него нет дня»); a matter with live events
+on other days too ends only those of this day, the matter goes on.
+**Measured:** the data door takes a body of 12 MB whole in 300 ms (`1024/probes/data-door-body.mjs`, a SELECT): an image of 60 KB is no question. The six engine suites on `main`: green, 59 s side by side (`test:engine loop acts forks
+planner erase`); run them in the background, a foreground command with a timeout of 90 s or more is refused by the node.
+**Clues, each seen by effect** (`node 1024/probes/today-engine.mjs <element folder>`): a done planned row ends its event again (`takeIn`); a shown `news` becomes `said`, `answer()` refuses it; words in a closed matter never reach the head
+(`loop.mjs:484`); a question waits 15 minutes beside another open one (`showLive`, `takeQuestions`); erasing one matter empties a shared fact, so one `acted` row a matter.
+**Clues read in the code:** a record that begins with «Выполнено» ends its entry for good (`saidDone`, `day.mjs` `closed`); `planCheck` and `letGo` take entries away whole; `h.settled()` makes the cards of a matter thin, back must take the
+mark off and not set it anew; `settleFact` settles only through `hold`, so every other matter of an act needs `takeIn` before and `settleForks`, `settleActions`, `settleQuestions` after; undecided facts of a closed matter end, as in
+`stopMatter`; `fit.mjs` asks the network, never in the hand; `talkedHere` and `tidy` must not count `acted`; `io.tell` writes into the chat of the day alone; `sureIn` takes «Cancel the haircut» for a no.
+**Red before me:** `check:passport`, 6 faults (empty `callers` of five doors, `skills[8].examples`); from `.builder` it finds no node and answers 2.
+**Clues of the house:** Russian to Roma, masculine; documents and commits in English; tests and the bench with their own `ELEMENT_DIR`.
 
 **Step 1015, the letters and the matters (2026-12-26): PLAN ONLY, written, no code.** On the core's order (Roma's «Да» to the card f7fe3028): the HQ's side by section 10 of the contract. The contract and the plan lie in this
 element's data folder, `1015-mail/CONTRACT.md` and `1015-mail/PLAN.md`. Waits for: the core's judgement, the plan of «Почта», Roma's «да» to the price; who writes the code (the template or this element) is decided after it. 🔒 Not a line of code before that.
