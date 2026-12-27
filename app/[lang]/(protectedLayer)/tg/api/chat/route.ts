@@ -6,7 +6,10 @@ import { inputOf, pageOf, stateOf } from "@/lib/chat/doors.mjs"
 import { linesBefore, personChat, runMatter, runNow, wordsTask } from "@/lib/matters/dispatch.mjs"
 import { elementDir } from "@/lib/cron/due"
 import { personLang } from "@/lib/cron/telegram"
+import { botOf } from "@/lib/projects/telegram.mjs"
 import { sweepNow, turnNow } from "@/lib/cron/events/thread-bound"
+import { askedAt } from "@/lib/engine/acts-ask.mjs"
+import { heardActs } from "@/lib/engine/acts.mjs"
 import { asksNow } from "@/lib/engine/answer.mjs"
 import { saveMessage } from "@/lib/chat/store.mjs"
 import { eraseHeard } from "@/lib/engine/erase.mjs"
@@ -80,10 +83,16 @@ export async function POST(req: NextRequest) {
     }
   }
   // core step 1011-6: the engine asked something in this matter — these words are its answer; what it does not find in them goes on to the executor
-  if (said && !files.length && !branch && (await asksNow(chatSql, chat).catch(() => false))) {
-    await heard(chatSql, elementDir(), { id: String(body.id), matter: chat, text: said, lang: personLang(), live: true, talk: { text, model, effort, by, kind: "talk" } })
-    turnNow()
-    return NextResponse.json({ ...body, run: { ok: true, started: true } }, { status, headers: NO_STORE })
+  // core step 1024 (Roma, Telegram 5164): «закрой», «и мастер-класс тоже», «верни» are heard here too, about any matter; nothing of it in the words, and the very same ones go to the secretary
+  if (said && !files.length && !branch) {
+    const where = { matter: chat }, id = String(body.id), lang = personLang(), asks = await asksNow(chatSql, chat).catch(() => false)
+    const talk = { text, model, effort, by, kind: "talk", recent: await linesBefore(chatSql, chat, id, { branch }) }
+    const own = asks && !(await askedAt(chatSql, where).catch(() => null))
+    if (own) await heard(chatSql, elementDir(), { id, matter: chat, text: said, lang, live: true, talk, where })
+    if (own || (await heardActs({ sql: chatSql, dir: elementDir(), lang, person: { who: tg, alone: (botOf(process.env)?.allowed.length ?? 0) < 2 } }, { id, text: said, where, talk }))) {
+      turnNow()
+      return NextResponse.json({ ...body, run: { ok: true, started: true } }, { status, headers: NO_STORE })
+    }
   }
   const run = await runMatter(chatSql, {
     chat,
