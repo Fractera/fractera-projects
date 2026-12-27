@@ -204,9 +204,10 @@ export async function loopTurn(): Promise<string | null> {
       const io = liveIo({ sql, dir, lang: personLang() })
       const r = await work(sql, dir, {
         ...io,
+        // what has no hour of the calendar — news, «Не знаю, ушло ли письмо» — is said as it is, once
         say: (list: { q: Row; file: Row }[]) => {
           const at = new Map(readSchedule(dir).schedules.map((s: Row) => [s.id, s]))
-          const through = list.flatMap(({ q, file }) => { const s = at.get(q.entry) ?? (q.kind === "news" ? { id: `news-${q.id}`, event: "node-notice", name: q.text, thread: q.matter, ask: q.id, repeat: "once" } : null); return s ? [{ s: { ...s, message: q.text } as CronSchedule, file }] : [] })
+          const through = list.flatMap(({ q, file }) => { const s = at.get(q.entry) ?? (!q.entry ? { id: `news-${q.id}`, event: "node-notice", name: q.text, thread: q.matter, ask: q.id, repeat: "once" } : null); return s ? [{ s: { ...s, message: q.text } as CronSchedule, file }] : [] })
           return through.length ? nudge(through) : Promise.resolve({ ok: false })
         },
       })
