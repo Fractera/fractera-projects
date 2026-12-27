@@ -5,6 +5,7 @@ import { turnNow } from "@/lib/cron/events/thread-bound"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
 import { personLang } from "@/lib/cron/telegram"
 import { answer as pressAnswer, openNow, questionOf } from "@/lib/engine/answer.mjs"
+import { askCard } from "@/lib/engine/letter-cards.mjs"
 import { fileHref } from "@/lib/projects/clock.mjs"
 import { personZone } from "@/lib/projects/telegram.mjs"
 import { getNode } from "@/lib/projects/threads.mjs"
@@ -14,7 +15,7 @@ import { personOf } from "../../_libs/person"
 
 // THE PLANNER'S QUESTION (core step 1011-6; Roma, 2026-12-24, Telegram 4105, 4110). The buttons under its message in the general chat open the window `tg/ask/<id>?v=<number>`, and the window presses here;
 // so does the chat of its matter, opened from «Ждут вас» with `?ask=<id>` (core step 1015):
-//   GET ?id=          → { ok, ask: { id, open, text, at, title, href, options: [{ v, label, quiet?, href? }] } }   `href` — the matter's own screen, `at` — since when it is asked, unix seconds
+//   GET ?id=          → { ok, ask: { id, open, text, at, title, href, options: [{ v, label, quiet?, href? }], card? } }   `href` — the matter's own screen, `at` — since when it is asked, unix seconds, `card` — it is a card of its matter's talk (`letter-cards.mjs`)
 //   POST { id, v }    → { ok, label }   the press is done; what comes next — another question or the matter's card — goes into the chat by itself
 // Refusals: 400 a bad body · 404 no such question · 409 `answered`, `past` (that hour is behind), `no-hour` (nothing fits that day), `no-button`. No model waits here; locked as every door of the Mini App, never cached.
 export const dynamic = "force-dynamic"
@@ -28,7 +29,8 @@ export async function GET(req: NextRequest) {
   if (!q) return say({ ok: false, error: "no-ask" }, 404)
   const file = await getNode(sql, q.matter), lang = req.nextUrl.pathname.split("/")[1] || "en"
   const options = (q.buttons as [string, string][]).flatMap(([value, label], v) => (value === "words" ? [] : [{ v, label, ...(value === "later" ? { quiet: true } : {}), ...(value === "box" ? { href: `/${lang}/tg/mail` } : {}) }]))
-  return say({ ok: true, ask: { id: q.id, open: openNow(q), text: plainText(q.text), at: q.shown || q.created_at, title: file?.title ?? "", href: file ? fileHref(file, lang) : null, options } })
+  const card = await askCard(sql, { ...q, of_state: file?.state }, { lang: personLang(), href: lang, zone: personZone(process.env) })
+  return say({ ok: true, ask: { id: q.id, open: openNow(q), text: plainText(q.text), at: q.shown || q.created_at, title: file?.title ?? "", href: file ? fileHref(file, lang) : null, options, ...(card ? { card } : {}) } })
 }
 
 export async function POST(req: NextRequest) {

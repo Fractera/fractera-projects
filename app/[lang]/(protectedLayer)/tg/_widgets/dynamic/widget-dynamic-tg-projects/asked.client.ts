@@ -10,10 +10,10 @@ import { fill } from "@/lib/words"
 import type { TreeUi } from "./ui.i18n"
 
 type Option = { v: number; label: string; href?: string }
-type Ask = { id: string; open: boolean; text: string; at: number; options: Option[] }
+type Ask = { id: string; open: boolean; text: string; at: number; options: Option[]; /** the talk draws it as a card of its own (`lib/engine/letter-cards.mjs`), pressed by `tg-acts` */ card?: Pick<ChatMessage, "form" | "small"> }
 type Said = { ok?: boolean; error?: string; label?: string; ask?: Ask }
 
-const ID = /^[a-z0-9]{8,40}$/, PRESS = "ask:"
+const ID = /^[a-z0-9]{8,40}$/, PRESS = "ask:", CARD = "asks-"
 /** Two or three short answers share a row; longer ones stand under one another. */
 const inRows = (keys: ChatButton[]) => (keys.length < 4 && keys.every((k) => k.label.length < 15) ? [keys] : keys.map((k) => [k]))
 const call = async (url: string, body?: object): Promise<Said> => {
@@ -48,17 +48,19 @@ export function useMatterAsk({ lang, matter, inside, rows, ui, onDone }: {
 
   const words = ask ? askOf(ask.text, matter) : "", when = ask ? new Date(ask.at * 1000) : null
   const message: ChatMessage | null = !ask || inside ? null
+    : ask.card ? { id: `${CARD}${ask.id}`, from: "assistant", text: null, ...ask.card }
     : taken !== null ? { id: `${PRESS}${ask.id}`, from: "assistant", text: null, small: smallCard({ title: words, line: fill(ui.answered, { what: taken }) }, { lang }) }
     : {
       id: `${PRESS}${ask.id}`, from: "assistant", text: words, who: ui.who, time: when ? new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(when) : null,
       buttons: ask.open && ask.options.length ? inRows(ask.options.map((o) => (o.href ? { label: o.label, href: o.href } : { label: o.label, press: `${PRESS}${o.v}` }))) : undefined,
     }
   return {
-    // it ends the talk they came to; what was said after they came stands under it
-    place: (list) => {
-      if (!message) return list
+    // it ends the talk they came to; what was said after they came stands under it. One that is a card of the talk leaves its own hour for it: it is never seen twice
+    place: (all) => {
+      if (!message) return all
+      const own = all.find((m) => m.id === message.id && m.id.startsWith(CARD)), said = own ? { ...own, day: null } : message, list = own ? all.filter((m) => m !== own) : all
       const after = rows.find((m) => (m.metadata?.at ?? 0) > opened.current)?.id, i = after ? list.findIndex((m) => m.id === after) : -1
-      return i < 0 ? [...list, message] : [...list.slice(0, i), message, ...list.slice(i)]
+      return i < 0 ? [...list, said] : [...list.slice(0, i), said, ...list.slice(i)]
     },
     onKey, busy, failed,
   }
