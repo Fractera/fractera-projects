@@ -12,6 +12,7 @@ import { askedAt } from "@/lib/engine/acts-ask.mjs"
 import { actsAt, drawActs } from "@/lib/engine/acts-face.mjs"
 import { heardActs } from "@/lib/engine/acts.mjs"
 import { asksNow } from "@/lib/engine/answer.mjs"
+import { drawLetters, lettersAt } from "@/lib/engine/letter-cards.mjs"
 import { saveMessage } from "@/lib/chat/store.mjs"
 import { eraseHeard } from "@/lib/engine/erase.mjs"
 import { branchMoved, said as heard } from "@/lib/engine/loop.mjs"
@@ -29,6 +30,7 @@ import { adminOfMiniApp, adminSessionOfMiniApp } from "../../_libs/admin-only"
 // never to the face. The answer carries `run`: started · queued · { ok: false, reason } — the words are in the chat whatever happened.
 // core step 993-11-2 (Roma 3499, the mock 3564–3567): GET `?chat=<id>&run=1` → `{ ok, run }` — what the matter's executor does at this
 // minute (`runNow`: running with its act, queued, or not), for the chat's live bubble; asked by the open screen, never kept.
+// core step 1015: the letters of the matter stand in its own talk at their hours (`lib/engine/letter-cards.mjs`); a branch's talk has none. `last` of `run=1` changes with them.
 // core step 1016 (Roma 4778): a page that holds the morning question, or one dealt with (`metadata.settled`), says how the matter shows itself — `face: { title, picture, sign }`, for its small card.
 export const dynamic = "force-dynamic"
 const NO_STORE = { "Cache-Control": "no-store" }
@@ -38,15 +40,18 @@ export async function GET(req: NextRequest) {
   if (who !== 200) return NextResponse.json({ ok: false }, { status: who, headers: NO_STORE })
   if (req.nextUrl.searchParams.get("run") === "1") {
     // core step 1024: words about matters are heard by the engine, not by the secretary — it is at work here too, and `last` says when a line of its own came
-    const of = req.nextUrl.searchParams.get("chat") ?? "", [run, acts] = await Promise.all([runNow(of), actsAt(chatSql, of).catch(() => null)])
+    const of = req.nextUrl.searchParams.get("chat") ?? "", [run, acts, letters] = await Promise.all([runNow(of), actsAt(chatSql, of).catch(() => null), lettersAt(chatSql, of).catch(() => null)])
     const now = acts?.busy && !run?.running ? { running: true, act: null, ...(acts.since ? { since: acts.since } : {}) } : run
-    return NextResponse.json({ ok: now !== null, run: now, last: acts?.last ?? null }, { headers: NO_STORE })
+    return NextResponse.json({ ok: now !== null, run: now, last: [acts?.last, letters].filter(Boolean).join(" ") || null }, { headers: NO_STORE })
   }
-  const { status, body } = (await pageOf(chatSql, Object.fromEntries(req.nextUrl.searchParams))) as Page
+  const asked = Object.fromEntries(req.nextUrl.searchParams), { status, body } = (await pageOf(chatSql, asked)) as Page
   const small = body.messages?.some((m) => m.metadata?.settled || m.metadata?.review) ? await getNode(chatSql, body.chat).catch(() => null) : null
   const face = small ? (await facesOf(chatSql, [small], { root: elementDir(), href: req.nextUrl.pathname.split("/")[1] || "en" }))[small.id] : null
   // core step 1024: what was done and asked by words stands here as cards, the very ones of the chat of a day
-  const messages = body.messages && body.chat ? await drawActs(chatSql, body.messages, { dir: elementDir(), lang: personLang(), href: req.nextUrl.pathname.split("/")[1] || "en", zone: personZone(process.env), chat: body.chat }) : body.messages
+  const at = { lang: personLang(), href: req.nextUrl.pathname.split("/")[1] || "en", zone: personZone(process.env) }
+  const acted = body.messages && body.chat ? await drawActs(chatSql, body.messages, { dir: elementDir(), ...at, chat: body.chat }) : body.messages
+  const whole = asked.trunk === "1" && !asked.around && !asked.after
+  const messages = acted && body.chat && whole ? await drawLetters(chatSql, { messages: acted, before: body.before }, { chat: body.chat, before: asked.before ?? null, ...at }).catch((e: unknown) => { console.error(`[engine] the letters of ${body.chat} are not in its talk now: ${String((e as Error)?.message ?? e).slice(0, 200)}`); return acted }) : acted
   return NextResponse.json({ ...body, ...(messages ? { messages } : {}), ...(face ? { face } : {}) }, { status, headers: NO_STORE })
 }
 
@@ -111,5 +116,5 @@ export async function POST(req: NextRequest) {
 }
 
 type Input = { text?: unknown; branch?: unknown; replyTo?: unknown; state?: unknown; reason?: unknown; files?: unknown; title?: unknown; model?: unknown; effort?: unknown; by?: unknown }
-type Page = { status: number; body: { chat?: string; messages?: { metadata?: Record<string, unknown> }[] } }
+type Page = { status: number; body: { chat?: string; before?: boolean; messages?: { metadata?: Record<string, unknown> }[] } }
 type Kept = { status: number; body: { ok: boolean; id?: string; error?: string }; files?: { filename?: string; mediaType: string }[] }

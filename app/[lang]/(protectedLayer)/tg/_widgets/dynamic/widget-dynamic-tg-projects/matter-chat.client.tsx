@@ -142,8 +142,8 @@ export function TgMatterChat({ lang, chat, matter, ui, dialogUi, onState, stands
   const question = useMatterReview({ file: chat, matter, face, inside: branch !== null, lang, review, reload: onRun })
   // 1015: opened from «Ждут вас» — the planner's question this matter waits with
   const asked = useMatterAsk({ lang, matter, inside: branch !== null, rows, ui: ui.asked, onDone: useCallback(() => { onRun(); onDone() }, [onRun, onDone]) })
-  // core step 1024: what words did with matters is taken back and answered right here
-  const acts = useActs({ lang, onDone: useCallback(async () => { await reload(); onDone() }, [reload, onDone]), ui: { failed: ui.asked.failed, gone: ui.asked.gone, past: ui.asked.past } })
+  // core step 1024: what words did with matters is taken back and answered right here; 1015: and a letter of this matter goes where it belongs
+  const acts = useActs({ lang, matter: chat, onDone: useCallback(async () => { await reload(); onDone() }, [reload, onDone]), ui: { failed: ui.asked.failed, gone: ui.asked.gone, past: ui.asked.past } })
   // 993-11-3: a build card at work moves in place — the talk reads itself again while the screen is visible
   const moving = rows.some((m) => AT_WORK.includes(m.metadata?.build?.state ?? ""))
   useEffect(() => {
