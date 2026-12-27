@@ -16,6 +16,7 @@ import { type ChatMessageWords, toChatMessage } from "@/components/tg/tg-chat-me
 import { currentPoint } from "../../../_components/tg-location.client"
 import type { PlaceFinderUi } from "../../../_components/tg-place-finder.i18n"
 import { toTalkEnd, useStayAtEnd } from "@/components/tg/tg-talk-end.client"
+import { useActs } from "@/components/tg/tg-acts.client"
 import { fill } from "../../../_libs/words"
 import type { PlanUi } from "./plan.i18n"
 import { type PlanPoint, usePlanTalk } from "./plan-door.client"
@@ -73,7 +74,10 @@ export function PlanTalk({ lang, day, today, change, offer, ui, way, talk: words
     requestAnimationFrame(toTalkEnd)
   }, [q, post, read, ui])
 
+  // core step 1024: a key of a card about acts names its own question, whichever stands open
+  const acts = useActs({ lang, onDone: read, ui })
   const onKey = useCallback((k: ChatButton) => {
+    if (acts.press(k)) { setNote(""); return }
     const v = k.press ?? "", key = q?.keys.flat().find((x) => x.v === v)
     if (key?.show !== undefined) { setShown(key.show); return }
     if (v === "box") { window.location.href = `/${lang}/tg/mail`; return } // no mailbox yet: its own screen, the letter goes by itself after it
@@ -81,7 +85,7 @@ export function PlanTalk({ lang, day, today, change, offer, ui, way, talk: words
     // they have named it already («я дома»): the map is asked for the place of that name
     if (v === "map") { setAsked({ v: q?.as ?? v, as: q?.as ?? (q?.kind === "here" ? "name" : "spot"), at: null }); return }
     void press(v)
-  }, [q, press, lang])
+  }, [q, press, lang, acts])
 
   const onSend = useCallback(async ({ text, files }: ChatSendPayload) => {
     setNote("")
@@ -117,7 +121,7 @@ export function PlanTalk({ lang, day, today, change, offer, ui, way, talk: words
     <div className="flex flex-1 flex-col px-3" data-block="tg-plan-talk" data-tg-thinking={talk.thinking || undefined} ref={box}>
       <Chat
         bottom={<>
-          {note ? <p className="self-center rounded-xl bg-[var(--tg-card)] px-3 py-2 text-[length:var(--fs-small)] text-destructive" data-block="tg-plan-note" role="alert">{note}</p> : null}
+          {note || acts.failed ? <p className="self-center rounded-xl bg-[var(--tg-card)] px-3 py-2 text-[length:var(--fs-small)] text-destructive" data-block="tg-plan-note" role="alert">{note || acts.failed}</p> : null}
           {talk.change ? (
             <div className="flex items-center gap-2 rounded-xl bg-[var(--tg-card)] py-1 pr-1 pl-4" data-block="tg-plan-change">
               <span className="min-w-0 flex-1 truncate font-medium text-[length:var(--fs-body)] text-primary">{fill(ui.changing, { m: talk.change.title })}</span>
@@ -127,7 +131,7 @@ export function PlanTalk({ lang, day, today, change, offer, ui, way, talk: words
         </>}
         className="flex-1"
         composerClassName={TG_DOCK}
-        keysBusy={busy || talk.thinking}
+        keysBusy={busy || acts.busy || talk.thinking}
         look="bubbles"
         messages={oneKeyboard(messages, { closed: talk.thinking })}
         onKey={onKey}

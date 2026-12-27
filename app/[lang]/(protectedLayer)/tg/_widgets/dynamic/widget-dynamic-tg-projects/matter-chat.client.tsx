@@ -37,6 +37,7 @@ import { oneKeyboard } from "@/lib/chat/one-keyboard.mjs"
 import { AT_WORK, type MatterFace, type StoredMessage, toChatMessage } from "@/components/tg/tg-chat-message"
 import { TgBranchHead, TgBranchTiles, TgClosedNotice, useBranchHash, useBranchState, type Here, type Tile } from "./matter-branches.client"
 import { useStayAtEnd } from "@/components/tg/tg-talk-end.client"
+import { useActs } from "@/components/tg/tg-acts.client"
 import { useMatterAsk } from "./asked.client"
 import { useMatterField } from "./matter-field.client"
 import { useMatterRun } from "./matter-run.client"
@@ -141,6 +142,8 @@ export function TgMatterChat({ lang, chat, matter, ui, dialogUi, onState, stands
   const question = useMatterReview({ file: chat, matter, face, inside: branch !== null, lang, review, reload: onRun })
   // 1015: opened from «Ждут вас» — the planner's question this matter waits with
   const asked = useMatterAsk({ lang, matter, inside: branch !== null, rows, ui: ui.asked, onDone: useCallback(() => { onRun(); onDone() }, [onRun, onDone]) })
+  // core step 1024: what words did with matters is taken back and answered right here
+  const acts = useActs({ lang, onDone: useCallback(async () => { await reload(); onDone() }, [reload, onDone]), ui: { failed: ui.asked.failed, gone: ui.asked.gone, past: ui.asked.past } })
   // 993-11-3: a build card at work moves in place — the talk reads itself again while the screen is visible
   const moving = rows.some((m) => AT_WORK.includes(m.metadata?.build?.state ?? ""))
   useEffect(() => {
@@ -159,12 +162,12 @@ export function TgMatterChat({ lang, chat, matter, ui, dialogUi, onState, stands
       {state.error && here?.state === "closed" ? <p className="text-[length:var(--fs-small)] text-destructive" data-block="tg-branch-failed">{state.error}</p> : null}
       {/* the page scrolls, not a box inside it (the mock r1): ten messages read top to bottom, the newest last, the tiles under them */}
       <Chat
-        bottom={<>{thinking ? null : field.status}<TgBranchTiles inside={Boolean(here)} lang={lang} tiles={tiles} ui={ui.branch} />{question.failed}{asked.failed ? <Alert className="bg-[var(--tg-card)]" data-block="tg-asked-failed" variant="destructive"><AlertDescription>{asked.failed}</AlertDescription></Alert> : null}</>}
+        bottom={<>{thinking ? null : field.status}<TgBranchTiles inside={Boolean(here)} lang={lang} tiles={tiles} ui={ui.branch} />{question.failed}{asked.failed || acts.failed ? <Alert className="bg-[var(--tg-card)]" data-block="tg-asked-failed" variant="destructive"><AlertDescription>{asked.failed || acts.failed}</AlertDescription></Alert> : null}</>}
         className="flex-1"
         composerClassName={FIELD}
-        keysBusy={asked.busy}
+        keysBusy={asked.busy || acts.busy}
         messages={oneKeyboard(asked.place(question.place(rows, rows.map((m) => toChatMessage(m, lang, ui, face)), stands.message)))}
-        onKey={asked.onKey}
+        onKey={(k) => { if (!acts.press(k)) asked.onKey(k) }}
         onSend={writable ? field.onSend : undefined}
         pickers={field.pickers}
         voice={field.voice}

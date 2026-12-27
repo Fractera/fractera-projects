@@ -6,9 +6,10 @@ import { inputOf, pageOf, stateOf } from "@/lib/chat/doors.mjs"
 import { linesBefore, personChat, runMatter, runNow, wordsTask } from "@/lib/matters/dispatch.mjs"
 import { elementDir } from "@/lib/cron/due"
 import { personLang } from "@/lib/cron/telegram"
-import { botOf } from "@/lib/projects/telegram.mjs"
+import { botOf, personZone } from "@/lib/projects/telegram.mjs"
 import { sweepNow, turnNow } from "@/lib/cron/events/thread-bound"
 import { askedAt } from "@/lib/engine/acts-ask.mjs"
+import { actsAt, drawActs } from "@/lib/engine/acts-face.mjs"
 import { heardActs } from "@/lib/engine/acts.mjs"
 import { asksNow } from "@/lib/engine/answer.mjs"
 import { saveMessage } from "@/lib/chat/store.mjs"
@@ -36,13 +37,17 @@ export async function GET(req: NextRequest) {
   const who = await adminOfMiniApp(req)
   if (who !== 200) return NextResponse.json({ ok: false }, { status: who, headers: NO_STORE })
   if (req.nextUrl.searchParams.get("run") === "1") {
-    const run = await runNow(req.nextUrl.searchParams.get("chat") ?? "")
-    return NextResponse.json({ ok: run !== null, run }, { headers: NO_STORE })
+    // core step 1024: words about matters are heard by the engine, not by the secretary — it is at work here too, and `last` says when a line of its own came
+    const of = req.nextUrl.searchParams.get("chat") ?? "", [run, acts] = await Promise.all([runNow(of), actsAt(chatSql, of).catch(() => null)])
+    const now = acts?.busy && !run?.running ? { running: true, act: null, ...(acts.since ? { since: acts.since } : {}) } : run
+    return NextResponse.json({ ok: now !== null, run: now, last: acts?.last ?? null }, { headers: NO_STORE })
   }
   const { status, body } = (await pageOf(chatSql, Object.fromEntries(req.nextUrl.searchParams))) as Page
   const small = body.messages?.some((m) => m.metadata?.settled || m.metadata?.review) ? await getNode(chatSql, body.chat).catch(() => null) : null
   const face = small ? (await facesOf(chatSql, [small], { root: elementDir(), href: req.nextUrl.pathname.split("/")[1] || "en" }))[small.id] : null
-  return NextResponse.json({ ...body, ...(face ? { face } : {}) }, { status, headers: NO_STORE })
+  // core step 1024: what was done and asked by words stands here as cards, the very ones of the chat of a day
+  const messages = body.messages && body.chat ? await drawActs(chatSql, body.messages, { dir: elementDir(), lang: personLang(), href: req.nextUrl.pathname.split("/")[1] || "en", zone: personZone(process.env), chat: body.chat }) : body.messages
+  return NextResponse.json({ ...body, ...(messages ? { messages } : {}), ...(face ? { face } : {}) }, { status, headers: NO_STORE })
 }
 
 export async function POST(req: NextRequest) {

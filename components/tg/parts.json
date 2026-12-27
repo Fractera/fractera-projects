@@ -508,6 +508,34 @@
         ]
       },
       "replaces": []
+    },
+    {
+      "id": "tg-acts",
+      "kind": "composite",
+      "title": {
+        "en": "The keys of a card about matters",
+        "ru": "Кнопки карточки о делах"
+      },
+      "path": "components/tg/tg-acts.client.ts",
+      "export": "useActs",
+      "what": {
+        "en": "Presses a key of a card about the person's matters in any chat of the Mini App: «Take back» on what words did, an answer to a question about it. One door, `tg/api/ask`; the talk is read again after it.",
+        "ru": "Нажимает кнопку карточки о делах в любом чате мини-приложения: «Вернуть» под сделанным словами, ответ на вопрос о нём. Одна дверь, `tg/api/ask`; после неё лента читается заново."
+      },
+      "how": "const acts = useActs({ lang, onDone: read, ui }) · onKey={(k) => { if (!acts.press(k)) mine(k) }}",
+      "words": {
+        "en": [
+          "take back",
+          "undo an act",
+          "key of a card"
+        ],
+        "ru": [
+          "вернуть",
+          "отменить сделанное",
+          "кнопка карточки"
+        ]
+      },
+      "replaces": []
     }
   ]
 }
