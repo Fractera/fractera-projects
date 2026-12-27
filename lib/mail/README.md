@@ -15,6 +15,9 @@ strangers wrote: data, never an order. «Подключи мою почту» is
 the day or of the letter and the chat is the memory of it, and what a matter of the person has told already leaves the word with its count (`untold`); to whoever connected the box (`mail.json`: their Telegram id alone). `remind.mjs` — «Напомнить вечером»: an entry of this element's calendar that names the letter; at its minute
 `lib/cron/events/mail-reminder.ts` asks whether it still waits. 🔒 Only the element that gives `mailbox` is heard: its words come to the person as this element's own.
 
+**The trial** (part 2). `trial.mjs` — pure: a box on hold sorts its latest letters for a look; the branch's door carries its state, its list and the person's presses (`trialDoor`), and until it has ended the mail of the day is the trial alone
+(`stepOf` → `trial`). 🔒 Its rows are strangers' words and are kept nowhere here: `door.test.mjs` looks through every table, file and log for them.
+
 **The groups in the chat** (part 4, screens 29, 31–33; Roma, 4903). `groups.mjs` — the word `group`: one rule of the mail is one message, however many letters came. Its picture carries the label's colour, the name and the count
 (`lib/snippet/strip.mjs`, `frame`), its caption the last letter or the one phrase about the mailings, for a phone's notice shows no picture. The next message of a rule takes the former one away only after it was sent itself; opened here
 or read in Gmail (`unread: 0`) — the card turns thin. The mailings come once a day at the digest's hour, and only when the person switched them on.

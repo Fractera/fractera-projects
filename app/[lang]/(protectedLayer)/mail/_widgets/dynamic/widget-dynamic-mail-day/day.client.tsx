@@ -17,6 +17,7 @@ import { useMail } from "../../../_components/use-mail.client"
 import type { MailWords } from "../../../_libs/words.i18n"
 import { DayLetters } from "./letters.client"
 import type { TalkUi } from "./talk.i18n"
+import { TrialNote } from "./trial.client"
 import { DayWait } from "./wait"
 
 const MailTalk = dynamic(() => import("./talk.client").then((m) => m.MailTalk), { ssr: false, loading: () => <DayWait /> })
@@ -66,18 +67,18 @@ export function MailDayScreen({ lang, words: w, talk }: { lang: string; words: M
     </DropdownMenu>
   )
   return (
-    <div className="flex min-h-dvh flex-col" data-app-column="" data-block="mail-day" data-day={day} data-side={side} data-tg-wallpaper={side === "chat" && known ? "" : undefined}>
+    <div className="flex min-h-dvh flex-col" data-app-column="" data-block="mail-day" data-day={day} data-side={side} data-tg-wallpaper={side === "chat" && known && step !== "trial" ? "" : undefined}>
       <TgSidesHead
-        acts={known ? <TgDayActs day={day} from={known.first?.since ?? null} lang={lang} onPick={setDay} planned={[]} till={today} today={today} words={w.day} /> : null}
+        acts={known && step !== "trial" ? <TgDayActs day={day} from={known.first?.since ?? null} lang={lang} onPick={setDay} planned={[]} till={today} today={today} words={w.day} /> : null}
         crumb={w.title}
         label={w.sides.label}
         menu={menu}
         onChange={turn}
-        sides={known ? sides : []}
+        sides={known && step !== "trial" ? sides : []}
         title={day === today ? w.today : dayLine(day, today, lang)}
         value={side}
       />
-      {!known ? <MailGone absent={state !== "wait" && state?.here === false} onAgain={() => { setState("wait"); void load() }} words={w} />
+      {step === "trial" && known ? <TrialNote state={known} words={w} /> : !known ? <MailGone absent={state !== "wait" && state?.here === false} onAgain={() => { setState("wait"); void load() }} words={w} />
         : side === "chat" ? <MailTalk data={data ?? null} day={day} key={day} lang={lang} onLetters={() => turn("letters")} onSettings={() => void load()} onToday={() => setDay(today)} state={known} talk={talk} today={today} words={w} />
         : <DayLetters data={data} day={day} lang={lang} onAgain={() => void read()} state={known} today={today} words={w} />}
     </div>

@@ -2,18 +2,27 @@
 // name one letter differently. The bodies are the element's own contract (`GET /api/contract` of whoever gives `mailbox`).
 import { smallCard } from "@/lib/chat/small-card.mjs"
 import { readCard } from "@/lib/mail/record.mjs"
+import { onTrial } from "@/lib/mail/trial.mjs"
 
 export type MailReason = { code: string; title: string; why: string; at?: number; retryAt?: number; until?: number; sure?: boolean }
 export type MailSettings = { on: boolean; gmailLabels: boolean; urgentNow: boolean; digest: { on: boolean; at: string }; spamOut: boolean; name?: string | null; notYet?: string[] }
 export type MailFirst = { since: string; total: number; done: number; ended: number | null; letters: number; mailings: number; notices: number; important: number; rest: number
   /** letters with a key or a code in them (part 2); an older mail counts them among the notices */
   access?: number }
+/** `waiting` — nobody pressed yet, `running`, `ready` — the person looks through it, `ended` — the mail reads. */
+export type TrialState = "waiting" | "running" | "ready" | "ended"
+/** One letter of the trial: `part` — among which it stands, `wrong` — the person said it was sorted wrong. */
+export type TrialRow = { id: string; part: "lost" | "doubtful" | "access" | "junk"; kind: string; from: string | null; address: string | null; subject: string | null; line: string | null; at: number; whyText: string | null; wrong: boolean; gmail: string | null }
+export type TrialCounts = { letters: number; alive: number; junk: number; access: number; doubtful: number; wrong: number }
+export type Trial = { state: TrialState; total: number | null; done: number; trouble: string | null; until: number | null; counts: TrialCounts | null; answered: { letters: number; lost: number } | null; list: TrialRow[]; next: string | null }
 /** `here` — is there an element that gives `mailbox` on this node; without it no screen of the mail says anything else. */
 export type MailState = {
   here: boolean
   state?: "none" | "no_password" | "first_pass" | "working" | "trouble" | "off"
   box?: { address: string; name?: string | null; provider?: string; account?: string; passwordPage?: string } | null
   password?: boolean; consentAt?: number | null; looked?: number | null; next?: number | null
+  /** the box waits for its trial (`trial.mjs`): nothing of it is read until that has ended; `trial` — how far it is, null — it never had one */
+  hold?: boolean; trial?: { state: TrialState; total: number | null; done: number } | null
   first?: MailFirst | null; reasons?: MailReason[]; settings?: MailSettings; counts?: { closed: number; rules: number }
 }
 /** The mail's record of one letter, as it came: read by `readCard` alone (`record.mjs`). */
@@ -37,11 +46,12 @@ export type Closed = { id: string; kind: "address" | "domain" | "folder"; value:
 
 /** An address was typed and its password never given: no letter was read yet. The mail gives such a box a first pass of noughts (✗ 26 Dec 2026, live: «Настройки» showed the address as if it were connected). */
 const neverIn = (s: MailState) => s.state === "no_password" && !s.looked && !s.first?.ended && !s.first?.done
-/** The first thing a person needs here: `absent` — no such element on this node; `connect` — no box, or its password was never given; `day` — the letters. */
-export function stepOf(s: MailState | null): "silent" | "absent" | "connect" | "day" {
+/** The first thing a person needs here: `absent` — no such element on this node; `connect` — no box, or its password was never given; `trial` — the mail sorts for a look first, and nothing else of it is shown; `day` — the letters. */
+export function stepOf(s: MailState | null): "silent" | "absent" | "connect" | "trial" | "day" {
   if (!s) return "silent"
   if (!s.here) return "absent"
-  return !s.state || s.state === "none" || neverIn(s) ? "connect" : "day"
+  if (!s.state || s.state === "none" || neverIn(s)) return "connect"
+  return onTrial(s) && s.state !== "off" && s.settings?.on !== false ? "trial" : "day"
 }
 
 /** These wait for new letters of a password; the others pass by themselves or are the person's own word. */
@@ -55,7 +65,7 @@ export type MailPlate = { kind: "connect" | "password" | "works"; address?: stri
 export function mailPlate(s: MailState | null, now = new Date()): MailPlate | null {
   const step = stepOf(s)
   if (step === "connect") return { kind: "connect" }
-  if (step !== "day" || !s || s.state === "off" || s.settings?.on === false) return null
+  if ((step !== "day" && step !== "trial") || !s || s.state === "off" || s.settings?.on === false) return null
   if (asksPassword(reasonOf(s)) || s.state === "no_password") return { kind: "password" }
   return s.consentAt && new Date(s.consentAt * 1000).toDateString() === now.toDateString() ? { kind: "works", address: s.box?.address ?? null } : null
 }

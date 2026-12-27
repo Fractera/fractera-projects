@@ -13,6 +13,8 @@ export type MailWords = {
     /** a letter with a key or a code in it, and the key that leads to it */
     access: string; inGmail: string
   }
+  /** the trial (part 2): what stands on the day while it goes, and the refusals of its presses in words; `stands` — it waits, the mail said why */
+  trial: { waiting: Said; running: Said; counting: string; ready: Said; no_hold: string; not_ready: string; no_trial: string; stands: string }
   first: { title: string; reading: string; line: string; going: string; mailings: string; notices: string; rest: string; important: string; show: string; when: string; chose: string; enter: string }
   digest: { title: string; text: string; off: string; soon: string }
   allow: { title: string; line: string; does: Said; sees: Said; never: Said; agree: string; note: string; go: string }
@@ -40,6 +42,10 @@ const en: MailWords = {
     count: { one: "{n} letter", other: "{n} letters" }, more: "and {n} more", answered: "You answered {at}", marked: "You marked this {at}",
     empty: { title: "No letters yet today", text: "I look every ten minutes while the computer is on." }, emptyPast: { title: "No letters that day", text: "Pick another day in the calendar." },
     reading: "Reading your letters: {done} of {total}", sorted: "Everything that waited is dealt with", stopped: "The mail is not read now", access: "Sign-in data", inGmail: "In Gmail",
+  },
+  trial: {
+    waiting: { title: "The mail is connected", text: "First I sort your latest 200 letters for a trial. I change nothing in Gmail and write nothing to the chat." }, running: { title: "Sorting for a trial", text: "Done {done} of {total}. You can close the app." }, counting: "Counting the letters. You can close the app.",
+    ready: { title: "Check the sorting", text: "I changed nothing in Gmail and wrote nothing to the chat." }, no_hold: "The mail is being read already, there is nothing to try.", not_ready: "The sorting is not over yet. Wait until it ends.", no_trial: "This mail had no trial.", stands: "{why} I go on by myself.",
   },
   first: { title: "The mail is connected", reading: "Reading your letters", line: "Sorted the letters since {day}: {n}.", going: "Since {day}: {done} of {total}.", mailings: "Mailings and advertising", notices: "Notices", rest: "The others", important: "Important", show: "Show the important ones", when: "When to send the digest", chose: "You chose: {what}", enter: "Enter the 16 letters" },
   digest: { title: "The morning digest", text: "One message a day: who waits for you and what is due.", off: "Do not send it", soon: "I keep the hour now, the digest itself starts with the next part of the mail." },
@@ -80,6 +86,10 @@ const ru: MailWords = {
     count: { one: "{n} письмо", few: "{n} письма", many: "{n} писем", other: "{n} письма" }, more: "и ещё {n}", answered: "Вы ответили {at}", marked: "Вы отметили это {at}",
     empty: { title: "Сегодня писем ещё не было", text: "Пока компьютер включён, смотрю каждые десять минут." }, emptyPast: { title: "В этот день писем не было", text: "Выберите другой день в календаре." },
     reading: "Читаю письма: {done} из {total}", sorted: "Все, кто ждал, получили ответ", stopped: "Почта сейчас не читается", access: "Данные для входа", inGmail: "В Gmail",
+  },
+  trial: {
+    waiting: { title: "Почта подключена", text: "Сначала разберу 200 последних писем на пробу. В Gmail ничего не изменю, в чат ничего не напишу." }, running: { title: "Разбираю на пробу", text: "Готово {done} из {total}. Приложение можно закрыть." }, counting: "Считаю письма. Приложение можно закрыть.",
+    ready: { title: "Проверьте разбор", text: "В Gmail ничего не менял, в чат ничего не писал." }, no_hold: "Почта уже читается, пробовать нечего.", not_ready: "Разбор ещё идёт. Подождите, пока он закончится.", no_trial: "Пробного разбора у этой почты не было.", stands: "{why} Продолжу сам.",
   },
   first: { title: "Почта подключена", reading: "Читаю ваши письма", line: "Разобрал письма с {day}, их {n}.", going: "С {day}: {done} из {total}.", mailings: "Рассылки и реклама", notices: "Уведомления", rest: "Остальные", important: "Важные", show: "Показать важное", when: "Когда присылать сводку", chose: "Вы выбрали: {what}", enter: "Ввести 16 букв" },
   digest: { title: "Утренняя сводка", text: "Одно сообщение в день: кто ждёт вас и что скоро спишут.", off: "Не присылать", soon: "Час запоминаю уже сейчас, сами сводки начнутся со следующей частью почты." },
