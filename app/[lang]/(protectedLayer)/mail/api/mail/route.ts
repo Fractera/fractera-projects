@@ -7,6 +7,7 @@ import { personLang } from "@/lib/cron/telegram"
 import { smallNow } from "@/lib/cron/events/thread-bound"
 import { readGroup } from "@/lib/mail/groups.mjs"
 import { launchDay } from "@/lib/mail/launch"
+import { readCard } from "@/lib/mail/record.mjs"
 import { forgetLetter, reminderOf, remindOfLetter } from "@/lib/mail/remind.mjs"
 import { keepWhom, saidWill } from "@/lib/mail/say.mjs"
 import { sayCard, willRemind } from "@/lib/mail/word.mjs"
@@ -22,7 +23,7 @@ import { personOf } from "../../../tg/_libs/person"
 //   GET ?topics=1                         → { ok, since, letters, states, topics }
 //   GET ?list=1[&topic][&state][&important][&cursor] → { ok, list, next }
 //   GET ?closed=1                         → { ok, list }
-//   GET ?letter=<id>                      → { ok, card, letters, remind? }                      its text is read from the box at that minute and kept nowhere; `remind` — «Напомню сегодня в 19:00», when a reminder of it stands
+//   GET ?letter=<name>                    → { ok, card, record, gmail, letters, remind? }       the talk of this letter: `card.id` — the talk, `record` — the letter asked for; its text is read from the box at that minute and kept nowhere; `remind` — «Напомню сегодня в 19:00», when a reminder of it stands
 //   GET ?rules=1                          → { ok, list }                                         the rules of the person, the first one is always there (Roma, 4896)
 //   GET ?group=<rule>[&cursor]            → { ok, rule, unread, list, next }                     the letters of one rule, the unread ones first; `offers` — by mailings, with { phrase, reading }
 //   POST { do: "name", address, consent, host?, port? } → the state · { ok: false, error: "no_password" } — the box waits for the 16 letters · "servers_unknown", "no_consent", "bad_input"
@@ -62,18 +63,24 @@ export async function GET(req: NextRequest) {
   const at = req.nextUrl.searchParams, day = at.get("day"), letter = at.get("letter"), group = at.get("group")
   if ((day !== null && !DAY.test(day)) || (letter !== null && !ID.test(letter)) || (group !== null && !ID.test(group))) return say({ ok: false, error: "bad_input" }, 400)
   const r = day ? await ask(q("/api/mail-day", { day, zone: personZone(process.env) }))
-    : letter ? await ask(q("/api/mail-letter", { id: letter }), { ms: 30_000 })
+    : letter ? await ask(q("/api/mail-letter", { id: letter, talk: "1" }), { ms: 30_000 })
     : at.get("topics") ? await ask(q("/api/mail-topics"))
     : at.get("rules") ? await ask(q("/api/mail-rules"))
     : group ? await ask(q("/api/mail-group", { id: group, cursor: at.get("cursor") }))
     : at.get("closed") ? await ask(q("/api/mail-closed"))
     : at.get("list") ? await ask(q("/api/mail-threads", { topic: at.get("topic"), state: at.get("state"), important: at.get("important"), cursor: at.get("cursor") }))
     : await ask(q("/api/mailbox"))
-  return say(letter && r.status === 200 && r.body.here ? { ...r.body, ...remindOf(letter) } : r.body, r.status)
+  return say(letter && r.status === 200 && r.body.here ? { ...shut(r.body), ...remindOf(String((r.body.card as Json | undefined)?.id ?? letter)) } : r.body, r.status)
 }
 
+/** 🔒 A letter with a key or a code in it goes to no screen with its words, even when they came. */
+function shut(b: Json): Json {
+  const record = b.record as { id?: string } | undefined
+  if (!record || !Array.isArray(b.letters) || !readCard({ id: "", record }).closed) return b
+  return { ...b, letters: (b.letters as Json[]).map((t) => (t.id === record.id ? { ...t, text: null } : t)) }
+}
 const clockNow = () => ({ now: Date.now(), zone: personZone(process.env), lang: personLang() })
-/** A reminder of this letter stands: when, in words. */
+/** A reminder of this talk stands: when, in words. */
 const remindOf = (id: string) => { const at = reminderOf(elementDirOf(), id); return at ? { remind: willRemind(at, clockNow()) } : {} }
 /** «Напомнить вечером» and «Не надо» (the agreed screen 21): the entry of the calendar, then the message in the bot says it too. A letter nobody was told of is asked of the mail by its name. */
 async function remind(id: string, on: boolean): Promise<Got> {
@@ -82,7 +89,7 @@ async function remind(id: string, on: boolean): Promise<Got> {
   const kept = (await messagesById(chatSql, [`mail-urgent-${id}-*`]))[0]?.metadata?.mail as { title?: string } | undefined
   const found = kept?.title ? null : await ask(q("/api/mail-threads", { ids: id })), card = (found?.body.list as Json[] | undefined)?.find((c) => c.id === id)
   if (!kept?.title && !card) return found?.status === 200 ? { status: 404, body: { ok: false, error: "gone" } } : { status: 502, body: { ok: false, error: "silent" } }
-  const { at } = await remindOfLetter(dir, { id, title: kept?.title ?? sayCard(card, how), zone: how.zone })
+  const { at } = await remindOfLetter(dir, { id, title: kept?.title ?? sayCard(readCard(card as Json), how), zone: how.zone })
   await saidWill(io, id, at)
   return { status: 200, body: { ok: true, when: willRemind(at, how) } }
 }

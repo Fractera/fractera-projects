@@ -67,7 +67,8 @@ export function TgWait({ lang, ui, dialogUi, asks, notices, waits, reload, title
       <Small data-block="tgw27" className="truncate">{r.matter ? `${ui.question} · ${r.title}` : `${ui.letter1} · ${[mailHour(r.at, today, lang), r.till].filter(Boolean).join(" · ")}`}</Small>
       <p className="line-clamp-2 font-semibold text-pretty" data-block="tgw28">{r.matter ? r.hint : r.title}</p>
       {r.matter ? null : <Small className="line-clamp-2" data-block="tgw29">{r.hint}</Small>}
-      <Link className={cn(buttonVariants({ size: "sm" }), "mt-auto self-start")} href={r.href}>{r.matter ? ui.answer : ui.actOpen}</Link>
+      {r.gmail ? (r.href ? <a className={cn(buttonVariants({ size: "sm" }), "mt-auto self-start")} href={r.href} rel="noreferrer" target="_blank">{ui.inGmail}</a> : null)
+        : <Link className={cn(buttonVariants({ size: "sm" }), "mt-auto self-start")} href={r.href ?? ""}>{r.matter ? ui.answer : ui.actOpen}</Link>}
     </div>
   )
   return (

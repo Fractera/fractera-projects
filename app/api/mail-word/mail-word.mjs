@@ -4,8 +4,11 @@
 //   { kind: 'urgent', letters: [card + { proven, links }] } · { kind: 'settled', letters: [card + { did, doneAt }] }
 //   the digest's own `offers: { unread, phrase }` — the mailings in one phrase; the word of the group `offers` has `phrase` too, once a day (Roma, 4918, 4922)
 //   { kind: 'group', rule: { id, name, color }, unread, last: card, at } · with unread 0 { readAt } — the letters of one rule of the person, one message for them all (Roma, 4903)
+//   `counted` — the letters behind a count, by its own name: a digest { waitingAll, rest }, a group { unread }, up to 200 each; what a matter of the person has told already is taken away from it (`lib/mail/say.mjs`)
+//   a card has `letter`, `kind`, `record` too: read by the one checker (`lib/mail/record.mjs`); one of an older mail has none of them and is taken as it is
 //   → 200 { ok, said: true } | { ok, said: false, why: 'already' | 'nobody' } — the end of it · 503 { error: 'silent' } — Telegram did not take it: once more at the next look
 // 🔒 Heard only from the mail itself: these words reach the person as this element's own, so whoever else calls — a neighbour with a good pair key — is refused. Pure: no request, no key — route.ts gives `mail` and `say`.
+import { NAME, readCard } from '../../../lib/mail/record.mjs'
 import { notTheMail } from '../../../lib/mail/who.mjs'
 
 const refuse = (status, error, reason) => ({ status, body: { ok: false, error, reason } })
@@ -16,25 +19,28 @@ const words = (v, n) => (typeof v === 'string' && v.trim() ? v.replace(/\s+/g, '
 const count = (v) => (Number.isSafeInteger(v) && v > 0 ? v : 0)
 
 /** A correspondence as this element needs it; whatever else came is dropped here. null — it names no letter. */
-function cardOf(c) {
-  if (!ID.test(String(c?.id ?? '')) || !count(c.at)) return null
+function cardOf(raw) {
+  if (!ID.test(String(raw?.id ?? '')) || !count(raw.at)) return null
+  const c = readCard(raw)
   return {
-    id: String(c.id), who: words(c.who, 80), address: words(c.address, 200), line: words(c.line, 160), state: words(c.state, 20), term: DAY.test(String(c.term ?? '')) ? c.term : null, amount: words(c.amount, 40), at: c.at,
+    id: String(c.id), letter: String(c.letter), ...(c.closed ? { closed: true } : {}), who: words(c.who, 80), address: words(c.address, 200), line: words(c.line, 160), state: words(c.state, 20), term: DAY.test(String(c.term ?? '')) ? c.term : null, amount: words(c.amount, 40), at: c.at,
     ...(typeof c.proven === 'boolean' ? { proven: c.proven } : {}), ...(c.links === true ? { links: true } : {}), ...(words(c.did, 20) ? { did: words(c.did, 20) } : {}), ...(count(c.doneAt) ? { doneAt: c.doneAt } : {}),
   }
 }
 const cards = (v, most) => list(v, most).map(cardOf).filter(Boolean)
+/** The letters behind the counts of a word. */
+const countedOf = (v, names) => { const by = names.map((k) => [k, list(v?.[k], 200).filter((x) => NAME.test(String(x)))]).filter(([, l]) => l.length); return by.length ? { counted: Object.fromEntries(by) } : {} }
 
 /** The body as it may be said, or null. Pure. @param {any} b */
 export function wordOfMail(b) {
   if (b?.kind === 'urgent' || b?.kind === 'settled') { const letters = cards(b.letters, 20); return letters.length ? { kind: b.kind, letters } : null }
   if (b?.kind === 'group') {
     const rule = { id: String(b.rule?.id ?? ''), name: words(b.rule?.name, 40), color: COLORS.has(b.rule?.color) ? b.rule.color : 'grey' }, unread = count(b.unread)
-    return ID.test(rule.id) && rule.name && (unread ? count(b.at) : true) ? { kind: 'group', rule, unread, last: cardOf(b.last), at: count(b.at), readAt: count(b.readAt), ...(words(b.phrase, 90) ? { phrase: words(b.phrase, 90) } : {}) } : null
+    return ID.test(rule.id) && rule.name && (unread ? count(b.at) : true) ? { kind: 'group', rule, unread, last: cardOf(b.last), at: count(b.at), readAt: count(b.readAt), ...countedOf(b.counted, ['unread']), ...(words(b.phrase, 90) ? { phrase: words(b.phrase, 90) } : {}) } : null
   }
   if (b?.kind !== 'digest' || !DAY.test(String(b.day ?? ''))) return null
   const waiting = cards(b.waiting, 5), due = cards(b.due, 3)
-  return { kind: 'digest', day: b.day, waiting, due, waitingAll: Math.max(count(b.waitingAll), waiting.length), rest: count(b.rest), urgent: list(b.urgent, 8).filter((x) => ID.test(String(x))).map(String),
+  return { kind: 'digest', day: b.day, waiting, due, waitingAll: Math.max(count(b.waitingAll), waiting.length), rest: count(b.rest), ...countedOf(b.counted, ['waitingAll', 'rest']), urgent: list(b.urgent, 8).filter((x) => ID.test(String(x))).map(String),
     closed: list(b.closed, 3).map((c) => ({ name: words(c?.name, 60), count: count(c?.count) || 1 })).filter((c) => c.name),
     ...(count(b.offers?.unread) ? { offers: { unread: count(b.offers.unread), phrase: words(b.offers.phrase, 90) } } : {}) }
 }

@@ -1,6 +1,6 @@
 "use client"
 // @local — one letter (core step 1015, the agreed screen 9): the gist in the person's language, the sender's own text as it is, four things to do with it. The text is read from the box at this minute and kept nowhere. Links in it are
-// words, not links: «Почта» opens none. What has no code behind it yet says «скоро».
+// words, not links: «Почта» opens none. What has no code behind it yet says «скоро». 🔒 A letter with a key or a code in it is not read here (part 2): the words of its row and the way into Gmail.
 import { Ban, CalendarPlus, FileBox, Send } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
@@ -11,14 +11,16 @@ import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { isoOf } from "@/lib/day-words.mjs"
 import { actMail, mailDoor } from "@/lib/mail/door.client"
-import { hourOf, type Letter } from "@/lib/mail/face"
+import { closedPage, cutOf, hourOf, type Letter, type MailRecord } from "@/lib/mail/face"
+import { readCard } from "@/lib/mail/record.mjs"
 import { fill } from "@/lib/words"
+import { LetterRow } from "../../../_components/letter-rows.client"
 import { MailGone } from "../../../_components/mail-gone.client"
 import type { MailWords } from "../../../_libs/words.i18n"
 import { LetterReminder } from "./reminder.client"
 
-type Text = { id: string; mine: boolean; from: string | null; address: string | null; at: number; text: string; cut?: boolean; files?: string[]; spam?: boolean }
-type Got = { ok?: boolean; here?: boolean; error?: string; why?: string; card?: Letter; letters?: Text[]; remind?: string }
+type Text = { id: string; mine: boolean; from: string | null; address: string | null; at: number; text: string | null; cut?: boolean; files?: string[]; spam?: boolean }
+type Got = { ok?: boolean; here?: boolean; error?: string; why?: string; card?: Letter; letters?: Text[]; remind?: string; record?: MailRecord }
 const I = "size-[18px]"
 
 export function LetterScreen({ lang, id, words: w }: { lang: string; id: string; words: MailWords }) {
@@ -30,11 +32,17 @@ export function LetterScreen({ lang, id, words: w }: { lang: string; id: string;
   }, [lang, id])
   useEffect(() => { void read() }, [read])
 
-  const card = got !== "wait" ? got?.card : undefined
+  const card = got !== "wait" ? got?.card : undefined, shut = got !== "wait" && got?.ok && card ? closedPage(card, got.record ?? null) : null
   const head = <TgBranchHead back={{ href: `/${lang}/mail`, label: l.back }} line={card?.address ?? ""} plain title={card?.who ?? card?.address ?? "…"} />
   // it stands in one place whatever the letter does: read, still being read, not in the box any more
-  const reminder = <div className="px-3 pt-3.5 empty:hidden" data-block="mllt5" key="reminder"><LetterReminder id={id} lang={lang} stands={got !== "wait" ? got?.remind ?? null : null} words={l.remind} /></div>
+  const reminder = <div className="px-3 pt-3.5 empty:hidden" data-block="mllt5" key="reminder"><LetterReminder id={card?.id ?? id} lang={lang} stands={got !== "wait" ? got?.remind ?? null : null} words={l.remind} /></div>
   if (got === "wait") return <div aria-busy="true" className="flex min-h-dvh flex-col" data-app-column="" data-block="mail-letter-wait">{head}{reminder}<div className="flex flex-col gap-6 px-3 pt-3.5" data-block="mllt0"><Skeleton className="h-56 rounded-xl" /><Skeleton className="h-60 rounded-xl" /></div></div>
+  if (shut) return (
+    <div className="flex min-h-dvh flex-col" data-app-column="" data-block="mail-letter-closed">
+      {head}
+      <div className="px-3 pt-3.5" data-block="mllt6"><TgGroup><LetterRow day={isoOf(new Date())} lang={lang} letter={shut} words={w} /></TgGroup></div>
+    </div>
+  )
   if (!got?.ok || !card || !got.letters) return (
     <div className="flex min-h-dvh flex-col" data-app-column="" data-block="mail-letter-none">
       {head}
@@ -42,7 +50,8 @@ export function LetterScreen({ lang, id, words: w }: { lang: string; id: string;
       {got?.error && got.error !== "silent" ? <p className="px-6 pt-10 text-center text-[length:var(--fs-body)]" data-block="mllt1" role="alert">{got.error === "closed" ? l.closed : got.why ?? l.gone}</p> : <MailGone absent={got?.here === false} onAgain={() => void read()} words={w} />}
     </div>
   )
-  const today = isoOf(new Date()), [last, ...older] = [...got.letters].sort((a, b) => b.at - a.at)
+  // the newest letter of the talk may be a closed one while an older one is read: it stands without its words, and the talk is answered in Gmail
+  const newest = readCard(card), today = isoOf(new Date()), [last, ...older] = [...got.letters].sort((a, b) => b.at - a.at)
   const when = (at: number) => { const d = new Date(at * 1000), t = new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(d); return isoOf(d) === today ? fill(l.todayAt, { t }) : `${hourOf(at, today, lang)}, ${t}` }
   const quiet = async () => {
     setBusy(true)
@@ -65,7 +74,7 @@ export function LetterScreen({ lang, id, words: w }: { lang: string; id: string;
   const body = (t: Text) => (
     <div className="flex flex-col gap-2.5 rounded-xl bg-[var(--tg-page)] px-3.5 py-3 text-[length:var(--fs-small)] leading-snug" data-block="mail-letter-text" key={t.id}>
       <dl className="flex flex-col gap-1 border-border border-b pb-2.5" data-block="mail-letter-facts">{row(l.from, t.mine ? l.mine : t.from || t.address || "—")}{row(l.when, when(t.at))}{t.files?.length ? row(l.files, t.files.join(", ")) : null}</dl>
-      <p className="select-text whitespace-pre-wrap break-words" data-block="mllt2">{t.text}</p>
+      <p className="select-text whitespace-pre-wrap break-words" data-block="mllt2">{t.text === null ? <span className="text-muted-foreground">{w.letters.access}</span> : cutOf(t.text).map((x, i) => (x === null ? <span className="text-muted-foreground" key={i}>{l.hidden}</span> : x))}</p>
       {t.cut ? <p className="text-muted-foreground" data-block="mllt3">{l.cut}</p> : null}
     </div>
   )
@@ -75,15 +84,15 @@ export function LetterScreen({ lang, id, words: w }: { lang: string; id: string;
       {reminder}
       <div className="flex flex-col gap-6 px-3 pt-3.5" data-block="mail-letter-body">
         <section className="flex flex-col gap-3 rounded-xl bg-[var(--tg-card)] p-3.5" data-block="mail-letter-card">
-          <p className="flex items-start gap-2 text-balance font-semibold text-[length:var(--fs-lead)] leading-snug" data-block="mail-letter-gist"><span className="min-w-0 flex-1">{card.line ?? card.who}</span>{last.spam ? <Badge data-block="mllt4" variant="secondary">{l.spam}</Badge> : null}</p>
+          <p className="flex items-start gap-2 text-balance font-semibold text-[length:var(--fs-lead)] leading-snug" data-block="mail-letter-gist"><span className="min-w-0 flex-1">{newest.closed ? w.letters.access : newest.line ?? card.who}</span>{last.spam ? <Badge data-block="mllt4" variant="secondary">{l.spam}</Badge> : null}</p>
           {body(last)}
         </section>
-        <TgGroup foot={said ? <p className="px-4 text-[length:var(--fs-small)]" data-block="mail-letter-said" role="status">{said}</p> : null} title={l.what}>
+        {newest.closed ? null : <TgGroup foot={said ? <p className="px-4 text-[length:var(--fs-small)]" data-block="mail-letter-said" role="status">{said}</p> : null} title={l.what}>
           <TgRowView media={<Send aria-hidden className={I} />} onPress={() => { if (!busy) void reply() }} title={l.reply.title} tone="blue">{under(l.reply.text)}</TgRowView>
           <TgRowView divided media={<CalendarPlus aria-hidden className={I} />} soon={l.soon} title={l.plan.title} tone="indigo">{under(l.plan.text)}</TgRowView>
           <TgRowView divided media={<FileBox aria-hidden className={I} />} soon={l.soon} title={l.matter.title} tone="orange">{under(l.matter.text)}</TgRowView>
           <TgRowView divided hint={l.quiet.text} media={<Ban aria-hidden className={I} />} onPress={() => { if (!busy) void quiet() }} pressed={card.state === "know" || card.state === "noise"} title={l.quiet.title} tone="gray" />
-        </TgGroup>
+        </TgGroup>}
         {older.length ? <TgGroup title={l.earlier}><div className="flex flex-col gap-2 p-2" data-block="mail-letter-older">{older.map(body)}</div></TgGroup> : null}
       </div>
     </div>

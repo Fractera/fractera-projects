@@ -1,6 +1,7 @@
 // npm run test:mail-word — the door by which the mail says that there is something to tell the person (core step 1015, part 2): who may call, what a body must be, what is dropped, what a silent Telegram answers.
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { example } from '../../../lib/engine/mail-bench.mjs'
 import { handle, wordOfMail } from './mail-word.mjs'
 
 const HOST = { id: 'g110', who: 'Hosting', address: 'billing@hosting.example', line: 'The payment failed', state: 'act', term: '2026-12-28', at: 1798355700, proven: true, links: true }
@@ -29,4 +30,14 @@ test('the mailings: their phrase passes with the group and with the digest, a co
   assert.equal(wordOfMail({ ...G, phrase: ' Nothing  urgent ' }).phrase, 'Nothing urgent'); assert.ok(!('phrase' in wordOfMail(G))); assert.ok(!('phrase' in wordOfMail({ ...G, phrase: { a: 1 } })))
   assert.deepEqual(wordOfMail({ ...DIGEST, offers: { unread: 12, phrase: 'Two sales' } }).offers, { unread: 12, phrase: 'Two sales' })
   for (const offers of [undefined, null, 'x', { unread: 0, phrase: 'x' }, { unread: -1 }]) assert.ok(!('offers' in wordOfMail({ ...DIGEST, offers })))
+})
+test('by the contract: the letters behind a count pass with it, a card says the gist of its record and the name of its letter; what is no name of a letter is dropped', async () => {
+  const D = example('a digest that says whose letters it counts'), G = example('a group of a rule'), d = wordOfMail(D.body), g = wordOfMail(G.body)
+  assert.deepEqual([d.counted, g.counted], [D.body.counted, G.body.counted]); assert.deepEqual(d.waiting.map((c) => [c.id, c.letter, c.line, 'closed' in c, 'record' in c]), D.body.waiting.map((c) => [c.id, c.letter, c.record.gist, false, false]))
+  assert.deepEqual(wordOfMail({ ...D.body, counted: { rest: ['../x', 7, D.body.counted.rest[0]], other: ['k7m2qa-1'], waitingAll: 'x' } }).counted, { rest: [D.body.counted.rest[0]] }); assert.ok(!('counted' in wordOfMail(DIGEST)))
+  for (const e of [D, G]) assert.deepEqual(await handle(e.body, { kind: 'node' }, { say: async () => ({ said: true }) }), { status: 200, body: e.answer })
+})
+test('🔒 a letter with a key or a code in it is closed in every word: the mail\'s own line and nothing of its record', () => {
+  const shut = example('the day with closed letters').answerHas.waiting[1], c = wordOfMail({ kind: 'urgent', letters: [shut] }).letters[0]
+  assert.deepEqual([c.closed, c.line, c.who, c.letter], [true, 'Данные для входа. В письме есть ещё срок или вопрос', 'Teatro Sur', shut.letter]); assert.equal(wordOfMail({ ...example('a group of a rule').body, last: shut }).last.closed, true)
 })

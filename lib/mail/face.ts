@@ -1,10 +1,13 @@
 // What «Почта» says about the box and its letters, turned into what a screen shows (core step 1015, part 1). Pure: the branch `mail/`, «Дела» and the home read the same words, so no two screens
 // name one letter differently. The bodies are the element's own contract (`GET /api/contract` of whoever gives `mailbox`).
 import { smallCard } from "@/lib/chat/small-card.mjs"
+import { readCard } from "@/lib/mail/record.mjs"
 
 export type MailReason = { code: string; title: string; why: string; at?: number; retryAt?: number; until?: number; sure?: boolean }
 export type MailSettings = { on: boolean; gmailLabels: boolean; urgentNow: boolean; digest: { on: boolean; at: string }; spamOut: boolean; name?: string | null; notYet?: string[] }
-export type MailFirst = { since: string; total: number; done: number; ended: number | null; letters: number; mailings: number; notices: number; important: number; rest: number }
+export type MailFirst = { since: string; total: number; done: number; ended: number | null; letters: number; mailings: number; notices: number; important: number; rest: number
+  /** letters with a key or a code in them (part 2); an older mail counts them among the notices */
+  access?: number }
 /** `here` — is there an element that gives `mailbox` on this node; without it no screen of the mail says anything else. */
 export type MailState = {
   here: boolean
@@ -13,9 +16,11 @@ export type MailState = {
   password?: boolean; consentAt?: number | null; looked?: number | null; next?: number | null
   first?: MailFirst | null; reasons?: MailReason[]; settings?: MailSettings; counts?: { closed: number; rules: number }
 }
-/** One correspondence. `did`, `doneAt` — only of one that was dealt with: how and at what second. */
+/** The mail's record of one letter, as it came: read by `readCard` alone (`record.mjs`). */
+export type MailRecord = { id?: string; who?: string | null; at?: number; kind?: string; gmail?: string | null } & Record<string, unknown>
+/** One correspondence. `did`, `doneAt` — only of one that was dealt with: how and at what second. `id` — the talk, `letter` — its newest letter, `kind` and `record` — what the mail knows of that one; an older mail has none of the three. */
 export type Letter = {
-  id: string; who: string | null; address: string | null; line: string | null; topic: string | null; state: string; request?: boolean; term?: string | null; amount?: string | null
+  id: string; letter?: string; kind?: string; record?: MailRecord | null; closed?: boolean; gmail?: string | null; who: string | null; address: string | null; line: string | null; topic: string | null; state: string; request?: boolean; term?: string | null; amount?: string | null
   sure?: boolean; by?: string; letters?: number; at: number; spam?: boolean; files?: string[]; did?: "answered" | "marked"; doneAt?: number
   /** a reply to it is ready: the day whose chat holds it */
   draft?: string
@@ -23,6 +28,8 @@ export type Letter = {
 export type MailDay = {
   day: string; since: string; letters: number; total: number; waiting: Letter[]; done: Letter[]; rest: Letter[]
   quiet: { mailings: number; notices: number; closed: number }; more?: { waiting: number; done: number; rest: number }
+  /** letters nobody has read yet, in the mail's own words; null — all are read */
+  left?: { letters: number; title: string; why: string } | null
 }
 export type Topic = { id: string; name: string; own: boolean; threads: number; letters: number; line: string | null }
 export type Topics = { since: string; letters: number; gmailLabels: boolean; states: Record<string, number>; topics: Topic[]; unsure: number }
@@ -65,16 +72,31 @@ export function hourOf(at: number, day: string, lang: string): string {
   return iso === day ? new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(d) : new Intl.DateTimeFormat(lang, { day: "numeric", month: "short" }).format(d).replace(".", "")
 }
 
-/** The two lines of a row. Whoever waits is named first and then what they want; of the rest the thing comes first and then whose it is and till when. */
-export function linesOf(l: Letter, lang: string): { title: string; hint: string } {
-  const who = l.who || l.address || "—", waits = l.state === "wait_me" || l.state === "act" || l.state === "wait_them"
+/** The two lines of a row. Whoever waits is named first and then what they want; of the rest the thing comes first and then whose it is and till when. `access` — what a letter with a key or a code in it is called here. */
+export function linesOf(raw: Letter, lang: string, access = ""): { title: string; hint: string } {
+  const l = readCard(raw), who = l.who || l.address || "—", waits = l.state === "wait_me" || l.state === "act" || l.state === "wait_them"
+  if (l.closed && !waits) return { title: access || l.line || who, hint: who }
   if (waits || !l.line) return { title: who, hint: l.line ?? l.address ?? "" }
   return { title: l.line, hint: [who, dayWord(l.term, lang)].filter(Boolean).join(" · ") }
 }
 
+/** A row of the lists. 🔒 A letter with a key or a code in it opens nothing of ours: no address, the way into Gmail instead (part 2, 3). */
+export function rowFace(raw: Letter, { lang, access }: { lang: string; access: string }) {
+  const l = readCard(raw)
+  return { ...linesOf(raw, lang, access), closed: l.closed, waits: l.state === "wait_me" || l.state === "act", href: l.closed ? null : `/${lang}/mail/letters/${l.letter}`, gmail: l.closed ? l.gmail : null }
+}
+/** What the page of a letter shows of a closed one: its row and nothing else; null — it is read here. `record` — of the letter that was asked for: the newest one of its talk (`card`) may be another. */
+export function closedPage(card: Letter, record: MailRecord | null): Letter | null {
+  if (!record) return readCard(card).closed ? card : null
+  if (!readCard({ id: card.id, record }).closed) return null
+  return record.id === readCard(card).letter ? { ...card, record } : { id: card.id, who: record.who ?? card.who, address: card.address, line: null, topic: null, state: "know", at: record.at ?? card.at, record }
+}
+/** The text of a letter in pieces: null — here the mail's lock cut out a lone password or the number of a card (`[hidden]`). A head reads the mark as it is, a person sees a quiet word. */
+export const cutOf = (text: string): (string | null)[] => text.split("[hidden]").flatMap((t, i) => (i ? [null, t] : [t])).filter((t) => t !== "")
+
 /** «Вы ответили 26 дек, 14:12:05» — what a letter that was dealt with looks like: the thin card of every feed (core step 1016), an envelope for a cover. */
-export function doneCard(l: Letter, { lang, answered, marked, href }: { lang: string; answered: string; marked: string; href: string }) {
-  const { title, hint } = linesOf(l, lang), name = l.who && l.line && title !== l.line ? `${l.who}: ${l.line}` : title || hint
+export function doneCard(raw: Letter, { lang, answered, marked, access }: { lang: string; answered: string; marked: string; access: string }) {
+  const l = readCard(raw), { title, hint, href } = rowFace(raw, { lang, access }), said = l.closed ? access : l.line, name = l.who && said && (l.closed || title !== said) ? `${l.who}: ${said}` : title || hint
   const at = l.doneAt ? new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(l.doneAt * 1000)).replace(".", "") : ""
   return smallCard({ title: name, line: (l.did === "marked" ? marked : answered).replace("{at}", () => at), sign: "✉️", href }, { lang })
 }
@@ -92,7 +114,7 @@ export function namesOf(list: Pick<Letter, "who" | "address">[], lang: string, m
 export type LabelColor = "red" | "orange" | "yellow" | "green" | "blue" | "violet" | "grey"
 /** `ready` — it is there from the first day; `phrase` — all the unread mailings of `offers` in one phrase (Roma, 4918, 4922). */
 export type MailRule = { id: string; fixed?: boolean; ready?: boolean; phrase?: string | null; name: string; text: string; label: { name: string; color: LabelColor }; chat: boolean; letters?: number; unread?: number }
-/** One mailing of the group `offers`: `thread` opens its letter, `line` is there once the mail has read it. */
-export type Offer = { id: string; thread?: string | null; from: string; subject: string; line?: string | null; until?: string | null; at: number; unread?: boolean }
+/** One mailing of the group `offers`: `letter`, of an older mail `thread`, opens it, `line` is there once the mail has read it. */
+export type Offer = { id: string; letter?: string | null; thread?: string | null; from: string; subject: string; line?: string | null; until?: string | null; at: number; unread?: boolean }
 /** How a rule was understood: kept by nobody until the person says so. */
 export type RuleDraft = { id: string; name: string; letters: string; text: string; label: { name: string; color: LabelColor } }

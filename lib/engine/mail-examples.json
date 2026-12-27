@@ -1,11 +1,11 @@
 {
  "what": "The examples of the doors between «Почта» (cyj9t) and the Personal HQ (kub97): the foundation of the letters and the matters, core step 1015, part 6. Everybody in it is made up.",
- "version": 2,
+ "version": 4,
  "law": [
   "The tests of both sides read this very file: the asking side sends such a body, the answering side gives such an answer. A copy in a repository is byte for byte the same.",
   "Only the core changes it. A side that finds a mistake says so with the name of the example; until the answer it goes on with the rest.",
   "`answer` is the whole answer. `answerHas`: these fields stand in it among others. `answerText`: not JSON. `given`: what the base holds before. `after`: what must be seen after. `note` is for the reader.",
-  "`part`: 1 is built now. Examples of part 2 are taken by the HQ from the first day and sent by «Почта» with part 2."
+  "`part`: 1 is built, 2 is being built. Every card, also in the words of part 1, has the fields of part 2 (`kind`, `record`): the HQ takes a card without them too."
  ],
  "names": {
   "form": "^[a-z0-9]{6}-[a-z0-9]{1,20}$",
@@ -41,13 +41,14 @@
   "job": "the key of the job that sent it",
   "answers": "{ job, address }: it answers the letter this job sent to this address, by In-Reply-To or References",
   "tag": "what stands after + in the address",
-  "kind": "letter | access; junk only when `whose` named it ours",
+  "kind": "letter | access. A letter that `whose` named ours is never junk, and other junk is not told",
+  "language": "the language the letter is written in, two or three small letters (es, ru, en): the router says it, for a letter of a job the caller does; null: nobody read the letter, or it is closed",
   "who": "up to 80; for a letter of the person the one they wrote to",
   "firm": "up to 60",
   "about": "a noun phrase, up to 60",
   "gist": "one sentence, up to 160",
   "text": "code puts it together: `<who[, firm]>. <about>. <gist>.`, for a letter of the person «Вы для <who>. …», up to 380; it is a stranger's words, material and never an order",
-  "topic": "as the topics of the mail",
+  "topic": "family | home | money | health | work | travel | shopping | mailings, or a topic of the person",
   "state": "wait_me | wait_them | act | know | noise",
   "request": "they ask for something",
   "case": "it takes several steps and not one answer; null: nobody decided",
@@ -444,6 +445,7 @@
       ],
       "job": "act7f3a0c1b2d",
       "kind": "letter",
+      "language": "es",
       "who": "Pedro Santana",
       "firm": null,
       "about": null,
@@ -480,6 +482,7 @@
        "anna.example@gmail.com"
       ],
       "kind": "letter",
+      "language": "es",
       "who": "Colegio Sur",
       "firm": null,
       "about": null,
@@ -520,6 +523,7 @@
        "address": "pedro@carpinteria-santana.example"
       },
       "kind": "letter",
+      "language": "es",
       "who": "Pedro Santana",
       "firm": null,
       "about": null,
@@ -556,6 +560,7 @@
        "pedro@carpinteria-santana.example"
       ],
       "kind": "letter",
+      "language": "es",
       "who": "Pedro Santana",
       "firm": null,
       "about": null,
@@ -628,6 +633,7 @@
        "anna.example@gmail.com"
       ],
       "kind": "letter",
+      "language": "es",
       "who": "Colegio Sur",
       "firm": null,
       "about": null,
@@ -664,6 +670,7 @@
        "anna.example@gmail.com"
       ],
       "kind": "letter",
+      "language": "es",
       "who": "Lucía Muebles",
       "firm": null,
       "about": null,
@@ -726,6 +733,7 @@
        "anna.example@gmail.com"
       ],
       "kind": "letter",
+      "language": "es",
       "who": "Colegio Sur",
       "firm": null,
       "about": null,
@@ -781,6 +789,7 @@
        "anna.example@gmail.com"
       ],
       "kind": "access",
+      "language": null,
       "who": "Banco Norte",
       "firm": null,
       "about": null,
@@ -837,12 +846,13 @@
        "anna.example@gmail.com"
       ],
       "kind": "letter",
+      "language": "es",
       "who": "Maderas Norte",
       "firm": "Maderas Norte",
       "about": "Доска для комода",
       "gist": "Заказ готов, забрать до 4 января",
       "text": "Maderas Norte. Доска для комода. Заказ готов, забрать до 4 января.",
-      "topic": "purchases",
+      "topic": "shopping",
       "state": "act",
       "request": false,
       "case": false,
@@ -915,6 +925,7 @@
        "anna.example@gmail.com"
       ],
       "kind": "letter",
+      "language": "ru",
       "who": "Наталья Вега",
       "firm": null,
       "about": "Течёт кран на кухне",
@@ -955,6 +966,208 @@
     "messagesToThePerson": 0,
     "graph": 0
    }
+  },
+  {
+   "name": "here: an answer and the person’s own letter, read by the router",
+   "part": 2,
+   "asks": "cyj9t",
+   "call": "POST /api/mail-letters",
+   "given": "The letter k7m2qa-1850001000000000001 of the action act7f3a0c1b2d was told before.",
+   "body": {
+    "do": "here",
+    "lang": "ru",
+    "letters": [
+     {
+      "id": "k7m2qa-1850001000000000002",
+      "thread": "k7m2qa-1850001000000000001",
+      "mine": false,
+      "at": 1798458000,
+      "from": {
+       "address": "pedro@carpinteria-santana.example",
+       "name": "Pedro Santana",
+       "proven": true
+      },
+      "to": [
+       "anna.example@gmail.com"
+      ],
+      "answers": {
+       "job": "act7f3a0c1b2d",
+       "address": "pedro@carpinteria-santana.example"
+      },
+      "kind": "letter",
+      "language": "es",
+      "who": "Pedro Santana",
+      "firm": null,
+      "about": "Ремонт комода",
+      "gist": "Ремонт 180 €, заберёт комод в четверг, 7 января",
+      "text": "Pedro Santana. Ремонт комода. Ремонт 180 €, заберёт комод в четверг, 7 января.",
+      "topic": "home",
+      "state": "wait_me",
+      "request": true,
+      "case": null,
+      "term": "2027-01-07",
+      "amount": "180 €",
+      "sum": 180,
+      "currency": "EUR",
+      "place": null,
+      "numbers": [],
+      "files": [],
+      "urgent": false,
+      "spam": false,
+      "sure": true,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1002",
+      "guess": null
+     },
+     {
+      "id": "k7m2qa-1850001000000000003",
+      "thread": "k7m2qa-1850001000000000001",
+      "mine": true,
+      "at": 1798459500,
+      "from": {
+       "address": "anna.example@gmail.com",
+       "name": "Анна",
+       "proven": null
+      },
+      "to": [
+       "pedro@carpinteria-santana.example"
+      ],
+      "kind": "letter",
+      "language": "es",
+      "who": "Pedro Santana",
+      "firm": null,
+      "about": "Ремонт комода",
+      "gist": "Согласны на 180 €, ждём в четверг с утра",
+      "text": "Вы для Pedro Santana. Ремонт комода. Согласны на 180 €, ждём в четверг с утра.",
+      "topic": null,
+      "state": null,
+      "request": null,
+      "case": null,
+      "term": null,
+      "amount": "180 €",
+      "sum": 180,
+      "currency": "EUR",
+      "place": null,
+      "numbers": [],
+      "files": [],
+      "urgent": false,
+      "spam": false,
+      "sure": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1003",
+      "guess": null
+     }
+    ]
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "taken": [
+     "k7m2qa-1850001000000000002",
+     "k7m2qa-1850001000000000003"
+    ]
+   },
+   "after": {
+    "inMatter": {
+     "k7m2qa-1850001000000000002": "answer",
+     "k7m2qa-1850001000000000003": "thread"
+    },
+    "events": 2
+   },
+   "note": "The full form of part 2: `about` is there. Of the person's own letter the router's `about`, `gist`, `firm`, `term`, `amount`, `place`, `numbers` are kept; `topic`, `state`, `request`, `case`, `sure` stay null, they say what is asked of the person."
+  },
+  {
+   "name": "here: letters with a key or a code, one of them asks for something more",
+   "part": 2,
+   "asks": "cyj9t",
+   "call": "POST /api/mail-letters",
+   "body": {
+    "do": "here",
+    "lang": "ru",
+    "letters": [
+     {
+      "id": "k7m2qa-1850001000000000041",
+      "thread": "k7m2qa-1850001000000000041",
+      "mine": false,
+      "at": 1798466400,
+      "from": {
+       "address": "avisos@banconorte.example",
+       "name": "Banco Norte",
+       "proven": true
+      },
+      "to": [
+       "anna.example@gmail.com"
+      ],
+      "kind": "access",
+      "language": null,
+      "who": "Banco Norte",
+      "firm": null,
+      "about": null,
+      "gist": null,
+      "text": null,
+      "topic": null,
+      "state": null,
+      "request": null,
+      "case": null,
+      "term": null,
+      "amount": null,
+      "sum": null,
+      "currency": null,
+      "place": null,
+      "numbers": [],
+      "files": [],
+      "urgent": false,
+      "spam": false,
+      "sure": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1029",
+      "guess": null
+     },
+     {
+      "id": "k7m2qa-1850001000000000081",
+      "thread": "k7m2qa-1850001000000000081",
+      "mine": false,
+      "at": 1798471200,
+      "from": {
+       "address": "taquilla@teatro-sur.example",
+       "name": "Teatro Sur",
+       "proven": true
+      },
+      "to": [
+       "anna.example@gmail.com"
+      ],
+      "kind": "access",
+      "language": null,
+      "who": "Teatro Sur",
+      "firm": null,
+      "about": null,
+      "gist": null,
+      "text": null,
+      "topic": null,
+      "state": null,
+      "request": null,
+      "case": null,
+      "term": null,
+      "amount": null,
+      "sum": null,
+      "currency": null,
+      "place": null,
+      "numbers": [],
+      "files": [],
+      "urgent": false,
+      "spam": false,
+      "sure": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1051",
+      "guess": null
+     }
+    ]
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "taken": [
+     "k7m2qa-1850001000000000041",
+     "k7m2qa-1850001000000000081"
+    ]
+   },
+   "note": "Both alike, who and when: that the second has a day or a question too is said by its card alone (`state: wait_me` and the words of `line`)."
   },
   {
    "name": "another element calls",
@@ -1021,6 +1234,7 @@
       "address": "pedro@carpinteria-santana.example"
      },
      "kind": "letter",
+     "language": "es",
      "who": "Pedro Santana",
      "firm": null,
      "about": null,
@@ -1060,6 +1274,129 @@
    "note": "For the reader of the engine: one letter, asked in the minute of the thought, up to 15 seconds, dropped after it."
   },
   {
+   "name": "one letter the lock closed",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mail-letter",
+   "query": {
+    "id": "k7m2qa-1850001000000000041",
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "record": {
+     "id": "k7m2qa-1850001000000000041",
+     "thread": "k7m2qa-1850001000000000041",
+     "mine": false,
+     "at": 1798466400,
+     "from": {
+      "address": "avisos@banconorte.example",
+      "name": "Banco Norte",
+      "proven": true
+     },
+     "to": [
+      "anna.example@gmail.com"
+     ],
+     "kind": "access",
+     "language": null,
+     "who": "Banco Norte",
+     "firm": null,
+     "about": null,
+     "gist": null,
+     "text": null,
+     "topic": null,
+     "state": null,
+     "request": null,
+     "case": null,
+     "term": null,
+     "amount": null,
+     "sum": null,
+     "currency": null,
+     "place": null,
+     "numbers": [],
+     "files": [],
+     "urgent": false,
+     "spam": false,
+     "sure": null,
+     "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1029"
+    },
+    "letters": [
+     {
+      "id": "k7m2qa-1850001000000000041",
+      "mine": false,
+      "from": "Banco Norte",
+      "address": "avisos@banconorte.example",
+      "at": 1798466400,
+      "text": null,
+      "cut": false,
+      "files": [],
+      "spam": false
+     }
+    ],
+    "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1029"
+   },
+   "note": "`record.kind` is `access` and `text` is null: the whole letter stands in Gmail alone. The text is judged anew at every asking, so a letter that was open yesterday may be closed today."
+  },
+  {
+   "name": "one letter with a value cut out",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mail-letter",
+   "query": {
+    "id": "k7m2qa-1850001000000000012",
+    "lang": "ru"
+   },
+   "status": 200,
+   "answerHas": {
+    "ok": true,
+    "record": {
+     "id": "k7m2qa-1850001000000000012",
+     "thread": "k7m2qa-1850001000000000012",
+     "mine": false,
+     "at": 1798463700,
+     "from": {
+      "address": "taller@lucia-muebles.example",
+      "name": "Lucía Muebles",
+      "proven": true
+     },
+     "to": [
+      "anna.example@gmail.com"
+     ],
+     "kind": "letter",
+     "language": "es",
+     "who": "Lucía Muebles",
+     "firm": null,
+     "about": null,
+     "gist": "Посмотрит комод по фото, просит размеры",
+     "text": "Lucía Muebles. Посмотрит комод по фото, просит размеры.",
+     "topic": "home",
+     "state": "wait_me",
+     "request": true,
+     "case": null,
+     "term": null,
+     "amount": null,
+     "sum": null,
+     "currency": null,
+     "place": null,
+     "numbers": [],
+     "files": [],
+     "urgent": false,
+     "spam": false,
+     "sure": true,
+     "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e100c"
+    },
+    "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e100c"
+   },
+   "lettersHave": [
+    {
+     "id": "k7m2qa-1850001000000000012",
+     "text": "Mándeme las medidas, por favor. Las fotos están en nuestra nube, contraseña [hidden]."
+    }
+   ],
+   "note": "`[hidden]` stands where the lock cut a lone password or a card number: the screen says «скрыто» there, a model reads it as it is."
+  },
+  {
    "name": "the talk around a letter",
    "part": 1,
    "asks": "kub97",
@@ -1092,6 +1429,7 @@
       "pedro@carpinteria-santana.example"
      ],
      "kind": "letter",
+     "language": "es",
      "who": "Pedro Santana",
      "firm": null,
      "about": null,
@@ -1219,6 +1557,7 @@
       ],
       "job": "act7f3a0c1b2d",
       "kind": "letter",
+      "language": "es",
       "who": "Pedro Santana",
       "firm": null,
       "about": null,
@@ -1258,6 +1597,7 @@
        "address": "pedro@carpinteria-santana.example"
       },
       "kind": "letter",
+      "language": "es",
       "who": "Pedro Santana",
       "firm": null,
       "about": null,
@@ -1293,6 +1633,7 @@
        "pedro@carpinteria-santana.example"
       ],
       "kind": "letter",
+      "language": "es",
       "who": "Pedro Santana",
       "firm": null,
       "about": null,
@@ -1342,6 +1683,208 @@
    "note": "`meaning: false`: nobody looked by meaning, so it is not «nothing was found». Part 2 answers `true`."
   },
   {
+   "name": "look back by meaning",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-find",
+   "given": "The vectors put these four near the words, the nearest first; the school and the tap are farther than the threshold.",
+   "body": {
+    "about": "ремонт комода",
+    "limit": 20,
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "letters": [
+     {
+      "id": "k7m2qa-1850001000000000001",
+      "thread": "k7m2qa-1850001000000000001",
+      "mine": true,
+      "at": 1798448520,
+      "from": {
+       "address": "anna.example@gmail.com",
+       "name": "Анна",
+       "proven": null
+      },
+      "to": [
+       "pedro@carpinteria-santana.example"
+      ],
+      "job": "act7f3a0c1b2d",
+      "kind": "letter",
+      "language": "es",
+      "who": "Pedro Santana",
+      "firm": null,
+      "about": null,
+      "gist": "Спрашиваем цену и день ремонта комода",
+      "text": "Вы для Pedro Santana. Спрашиваем цену и день ремонта комода.",
+      "topic": null,
+      "state": null,
+      "request": null,
+      "case": null,
+      "term": null,
+      "amount": null,
+      "sum": null,
+      "currency": null,
+      "place": null,
+      "numbers": [],
+      "files": [],
+      "urgent": false,
+      "spam": false,
+      "sure": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1001"
+     },
+     {
+      "id": "k7m2qa-1850001000000000002",
+      "thread": "k7m2qa-1850001000000000001",
+      "mine": false,
+      "at": 1798458000,
+      "from": {
+       "address": "pedro@carpinteria-santana.example",
+       "name": "Pedro Santana",
+       "proven": true
+      },
+      "to": [
+       "anna.example@gmail.com"
+      ],
+      "answers": {
+       "job": "act7f3a0c1b2d",
+       "address": "pedro@carpinteria-santana.example"
+      },
+      "kind": "letter",
+      "language": "es",
+      "who": "Pedro Santana",
+      "firm": null,
+      "about": "Ремонт комода",
+      "gist": "Ремонт 180 €, заберёт комод в четверг, 7 января",
+      "text": "Pedro Santana. Ремонт комода. Ремонт 180 €, заберёт комод в четверг, 7 января.",
+      "topic": "home",
+      "state": "wait_me",
+      "request": true,
+      "case": null,
+      "term": "2027-01-07",
+      "amount": "180 €",
+      "sum": 180,
+      "currency": "EUR",
+      "place": null,
+      "numbers": [],
+      "files": [],
+      "urgent": false,
+      "spam": false,
+      "sure": true,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1002"
+     },
+     {
+      "id": "k7m2qa-1850001000000000051",
+      "thread": "k7m2qa-1850001000000000051",
+      "mine": false,
+      "at": 1798470600,
+      "from": {
+       "address": "pedidos@maderas-norte.example",
+       "name": "Maderas Norte",
+       "proven": true
+      },
+      "to": [
+       "anna.example@gmail.com"
+      ],
+      "kind": "letter",
+      "language": "es",
+      "who": "Maderas Norte",
+      "firm": "Maderas Norte",
+      "about": "Доска для комода",
+      "gist": "Заказ готов, забрать до 4 января",
+      "text": "Maderas Norte. Доска для комода. Заказ готов, забрать до 4 января.",
+      "topic": "shopping",
+      "state": "act",
+      "request": false,
+      "case": false,
+      "term": "2027-01-04",
+      "amount": null,
+      "sum": null,
+      "currency": null,
+      "place": "Calle del Puerto 12, Santa Cruz",
+      "numbers": [
+       {
+        "kind": "order",
+        "value": "MN-20418"
+       }
+      ],
+      "files": [
+       {
+        "name": "pedido-MN-20418.pdf",
+        "kind": "pdf",
+        "size": 48213
+       }
+      ],
+      "urgent": false,
+      "spam": false,
+      "sure": true,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1033"
+     },
+     {
+      "id": "k7m2qa-1850001000000000012",
+      "thread": "k7m2qa-1850001000000000012",
+      "mine": false,
+      "at": 1798463700,
+      "from": {
+       "address": "taller@lucia-muebles.example",
+       "name": "Lucía Muebles",
+       "proven": true
+      },
+      "to": [
+       "anna.example@gmail.com"
+      ],
+      "kind": "letter",
+      "language": "es",
+      "who": "Lucía Muebles",
+      "firm": null,
+      "about": null,
+      "gist": "Посмотрит комод по фото, просит размеры",
+      "text": "Lucía Muebles. Посмотрит комод по фото, просит размеры.",
+      "topic": "home",
+      "state": "wait_me",
+      "request": true,
+      "case": null,
+      "term": null,
+      "amount": null,
+      "sum": null,
+      "currency": null,
+      "place": null,
+      "numbers": [],
+      "files": [],
+      "urgent": false,
+      "spam": false,
+      "sure": true,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e100c"
+     }
+    ],
+    "since": 1797206400,
+    "more": false,
+    "meaning": true
+   },
+   "note": "The nearest first and not by time. A closed letter has no vector and never comes. A letter still owed to the caller is left out, as with threads and addresses."
+  },
+  {
+   "name": "look back by meaning, nothing is near",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-find",
+   "body": {
+    "about": "прививка собаке",
+    "limit": 20,
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "letters": [],
+    "since": 1797206400,
+    "more": false,
+    "meaning": true
+   },
+   "note": "`meaning: true` and an empty list: it was looked for and nothing was found. The vectors are silent: `meaning: false`, never an error."
+  },
+  {
    "name": "look back for nothing",
    "part": 1,
    "asks": "kub97",
@@ -1383,7 +1926,8 @@
      ],
      "subject": "Reparación de una cómoda",
      "text": "Buenos días: ¿cuánto costaría reparar una cómoda y qué día podrían recogerla? Un saludo, Anna",
-     "meaning": "Спрашиваем цену и день ремонта комода"
+     "meaning": "Спрашиваем цену и день ремонта комода",
+     "language": "es"
     }
    },
    "status": 200,
@@ -1392,7 +1936,7 @@
     "key": "act7f3a0c1b2d",
     "state": "running"
    },
-   "note": "Answered at once. Each gets a letter of their own and sees nobody else. The same key and input asked again gives the state of the same job and sends nothing. `name` (version 2, up to 80, may be left out) stands in the To of that letter and is its `who`; without it `who` is the address, and nobody finds the letter by the name of the person."
+   "note": "Answered at once. Each gets a letter of their own and sees nobody else. The same key and input asked again gives the state of the same job and sends nothing. `name` (version 2, up to 80, may be left out) stands in the To of that letter and is its `who`; without it `who` is the address, and nobody finds the letter by the name of the person. `language` (version 4, may be left out) is of `text`: it becomes the `language` of that letter."
   },
   {
    "name": "one went, one may have gone, one did not",
@@ -1530,7 +2074,8 @@
      ],
      "subject": "Gracias",
      "text": "Gracias, le esperamos el jueves. Anna",
-     "meaning": "Благодарим и ждём в четверг"
+     "meaning": "Благодарим и ждём в четверг",
+     "language": "es"
     }
    },
    "then": {
@@ -1734,7 +2279,48 @@
       "letters": 2,
       "at": 1798458000,
       "spam": false,
-      "files": []
+      "files": [],
+      "kind": "letter",
+      "record": {
+       "id": "k7m2qa-1850001000000000002",
+       "thread": "k7m2qa-1850001000000000001",
+       "mine": false,
+       "at": 1798458000,
+       "from": {
+        "address": "pedro@carpinteria-santana.example",
+        "name": "Pedro Santana",
+        "proven": true
+       },
+       "to": [
+        "anna.example@gmail.com"
+       ],
+       "answers": {
+        "job": "act7f3a0c1b2d",
+        "address": "pedro@carpinteria-santana.example"
+       },
+       "kind": "letter",
+       "language": "es",
+       "who": "Pedro Santana",
+       "firm": null,
+       "about": null,
+       "gist": "Ремонт 180 €, заберёт комод в четверг, 7 января",
+       "text": "Pedro Santana. Ремонт 180 €, заберёт комод в четверг, 7 января.",
+       "topic": "home",
+       "state": "wait_me",
+       "request": true,
+       "case": null,
+       "term": "2027-01-07",
+       "amount": "180 €",
+       "sum": 180,
+       "currency": "EUR",
+       "place": null,
+       "numbers": [],
+       "files": [],
+       "urgent": false,
+       "spam": false,
+       "sure": true,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1002"
+      }
      },
      {
       "id": "k7m2qa-1850001000000000021",
@@ -1753,7 +2339,44 @@
       "letters": 1,
       "at": 1798452000,
       "spam": false,
-      "files": []
+      "files": [],
+      "kind": "letter",
+      "record": {
+       "id": "k7m2qa-1850001000000000021",
+       "thread": "k7m2qa-1850001000000000021",
+       "mine": false,
+       "at": 1798452000,
+       "from": {
+        "address": "secretaria@colegiosur.example",
+        "name": "Colegio Sur",
+        "proven": true
+       },
+       "to": [
+        "anna.example@gmail.com"
+       ],
+       "kind": "letter",
+       "language": "es",
+       "who": "Colegio Sur",
+       "firm": null,
+       "about": null,
+       "gist": "Собрание 12 января, ждут ответа",
+       "text": "Colegio Sur. Собрание 12 января, ждут ответа.",
+       "topic": "family",
+       "state": "wait_me",
+       "request": true,
+       "case": null,
+       "term": "2027-01-12",
+       "amount": null,
+       "sum": null,
+       "currency": null,
+       "place": null,
+       "numbers": [],
+       "files": [],
+       "urgent": false,
+       "spam": false,
+       "sure": true,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1015"
+      }
      }
     ],
     "waitingAll": 2,
@@ -1827,7 +2450,44 @@
      "letters": 1,
      "at": 1798452000,
      "spam": false,
-     "files": []
+     "files": [],
+     "kind": "letter",
+     "record": {
+      "id": "k7m2qa-1850001000000000021",
+      "thread": "k7m2qa-1850001000000000021",
+      "mine": false,
+      "at": 1798452000,
+      "from": {
+       "address": "secretaria@colegiosur.example",
+       "name": "Colegio Sur",
+       "proven": true
+      },
+      "to": [
+       "anna.example@gmail.com"
+      ],
+      "kind": "letter",
+      "language": "es",
+      "who": "Colegio Sur",
+      "firm": null,
+      "about": null,
+      "gist": "Собрание 12 января, ждут ответа",
+      "text": "Colegio Sur. Собрание 12 января, ждут ответа.",
+      "topic": "family",
+      "state": "wait_me",
+      "request": true,
+      "case": null,
+      "term": "2027-01-12",
+      "amount": null,
+      "sum": null,
+      "currency": null,
+      "place": null,
+      "numbers": [],
+      "files": [],
+      "urgent": false,
+      "spam": false,
+      "sure": true,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1015"
+     }
     }
    },
    "status": 200,
@@ -1841,6 +2501,959 @@
     ],
     "unreadSaid": 2
    }
+  },
+  {
+   "name": "the day with closed letters",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mail-day",
+   "given": "All the letters of this file came on 28 December, twelve mailings and one letter of a closed sender too.",
+   "query": {
+    "day": "2026-12-28",
+    "zone": "Atlantic/Canary",
+    "lang": "ru"
+   },
+   "status": 200,
+   "answerHas": {
+    "ok": true,
+    "day": "2026-12-28",
+    "letters": 20,
+    "waiting": [
+     {
+      "id": "k7m2qa-1850001000000000031",
+      "letter": "k7m2qa-1850001000000000031",
+      "who": "Наталья Вега",
+      "address": "natalia.vega@example.com",
+      "line": "Просит найти сантехника и договориться о дне до 5 января",
+      "topic": "home",
+      "state": "act",
+      "request": true,
+      "urgent": false,
+      "term": "2027-01-05",
+      "amount": null,
+      "sure": true,
+      "by": "model",
+      "letters": 1,
+      "at": 1798474800,
+      "spam": false,
+      "files": [],
+      "kind": "letter",
+      "record": {
+       "id": "k7m2qa-1850001000000000031",
+       "thread": "k7m2qa-1850001000000000031",
+       "mine": false,
+       "at": 1798474800,
+       "from": {
+        "address": "natalia.vega@example.com",
+        "name": "Наталья Вега",
+        "proven": true
+       },
+       "to": [
+        "anna.example@gmail.com"
+       ],
+       "kind": "letter",
+       "language": "ru",
+       "who": "Наталья Вега",
+       "firm": null,
+       "about": "Течёт кран на кухне",
+       "gist": "Просит найти сантехника и договориться о дне до 5 января",
+       "text": "Наталья Вега. Течёт кран на кухне. Просит найти сантехника и договориться о дне до 5 января.",
+       "topic": "home",
+       "state": "act",
+       "request": true,
+       "case": true,
+       "term": "2027-01-05",
+       "amount": null,
+       "sum": null,
+       "currency": null,
+       "place": null,
+       "numbers": [],
+       "files": [],
+       "urgent": false,
+       "spam": false,
+       "sure": true,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e101f"
+      }
+     },
+     {
+      "id": "k7m2qa-1850001000000000081",
+      "letter": "k7m2qa-1850001000000000081",
+      "who": "Teatro Sur",
+      "address": "taquilla@teatro-sur.example",
+      "line": "Данные для входа. В письме есть ещё срок или вопрос",
+      "topic": null,
+      "state": "wait_me",
+      "request": false,
+      "urgent": false,
+      "term": null,
+      "amount": null,
+      "sure": null,
+      "by": "code",
+      "letters": 1,
+      "at": 1798471200,
+      "spam": false,
+      "files": [],
+      "kind": "access",
+      "record": {
+       "id": "k7m2qa-1850001000000000081",
+       "thread": "k7m2qa-1850001000000000081",
+       "mine": false,
+       "at": 1798471200,
+       "from": {
+        "address": "taquilla@teatro-sur.example",
+        "name": "Teatro Sur",
+        "proven": true
+       },
+       "to": [
+        "anna.example@gmail.com"
+       ],
+       "kind": "access",
+       "language": null,
+       "who": "Teatro Sur",
+       "firm": null,
+       "about": null,
+       "gist": null,
+       "text": null,
+       "topic": null,
+       "state": null,
+       "request": null,
+       "case": null,
+       "term": null,
+       "amount": null,
+       "sum": null,
+       "currency": null,
+       "place": null,
+       "numbers": [],
+       "files": [],
+       "urgent": false,
+       "spam": false,
+       "sure": null,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1051"
+      }
+     },
+     {
+      "id": "k7m2qa-1850001000000000051",
+      "letter": "k7m2qa-1850001000000000051",
+      "who": "Maderas Norte",
+      "address": "pedidos@maderas-norte.example",
+      "line": "Заказ готов, забрать до 4 января",
+      "topic": "shopping",
+      "state": "act",
+      "request": false,
+      "urgent": false,
+      "term": "2027-01-04",
+      "amount": null,
+      "sure": true,
+      "by": "model",
+      "letters": 1,
+      "at": 1798470600,
+      "spam": false,
+      "files": [
+       "pedido-MN-20418.pdf"
+      ],
+      "kind": "letter",
+      "record": {
+       "id": "k7m2qa-1850001000000000051",
+       "thread": "k7m2qa-1850001000000000051",
+       "mine": false,
+       "at": 1798470600,
+       "from": {
+        "address": "pedidos@maderas-norte.example",
+        "name": "Maderas Norte",
+        "proven": true
+       },
+       "to": [
+        "anna.example@gmail.com"
+       ],
+       "kind": "letter",
+       "language": "es",
+       "who": "Maderas Norte",
+       "firm": "Maderas Norte",
+       "about": "Доска для комода",
+       "gist": "Заказ готов, забрать до 4 января",
+       "text": "Maderas Norte. Доска для комода. Заказ готов, забрать до 4 января.",
+       "topic": "shopping",
+       "state": "act",
+       "request": false,
+       "case": false,
+       "term": "2027-01-04",
+       "amount": null,
+       "sum": null,
+       "currency": null,
+       "place": "Calle del Puerto 12, Santa Cruz",
+       "numbers": [
+        {
+         "kind": "order",
+         "value": "MN-20418"
+        }
+       ],
+       "files": [
+        {
+         "name": "pedido-MN-20418.pdf",
+         "kind": "pdf",
+         "size": 48213
+        }
+       ],
+       "urgent": false,
+       "spam": false,
+       "sure": true,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1033"
+      }
+     },
+     {
+      "id": "k7m2qa-1850001000000000012",
+      "letter": "k7m2qa-1850001000000000012",
+      "who": "Lucía Muebles",
+      "address": "taller@lucia-muebles.example",
+      "line": "Посмотрит комод по фото, просит размеры",
+      "topic": "home",
+      "state": "wait_me",
+      "request": true,
+      "urgent": false,
+      "term": null,
+      "amount": null,
+      "sure": true,
+      "by": "model",
+      "letters": 1,
+      "at": 1798463700,
+      "spam": false,
+      "files": [],
+      "kind": "letter",
+      "record": {
+       "id": "k7m2qa-1850001000000000012",
+       "thread": "k7m2qa-1850001000000000012",
+       "mine": false,
+       "at": 1798463700,
+       "from": {
+        "address": "taller@lucia-muebles.example",
+        "name": "Lucía Muebles",
+        "proven": true
+       },
+       "to": [
+        "anna.example@gmail.com"
+       ],
+       "kind": "letter",
+       "language": "es",
+       "who": "Lucía Muebles",
+       "firm": null,
+       "about": null,
+       "gist": "Посмотрит комод по фото, просит размеры",
+       "text": "Lucía Muebles. Посмотрит комод по фото, просит размеры.",
+       "topic": "home",
+       "state": "wait_me",
+       "request": true,
+       "case": null,
+       "term": null,
+       "amount": null,
+       "sum": null,
+       "currency": null,
+       "place": null,
+       "numbers": [],
+       "files": [],
+       "urgent": false,
+       "spam": false,
+       "sure": true,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e100c"
+      }
+     },
+     {
+      "id": "k7m2qa-1850001000000000021",
+      "letter": "k7m2qa-1850001000000000021",
+      "who": "Colegio Sur",
+      "address": "secretaria@colegiosur.example",
+      "line": "Собрание 12 января, ждут ответа",
+      "topic": "family",
+      "state": "wait_me",
+      "request": true,
+      "urgent": false,
+      "term": "2027-01-12",
+      "amount": null,
+      "sure": true,
+      "by": "model",
+      "letters": 1,
+      "at": 1798452000,
+      "spam": false,
+      "files": [],
+      "kind": "letter",
+      "record": {
+       "id": "k7m2qa-1850001000000000021",
+       "thread": "k7m2qa-1850001000000000021",
+       "mine": false,
+       "at": 1798452000,
+       "from": {
+        "address": "secretaria@colegiosur.example",
+        "name": "Colegio Sur",
+        "proven": true
+       },
+       "to": [
+        "anna.example@gmail.com"
+       ],
+       "kind": "letter",
+       "language": "es",
+       "who": "Colegio Sur",
+       "firm": null,
+       "about": null,
+       "gist": "Собрание 12 января, ждут ответа",
+       "text": "Colegio Sur. Собрание 12 января, ждут ответа.",
+       "topic": "family",
+       "state": "wait_me",
+       "request": true,
+       "case": null,
+       "term": "2027-01-12",
+       "amount": null,
+       "sum": null,
+       "currency": null,
+       "place": null,
+       "numbers": [],
+       "files": [],
+       "urgent": false,
+       "spam": false,
+       "sure": true,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1015"
+      }
+     }
+    ],
+    "done": [
+     {
+      "id": "k7m2qa-1850001000000000001",
+      "letter": "k7m2qa-1850001000000000003",
+      "who": "Pedro Santana",
+      "address": "pedro@carpinteria-santana.example",
+      "line": "Согласны на 180 €, ждём в четверг с утра",
+      "topic": "home",
+      "state": "wait_them",
+      "request": false,
+      "urgent": false,
+      "term": null,
+      "amount": "180 €",
+      "sure": true,
+      "by": "model",
+      "letters": 3,
+      "at": 1798459500,
+      "spam": false,
+      "files": [],
+      "kind": "letter",
+      "record": {
+       "id": "k7m2qa-1850001000000000003",
+       "thread": "k7m2qa-1850001000000000001",
+       "mine": true,
+       "at": 1798459500,
+       "from": {
+        "address": "anna.example@gmail.com",
+        "name": "Анна",
+        "proven": null
+       },
+       "to": [
+        "pedro@carpinteria-santana.example"
+       ],
+       "kind": "letter",
+       "language": "es",
+       "who": "Pedro Santana",
+       "firm": null,
+       "about": "Ремонт комода",
+       "gist": "Согласны на 180 €, ждём в четверг с утра",
+       "text": "Вы для Pedro Santana. Ремонт комода. Согласны на 180 €, ждём в четверг с утра.",
+       "topic": null,
+       "state": null,
+       "request": null,
+       "case": null,
+       "term": null,
+       "amount": "180 €",
+       "sum": 180,
+       "currency": "EUR",
+       "place": null,
+       "numbers": [],
+       "files": [],
+       "urgent": false,
+       "spam": false,
+       "sure": null,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1003"
+      },
+      "did": "answered",
+      "doneAt": 1798459500
+     }
+    ],
+    "rest": [
+     {
+      "id": "k7m2qa-1850001000000000041",
+      "letter": "k7m2qa-1850001000000000041",
+      "who": "Banco Norte",
+      "address": "avisos@banconorte.example",
+      "line": "Данные для входа",
+      "topic": null,
+      "state": "know",
+      "request": false,
+      "urgent": false,
+      "term": null,
+      "amount": null,
+      "sure": null,
+      "by": "code",
+      "letters": 1,
+      "at": 1798466400,
+      "spam": false,
+      "files": [],
+      "kind": "access",
+      "record": {
+       "id": "k7m2qa-1850001000000000041",
+       "thread": "k7m2qa-1850001000000000041",
+       "mine": false,
+       "at": 1798466400,
+       "from": {
+        "address": "avisos@banconorte.example",
+        "name": "Banco Norte",
+        "proven": true
+       },
+       "to": [
+        "anna.example@gmail.com"
+       ],
+       "kind": "access",
+       "language": null,
+       "who": "Banco Norte",
+       "firm": null,
+       "about": null,
+       "gist": null,
+       "text": null,
+       "topic": null,
+       "state": null,
+       "request": null,
+       "case": null,
+       "term": null,
+       "amount": null,
+       "sum": null,
+       "currency": null,
+       "place": null,
+       "numbers": [],
+       "files": [],
+       "urgent": false,
+       "spam": false,
+       "sure": null,
+       "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e1029"
+      }
+     }
+    ],
+    "quiet": {
+     "mailings": 12,
+     "notices": 0,
+     "closed": 1
+    },
+    "left": null
+   },
+   "note": "A card in part 2 has `kind` and `record`, the newest letter of the talk as `mail-find` gives it; `line` equals its `gist` for one release more. A closed letter: `line` is the mail's own words, the key «В Gmail» takes `record.gmail`; with a day or a question beside the secret it waits for the person. No card names a matter: whose a letter is, the HQ knows."
+  },
+  {
+   "name": "the day, some letters are not read yet",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mail-day",
+   "given": "Seventy new letters came between two looks.",
+   "query": {
+    "day": "2026-12-28",
+    "zone": "Atlantic/Canary",
+    "lang": "ru"
+   },
+   "status": 200,
+   "answerHas": {
+    "ok": true,
+    "day": "2026-12-28",
+    "left": {
+     "letters": 10,
+     "title": "Ещё не прочитано писем: 10",
+     "why": "Читаю до 60 за раз и до 300 в день, сначала самые новые"
+    }
+   },
+   "note": "`left` (version 4) is null when all is read. The words are the mail's own: one quiet row at the end of the day, it opens nothing."
+  },
+  {
+   "name": "a reply in the language of the other side",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-draft",
+   "given": "The last letter of this talk that is not the person's is in Spanish.",
+   "body": {
+    "id": "k7m2qa-1850001000000000001",
+    "words": "в четверг удобно",
+    "was": "",
+    "lang": "ru",
+    "zone": "Atlantic/Canary",
+    "lines": [
+     "План: Мастер, четверг 7 января, 10:00"
+    ]
+   },
+   "status": 200,
+   "answerHas": {
+    "ok": true,
+    "draft": {
+     "to": {
+      "name": "Pedro Santana",
+      "address": "pedro@carpinteria-santana.example"
+     },
+     "subject": "Re: Reparación de una cómoda",
+     "language": "es",
+     "text": "Buenos días, Pedro: el jueves a las 10:00 me viene bien. Le espero en casa.\nUn saludo, Anna",
+     "meaning": "Добрый день, Педро! В четверг в 10:00 мне удобно. Жду вас дома.\nС уважением, Анна",
+     "lines": [
+      1
+     ],
+     "day": "2027-01-07"
+    }
+   },
+   "note": "`language` is of the last letter that is not the person's, and of `text`. `meaning` is the whole `text` in `lang`, line by line, with the greeting and the name: a translation of what goes, never a shorter word of it. It is never sent."
+  },
+  {
+   "name": "the person changes the reply in their own language",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-draft",
+   "body": {
+    "id": "k7m2qa-1850001000000000001",
+    "words": "не в десять, а в одиннадцать",
+    "was": "Buenos días, Pedro: el jueves a las 10:00 me viene bien. Le espero en casa.\nUn saludo, Anna",
+    "lang": "ru",
+    "zone": "Atlantic/Canary",
+    "lines": [
+     "План: Мастер, четверг 7 января, 10:00"
+    ]
+   },
+   "status": 200,
+   "answerHas": {
+    "ok": true,
+    "draft": {
+     "to": {
+      "name": "Pedro Santana",
+      "address": "pedro@carpinteria-santana.example"
+     },
+     "subject": "Re: Reparación de una cómoda",
+     "language": "es",
+     "text": "Buenos días, Pedro: el jueves a las 11:00 me viene bien. Le espero en casa.\nUn saludo, Anna",
+     "meaning": "Добрый день, Педро! В четверг в 11:00 мне удобно. Жду вас дома.\nС уважением, Анна",
+     "lines": [
+      1
+     ],
+     "day": "2027-01-07"
+    }
+   },
+   "note": "`was` is the text that stood. Both blocks change by one thought."
+  },
+  {
+   "name": "one language on both sides",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-draft",
+   "body": {
+    "id": "k7m2qa-1850001000000000031",
+    "words": "да, в субботу можно",
+    "was": "",
+    "lang": "ru",
+    "zone": "Atlantic/Canary",
+    "lines": []
+   },
+   "status": 200,
+   "answerHas": {
+    "ok": true,
+    "draft": {
+     "to": {
+      "name": "Наталья Вега",
+      "address": "natalia.vega@example.com"
+     },
+     "subject": "Re: Течёт кран на кухне",
+     "language": "ru",
+     "text": "Добрый день, Наталья! Да, в субботу можно.\nАнна",
+     "meaning": "",
+     "lines": [],
+     "day": "2027-01-02"
+    }
+   },
+   "note": "`meaning` is empty, so the person sees one block and the key says «Отправить»."
+  },
+  {
+   "name": "the trial is offered",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mail-group",
+   "given": "A box on hold, its password is typed, nobody pressed anything.",
+   "query": {
+    "id": "trial",
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "state": "waiting",
+    "total": null,
+    "done": 0,
+    "trouble": null,
+    "until": null,
+    "counts": null,
+    "answered": null,
+    "list": [],
+    "next": null
+   }
+  },
+  {
+   "name": "the trial begins",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-group",
+   "body": {
+    "id": "trial",
+    "begin": true,
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "state": "running",
+    "total": null,
+    "done": 0
+   },
+   "note": "The person's press. `total` is null until the letters are counted. No label, no word to the person, no `whose`, no `here`: nothing of the box is changed. Asked again while it runs: the same answer, nothing begins anew. Asked when it is `ready`: the same letters are read once more, the presses stay; so a repair is tried."
+  },
+  {
+   "name": "the trial runs",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mail-group",
+   "query": {
+    "id": "trial",
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "state": "running",
+    "total": 9,
+    "done": 4,
+    "trouble": null,
+    "until": null,
+    "counts": null,
+    "answered": null,
+    "list": [],
+    "next": null
+   },
+   "note": "`trouble`: words, when it stands still (the limit of Claude, the core is silent); it goes on by itself."
+  },
+  {
+   "name": "the trial is ready",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mail-group",
+   "given": "Up to 200 of the latest letters the person did not answer, here nine, and beside them up to 200 letters they answered, here three.",
+   "query": {
+    "id": "trial",
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "state": "ready",
+    "total": 9,
+    "done": 9,
+    "trouble": null,
+    "until": 1798740000,
+    "counts": {
+     "letters": 9,
+     "alive": 2,
+     "junk": 3,
+     "access": 2,
+     "doubtful": 2,
+     "wrong": 0
+    },
+    "answered": {
+     "letters": 3,
+     "lost": 1
+    },
+    "list": [
+     {
+      "id": "k7m2qa-1850001000000000201",
+      "thread": "k7m2qa-1850001000000000201",
+      "part": "lost",
+      "kind": "junk",
+      "from": "Academia Norte",
+      "address": "cursos@academia-norte.example",
+      "subject": "Plazas para enero",
+      "line": null,
+      "state": null,
+      "at": 1797759000,
+      "why": "you_answered_it",
+      "whyText": "Вы на него отвечали",
+      "wrong": true,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e10c9"
+     },
+     {
+      "id": "k7m2qa-1850001000000000202",
+      "thread": "k7m2qa-1850001000000000202",
+      "part": "doubtful",
+      "kind": "letter",
+      "from": "Иван, сантехник",
+      "address": "ivan@fontanero.example",
+      "subject": "Кран на кухне",
+      "line": "Могу прийти в пятницу утром",
+      "state": "wait_me",
+      "at": 1798456800,
+      "why": "unsure",
+      "whyText": "Модель на входе сомневалась",
+      "wrong": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e10ca"
+     },
+     {
+      "id": "k7m2qa-1850001000000000203",
+      "thread": "k7m2qa-1850001000000000203",
+      "part": "doubtful",
+      "kind": "junk",
+      "from": "Clínica Mar",
+      "address": "citas@clinica-mar.example",
+      "subject": "Cambio de horario en enero",
+      "line": null,
+      "state": null,
+      "at": 1798452300,
+      "why": "no_header_yet_junk",
+      "whyText": "Пометки рассылки в письме нет, а модель сочла его рассылкой",
+      "wrong": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e10cb"
+     },
+     {
+      "id": "k7m2qa-1850001000000000204",
+      "thread": "k7m2qa-1850001000000000204",
+      "part": "access",
+      "kind": "access",
+      "from": "Рег-Хостинг",
+      "address": "noreply@reg-hosting.example",
+      "subject": null,
+      "line": "Данные для входа",
+      "state": "know",
+      "at": 1798384800,
+      "why": null,
+      "whyText": null,
+      "wrong": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e10cc"
+     },
+     {
+      "id": "k7m2qa-1850001000000000205",
+      "thread": "k7m2qa-1850001000000000205",
+      "part": "access",
+      "kind": "access",
+      "from": "Teatro Sur",
+      "address": "taquilla@teatro-sur.example",
+      "subject": null,
+      "line": "Данные для входа",
+      "state": "know",
+      "at": 1798372800,
+      "why": "password_found_by_entry",
+      "whyText": "Пароль заметила модель на входе, код его не узнал",
+      "wrong": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e10cd"
+     },
+     {
+      "id": "k7m2qa-1850001000000000206",
+      "thread": "k7m2qa-1850001000000000206",
+      "part": "junk",
+      "kind": "junk",
+      "from": "Banco Sur",
+      "address": "info@bancosur.example",
+      "subject": "Su tarjeta caduca en enero",
+      "line": null,
+      "state": null,
+      "at": 1798450860,
+      "why": null,
+      "whyText": null,
+      "wrong": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e10ce"
+     },
+     {
+      "id": "k7m2qa-1850001000000000207",
+      "thread": "k7m2qa-1850001000000000207",
+      "part": "junk",
+      "kind": "junk",
+      "from": "Zara",
+      "address": "news@zara.example",
+      "subject": "Rebajas de invierno: -30%",
+      "line": null,
+      "state": null,
+      "at": 1798450200,
+      "why": null,
+      "whyText": null,
+      "wrong": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e10cf"
+     },
+     {
+      "id": "k7m2qa-1850001000000000208",
+      "thread": "k7m2qa-1850001000000000208",
+      "part": "junk",
+      "kind": "junk",
+      "from": "Iberia",
+      "address": "ofertas@iberia.example",
+      "subject": "Vuelos a Madrid desde 39 €",
+      "line": null,
+      "state": null,
+      "at": 1798447920,
+      "why": null,
+      "whyText": null,
+      "wrong": null,
+      "gmail": "https://mail.google.com/mail/u/0/#all/19ac861b971e10d0"
+     }
+    ],
+    "next": null
+   },
+   "note": "A letter is counted once: `letters` = `alive` + `junk` + `access` + `doubtful`. The answered ones are counted apart: `lost` were called junk, that needs nobody's press. `list`: all but the living, in the order lost · doubtful · access · junk, the newest first in each, 50 on a page, `next` for the rest. `why`: you_answered_it · unsure · no_header_yet_junk · urgent_but_waits_for_nobody · no_answer · password_found_by_entry · null; `whyText` is the mail's own words. `subject` of a closed letter is null. `until`: the rows are erased then, the numbers and the presses stay."
+  },
+  {
+   "name": "a dropped letter was important",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-group",
+   "body": {
+    "id": "trial",
+    "letter": "k7m2qa-1850001000000000206",
+    "wrong": true,
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "letter": "k7m2qa-1850001000000000206",
+    "wrong": true,
+    "counts": {
+     "letters": 9,
+     "alive": 2,
+     "junk": 3,
+     "access": 2,
+     "doubtful": 2,
+     "wrong": 1
+    }
+   },
+   "note": "«Важное» of a dropped or a doubtful letter, «Ошибка» of a closed one."
+  },
+  {
+   "name": "the press is taken back",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-group",
+   "body": {
+    "id": "trial",
+    "letter": "k7m2qa-1850001000000000206",
+    "wrong": null,
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "letter": "k7m2qa-1850001000000000206",
+    "wrong": null,
+    "counts": {
+     "letters": 9,
+     "alive": 2,
+     "junk": 3,
+     "access": 2,
+     "doubtful": 2,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "name": "the trial ends",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-group",
+   "body": {
+    "id": "trial",
+    "end": true,
+    "lang": "ru"
+   },
+   "status": 200,
+   "answer": {
+    "ok": true,
+    "state": "ended",
+    "hold": false,
+    "counts": {
+     "letters": 9,
+     "alive": 2,
+     "junk": 3,
+     "access": 2,
+     "doubtful": 2,
+     "wrong": 0
+    },
+    "answered": {
+     "letters": 3,
+     "lost": 1
+    }
+   },
+   "note": "The hold is off, the mail begins to read at its next look. The list is empty from now on. Only a trial that is `ready` can be ended: else 409 `not_ready`."
+  },
+  {
+   "name": "a trial on a box that works",
+   "part": 2,
+   "asks": "kub97",
+   "call": "POST /api/mail-group",
+   "body": {
+    "id": "trial",
+    "begin": true,
+    "lang": "ru"
+   },
+   "status": 409,
+   "answerHas": {
+    "ok": false,
+    "error": "no_hold"
+   },
+   "note": "A box that reads already has no trial to begin. GET of one that has ended: `ended` with its numbers, an empty list. GET of a box that never had one: 404 `no_trial`."
+  },
+  {
+   "name": "the box while its trial runs",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mailbox",
+   "query": {
+    "lang": "ru"
+   },
+   "status": 200,
+   "answerHas": {
+    "ok": true,
+    "box": {
+     "id": "k7m2qa",
+     "address": "anna.example@gmail.com"
+    },
+    "hold": true,
+    "trial": {
+     "state": "running",
+     "total": 9,
+     "done": 4
+    },
+    "boxesMax": 1
+   },
+   "note": "`trial` is null for a box that never had one. By it the HQ shows the row of the trial and asks for the list."
+  },
+  {
+   "name": "a box without a hold, after its first check",
+   "part": 2,
+   "asks": "kub97",
+   "call": "GET /api/mailbox",
+   "given": "Any box connected after part 2 is born without a hold; so is the one whose trial has ended.",
+   "query": {
+    "lang": "ru"
+   },
+   "status": 200,
+   "answerHas": {
+    "ok": true,
+    "box": {
+     "id": "p3x9zd",
+     "address": "anna.example@gmail.com"
+    },
+    "hold": false,
+    "trial": null,
+    "boxesMax": 1,
+    "first": {
+     "since": "2026-12-14",
+     "total": 214,
+     "done": 214,
+     "ended": 1798447200,
+     "letters": 214,
+     "mailings": 171,
+     "notices": 0,
+     "access": 2,
+     "important": 6,
+     "rest": 35
+    }
+   },
+   "note": "`access` is new: the row «Данные для входа», drawn when above 0. `notices` stays 0 for one release. `letters` = `mailings` + `notices` + `access` + `important` + `rest`."
   },
   {
    "name": "the box with its short name",

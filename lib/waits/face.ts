@@ -2,6 +2,7 @@
 // feed behind it show the same things. Two sources: the questions about the matters (`open.mjs`) and the letters of whoever gives `mailbox`. A site's request joins them when the browser can hand one over.
 import type { TgTone } from "@/components/tg/tg-tone"
 import { dayWord, type Letter, linesOf, shortName } from "@/lib/mail/face"
+import { readCard } from "@/lib/mail/record.mjs"
 import { fill } from "@/lib/words"
 
 /** A question about a matter that the person was asked and did not answer. `at` — since when, unix seconds; `day` — it stands in the chat of that day, with its own keys. */
@@ -9,8 +10,8 @@ export type WaitMatter = { id: string; matter: string; title: string; text: stri
 /** The door's answer. `letters` null — the mail said nothing this minute: what stood there stands. `more` — how many wait beyond the letters given here. */
 export type Waits = { matters: WaitMatter[]; letters: Letter[] | null; more: number }
 export type WaitRowWords = { letter: string; till: string; draft: string; ready: string }
-/** `at` — since when it waits, `till` — until what day, in words; '' — no day is named. */
-export type WaitRow = { key: string; at: number; till: string; title: string; hint: string; href: string; matter?: WaitMatter }
+/** `at` — since when it waits, `till` — until what day, in words; '' — no day is named. `gmail` — a letter with a key or a code in it: `href` leads into Gmail, null — nowhere. */
+export type WaitRow = { key: string; at: number; till: string; title: string; hint: string; href: string | null; matter?: WaitMatter; gmail?: true }
 
 const capital = (s: string) => (s ? s[0].toLocaleUpperCase() + s.slice(1) : s)
 
@@ -26,10 +27,11 @@ const freshest = (a: WaitRow, b: WaitRow) => b.at - a.at
 /** The rows of the feed, the freshest first: `now` — a matter that stands and a letter with a day to it, `later` — a letter that names no day. */
 export function rowsOf(w: Waits, lang: string, words: WaitRowWords): { now: WaitRow[]; later: WaitRow[] } {
   const matters = w.matters.map((m): WaitRow => ({ key: m.id, at: m.at, till: "", title: m.title, hint: askOf(m.text, m.title), href: m.href, matter: m }))
-  const letter = (l: Letter): WaitRow => {
-    const { title, hint } = linesOf(l, lang), day = dayWord(l.term, lang), who = shortName(l.who || "")
+  const letter = (raw: Letter): WaitRow => {
+    const l = readCard(raw), { title, hint } = linesOf(raw, lang), day = dayWord(l.term, lang), who = shortName(l.who || "")
     if (l.draft) return { key: l.id, at: l.at, till: day ? fill(words.till, { day }) : "", title: fill(words.draft, { who: who || l.address || "" }), hint: words.ready, href: `/${lang}/mail?side=chat&day=${l.draft}` }
-    return { key: l.id, at: l.at, till: day ? fill(words.till, { day }) : "", title: l.state === "wait_me" && who ? fill(words.letter, { who }) : title, hint, href: `/${lang}/mail/letters/${l.id}` }
+    if (l.closed) return { key: l.id, at: l.at, till: "", title: who || l.address || "", hint: l.line ?? "", href: l.gmail, gmail: true }
+    return { key: l.id, at: l.at, till: day ? fill(words.till, { day }) : "", title: l.state === "wait_me" && who ? fill(words.letter, { who }) : title, hint, href: `/${lang}/mail/letters/${l.letter}` }
   }
   const all = w.letters ?? [], due = (l: Letter) => Boolean(dayWord(l.term, lang))
   return { now: [...matters, ...all.filter(due).map(letter)].sort(freshest), later: all.filter((l) => !due(l)).map(letter).sort(freshest) }

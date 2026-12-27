@@ -233,6 +233,8 @@
       "blockchain",
       "на вкладке блок",
       "/[a-z]{2}/blocks\\b",
+      "Both blocks change by one thought",
+      "sees one block and the key says",
       "do block auth",
       "вкладку блоки",
       "от блоков, от дизайна",

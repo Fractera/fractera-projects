@@ -11,6 +11,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
 import { actMail } from "@/lib/mail/door.client"
 import type { Letter, RuleDraft } from "@/lib/mail/face"
+import { readCard } from "@/lib/mail/record.mjs"
 import { cn } from "@/lib/utils"
 import { plural } from "@/lib/words"
 import { Label } from "../../../_components/label.client"
@@ -62,7 +63,7 @@ export function NewRule({ lang, r, onBack, onKept }: { lang: string; r: RulesWor
               <div className={cn(ROW, "justify-between")} data-block="mlrn4"><FieldLabel className="font-normal text-[length:var(--fs-body)] leading-snug" htmlFor="mail-rule-chat">{r.tellNew}</FieldLabel><Switch checked={chat} className="h-[30px] w-[50px] [&_[data-slot=switch-thumb]]:size-[26px] [&_[data-slot=switch-thumb]]:data-[state=checked]:translate-x-[21px]" id="mail-rule-chat" onCheckedChange={setChat} /></div>
             </div>
             <p className="px-1.5 font-semibold text-[length:var(--fs-body)]" data-block="mail-rule-fits">{got.fits.count ? plural(g.fits, got.fits.count, lang) : g.none}</p>
-            {got.fits.list.length ? <ul className={cn(TG_SETTING, "divide-y divide-border")} data-block="mail-rule-letters">{got.fits.list.map((l) => <li className="px-3.5 py-2.5" data-block="mail-rule-letter" key={l.id}><b className="block truncate font-semibold text-[length:var(--fs-body)]">{l.who ?? l.address}</b><span className="block truncate text-[length:var(--fs-small)] text-muted-foreground">{l.line}</span></li>)}</ul> : null}
+            {got.fits.list.length ? <ul className={cn(TG_SETTING, "divide-y divide-border")} data-block="mail-rule-letters">{got.fits.list.map((l) => <li className="px-3.5 py-2.5" data-block="mail-rule-letter" key={l.id}><b className="block truncate font-semibold text-[length:var(--fs-body)]">{l.who ?? l.address}</b><span className="block truncate text-[length:var(--fs-small)] text-muted-foreground">{readCard(l).line}</span></li>)}</ul> : null}
             <p className={NOTE} data-block="mlrn5">{g.notRight}</p>
           </>
         ) : null}

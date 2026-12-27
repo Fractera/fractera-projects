@@ -1,7 +1,7 @@
 "use client"
 // @local — the rows of «Ждут вас» (core step 1015, the agreed screen 3): what the person decides now — a matter that stands, a letter with a day to it, — then the letters that can wait, the freshest first. A press leads to where it is
-// decided: the letter, the matter's chat, the chat of the day a question was asked in. Decided there — the row is gone at the next look: when the screen opens and when the person comes back. Never on a timer. Bound to this widget.
-import { ListChecks, Mail } from "lucide-react"
+// decided: the letter (one with a key or a code in it — by its key into Gmail), the matter's chat, the chat of the day a question was asked in. Decided there — the row is gone at the next look: when the screen opens and when the person comes back. Never on a timer. Bound to this widget.
+import { KeyRound, ListChecks, Mail } from "lucide-react"
 import { type MouseEvent, type ReactNode, useCallback, useEffect, useState } from "react"
 import { TgGroup } from "@/components/tg/tg-list.client"
 import { TgRowView } from "@/components/tg/tg-row"
@@ -47,7 +47,7 @@ export function WaitsFeed({ lang, ui, icons }: { lang: string; ui: WaitsUi; icon
   const { now, later } = rowsOf(got, lang, ui), days = new Map(got.matters.flatMap((m) => (m.day ? [[m.href, m.day] as const] : [])))
   const onGo = (e: MouseEvent) => {
     const a = (e.target as HTMLElement).closest?.("a"), day = days.get(a?.getAttribute("href") ?? "")
-    if (!a) return
+    if (!a || new URL(a.href).origin !== window.location.origin) return
     openedBy(new URL(a.href).pathname, window.location.pathname) // Telegram's Back is here again: one thing is decided after another
     if (day) pick(day) // the day chosen in this window belongs to every screen of a day: the question's own is chosen before its chat opens
   }
@@ -56,7 +56,8 @@ export function WaitsFeed({ lang, ui, icons }: { lang: string; ui: WaitsUi; icon
     // eslint-disable-next-line @next/next/no-img-element -- the person's own picture behind the Mini App's locked door
     const picture = cover ? <img alt="" data-block="tg-waits-cover" decoding="async" draggable={false} onError={() => setBare((had) => new Set(had).add(cover))} src={`/${lang}/tg/api/artifact?media=${encodeURIComponent(cover)}`} /> : null
     return (
-      <TgRowView clamp divided={i > 0} hint={r.hint} href={r.href} key={r.key} media={picture ?? (m ? icons[m.icon] ?? <ListChecks aria-hidden className={I} /> : <Mail aria-hidden className={I} />)} middle picture={Boolean(cover)} title={r.title} tone={m ? m.tone : quiet ? "gray" : "blue"}>
+      <TgRowView away={r.gmail && r.href ? { href: r.href, label: ui.inGmail } : null} clamp divided={i > 0} hint={r.gmail ? null : r.hint} href={r.gmail ? null : r.href} key={r.key} media={picture ?? (m ? icons[m.icon] ?? <ListChecks aria-hidden className={I} /> : r.gmail ? <KeyRound aria-hidden className={I} /> : <Mail aria-hidden className={I} />)} middle picture={Boolean(cover)} title={r.title} tone={m ? m.tone : quiet ? "gray" : "blue"}>
+        {r.gmail ? <span className="text-pretty text-[length:var(--fs-small)] text-muted-foreground leading-snug">{r.hint}</span> : null}
         <span className="text-[length:var(--fs-small)] text-muted-foreground tabular-nums">{[hourOf(r.at, today, lang), r.till].filter(Boolean).join(" · ")}</span>
       </TgRowView>
     )

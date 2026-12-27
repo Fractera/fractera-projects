@@ -5,6 +5,7 @@ import { dayAt } from "@/lib/engine/desk.mjs"
 import { personLang } from "@/lib/cron/telegram"
 import type { Letter, MailState } from "@/lib/mail/face"
 import { stepOf } from "@/lib/mail/face"
+import { readCard } from "@/lib/mail/record.mjs"
 import { withDrafts } from "@/lib/waits/drafts.mjs"
 import { neighbourFetch } from "@/lib/neighbour.mjs"
 import { personZone } from "@/lib/projects/telegram.mjs"
@@ -37,7 +38,7 @@ async function lettersNow(zone: string): Promise<{ letters: Letter[] | null; mor
     const list = day.status === 200 ? (day.body?.waiting as Letter[] | undefined) : undefined
     if (!Array.isArray(list)) return silent
     const left = Number((day.body?.more as { waiting?: number } | undefined)?.waiting ?? 0)
-    return { letters: list.map(({ id, who, address, line, topic, state: s, term, at }) => ({ id, who, address, line, topic, state: s, term, at })), more: Number.isInteger(left) && left > 0 ? left : 0 }
+    return { letters: list.map((l) => { const { id, letter, who, address, line, topic, state: s, term, at, closed, gmail } = readCard(l); return { id, letter, who, address, line, topic, state: s, term, at, ...(closed ? { closed, gmail } : {}) } }), more: Number.isInteger(left) && left > 0 ? left : 0 }
   } catch (e) { return /no element on this node gives/i.test(String((e as Error)?.message)) ? NONE : silent }
 }
 

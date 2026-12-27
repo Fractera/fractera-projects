@@ -10,6 +10,8 @@ export type MailWords = {
   letters: {
     waits: string; done: string; rest: string; quiet: string; topics: string; topicsLine: string; count: Plural; more: string
     answered: string; marked: string; empty: Said; emptyPast: Said; reading: string; sorted: string; stopped: string
+    /** a letter with a key or a code in it, and the key that leads to it */
+    access: string; inGmail: string
   }
   first: { title: string; reading: string; line: string; going: string; mailings: string; notices: string; rest: string; important: string; show: string; when: string; chose: string; enter: string }
   digest: { title: string; text: string; off: string; soon: string }
@@ -21,7 +23,7 @@ export type MailWords = {
   topics: { title: string; back: string; all: string; waitMe: string; waitThem: string; head: string; note: string; labels: string; add: string; addHint: string; save: string; cancel: string; none: string }
   mode: { title: string; line: string; usual: string; on: string; turbo: string; key: string; usualLines: string[]; turboLines: string[]; note: string; keep: string; soon: string }
   why: { title: string; line: string; works: Said; enter: string; turnOn: string }
-  letter: { back: string; from: string; when: string; todayAt: string; files: string; cut: string; mine: string; closed: string; gone: string; what: string; reply: Said; plan: Said; matter: Said; quiet: Said; quietDone: string; soon: string; earlier: string; spam: string
+  letter: { back: string; from: string; when: string; todayAt: string; files: string; cut: string; mine: string; closed: string; gone: string; what: string; reply: Said; plan: Said; matter: Said; quiet: Said; quietDone: string; soon: string; earlier: string; spam: string; hidden: string
     /** the strip of «Напомнить вечером»: it is being set · it stands · it was taken back · it did not work; the words of its key in each */
     remind: { busy: string; on: string; stop: string; off: Said; again: string; failed: Said; retry: string } }
   talk: { placeholder: string; thinking: string; empty: Said; emptyPast: Said; toToday: string; notSent: string; busy: string; noFiles: string; earlier: string; day: string; waits: string; nobody: string; none: string; answer: string; writing: string; over: string }
@@ -37,7 +39,7 @@ const en: MailWords = {
     waits: "Waiting for you", done: "Dealt with", rest: "No answer needed", quiet: "Mailings and notices", topics: "All letters by topic", topicsLine: "Since {day}, {n}",
     count: { one: "{n} letter", other: "{n} letters" }, more: "and {n} more", answered: "You answered {at}", marked: "You marked this {at}",
     empty: { title: "No letters yet today", text: "I look every ten minutes while the computer is on." }, emptyPast: { title: "No letters that day", text: "Pick another day in the calendar." },
-    reading: "Reading your letters: {done} of {total}", sorted: "Everything that waited is dealt with", stopped: "The mail is not read now",
+    reading: "Reading your letters: {done} of {total}", sorted: "Everything that waited is dealt with", stopped: "The mail is not read now", access: "Sign-in data", inGmail: "In Gmail",
   },
   first: { title: "The mail is connected", reading: "Reading your letters", line: "Sorted the letters since {day}: {n}.", going: "Since {day}: {done} of {total}.", mailings: "Mailings and advertising", notices: "Notices", rest: "The others", important: "Important", show: "Show the important ones", when: "When to send the digest", chose: "You chose: {what}", enter: "Enter the 16 letters" },
   digest: { title: "The morning digest", text: "One message a day: who waits for you and what is due.", off: "Do not send it", soon: "I keep the hour now, the digest itself starts with the next part of the mail." },
@@ -61,7 +63,7 @@ const en: MailWords = {
   why: { title: "Not now", line: "Mail", works: { title: "It works", text: "There is no reason to stop now" }, enter: "Enter the 16 letters", turnOn: "Turn on" },
   letter: {
     back: "Letters", from: "From", when: "When", todayAt: "today, {t}", files: "Files", cut: "The letter is longer: the rest is in Gmail.", mine: "You", closed: "There is a letter, you forbade reading it.", gone: "This letter is not in the box any more.", what: "What to do",
-    reply: { title: "Answer", text: "I prepare the text and send it after your “yes”" }, plan: { title: "Add to the plan", text: "With its day and place" }, matter: { title: "Make it a matter", text: "When one answer is not enough" }, quiet: { title: "It is not important", text: "I remember it for the future" }, quietDone: "Not important any more. I will remember this sender.", soon: "soon", earlier: "Earlier in this correspondence", spam: "from spam",
+    reply: { title: "Answer", text: "I prepare the text and send it after your “yes”" }, plan: { title: "Add to the plan", text: "With its day and place" }, matter: { title: "Make it a matter", text: "When one answer is not enough" }, quiet: { title: "It is not important", text: "I remember it for the future" }, quietDone: "Not important any more. I will remember this sender.", soon: "soon", earlier: "Earlier in this correspondence", spam: "from spam", hidden: "hidden",
     remind: { busy: "Setting the reminder", on: "Once, if the letter still waits", stop: "No need", off: { title: "I will not remind you", text: "The letter still waits among the others" }, again: "Remind me", failed: { title: "It did not work", text: "The reminder is not set" }, retry: "Try again" },
   },
   talk: { placeholder: "Ask about the letters…", thinking: "Looking through the letters", empty: { title: "Ask about the letters", text: "“Who wrote about the investment?”, “What does the school want?”" }, emptyPast: { title: "Nothing was asked that day", text: "The letters of that day are on the other side." }, toToday: "To today's mail", notSent: "It did not go. Try once more.", busy: "I am still answering the last question.", noFiles: "Files are not for this chat: ask in words.", earlier: "Show earlier", day: "The mail of today", waits: "{n}, {k} wait for you\n{names}", nobody: "{n}, nobody waits for you", none: "No letters yet today", answer: "Press a key or write in words…", writing: "Preparing the answer", over: "This has changed already. Here is how it stands now." },
@@ -77,7 +79,7 @@ const ru: MailWords = {
     waits: "Ждут вас", done: "Разобрано", rest: "Отвечать не нужно", quiet: "Рассылки и уведомления", topics: "Все письма по темам", topicsLine: "С {day}, {n}",
     count: { one: "{n} письмо", few: "{n} письма", many: "{n} писем", other: "{n} письма" }, more: "и ещё {n}", answered: "Вы ответили {at}", marked: "Вы отметили это {at}",
     empty: { title: "Сегодня писем ещё не было", text: "Пока компьютер включён, смотрю каждые десять минут." }, emptyPast: { title: "В этот день писем не было", text: "Выберите другой день в календаре." },
-    reading: "Читаю письма: {done} из {total}", sorted: "Все, кто ждал, получили ответ", stopped: "Почта сейчас не читается",
+    reading: "Читаю письма: {done} из {total}", sorted: "Все, кто ждал, получили ответ", stopped: "Почта сейчас не читается", access: "Данные для входа", inGmail: "В Gmail",
   },
   first: { title: "Почта подключена", reading: "Читаю ваши письма", line: "Разобрал письма с {day}, их {n}.", going: "С {day}: {done} из {total}.", mailings: "Рассылки и реклама", notices: "Уведомления", rest: "Остальные", important: "Важные", show: "Показать важное", when: "Когда присылать сводку", chose: "Вы выбрали: {what}", enter: "Ввести 16 букв" },
   digest: { title: "Утренняя сводка", text: "Одно сообщение в день: кто ждёт вас и что скоро спишут.", off: "Не присылать", soon: "Час запоминаю уже сейчас, сами сводки начнутся со следующей частью почты." },
@@ -101,7 +103,7 @@ const ru: MailWords = {
   why: { title: "Сейчас нельзя", line: "Почта", works: { title: "Работает", text: "Сейчас причин нет" }, enter: "Ввести 16 букв", turnOn: "Включить" },
   letter: {
     back: "Письма", from: "От", when: "Когда", todayAt: "сегодня, {t}", files: "Файлы", cut: "Письмо длиннее: остальное в Gmail.", mine: "Вы", closed: "Письмо есть, читать его вы запретили.", gone: "Этого письма в ящике больше нет.", what: "Что сделать",
-    reply: { title: "Ответить", text: "Подготовлю текст, отправлю после «да»" }, plan: { title: "Добавить в план", text: "С его днём и местом" }, matter: { title: "Сделать делом", text: "Когда одним ответом не обойтись" }, quiet: { title: "Это не важно", text: "Запомню на будущее" }, quietDone: "Больше не важно. Этого отправителя запомнил.", soon: "скоро", earlier: "Раньше в этой переписке", spam: "из спама",
+    reply: { title: "Ответить", text: "Подготовлю текст, отправлю после «да»" }, plan: { title: "Добавить в план", text: "С его днём и местом" }, matter: { title: "Сделать делом", text: "Когда одним ответом не обойтись" }, quiet: { title: "Это не важно", text: "Запомню на будущее" }, quietDone: "Больше не важно. Этого отправителя запомнил.", soon: "скоро", earlier: "Раньше в этой переписке", spam: "из спама", hidden: "скрыто",
     remind: { busy: "Ставлю напоминание", on: "Один раз, если письмо ещё ждёт", stop: "Не надо", off: { title: "Не напомню", text: "Письмо осталось среди тех, кто ждёт" }, again: "Напомнить", failed: { title: "Не получилось", text: "Напоминание не поставлено" }, retry: "Ещё раз" },
   },
   talk: { placeholder: "Спросите о письмах…", thinking: "Смотрю письма", empty: { title: "Спросите о письмах", text: "«Кто писал про инвестиции?», «Чего хочет школа?»" }, emptyPast: { title: "В этот день ни о чём не спрашивали", text: "Письма того дня на другой стороне." }, toToday: "К сегодняшней почте", notSent: "Не ушло. Попробуйте ещё раз.", busy: "Ещё отвечаю на прошлый вопрос.", noFiles: "Файлы здесь не разбираю: спросите словами.", earlier: "Показать раньше", day: "Почта за сегодня", waits: "{n}, ждут вас: {k}\n{names}", nobody: "{n}, никто не ждёт ответа", none: "Сегодня писем ещё не было", answer: "Ответьте кнопкой или словами…", writing: "Готовлю ответ", over: "Здесь уже что-то изменилось. Вот как сейчас." },

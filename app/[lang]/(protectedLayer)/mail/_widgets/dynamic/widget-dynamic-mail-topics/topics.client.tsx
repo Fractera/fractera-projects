@@ -44,7 +44,7 @@ function Letters({ lang, query, words: w }: { lang: string; query: string; words
   if (!got.list.length) return <TgNote>{w.topics.none}</TgNote>
   return (
     <div className="flex flex-col gap-3" data-block="mail-letters">
-      <TgGroup>{got.list.map((l, i) => <LetterRow day={day} divided={i > 0} key={l.id} lang={lang} letter={l} />)}</TgGroup>
+      <TgGroup>{got.list.map((l, i) => <LetterRow day={day} divided={i > 0} key={l.id} lang={lang} letter={l} words={w} />)}</TgGroup>
       {got.next ? <Button className="self-center" onClick={() => void read(got.next)} type="button" variant="outline">{w.talk.earlier}</Button> : null}
     </div>
   )

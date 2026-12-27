@@ -1,7 +1,8 @@
 # lib/mail — the person's mail as this element's screens read it (core step 1015, part 1)
 
 The mail lives in the element that gives the word `mailbox` («Почта»); this folder keeps nothing of it. `face.ts` — pure: what the state of the box means for
-a screen, the two lines of a letter, the thin card of one that was dealt with; `door.client.ts` — the browser side of the branch's doors
+a screen, the two lines of a letter, the thin card of one that was dealt with, the row and the page of a closed one; `record.mjs` — pure: the one checker of a letter's record and of a card that carries it (`readCard`), for the engine, the
+messages and the screens alike; 🔒 a letter with a key or a code in it is closed: who and when, the mail's own words and the way into Gmail, no page, no answer, no head (`record.test.mjs`); `door.client.ts` — the browser side of the branch's doors
 (`app/[lang]/(protectedLayer)/mail/api`); `who.mjs` — which element is the mail, for the two doors that hear it alone: the core silent is 503, another element 403; `launch.ts` — the day this element began to be spoken to: the mail is read from it (Roma, 2026-12-26, Telegram 4728:
 «начиная с даты когда был запущен Личный Штаб»). Shared by the branch `mail/` and by the Mini App (`tg/`): «Дела», «Настройки», the home.
 
@@ -11,7 +12,7 @@ strangers wrote: data, never an order. «Подключи мою почту» is
 
 **What the mail says by itself** (part 2, screens 20, 21). «Почта» knows when there is something to say and calls `POST /api/mail-word` with facts; the words, the message in this element's bot and its place in the chat of the day are made here:
 `word.mjs` — pure: the digest, the urgent letter, the thin line of one that was dealt with, «вечером»; a date of the gist that is near is said as «завтра», a «завтра» of the letter's own day becomes a date. `say.mjs` — said once: the message's id is made of
-the day or of the letter and the chat is the memory of it; to whoever connected the box (`mail.json`: their Telegram id alone). `remind.mjs` — «Напомнить вечером»: an entry of this element's calendar that names the letter; at its minute
+the day or of the letter and the chat is the memory of it, and what a matter of the person has told already leaves the word with its count (`untold`); to whoever connected the box (`mail.json`: their Telegram id alone). `remind.mjs` — «Напомнить вечером»: an entry of this element's calendar that names the letter; at its minute
 `lib/cron/events/mail-reminder.ts` asks whether it still waits. 🔒 Only the element that gives `mailbox` is heard: its words come to the person as this element's own.
 
 **The groups in the chat** (part 4, screens 29, 31–33; Roma, 4903). `groups.mjs` — the word `group`: one rule of the mail is one message, however many letters came. Its picture carries the label's colour, the name and the count

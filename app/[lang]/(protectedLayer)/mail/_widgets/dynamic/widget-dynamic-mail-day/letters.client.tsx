@@ -1,6 +1,6 @@
 "use client"
-// @local — «Письма» of a day (core step 1015, the agreed screen 8): first whoever waits for the person, then what was dealt with — thin cards, — then what needs no answer, mailings as one row, and the way to the whole mail by topic.
-import { Archive, Ban, ChevronRight } from "lucide-react"
+// @local — «Письма» of a day (core step 1015, the agreed screen 8): first whoever waits for the person, then what was dealt with — thin cards, — then what needs no answer, mailings as one row, what is not read yet, and the way to the whole mail by topic.
+import { Archive, Ban, ChevronRight, Hourglass } from "lucide-react"
 import Link from "@/components/tg/tg-link.client"
 import { TgGroup } from "@/components/tg/tg-list.client"
 import { TgRowView } from "@/components/tg/tg-row"
@@ -33,20 +33,22 @@ export function DayLetters({ state, data, day, today, lang, words: w, onAgain }:
   )
   if (!data) return <div className="flex flex-col gap-3 px-3 pt-4" data-block="mail-day-letters">{head}<MailGone absent={false} onAgain={onAgain} words={w} /></div>
   const quiet = data.quiet.mailings + data.quiet.notices + data.quiet.closed, more = (n?: number) => (n ? <p className="px-4 text-[length:var(--fs-small)] text-muted-foreground" data-block="mail-day-more">{fill(l.more, { n })}</p> : null)
-  const none = !data.waiting.length && !data.done.length && !data.rest.length && !quiet, title = (words: string, n: number) => `${words} · ${n}`
+  const none = !data.waiting.length && !data.done.length && !data.rest.length && !quiet && !data.left, title = (words: string, n: number) => `${words} · ${n}`
   const topics = <TgGroup><TgRowView hint={fill(l.topicsLine, { day: dayWord(data.since, lang), n: plural(l.count, data.total, lang) })} href={`/${lang}/mail/topics`} media={<Archive aria-hidden className={I} />} title={l.topics} tone="indigo" /></TgGroup>
   return (
     <div className="flex flex-col gap-5 px-3 pt-4 pb-10" data-block="mail-day-letters" data-waiting={data.waiting.length}>
       {head}
       {none ? <EmptyState data-block="mldl2" hint={day === today ? l.empty.text : l.emptyPast.text} title={day === today ? l.empty.title : l.emptyPast.title} /> : null}
-      {data.waiting.length ? <TgGroup foot={more(data.more?.waiting)} title={title(l.waits, data.waiting.length + (data.more?.waiting ?? 0))}>{data.waiting.map((x, i) => <LetterRow day={day} divided={i > 0} key={x.id} lang={lang} letter={x} />)}</TgGroup> : null}
+      {data.waiting.length ? <TgGroup foot={more(data.more?.waiting)} title={title(l.waits, data.waiting.length + (data.more?.waiting ?? 0))}>{data.waiting.map((x, i) => <LetterRow day={day} divided={i > 0} key={x.id} lang={lang} letter={x} words={w} />)}</TgGroup> : null}
       {data.done.length ? <DoneCards lang={lang} list={data.done} title={title(l.done, data.done.length + (data.more?.done ?? 0))} words={w} /> : null}
       {data.rest.length || quiet ? (
         <TgGroup foot={more(data.more?.rest)} title={title(l.rest, data.rest.length + (data.more?.rest ?? 0) + quiet)}>
-          {data.rest.map((x, i) => <LetterRow day={day} divided={i > 0} key={x.id} lang={lang} letter={x} />)}
+          {data.rest.map((x, i) => <LetterRow day={day} divided={i > 0} key={x.id} lang={lang} letter={x} words={w} />)}
           {quiet ? <TgRowView divided={data.rest.length > 0} hint={plural(l.count, quiet, lang)} media={<Ban aria-hidden className={I} />} title={l.quiet} tone="gray" /> : null}
         </TgGroup>
       ) : null}
+      {/* what nobody has read yet, in the mail's own words; it opens nothing */}
+      {data.left ? <TgGroup><TgRowView media={<Hourglass aria-hidden className={I} />} middle title={data.left.title} tone="gray"><span className="text-pretty text-[length:var(--fs-small)] text-muted-foreground leading-snug">{data.left.why}</span></TgRowView></TgGroup> : null}
       {topics}
     </div>
   )

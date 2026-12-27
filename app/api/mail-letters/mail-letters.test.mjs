@@ -12,7 +12,7 @@ const door = async (more = {}) => { const w = await mailWorld({ told: true }), i
 const busy = async () => { throw Object.assign(new Error('busy'), { code: 'BUSY' }) }
 
 test('🔒 every example of this door that part 1 and part 2 send, by its status and its whole answer', async () => {
-  const mine = EXAMPLES.examples.filter((e) => e.call === 'POST /api/mail-letters' && e.status !== 404); assert.equal(mine.length, 13)
+  const mine = EXAMPLES.examples.filter((e) => e.call === 'POST /api/mail-letters' && e.status !== 404); assert.equal(mine.length, 15)
   for (const e of mine) {
     const { w, ask } = await door(e.name === 'here: the hand is busy' ? { here: busy } : {})
     // two examples speak of the base before the sent letter was told

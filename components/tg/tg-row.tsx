@@ -6,7 +6,7 @@ import Link from "@/components/tg/tg-link.client"
 import type { ReactNode } from "react"
 import { ChevronRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { cn } from "@/lib/utils"
 import { TILE, type TgTone } from "./tg-tone"
@@ -45,11 +45,13 @@ export type TgRowViewProps = {
   onPress?: () => void
   /** core step 1015 (the agreed screens 3 and 8): a row of three lines — a title, its hint and an hour — has its tile in the middle, not at the first line */
   middle?: boolean
+  /** core step 1015, part 2: the row opens nothing here, its key at the right leads out of the element (a letter that may be read in Gmail alone) */
+  away?: { href: string; label: string } | null
   /** one of several to choose from: is it the chosen one — its mark is the caller's (`marks`), and no chevron promises another screen */
   pressed?: boolean
 }
 
-export function TgRowView({ media, picture, tone, title, hint, aside, marks, href, external, soon, divided, children, stamp, dim, clamp, strong, middle, onPress, pressed }: TgRowViewProps) {
+export function TgRowView({ media, picture, tone, title, hint, aside, marks, href, external, soon, divided, children, stamp, dim, clamp, strong, middle, onPress, pressed, away }: TgRowViewProps) {
   const body = (
     <>
       {media ? <ItemMedia className={cn("size-9 rounded-[10px]", picture ? "bg-muted" : tone ? `${TILE[tone]} text-(--tg-tile-fg)` : "bg-muted text-foreground", middle && "group-has-[[data-slot=item-description]]/item:translate-y-0 group-has-[[data-slot=item-description]]/item:self-center")} variant={picture ? "image" : "default"}>{media}</ItemMedia> : null}
@@ -66,6 +68,7 @@ export function TgRowView({ media, picture, tone, title, hint, aside, marks, hre
       <ItemActions className="gap-1.5 text-muted-foreground">
         {soon ? <Badge data-block="qbjpk" variant="secondary">{soon}</Badge> : null}
         {marks}
+        {away ? <a className={cn(buttonVariants({ size: "sm", variant: "secondary" }), "h-11 rounded-[11px] px-3.5 text-[length:var(--fs-small)]")} href={away.href} rel="noreferrer" target="_blank">{away.label}</a> : null}
         {aside ? <span className="text-[length:var(--fs-small)] tabular-nums">{aside}</span> : null}
         {href || (onPress && pressed === undefined) ? <ChevronRight aria-hidden className="size-4 opacity-60" /> : null}
       </ItemActions>

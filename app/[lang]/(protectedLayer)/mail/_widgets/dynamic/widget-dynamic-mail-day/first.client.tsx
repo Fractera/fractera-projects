@@ -1,5 +1,5 @@
 "use client"
-// @local — «Почта подключена» (core step 1015, the agreed screen 7): the numbers of the first check from the day this element began — what code dropped, what is left, what matters — and two keys. While the letters are being read it says
+// @local — «Почта подключена» (core step 1015, the agreed screen 7): the numbers of the first check from the day this element began — what code dropped, what holds a key or a code, what is left, what matters — and two keys. While the letters are being read it says
 // how far it is. The numbers are the mail's own, read at this very opening: nothing of them is kept in the talk.
 import { Mail } from "lucide-react"
 import { useState } from "react"
@@ -22,7 +22,7 @@ export function FirstCheck({ lang, state, first, words: w, onLetters, onSettings
         Icon={Mail}
         about={about}
         aside={hour}
-        rows={[{ label: f.mailings, value: String(first.mailings) }, { label: f.notices, value: String(first.notices) }, { label: f.rest, value: String(first.rest) }, { label: f.important, value: String(first.important) }]}
+        rows={[{ label: f.mailings, value: String(first.mailings) }, ...(first.notices ? [{ label: f.notices, value: String(first.notices) }] : []), ...(first.access ? [{ label: w.letters.access, value: String(first.access) }] : []), { label: f.rest, value: String(first.rest) }, { label: f.important, value: String(first.important) }]}
         text={fill(f.line, { day, n: first.letters })}
         title={f.title}
         tone="done"
