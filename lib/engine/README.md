@@ -15,6 +15,8 @@ the agent's command, a minute of the clock — is a FACT told to one hand (core 
 - `think.mjs` — the core's door `/api/agents/decide` by the pack's name, and the checks of what a model answered: no field of it is believed.
 - `acts-read.mjs` — what the person's words order about the matters that are there, the reading side (core step 1024): the numbered list the head hears them beside (`listFor`, its lines byte for byte those of
   `acts-cases.json`), and words so plain that they press the open question's key (`plainWord`). What the head answered is cleaned by `soundActs` (`think.mjs`): only the person's own words carry acts.
+- `acts-hand.mjs` — the doing side (core step 1024): close, move, show, back, by one fact, whichever matter the words were said in. Each matter it changed keeps THE IMAGE in a row `acted` of `tg_questions`
+  (what stood, and what the act left); «Вернуть» lays the first where the second still stands. `Unsaid`, thrown inside, does nothing at all: a question comes first. 🔒 A record of an act never begins with «Выполнено».
 - `actions.mjs` — what is done in an event: the instruments (`TOOLS`), the yes to the exact text (its hash), an action follows its event. `people.mjs` — whom we write to and by what: the instrument of a
   talk is where they answered last; an address comes from the person's words, a page a tool read or somebody who wrote, never from a model or from inside a letter.
 - `tools.mjs` — the instruments themselves, outside the hand: `turnActions` begins, asks, stops; a native by its contract (`POST /api/jobs`, found by `provides:<word>`), the secretary by a run of the matter's
