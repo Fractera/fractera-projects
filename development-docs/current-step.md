@@ -4,7 +4,7 @@
 core's answers, `1024/ANSWERS-1.md`, word for word. Roma's yes (card 8b980b93): «Да подобное решение выглядит потрясающе, главное чтобы работал также». It covers commits a and b (DONE in the branch `w-1024-acts`); c to f are open since 13:55 (`1024/ANSWERS-2.md`).
 Done the same day: the extra matter «Кулинарный мастер» (`my5t4jcx2ceb4d32`) is cancelled on Roma's word, not erased.
 
-## Letter to my next session (step 9, 2026-12-27, 14:25: a and b are done and proven, c is next)
+## Letter to my next session (step 9, 2026-12-27, 14:30: a and b are done and proven, c is designed whole, not written)
 **Where:** the copy `.builder`, branch `w-1024-acts`: a `26ee3ea1`, b `8757f497`, this record on top. 🔒 No code in the live folder, no merge, no build, no deploy, no paid call of the head before f. `mail-foundation` rests.
 This record is in the branch alone; the live folder still holds the older letter («b is written and never run»): this one is the newer.
 **The word:** commits c to f are OPEN (the core, 13:55, whole in `1024/ANSWERS-2.md` of the data folder, above the plan where they differ). Roma, 13:53, card 951a0ec3: «Да пожалуйста начинай строительство этих четырёх экранов»;
@@ -16,8 +16,10 @@ the data door takes 4 MB in one body (read only, measured live). NOT done for b:
 could lay an hour over what was done since; a key that could lay nothing back was silent: a row with no key says why; the list called a matter of another day today's.
 **Decided against the plan:** `every` out of single numbers only when they are exactly the matters of that day; the same question asked twice already gets a line of its own («Не разобрался…», «Хорошо.»); after an act a question is asked only when nothing
 holds the matter; closing a whole matter with a repeating event asks first (`Unsaid`). An erased matter's title stays in the text of the act that closed several.
-**Next action, c:** `day`, `each`, `tell`, `when`, `which` and the mover. The place: every `throw new Unsaid(...)` of `lib/engine/acts-hand.mjs` (`day_off`, no day, two of one name, a repeating event, an hour behind, it stands there already);
-the hour that is taken is counted BEFORE the fact (`fit.mjs`, as `absentOf`), the hand checks the overlap again; `skip: [days]` of a repeating entry is read by `occursOn`. The proofs of c: an hour taken, an hour behind, a repeating one, ten matters, the engine silent.
+**Next action, c: WRITE IT.** Its design is decided to the end in `development-docs/steps-new/9-matters-by-words-and-by-voice.md`, section 9: do not think it over again. The window of 14:19 read the whole engine (270 thousand tokens) and wrote no code.
+Read before writing, and no more: section 9; `lib/engine/acts-hand.mjs` whole; of `hand.mjs` `draftOf` and `tell`; of `loop.mjs` `pressed`, `pressIn`, `showLive`, `work`, `think`, `inputOf`; `desk-door.mjs` `write`, `press`; `answer.mjs`; of `desk.mjs` `openIn`, `carryOver`, `talkedHere`, `keysOf`, `textOf`;
+`lib/day/fit.mjs` `fitFor`; the first 90 lines of `acts-hand.test.mjs` (its `world` is the bench of c). Drawings: `ill`, `moved`, `each`, `when`, `which` matter for c; they were looked at, their words stand in section 9 and in `1024/ANSWERS-2.md`.
+Then d (its plan: `1024/PLAN.md`, sections 1 and 5), then the window ends.
 **Clues:** a record of an act never begins with «Выполнено»; `lib/engine/acts.mjs` is born in d only (the core's mark that the command is there); a foreground command with a timeout of 60 s or more is refused whole; seeds of the bench say their length
 («на 30 минут»), else the engine asks it; `acts-hand.test.mjs 1/40` takes seconds, `prebuild` runs a fifth. Spoiling: copy `lib`, link the rest, run the suite.
 **Red before me:** `check:passport`, 6 faults; from `.builder` it finds no node and answers 2. **The house:** Russian to Roma, masculine; documents and commits in English; tests with their own `ELEMENT_DIR`.
