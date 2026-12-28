@@ -93,7 +93,7 @@ export function Filters({ lang, w, s, folders, onNext }: { lang: string; w: Mail
           <p className="px-1.5 pt-1 font-semibold text-[length:var(--fs-body)]" data-block="mail-filters-bring" role="heading" aria-level={3}>{rules.length ? plural(f.bring, rules.length, lang) : f.nothing}</p>
           {rules.length ? (
             <ul className={cn(TG_SETTING, "divide-y divide-border px-3.5")} data-block="mail-filters">
-              {shown.map((x) => <li className={cn("flex min-h-[52px] items-center justify-between gap-3 py-2.5", BODY)} data-block="mail-filter" key={x.id}><span className="min-w-0 flex-1 break-words">{x.words}</span><span className="flex max-w-[45%] shrink-0"><Label color={x.group.color} name={x.group.name} /></span></li>)}
+              {shown.map((x) => <li className={cn("flex min-h-[52px] items-center justify-between gap-3 py-2.5", BODY)} data-block="mail-filter" key={x.id}><span className="min-w-0 flex-1 break-words">{x.words}</span><span className="flex max-w-1/2 shrink-0"><Label color={x.group.color} name={x.group.name} /></span></li>)}
               {rules.length > shown.length ? <li data-block="mail-filters-more"><Button className="h-[52px] px-0 font-semibold text-[length:var(--fs-body)]" onClick={() => setAll(true)} type="button" variant="link">{fill(f.more, { n: rules.length - shown.length })}</Button></li> : null}
             </ul>
           ) : null}

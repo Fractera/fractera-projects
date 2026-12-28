@@ -38,7 +38,7 @@ export function Folders({ lang, w, s, take, onTake, onNext }: { lang: string; w:
       <StepTitle>{f.title}</StepTitle>
       <Take id="mail-folders-take" off={busy} on={take} onTurn={onTake} text={f.text} title={f.take} />
       {!take ? null : list === "wait" ? <div aria-busy="true" className="flex flex-col gap-3" data-block="mail-folders-wait"><Skeleton className="mx-1.5 h-6 w-40 rounded-md" /><Skeleton className="h-64 rounded-xl" /></div>
-        : list === null ? <MailGone absent={false} onAgain={() => void load()} words={w} />
+        : list === null ? <MailGone absent={false} inside onAgain={() => void load()} words={w} />
         : !list.length ? <EmptyState data-block="mail-folders-none" hint={f.none.text} title={f.none.title} />
         : (
           <>

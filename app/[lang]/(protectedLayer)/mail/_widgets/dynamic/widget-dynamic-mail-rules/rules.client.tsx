@@ -92,8 +92,8 @@ export function Rules({ lang, w, r }: { lang: string; w: MailWords; r: RulesWord
           <>
             <LockCard busy={busy} l={r.lock} on={lock} onTurn={(v) => void turnLock(v)} />
             {lockNote ? <p className="px-3.5 text-[length:var(--fs-small)] text-destructive" data-block="mail-lock-failed" role="alert">{lockNote}</p> : null}
-            <Separator className="mt-1" />
-            <p className="px-1.5 font-bold text-[length:var(--fs-h3-md)] leading-tight" data-block="mail-rules-own" role="heading" aria-level={first ? 3 : 2}>{r.rules}</p>
+            <Separator className="mt-2" />
+            <p className="px-1.5 pt-2 font-bold text-[length:var(--fs-h3-md)] leading-tight" data-block="mail-rules-own" role="heading" aria-level={first ? 3 : 2}>{r.rules}</p>
           </>
         ) : null}
         {list.length < 2 ? <p className="text-pretty px-1.5 text-[length:var(--fs-body)] leading-snug" data-block="mlrl6">{r.lead}</p> : null}

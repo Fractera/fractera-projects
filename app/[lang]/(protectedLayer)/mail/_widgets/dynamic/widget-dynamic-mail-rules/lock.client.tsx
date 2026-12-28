@@ -30,11 +30,11 @@ export function LockCard({ on, busy, l, onTurn }: { on: boolean; busy: boolean; 
       </div>
       <Sheet onOpenChange={setAsks} open={asks}>
         <SheetContent className="gap-0 rounded-t-[22px] px-[18px] pt-2.5 pb-7" data-block="mail-lock-sheet" showCloseButton={false} side="bottom">
-          <span aria-hidden className="mx-auto mb-3 h-[5px] w-10 rounded-full bg-border" />
+          <span aria-hidden className="mx-auto mb-5 h-[5px] w-10 rounded-full bg-border" />
           <SheetTitle className="font-bold text-[length:var(--fs-h3)] leading-tight">{l.ask.title}</SheetTitle>
           <SheetDescription className="mt-2 text-pretty text-[length:var(--fs-body)] text-foreground leading-snug">{l.ask.text}</SheetDescription>
           <p className={cn("mt-2 mb-4 text-pretty font-semibold text-[length:var(--fs-body)] leading-snug", RISK)} data-block="mail-lock-warn">{l.ask.note}</p>
-          <div className="flex gap-2" data-block="mail-lock-acts"><Button className={KEY} onClick={() => setAsks(false)} type="button">{l.ask.stay}</Button><Button className={KEY} onClick={() => { setAsks(false); onTurn(false) }} type="button" variant="destructive">{l.ask.go}</Button></div>
+          <div className="flex gap-2" data-block="mail-lock-acts"><Button className={KEY} onClick={() => setAsks(false)} type="button">{l.ask.stay}</Button><Button className={cn(KEY, RISK)} onClick={() => { setAsks(false); onTurn(false) }} type="button" variant="destructive">{l.ask.go}</Button></div>
         </SheetContent>
       </Sheet>
     </>

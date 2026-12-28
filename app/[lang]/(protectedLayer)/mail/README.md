@@ -10,7 +10,7 @@ those of «Почта вашего узла», the living page of the element th
 | `/<lang>/mail` | the mail of a day: «Письма» — who waits, what is dealt with (thin cards), what needs no answer; «Чат» — a question about the letters, the first check on the day of the connection, a reply that waits for «да», whom to answer | 7, 8, 10, 11, 13, 14 |
 | `/<lang>/mail/letters/<id>` | one letter: the gist, the sender's text, what to do with it; `?remind=1` — «Напомнить вечером» of the bot: the reminder is set and a strip above the letter says when | 9, 21 |
 | `/<lang>/mail/connect` | the connection in seven steps: why, the address and the tick «Разрешаю Claude читать мои письма» · with the agent or alone · the key of Google, made by the person («Браузер» opens the page, writes the name and looks away) · the core's secure window · the folders of Gmail · its rules, by the file Google gives (from this page or by the chat with the agent) · the rules of the mail; then what came of it. `?step=folders`, `filters`, `done` — straight there, once the box is connected | 5–9, 83–86, 94 |
-| `/<lang>/mail/rules`, `?first=1` — step 7 | the rules: «Ответы на мои запросы» (always on, no bin), «Рассылки и офферы», the person's own; a rule in their words or by voice, how it was understood and which letters it fits, then «Сохранить» | 10–13 |
+| `/<lang>/mail/rules`, `?first=1` — step 7 | above them, a card of its own: «Письма с паролями», green and on from birth; off only after the question that says where the passwords will go, then red until it is on again · the rules: «Ответы на мои запросы» (always on, no bin), «Рассылки и офферы», the person's own; a rule in their words or by voice, how it was understood and which letters it fits, then «Сохранить» · «Подобрать правила» | 10–13, 87–89 |
 | `/<lang>/mail/groups/<rule>` | the letters of one rule, the unread first; opened — read. Of the mailings: one phrase about all, a line for each | 30, 34 |
 | `/<lang>/mail/topics`, `/topics/<id>` | the whole mail by topic and by who waits for whom | 22 |
 | `/<lang>/mail/box`, `/closed`, `/mode`, `/why` | the settings, whose letters are not read, the two modes, the exact reason why not now | 45–48 |
@@ -29,7 +29,7 @@ does not carry it. The colours of Telegram's night are not worn by any of these 
 
 ## What is not built yet says so
 
-«Ответить», «Добавить в план», «Сделать делом», «Что считать важным», Turbo, «Разложить 200 писем» at the end of the connection stand with «скоро». The switches of urgent letters, of the digest and of answers from spam come alive by themselves when «Почта» stops naming them in `notYet`.
+«Ответить», «Добавить в план», «Сделать делом», «Что считать важным», Turbo, «Разложить 200 писем» at the end of the connection and «Подобрать правила» of the rules stand with «скоро». The switches of urgent letters, of the digest and of answers from spam come alive by themselves when «Почта» stops naming them in `notYet`.
 
 ## Speed
 
