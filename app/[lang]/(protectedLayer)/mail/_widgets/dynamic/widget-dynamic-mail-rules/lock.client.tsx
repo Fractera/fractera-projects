@@ -26,7 +26,7 @@ export function LockCard({ on, busy, l, onTurn }: { on: boolean; busy: boolean; 
           <Switch checked={on} className={TG_SWITCH} disabled={busy} id="mail-lock-turn" onCheckedChange={(v) => (v ? onTurn(true) : setAsks(true))} />
         </div>
         <p className={SMALL} data-block="mail-lock-text">{on ? l.text : l.offText}</p>
-        <p className={cn("border-t pt-2.5", SMALL, on ? "border-(--tg-safe)/25 text-foreground/60" : cn("border-(--tg-risk)/25 font-semibold", RISK))} data-block="mail-lock-note">{on ? l.limits : l.offNote}</p>
+        <p className={cn("border-t pt-2.5", SMALL, on ? "border-(--tg-safe)/25 text-(--tg-note)" : cn("border-(--tg-risk)/25 font-semibold", RISK))} data-block="mail-lock-note">{on ? l.limits : l.offNote}</p>
       </div>
       <Sheet onOpenChange={setAsks} open={asks}>
         <SheetContent className="gap-0 rounded-t-[22px] px-[18px] pt-2.5 pb-7" data-block="mail-lock-sheet" showCloseButton={false} side="bottom">

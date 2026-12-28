@@ -1195,6 +1195,8 @@ html[data-app-width="narrow"] { --app-w: 64rem; }
   /* 1006 (the stills Roma agreed, Telegram 3955): the quiet words beside a title — a colour of its own, not a share of the text's; two thirds of the
      text on the card keep 4.5:1 there and on the page (measured by logs/1006/quiet.mjs) */
   --tg-quiet: color-mix(in oklab, var(--foreground) 66%, var(--card));
+  /* The small words that explain, on the card, on the page and on a tint of either (the mail, core step 1033, the drawings 83–94): lighter than the quiet ones above, still 5:1 on the page. */
+  --tg-note: color-mix(in oklab, var(--foreground) 49%, var(--card));
   /* Guarded and let in (the mail, core step 1033, the drawings 86–94): the tile, the border and the round mark; white stands on both at 3:1. */
   --tg-safe: color-mix(in oklab, var(--tg-tile-green) 82%, var(--tg-tile-ink));
   --tg-risk: color-mix(in oklab, var(--tg-tile-red) 88%, var(--tg-tile-ink));

@@ -102,7 +102,7 @@ export function Rules({ lang, w, r }: { lang: string; w: MailWords; r: RulesWord
         {first ? null : (
           <div className={cn(TG_SETTING, "flex flex-col gap-2 px-3.5 py-3.5")} data-block="mail-rules-pick">
             <p className="flex items-start justify-between gap-2 font-semibold text-[length:var(--fs-body)] leading-tight" data-block="mail-rules-pick-title">{r.pick.title}<Badge data-block="mail-rules-soon" variant="secondary">{r.pick.soon}</Badge></p>
-            <p className="text-pretty text-[length:var(--fs-small)] text-foreground/60 leading-snug" data-block="mail-rules-pick-text">{r.pick.text}</p>
+            <p className="text-pretty text-[length:var(--fs-small)] text-(--tg-note) leading-snug" data-block="mail-rules-pick-text">{r.pick.text}</p>
             <Button className={cn(BIG, "mt-1 bg-primary/10 text-primary")} disabled type="button">{r.pick.go}</Button>
           </div>
         )}
