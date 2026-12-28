@@ -27,7 +27,7 @@ export function Widget({ lang }: { lang: string }) {
         </section>
         <p className="text-pretty px-3.5 text-[length:var(--fs-small)] text-muted-foreground leading-snug" data-block="mlmd6">{m.note}</p>
       </div>
-      <div className="mt-auto px-3" data-block="mlmd7"><TgDock name="mail-mode"><Link className={cn(buttonVariants(), "h-12 w-full rounded-[13px] font-semibold text-[length:var(--fs-body)]")} href={box}>{m.keep}</Link></TgDock></div>
+      <div className="sticky bottom-0 z-10 mt-auto px-3" data-block="mlmd7"><TgDock name="mail-mode"><Link className={cn(buttonVariants(), "h-12 w-full rounded-[13px] font-semibold text-[length:var(--fs-body)]")} href={box}>{m.keep}</Link></TgDock></div>
     </div>
   )
 }

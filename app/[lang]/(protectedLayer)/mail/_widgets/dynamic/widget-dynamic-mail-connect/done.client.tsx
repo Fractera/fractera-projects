@@ -10,7 +10,7 @@ import type { MailState } from "@/lib/mail/face"
 import { cn } from "@/lib/utils"
 import { fill } from "@/lib/words"
 import type { ConnectWords } from "../../../_libs/connect.i18n"
-import { BIG, CARD, Go, SMALL, StepFrame, StepTitle } from "./steps.client"
+import { BIG, CARD, Go, NOTE, StepFrame, StepTitle } from "./steps.client"
 
 export function Done({ lang, s, state }: { lang: string; s: ConnectWords; state: MailState }) {
   const d = s.done, b = state.brought, open = state.lock === false
@@ -24,16 +24,16 @@ export function Done({ lang, s, state }: { lang: string; s: ConnectWords; state:
       <ul className={cn(TG_SETTING, "divide-y divide-border px-3.5")} data-block="mail-done">
         {rows.map((x) => (
           <li className="flex items-center gap-3 py-3" data-block="mail-done-row" data-row={x.key} key={x.key}>
-            <span aria-hidden className={cn("grid size-9 shrink-0 place-items-center rounded-full text-(--tg-tile-fg)", x.bad ? "bg-(--tg-tile-red)" : "bg-(--tg-tile-green)")}>{x.bad ? <LockOpen className="size-[18px]" strokeWidth={2.4} /> : <Check className="size-5" strokeWidth={2.6} />}</span>
-            <span className="flex min-w-0 flex-col gap-0.5"><b className="break-words font-semibold text-[length:var(--fs-body)] leading-tight">{x.title}</b><span className={SMALL}>{x.text}</span></span>
+            <span aria-hidden className={cn("grid size-[30px] shrink-0 place-items-center rounded-full text-(--tg-tile-fg)", x.bad ? "bg-(--tg-risk)" : "bg-(--tg-safe)")}>{x.bad ? <LockOpen className="size-4" strokeWidth={2.4} /> : <Check className="size-4" strokeWidth={3} />}</span>
+            <span className="flex min-w-0 flex-col gap-0.5"><b className="break-words font-semibold text-[length:var(--fs-body)] leading-tight">{x.title}</b><span className={NOTE}>{x.text}</span></span>
           </li>
         ))}
       </ul>
       <div className={cn(CARD, "gap-2 ring-2 ring-primary ring-inset")} data-block="mail-done-next">
-        <p className={cn("flex items-center justify-between gap-2", SMALL)} data-block="mail-done-stage">{d.next}<Badge data-block="mail-done-soon" variant="secondary">{d.soon}</Badge></p>
+        <p className={cn("flex items-center justify-between gap-2", NOTE)} data-block="mail-done-stage">{d.next}<Badge data-block="mail-done-soon" variant="secondary">{d.soon}</Badge></p>
         <p className="text-balance font-semibold text-[length:var(--fs-body)] leading-tight" data-block="mail-done-sort">{d.sort}</p>
-        <p className={cn(SMALL, "text-(--tg-quiet)")} data-block="mail-done-text">{d.sortText}</p>
-        <p className="flex items-center gap-2 font-semibold text-[color-mix(in_oklab,var(--tg-tile-green)_58%,var(--foreground))] text-[length:var(--fs-body)]" data-block="mail-done-best"><span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-(--tg-tile-green) text-(--tg-tile-fg)"><Check className="size-3.5" strokeWidth={3} /></span><span className="underline decoration-2 underline-offset-4">{d.best}</span></p>
+        <p className={cn(NOTE, "text-(--tg-quiet)")} data-block="mail-done-text">{d.sortText}</p>
+        <p className="flex items-center gap-2 font-semibold text-[color-mix(in_oklab,var(--tg-tile-green)_58%,var(--foreground))] text-[length:var(--fs-body)]" data-block="mail-done-best"><span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-(--tg-safe) text-(--tg-tile-fg)"><Check className="size-3.5" strokeWidth={3} /></span><span className="underline decoration-2 underline-offset-4">{d.best}</span></p>
       </div>
     </StepFrame>
   )

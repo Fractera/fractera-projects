@@ -22,6 +22,8 @@ import type { MailWords } from "../../../_libs/words.i18n"
 export const GOOGLE = "https://myaccount.google.com/apppasswords"
 const HELP = "https://support.google.com/accounts/answer/185833"
 export const CARD = cn(TG_SETTING, "flex flex-col gap-3 px-3.5 py-3.5"), BODY = "text-[length:var(--fs-body)] leading-snug", SMALL = "text-pretty text-[length:var(--fs-small)] text-muted-foreground leading-snug"
+/** The small words of the folders, the file and the end as they are drawn (83–94): darker than Telegram's own hint, for they stand on the grey of the page too. */
+export const NOTE = cn(SMALL, "text-foreground/60")
 export const BIG = "h-12 w-full rounded-[13px] font-semibold text-[length:var(--fs-body)]"
 /** What every step stands in: its words, what went wrong, the keys at the bottom. */
 export function StepFrame({ children, note, keys }: { children: ReactNode; note?: string | null; keys?: ReactNode }) {
@@ -31,13 +33,13 @@ export function StepFrame({ children, note, keys }: { children: ReactNode; note?
         {children}
         {note ? <p className="text-pretty px-3.5 text-[length:var(--fs-small)] text-destructive first-letter:uppercase" data-block="mail-connect-note" role="alert">{note}</p> : null}
       </div>
-      {keys ? <div className="mt-auto px-3" data-block="mlcn6"><TgDock name="mail-password">{keys}</TgDock></div> : null}
+      {keys ? <div className="sticky bottom-0 z-10 mt-auto px-3" data-block="mlcn6"><TgDock name="mail-password">{keys}</TgDock></div> : null}
     </>
   )
 }
 /** The main key of a step: `busy` — what it does now, in its own place; `shut` — it waits for the person, so it is grey and not a pale blue (the drawing 85). */
 export function Go({ words, busy, off, shut, onPress }: { words: string; busy?: string | null; off?: boolean; shut?: boolean; onPress: () => void }) {
-  return <Button aria-busy={Boolean(busy)} className={cn(BIG, shut && !busy && "bg-(--tg-page) text-muted-foreground disabled:opacity-100")} disabled={Boolean(busy) || off || shut} onClick={onPress} type="button">{busy ? <Spinner aria-hidden /> : null}{busy ?? words}</Button>
+  return <Button aria-busy={Boolean(busy)} className={cn(BIG, shut && !busy && "bg-foreground/10 text-foreground/55 disabled:opacity-100")} disabled={Boolean(busy) || off || shut} onClick={onPress} type="button">{busy ? <Spinner aria-hidden /> : null}{busy ?? words}</Button>
 }
 /** One switch with its name, and under both what it means. */
 export function Take({ id, title, text, on, off, onTurn }: { id: string; title: string; text: string; on: boolean; off?: boolean; onTurn: (v: boolean) => void }) {

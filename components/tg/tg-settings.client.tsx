@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils"
 
 /** The card every setting stands on. */
 export const TG_SETTING = "rounded-xl bg-[var(--tg-card)]"
-/** The shadcn switch at the size of a phone's own (50 × 30). */
-export const TG_SWITCH = "h-[30px] w-[50px] [&_[data-slot=switch-thumb]]:size-[26px] [&_[data-slot=switch-thumb]]:shadow-sm [&_[data-slot=switch-thumb]]:data-[state=checked]:translate-x-[21px] [&_[data-slot=switch-thumb]]:data-[state=unchecked]:translate-x-px"
+/** The shadcn switch at the size of a phone's own (50 × 30), and green when it is on, as every drawing of the mail has it (core step 1033). */
+export const TG_SWITCH = "h-[30px] w-[50px] data-[state=checked]:bg-(--tg-tile-green) [&_[data-slot=switch-thumb]]:size-[26px] [&_[data-slot=switch-thumb]]:shadow-sm [&_[data-slot=switch-thumb]]:data-[state=checked]:translate-x-[21px] [&_[data-slot=switch-thumb]]:data-[state=unchecked]:translate-x-px"
 
 /** `media` — what stands before the words (a sender's letter); `sub` — one more quiet line under them; `onWords` — a press on the words (the hour of a digest). */
 export function TgTurn({ title, text, sub, on, disabled, onTurn, onWords, soon, media }: { title: string; text: string; sub?: string | null; on: boolean; disabled?: boolean; onTurn?: (v: boolean) => void; onWords?: () => void; soon?: string | null; media?: ReactNode }) {

@@ -1195,6 +1195,9 @@ html[data-app-width="narrow"] { --app-w: 64rem; }
   /* 1006 (the stills Roma agreed, Telegram 3955): the quiet words beside a title — a colour of its own, not a share of the text's; two thirds of the
      text on the card keep 4.5:1 there and on the page (measured by logs/1006/quiet.mjs) */
   --tg-quiet: color-mix(in oklab, var(--foreground) 66%, var(--card));
+  /* Guarded and let in (the mail, core step 1033, the drawings 86–94): the tile, the border and the round mark; white stands on both at 3:1. */
+  --tg-safe: color-mix(in oklab, var(--tg-tile-green) 82%, var(--tg-tile-ink));
+  --tg-risk: color-mix(in oklab, var(--tg-tile-red) 88%, var(--tg-tile-ink));
   /* 917-8 (the matter card Roma approved, Telegram 4004, 4056): the timeline tool names roles, the Mini App gives them its tiles — the
      same green, orange and red as the status marks of Projects (916); planned steps wait in gray. */
   --timeline-done: var(--tg-tile-green);

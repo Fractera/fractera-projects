@@ -15,7 +15,7 @@ import { fill, plural } from "@/lib/words"
 import { Label } from "../../../_components/label.client"
 import type { ConnectWords } from "../../../_libs/connect.i18n"
 import type { MailWords } from "../../../_libs/words.i18n"
-import { BODY, CARD, Go, Numbered, SMALL, StepFrame, StepTitle, Take } from "./steps.client"
+import { BODY, CARD, Go, NOTE, Numbered, StepFrame, StepTitle, Take } from "./steps.client"
 
 /** Gmail's export of a few hundred rules is well under it; the door holds the same line. */
 const MOST = 2_000_000, FEW = 3, AGAIN_MS = 4000
@@ -66,28 +66,28 @@ export function Filters({ lang, w, s, folders, onNext }: { lang: string; w: Mail
   return (
     <StepFrame
       keys={<>
-        {on && !file ? <p className={cn(SMALL, "text-center")} data-block="mail-filters-need" id="mail-filters-need">{f.need}</p> : null}
+        {on && !file ? <p className={cn(NOTE, "text-center")} data-block="mail-filters-need" id="mail-filters-need">{f.need}</p> : null}
         <Go busy={busy === f.bringing ? busy : null} off={busy !== null} onPress={() => void go()} shut={on && !file} words={s.on} />
       </>}
       note={note}
     >
       <StepTitle>{f.title}</StepTitle>
       <Take id="mail-filters-take" off={busy !== null} on={on} onTurn={(v) => { setNote(""); setOn(v) }} text={folders ? f.text : f.alone.text} title={f.take} />
-      {!on ? <p className={cn(SMALL, "px-1.5")} data-block="mail-filters-skip">{folders ? f.skip : f.alone.skip}</p> : !file ? (
+      {!on ? <p className={cn(NOTE, "px-1.5")} data-block="mail-filters-skip">{folders ? f.skip : f.alone.skip}</p> : !file ? (
         <>
           <div className={CARD} data-block="mail-filters-how"><p className="font-semibold text-[length:var(--fs-body)]" data-block="mail-filters-how-title">{f.how}</p><Numbered steps={f.steps} /></div>
           <Input accept=".xml,text/xml,application/xml" aria-hidden className="hidden" data-block="mail-filters-input" onChange={(e) => { void give(e.target.files?.[0]); e.target.value = "" }} ref={pick} tabIndex={-1} type="file" />
           <Button aria-describedby="mail-filters-need" className="h-auto w-full flex-col gap-1 whitespace-normal rounded-xl border border-primary border-dashed bg-transparent px-6 py-4 hover:bg-primary/5" data-block="mail-filters-load" disabled={busy !== null} onClick={() => pick.current?.click()} type="button" variant="outline">
             {busy ? <Spinner aria-hidden className="size-7 text-primary" /> : <CloudUpload aria-hidden className="size-7 text-primary" strokeWidth={1.8} />}
             <span className="font-semibold text-[length:var(--fs-body)] text-primary">{busy ?? f.load}</span>
-            <span className={cn(SMALL, "font-normal")}>{f.loadText}</span>
+            <span className={cn(NOTE, "font-normal")}>{f.loadText}</span>
           </Button>
         </>
       ) : (
         <>
           <div className={cn(CARD, "flex-row items-center")} data-block="mail-filters-file">
-            <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-(--tg-tile-green) text-(--tg-tile-fg)"><Check className="size-5" strokeWidth={2.6} /></span>
-            <span className="flex min-w-0 flex-1 flex-col"><b className="truncate font-semibold text-[length:var(--fs-body)]">{file.name || "mailFilters.xml"}</b><span className={SMALL}>{plural(f.read, file.found, lang)}</span></span>
+            <span aria-hidden className="grid size-[30px] shrink-0 place-items-center rounded-full bg-(--tg-safe) text-(--tg-tile-fg)"><Check className="size-4" strokeWidth={3} /></span>
+            <span className="flex min-w-0 flex-1 flex-col"><b className="truncate font-semibold text-[length:var(--fs-body)]">{file.name || "mailFilters.xml"}</b><span className={NOTE}>{plural(f.read, file.found, lang)}</span></span>
             <Button className="h-11 shrink-0 px-1 font-semibold text-[length:var(--fs-body)]" disabled={busy !== null} onClick={() => void drop()} type="button" variant="link">{f.drop}</Button>
           </div>
           <p className="px-1.5 pt-1 font-semibold text-[length:var(--fs-body)]" data-block="mail-filters-bring" role="heading" aria-level={3}>{rules.length ? plural(f.bring, rules.length, lang) : f.nothing}</p>
@@ -97,7 +97,7 @@ export function Filters({ lang, w, s, folders, onNext }: { lang: string; w: Mail
               {rules.length > shown.length ? <li data-block="mail-filters-more"><Button className="h-[52px] px-0 font-semibold text-[length:var(--fs-body)]" onClick={() => setAll(true)} type="button" variant="link">{fill(f.more, { n: rules.length - shown.length })}</Button></li> : null}
             </ul>
           ) : null}
-          {file.left?.length ? <p className={cn(SMALL, "px-1.5")} data-block="mail-filters-left">{leftLine(file.left, lang)}</p> : null}
+          {file.left?.length ? <p className={cn(NOTE, "px-1.5")} data-block="mail-filters-left">{leftLine(file.left, lang)}</p> : null}
         </>
       )}
     </StepFrame>

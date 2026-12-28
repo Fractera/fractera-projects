@@ -16,7 +16,7 @@ import { Label } from "../../../_components/label.client"
 import { MailGone } from "../../../_components/mail-gone.client"
 import type { ConnectWords } from "../../../_libs/connect.i18n"
 import type { MailWords } from "../../../_libs/words.i18n"
-import { Go, SMALL, StepFrame, StepTitle, Take } from "./steps.client"
+import { Go, NOTE, StepFrame, StepTitle, Take } from "./steps.client"
 
 /** `take` — how the switch stood when the person was here last; `onNext` — was anything brought. */
 export function Folders({ lang, w, s, take, onTake, onNext }: { lang: string; w: MailWords; s: ConnectWords; take: boolean; onTake: (v: boolean) => void; onNext: (brought: boolean) => void }) {
@@ -47,16 +47,16 @@ export function Folders({ lang, w, s, take, onTake, onNext }: { lang: string; w:
               {list.map((x, i) => (
                 <li data-block="mail-folder" data-folder={x.id} key={x.id}>
                   <Field className="items-start gap-3 py-2.5" data-block="mail-folder-row" orientation="horizontal">
-                    <Checkbox checked={x.on} className="mt-0.5 size-[26px] rounded-[7px]" disabled={busy} id={`mail-folder-${i}`} onCheckedChange={(v) => setList((was) => (Array.isArray(was) ? was.map((y) => (y.id === x.id ? { ...y, on: v === true } : y)) : was))} />
+                    <Checkbox checked={x.on} className="mt-0.5 size-[26px] rounded-[7px] [&_svg]:size-[18px]! [&_svg]:stroke-[2.6]!" disabled={busy} id={`mail-folder-${i}`} onCheckedChange={(v) => setList((was) => (Array.isArray(was) ? was.map((y) => (y.id === x.id ? { ...y, on: v === true } : y)) : was))} />
                     <FieldLabel className="min-w-0 flex-1 items-start justify-between gap-3 font-normal" htmlFor={`mail-folder-${i}`}>
-                      <span className="flex min-w-0 flex-col items-start gap-1.5"><Label color={x.color} name={x.name} /><span className={cn(SMALL, "tabular-nums")}>{plural(w.letters.count, x.letters, lang)}</span></span>
-                      <span className={cn(SMALL, "shrink-0 pt-1 tabular-nums")}>{folderDay(x.last, lang)}</span>
+                      <span className="flex min-w-0 flex-col items-start gap-1.5"><Label color={x.color} name={x.name} /><span className={cn(NOTE, "tabular-nums")}>{plural(w.letters.count, x.letters, lang)}</span></span>
+                      <span className={cn(NOTE, "shrink-0 pt-1 tabular-nums")}>{folderDay(x.last, lang)}</span>
                     </FieldLabel>
                   </Field>
                 </li>
               ))}
             </ul>
-            <p className={cn(SMALL, "px-1.5")} data-block="mail-folders-note">{f.note}</p>
+            <p className={cn(NOTE, "px-1.5")} data-block="mail-folders-note">{f.note}</p>
           </>
         )}
     </StepFrame>

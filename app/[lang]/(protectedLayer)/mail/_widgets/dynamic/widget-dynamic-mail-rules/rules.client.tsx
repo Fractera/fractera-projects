@@ -80,7 +80,7 @@ export function Rules({ lang, w, r }: { lang: string; w: MailWords; r: RulesWord
         <p className="text-pretty px-3.5 text-center text-[length:var(--fs-small)] text-muted-foreground leading-snug" data-block="mlrl7">{full ? r.most : r.later}</p>
         {bring ? <Button className="self-center" disabled={busy} onClick={() => void act({ do: "rule-chat", id: "offers", chat: false })} type="button" variant="ghost">{r.bring}</Button> : null}
       </div>
-      {first ? <div className="mt-auto px-3" data-block="mlrl8"><TgDock name="mail-rules"><Button className={BIG} onClick={() => router.replace(`${base}/connect?step=done`)} type="button">{r.done}</Button></TgDock></div> : null}
+      {first ? <div className="sticky bottom-0 z-10 mt-auto px-3" data-block="mlrl8"><TgDock name="mail-rules"><Button className={BIG} onClick={() => router.replace(`${base}/connect?step=done`)} type="button">{r.done}</Button></TgDock></div> : null}
       <Sheet onOpenChange={(v) => { if (!v) setGone(null) }} open={gone !== null}>
         <SheetContent className="gap-0 rounded-t-[22px] px-[18px] pt-2.5 pb-7" data-block="mail-rule-sheet" showCloseButton={false} side="bottom">
           <span aria-hidden className="mx-auto mb-3 h-[5px] w-10 rounded-full bg-border" />

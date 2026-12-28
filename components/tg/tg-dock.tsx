@@ -2,6 +2,7 @@
 // (Telegram's and the browser's), while everything above it scrolls. Born from the matter chat's field (core step 993-9; Roma, Telegram
 // 3456: «контейнер для ввода своего текста должен быть прикреплён снизу стационарно тогда как верхние надписи должны прокручиваться»).
 // The screen above it is a column of at least the phone's height (`flex min-h-dvh flex-col`), so a short screen keeps it at the bottom.
+// 🔒 It sticks within its parent: straight in that column, or in a wrapper that is `sticky bottom-0` itself. ✗ 2026-12-28: a plain wrapper of its own height held it at the end of a long page, below the edge (three screens of the mail).
 
 import type { ReactNode } from "react"
 
