@@ -3,7 +3,7 @@
 The mail lives in the element that gives the word `mailbox` («Почта»); this folder keeps nothing of it. `face.ts` — pure: what the state of the box means for
 a screen, the two lines of a letter, the thin card of one that was dealt with, the row and the page of a closed one; `record.mjs` — pure: the one checker of a letter's record and of a card that carries it (`readCard`), for the engine, the
 messages and the screens alike; 🔒 a letter with a key or a code in it is closed: who and when, the mail's own words and the way into Gmail, no page, no answer, no head (`record.test.mjs`); `door.client.ts` — the browser side of the branch's doors
-(`app/[lang]/(protectedLayer)/mail/api`); `who.mjs` — which element is the mail, for the two doors that hear it alone: the core silent is 503, another element 403; `launch.ts` — the day this element began to be spoken to: the mail is read from it (Roma, 2026-12-26, Telegram 4728:
+(`app/[lang]/(protectedLayer)/mail/api`); `who.mjs` — which element is the mail, for the two doors that hear it alone: the core silent is 503, another element 403; `bring.ts` — pure: what is taken over from Gmail in words, the day of a folder's last letter and the line of the rules that are not taken (core step 1033); `launch.ts` — the day this element began to be spoken to: the mail is read from it (Roma, 2026-12-26, Telegram 4728:
 «начиная с даты когда был запущен Личный Штаб»). Shared by the branch `mail/` and by the Mini App (`tg/`): «Дела», «Настройки», the home.
 
 `talk.mjs` — the questions and the answers: the chat of a day (`askMailTalk`, kept in `lib/chat/store.mjs`) and the same question asked in the bot's common chat (`askInBot`, `botSaid`; screens 17–19; Roma, 4748), kept nowhere.

@@ -8,10 +8,10 @@ import { H1, H2 } from "@/components/ui/typography"
 /** The way back: another screen (`href`), or the step before on this very one (`onPress`). */
 export type TgBack = { label: string; href: string; onPress?: undefined } | { label: string; onPress: () => void; href?: undefined }
 
-/** `plain` — on the page itself, with no band and the large title of the Mini App: a screen that is read (one letter, the topics) rather than set. */
-export function TgBranchHead({ title, line, back, plain }: { title: string; line: string; back: TgBack; plain?: boolean }) {
-  const way = "-ml-1.5 flex h-8 w-fit items-center gap-0.5 text-[length:var(--fs-body)] text-primary", words = <><ChevronLeft aria-hidden className="size-5" />{back.label}</>
-  const link = back.onPress ? <Button className={`${way} justify-start px-0 font-normal hover:no-underline`} onClick={back.onPress} type="button" variant="link">{words}</Button> : <Link className={way} href={back.href}>{words}</Link>
+/** No `back` — the end of a road: nothing stands before it (core step 1033, the drawing 94). `plain` — on the page itself, with no band and the large title of the Mini App: a screen that is read (one letter, the topics) rather than set. */
+export function TgBranchHead({ title, line, back, plain }: { title: string; line: string; back?: TgBack | null; plain?: boolean }) {
+  const way = "-ml-1.5 flex h-8 w-fit items-center gap-0.5 text-[length:var(--fs-body)] text-primary", words = back ? <><ChevronLeft aria-hidden className="size-5" />{back.label}</> : null
+  const link = !back ? null : back.onPress ? <Button className={`${way} justify-start px-0 font-normal hover:no-underline`} onClick={back.onPress} type="button" variant="link">{words}</Button> : <Link className={way} href={back.href}>{words}</Link>
   if (plain) return (
     <div className="flex flex-col gap-1 px-4 pt-3 pb-1" data-block="tg-branch-head" data-plain="">
       {link}

@@ -1,4 +1,7 @@
-// The words of the connection of the mail in five steps (core step 1015; Roma, 2026-12-26, Telegram 4888, 4896, 4907: why, the two ways, the window with the agent, the key, the rules).
+// The words of the connection of the mail in seven steps (core step 1015; Roma, 2026-12-26, Telegram 4888, 4896, 4907: why, the two ways, the window with the agent, the key, the rules; core step 1033, 2026-12-28: before the rules —
+// the folders and the rules the person has in Gmail already, after them — what came of it, the drawings 83–86 and 94).
+import type { Plural } from "@/lib/words"
+
 export type ConnectWords = {
   title: string; step: string; withAgent: string; alone: string; next: string
   why: { title: string; points: { sign: string; text: string }[]; address: string; hint: string; only: string; agree: string; more: string; bad: string }
@@ -9,10 +12,16 @@ export type ConnectWords = {
     now: Record<"opening" | "sign_in" | "create" | "not_offered" | "trouble" | "not_ready", { title: string; text: string }>
   }
   self: { title: string; steps: string[]; no: string; noText: string; open: string; next: string }
+  /** the steps after the key; `on` — «Далее» */
+  on: string
+  folders: { title: string; take: string; text: string; found: Plural; note: string; none: { title: string; text: string }; bringing: string }
+  /** `alone` — the same words when no folder was brought: nothing is said of folders that are not there */
+  filters: { title: string; take: string; text: string; skip: string; alone: { text: string; skip: string }; how: string; steps: string[]; load: string; loadText: string; need: string; reading: string; read: Plural; drop: string; bring: Plural; nothing: string; more: string; bringing: string; big: string }
+  done: { line: string; title: string; reads: string; folders: string; rules: string; brought: string; broughtRules: string; lock: string; lockOn: string; lockOff: string; next: string; sort: string; sortText: string; best: string; go: string; soon: string; later: string }
 }
 
 const en: ConnectWords = {
-  title: "Connecting the mail", step: "Step {n} of 5", withAgent: "with the agent", alone: "by yourself", next: "Next",
+  title: "Connecting the mail", step: "Step {n} of 7", withAgent: "with the agent", alone: "by yourself", next: "Next",
   why: {
     title: "Why connect the mail", points: [{ sign: "🔴", text: "I tell you at once when a letter is urgent" }, { sign: "✍️", text: "I prepare an answer and send it only after your “yes”" }, { sign: "🔎", text: "I find the answer in your letters: “Who wrote about the contract?”" }, { sign: "☀️", text: "One digest in the morning instead of twenty letters" }],
     address: "Your Gmail address", hint: "name@gmail.com", only: "Only Gmail can be connected for now. Another mail will not fit.", agree: "I agree that Claude reads my letters", more: "What exactly it will see", bad: "This does not look like an address.",
@@ -31,9 +40,17 @@ const en: ConnectWords = {
     },
   },
   self: { title: "Make the key", steps: ["Open Google's page and sign in", "Type a name, for example “Personal HQ”", "Press “Create” and copy the key", "Come back here"], no: "Google does not let you?", noText: "Turn on 2-Step Verification in your account: without it Google gives no keys. A work account may have none at all.", open: "Open Google's page", next: "I have the key" },
+  on: "Next",
+  folders: { title: "Your folders of Gmail", take: "Bring my folders", text: "I take them as they are, with the letters. Nothing changes in Gmail itself.", found: { one: "Found {n} folder", other: "Found {n} folders" }, note: "On the right is the day of the last letter. Untick a folder you do not need any more.", none: { title: "You have no folders of your own in Gmail", text: "There is nothing to bring, go on." }, bringing: "Bringing the folders" },
+  filters: {
+    title: "Your rules of Gmail", take: "Bring the rules too", text: "The rules by which Gmail puts letters into these folders.", skip: "You can skip this. The folders are here already, and you can add rules for them in words or by voice.", alone: { text: "The rules by which Gmail puts letters into folders.", skip: "You can skip this. You can add rules in words or by voice." },
+    how: "How to get the file", steps: ["Open Gmail on a computer", "Press the gear, then “See all settings”", "Open “Filters and Blocked Addresses”", "Tick the rules and press “Export” below"], load: "Upload the file", loadText: "Is the file on the computer? Send it to the chat with the agent, it will appear here.", need: "Upload the file or turn the switch off",
+    reading: "Reading the file", read: { one: "Read {n} rule", other: "Read {n} rules" }, drop: "Remove", bring: { one: "I will bring {n} rule", other: "I will bring {n} rules" }, nothing: "There is nothing to bring", more: "Show {n} more", bringing: "Bringing the rules", big: "The file is larger than 2 MB. I need mailFilters.xml from Gmail.",
+  },
+  done: { line: "Done", title: "The mail is connected", reads: "I read all the mail and delete nothing", folders: "Folders", rules: "Rules", brought: "Brought {n}", broughtRules: "Brought {n}, change them in words or by voice", lock: "Letters with passwords", lockOn: "I keep them out of the Personal HQ", lockOff: "I let them into the Personal HQ", next: "The next stage", sort: "Sort the last 200 letters", sortText: "I will see how many letters fall into your folders and offer new groups for the others. Ten at most.", best: "Recommended", go: "Sort 200 letters", soon: "soon", later: "Later" },
 }
 const ru: ConnectWords = {
-  title: "Подключение почты", step: "Шаг {n} из 5", withAgent: "с агентом", alone: "сам", next: "Дальше",
+  title: "Подключение почты", step: "Шаг {n} из 7", withAgent: "с агентом", alone: "сам", next: "Дальше",
   why: {
     title: "Зачем подключать почту", points: [{ sign: "🔴", text: "Скажу сразу, если письмо срочное" }, { sign: "✍️", text: "Подготовлю ответ и отправлю только после вашего «да»" }, { sign: "🔎", text: "Найду ответ в письмах: «Кто писал про договор?»" }, { sign: "☀️", text: "Утром пришлю одну сводку вместо двадцати писем" }],
     address: "Ваш адрес Gmail", hint: "имя@gmail.com", only: "Пока подключается только Gmail. Другая почта не подойдёт.", agree: "Разрешаю Claude читать мои письма", more: "Что именно он увидит", bad: "Это не похоже на адрес.",
@@ -52,5 +69,13 @@ const ru: ConnectWords = {
     },
   },
   self: { title: "Создайте ключ", steps: ["Откройте страницу Google и войдите", "Впишите название, например «Личный Штаб»", "Нажмите «Создать» и скопируйте ключ", "Вернитесь сюда"], no: "Google не даёт создать?", noText: "Включите в аккаунте двухэтапную проверку: без неё Google ключей не выдаёт. У рабочей почты их может не быть совсем.", open: "Открыть страницу Google", next: "Ключ у меня" },
+  on: "Далее",
+  folders: { title: "Ваши папки из Gmail", take: "Перенести мои папки", text: "Возьму их как есть, с письмами. В самом Gmail ничего не изменится.", found: { one: "Нашёл {n} папку", few: "Нашёл {n} папки", many: "Нашёл {n} папок", other: "Нашёл {n} папки" }, note: "Справа день последнего письма. Снимите галочку, если папка больше не нужна.", none: { title: "Своих папок в Gmail нет", text: "Переносить нечего, идите дальше." }, bringing: "Переношу папки" },
+  filters: {
+    title: "Ваши правила из Gmail", take: "Перенести и правила", text: "Правила, по которым Gmail раскладывает письма по этим папкам.", skip: "Можно пропустить. Папки уже перенесены, а правила для них вы добавите словами или голосом.", alone: { text: "Правила, по которым Gmail раскладывает письма по папкам.", skip: "Можно пропустить. Правила вы добавите словами или голосом." },
+    how: "Как получить файл", steps: ["Откройте Gmail на компьютере", "Нажмите шестерёнку, затем «Все настройки»", "Откройте «Фильтры и заблокированные адреса»", "Отметьте правила галочками и нажмите внизу «Экспорт»"], load: "Загрузить файл", loadText: "Файл на компьютере? Пришлите его в чат с агентом, он появится здесь.", need: "Загрузите файл или выключите переключатель",
+    reading: "Читаю файл", read: { one: "Прочитал {n} правило", few: "Прочитал {n} правила", many: "Прочитал {n} правил", other: "Прочитал {n} правила" }, drop: "Убрать", bring: { one: "Перенесу {n} правило", few: "Перенесу {n} правила", many: "Перенесу {n} правил", other: "Перенесу {n} правила" }, nothing: "Переносить нечего", more: "Показать ещё {n}", bringing: "Переношу правила", big: "Файл больше 2 МБ. Нужен mailFilters.xml из Gmail.",
+  },
+  done: { line: "Готово", title: "Почта подключена", reads: "Читаю всю почту, ничего не удаляю", folders: "Папки", rules: "Правила", brought: "Перенёс {n}", broughtRules: "Перенёс {n}, меняйте их словами или голосом", lock: "Письма с паролями", lockOn: "Не пускаю их в Личный Штаб", lockOff: "Пропускаю их в Личный Штаб", next: "Следующий этап", sort: "Разложить 200 последних писем", sortText: "Посмотрю, сколько писем попадёт в ваши папки, и предложу новые группы для остальных. Не больше десяти.", best: "Рекомендуется", go: "Разложить 200 писем", soon: "скоро", later: "Позже" },
 }
 export const connectWords = (lang: string): ConnectWords => (lang === "ru" ? ru : en)

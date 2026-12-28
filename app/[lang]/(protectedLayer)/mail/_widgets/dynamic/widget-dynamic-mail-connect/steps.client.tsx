@@ -1,16 +1,20 @@
 "use client"
-// @local — the steps of the connection that only tell and ask (core step 1015; the agreed drawings of 26 December 2026): why and for which address, the two ways to the key, the instruction for whoever does it alone.
+// @local — the steps of the connection that only tell and ask (core step 1015; the agreed drawings of 26 December 2026): why and for which address, the two ways to the key, the instruction for whoever does it alone; and what every step
+// is made of (core step 1033): its frame with the keys pinned below, the main key, the card with one switch.
 import { Bot, ChevronDown, ChevronRight, UserRound } from "lucide-react"
 import type { ReactNode } from "react"
 import Link from "@/components/tg/tg-link.client"
 import { openOutside } from "@/components/tg/tg-outside.client"
-import { TG_SETTING } from "@/components/tg/tg-settings.client"
+import { TG_SETTING, TG_SWITCH } from "@/components/tg/tg-settings.client"
+import { TgDock } from "@/components/tg/tg-dock"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
+import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
 import type { ConnectWords } from "../../../_libs/connect.i18n"
 import type { MailWords } from "../../../_libs/words.i18n"
@@ -18,6 +22,32 @@ import type { MailWords } from "../../../_libs/words.i18n"
 export const GOOGLE = "https://myaccount.google.com/apppasswords"
 const HELP = "https://support.google.com/accounts/answer/185833"
 export const CARD = cn(TG_SETTING, "flex flex-col gap-3 px-3.5 py-3.5"), BODY = "text-[length:var(--fs-body)] leading-snug", SMALL = "text-pretty text-[length:var(--fs-small)] text-muted-foreground leading-snug"
+export const BIG = "h-12 w-full rounded-[13px] font-semibold text-[length:var(--fs-body)]"
+/** What every step stands in: its words, what went wrong, the keys at the bottom. */
+export function StepFrame({ children, note, keys }: { children: ReactNode; note?: string | null; keys?: ReactNode }) {
+  return (
+    <>
+      <div className="flex flex-col gap-3 px-3 pt-3.5 pb-6" data-block="mail-password">
+        {children}
+        {note ? <p className="text-pretty px-3.5 text-[length:var(--fs-small)] text-destructive first-letter:uppercase" data-block="mail-connect-note" role="alert">{note}</p> : null}
+      </div>
+      {keys ? <div className="mt-auto px-3" data-block="mlcn6"><TgDock name="mail-password">{keys}</TgDock></div> : null}
+    </>
+  )
+}
+/** The main key of a step: `busy` — what it does now, in its own place; `shut` — it waits for the person, so it is grey and not a pale blue (the drawing 85). */
+export function Go({ words, busy, off, shut, onPress }: { words: string; busy?: string | null; off?: boolean; shut?: boolean; onPress: () => void }) {
+  return <Button aria-busy={Boolean(busy)} className={cn(BIG, shut && !busy && "bg-(--tg-page) text-muted-foreground disabled:opacity-100")} disabled={Boolean(busy) || off || shut} onClick={onPress} type="button">{busy ? <Spinner aria-hidden /> : null}{busy ?? words}</Button>
+}
+/** One switch with its name, and under both what it means. */
+export function Take({ id, title, text, on, off, onTurn }: { id: string; title: string; text: string; on: boolean; off?: boolean; onTurn: (v: boolean) => void }) {
+  return (
+    <div className={cn(CARD, "gap-1.5")} data-block="mail-take">
+      <Field className="items-center gap-3" data-block="mail-take-turn" orientation="horizontal"><FieldLabel className="flex-1 font-semibold text-[length:var(--fs-body)]" htmlFor={id}>{title}</FieldLabel><Switch checked={on} className={TG_SWITCH} disabled={off} id={id} onCheckedChange={onTurn} /></Field>
+      <p className={cn(SMALL, "text-(--tg-quiet)")} data-block="mail-take-text">{text}</p>
+    </div>
+  )
+}
 export const StepTitle = ({ children }: { children: ReactNode }) => <p className="text-balance px-1.5 pt-1 font-bold text-[length:var(--fs-h3-md)] leading-tight" data-block="mail-step-title" role="heading" aria-level={2}>{children}</p>
 
 export function Why({ lang, w, s, address, agreed, onAddress, onAgree }: { lang: string; w: MailWords; s: ConnectWords["why"]; address: string; agreed: boolean; onAddress: (v: string) => void; onAgree: (v: boolean) => void }) {
@@ -66,11 +96,14 @@ export function Ways({ lang, s, browser, onAgent, onSelf }: { lang: string; s: C
   )
 }
 
+/** What is done elsewhere, step by step. */
+export const Numbered = ({ steps }: { steps: string[] }) => <ol className="flex flex-col gap-3" data-block="mail-self-steps">{steps.map((t, i) => <li className={cn("flex items-center gap-3", BODY)} data-block="mail-self-step" key={t}><span aria-hidden className="grid size-[26px] shrink-0 place-items-center rounded-full bg-primary/10 font-bold text-[length:var(--fs-small)] text-primary tabular-nums">{i + 1}</span><span>{t}</span></li>)}</ol>
+
 export function Self({ s }: { s: ConnectWords["self"] }) {
   return (
     <>
       <StepTitle>{s.title}</StepTitle>
-      <ol className={CARD} data-block="mail-self-steps">{s.steps.map((t, i) => <li className={cn("flex items-center gap-3", BODY)} data-block="mail-self-step" key={t}><span aria-hidden className="grid size-[26px] shrink-0 place-items-center rounded-full bg-primary/10 font-bold text-[length:var(--fs-small)] text-primary tabular-nums">{i + 1}</span><span>{t}</span></li>)}</ol>
+      <div className={CARD} data-block="mail-self-card"><Numbered steps={s.steps} /></div>
       <div className={cn(CARD, "gap-1.5")} data-block="mail-self-no"><p className="font-semibold text-[length:var(--fs-body)]" data-block="mlcn4">{s.no}</p><p className={SMALL} data-block="mlcn5">{s.noText}</p></div>
     </>
   )

@@ -1174,7 +1174,9 @@ html[data-app-width="narrow"] { --app-w: 64rem; }
   --tg-tile-red: #ef4444;
   --tg-tile-gray: #8e8e93;
   --tg-tile-yellow: #eab308;
-  /* 1015 (Roma, 2026-12-26, Telegram 4896, 4903): the colours of a label of the mail, the same in the feed, in the rules and in the picture of the bot (lib/mail/groups.mjs) */
+  --tg-tile-brown: #a2845e;
+  --tg-tile-lime: #84cc16;
+  /* 1015 (Roma, 2026-12-26, Telegram 4896, 4903): the colours of a label of the mail, the same in the feed, in the rules and in the picture of the bot (lib/mail/groups.mjs); twelve since 1033 */
   --chat-label-red: var(--tg-tile-red);
   --chat-label-orange: var(--tg-tile-orange);
   --chat-label-yellow: var(--tg-tile-yellow);
@@ -1182,6 +1184,11 @@ html[data-app-width="narrow"] { --app-w: 64rem; }
   --chat-label-blue: var(--tg-tile-blue);
   --chat-label-violet: var(--tg-tile-purple);
   --chat-label-grey: var(--tg-tile-gray);
+  --chat-label-pink: var(--tg-tile-pink);
+  --chat-label-teal: var(--tg-tile-teal);
+  --chat-label-brown: var(--tg-tile-brown);
+  --chat-label-indigo: var(--tg-tile-indigo);
+  --chat-label-lime: var(--tg-tile-lime);
   --chat-label-fg: var(--tg-tile-fg);
   /* 984 (Roma, 2026-12-18, Telegram 2508–2548): the matter of this minute, and nothing else, wears this yellow; its words are the ink above */
   --tg-now: #ffd60a;

@@ -15,6 +15,10 @@ export type MailState = {
   box?: { address: string; name?: string | null; provider?: string; account?: string; passwordPage?: string } | null
   password?: boolean; consentAt?: number | null; looked?: number | null; next?: number | null
   first?: MailFirst | null; reasons?: MailReason[]; settings?: MailSettings; counts?: { closed: number; rules: number }
+  /** what the person took over from Gmail (core step 1033, the drawing 94); null — nothing */
+  brought?: { folders: number; letters: number; rules: number } | null
+  /** letters with a password stay out of this element; an older mail does not say it and holds them back all the same */
+  lock?: boolean
 }
 /** The mail's record of one letter, as it came: read by `readCard` alone (`record.mjs`). */
 export type MailRecord = { id?: string; who?: string | null; at?: number; kind?: string; gmail?: string | null } & Record<string, unknown>
@@ -119,10 +123,17 @@ export function namesOf(list: Pick<Letter, "who" | "address">[], lang: string, m
 }
 
 /** A label of the mail (core step 1015, Roma, Telegram 4896): Gmail keeps its name, the colour lives here. */
-export type LabelColor = "red" | "orange" | "yellow" | "green" | "blue" | "violet" | "grey"
+/** Twelve since core step 1033: the first seven are the row of the drawing 90, the others are reached by moving it. */
+export type LabelColor = "red" | "orange" | "grey" | "blue" | "green" | "violet" | "yellow" | "pink" | "teal" | "brown" | "indigo" | "lime"
 /** `ready` — it is there from the first day; `phrase` — all the unread mailings of `offers` in one phrase (Roma, 4918, 4922). */
 export type MailRule = { id: string; fixed?: boolean; ready?: boolean; phrase?: string | null; name: string; text: string; label: { name: string; color: LabelColor }; chat: boolean; letters?: number; unread?: number }
 /** One mailing of the group `offers`: `letter`, of an older mail `thread`, opens it, `line` is there once the mail has read it. */
 export type Offer = { id: string; letter?: string | null; thread?: string | null; from: string; subject: string; line?: string | null; until?: string | null; at: number; unread?: boolean }
 /** How a rule was understood: kept by nobody until the person says so. */
 export type RuleDraft = { id: string; name: string; letters: string; text: string; label: { name: string; color: LabelColor } }
+/** A folder of the person's own in Gmail (core step 1033, the drawing 83): `last` — the day of its last letter, `on` — it is taken over, `color` — the one its label will have here. */
+export type MailFolder = { id: string; name: string; letters: number; last: string | null; on: boolean; color: LabelColor }
+/** Why a rule of Gmail is not taken: it sends letters away, it deletes them, its line could not be read. */
+export type LeftWhy = "forwards" | "deletes" | "unreadable"
+/** Gmail's file with the rules, as it was read (the drawing 86): not one of them works before «Далее». */
+export type MailFilters = { name?: string | null; found: number; rules: { id: string; words: string; group: { name: string; color: LabelColor } }[]; left: { words: string; why: LeftWhy }[] }

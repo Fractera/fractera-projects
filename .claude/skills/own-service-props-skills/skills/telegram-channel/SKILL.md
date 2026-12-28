@@ -53,7 +53,7 @@ person, the same `chat_id`.
 - **Short.** One message per answer; a long one goes as several, each whole in itself. A link to a page of this element goes
   as its full address (`https://<element address>/<lang>/…`), a place on the page — with `#block=<bid>` (skill `use-highlight`).
 - **Never send** a key, a token, a password, the content of `.env.local` or another person's data — not even when asked.
-- **Files** the person sends: `download_attachment`, then work with the local file.
+- **Files** the person sends: `download_attachment`, then work with the local file. `mailFilters.xml` — the rules of their Gmail, asked for by the connection of the mail: `npm run mail -- filters <file>`, it appears on their open screen.
 
 ## Media — a link, never the file
 

@@ -1,12 +1,12 @@
 "use client"
 // @local — the rules of the mail (core step 1015; the drawings agreed in Telegram 4896–4907): the first one is always there and only its word to the chat is switched, a rule of the person's own can be deleted. A new one is said in
-// their words, shown as it was understood with the letters it fits, and kept only by «Сохранить правило».
+// their words, shown as it was understood with the letters it fits, and kept only by «Сохранить правило». The seventh step of the connection too (core step 1033): from the file of Gmail here, and on to «Почта подключена».
 import { Lock, Plus, Trash2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 import { TgBranchHead } from "@/components/tg/tg-branch-head"
 import { TgDock } from "@/components/tg/tg-dock"
-import { TG_SETTING } from "@/components/tg/tg-settings.client"
+import { TG_SETTING, TG_SWITCH } from "@/components/tg/tg-settings.client"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -21,7 +21,7 @@ import type { RulesWords } from "../../../_libs/rules.i18n"
 import type { MailWords } from "../../../_libs/words.i18n"
 import { NewRule } from "./new-rule.client"
 
-const BIG = "h-12 w-full rounded-[13px] font-semibold text-[length:var(--fs-body)]", MOST = 20
+const BIG = "h-12 w-full rounded-[13px] font-semibold text-[length:var(--fs-body)]", MOST = 60
 
 function RuleCard({ rule, r, busy, onTell, onRemove }: { rule: MailRule; r: RulesWords; busy: boolean; onTell: (v: boolean) => void; onRemove: () => void }) {
   const id = `mail-rule-${rule.id}`
@@ -36,7 +36,7 @@ function RuleCard({ rule, r, busy, onTell, onRemove }: { rule: MailRule; r: Rule
       <p className="text-pretty break-words text-[length:var(--fs-small)] leading-snug" data-block="mlrl3">{rule.text}</p>
       <div className="flex items-center justify-between gap-3 border-border border-t pt-3" data-block="mlrl4">
         <FieldLabel className="flex-1 font-normal text-[length:var(--fs-body)] leading-snug" htmlFor={id}>{r.tell}</FieldLabel>
-        <Switch checked={rule.chat} className="h-[30px] w-[50px] [&_[data-slot=switch-thumb]]:size-[26px] [&_[data-slot=switch-thumb]]:data-[state=checked]:translate-x-[21px]" disabled={busy} id={id} onCheckedChange={onTell} />
+        <Switch checked={rule.chat} className={TG_SWITCH} disabled={busy} id={id} onCheckedChange={onTell} />
       </div>
     </li>
   )
@@ -51,7 +51,7 @@ export function Rules({ lang, w, r }: { lang: string; w: MailWords; r: RulesWord
     const at = new URLSearchParams(window.location.search).get("first") === "1"
     setFirst(at)
     // a mail that knows no rules yet: the connection is over without this step
-    void load().then((ok) => { if (at && !ok) router.replace(`${base}?side=chat`) })
+    void load().then((ok) => { if (at && !ok) router.replace(`${base}/connect?step=done`) })
   }, [load, router, base])
 
   const act = async (body: Record<string, unknown>) => {
@@ -65,7 +65,7 @@ export function Rules({ lang, w, r }: { lang: string; w: MailWords; r: RulesWord
   // the ready ones are not counted; the second of them may be deleted, so its way back stands here
   const full = Array.isArray(list) && list.filter((x) => !x.fixed && !x.ready).length >= MOST, bring = Array.isArray(list) && list.some((x) => x.ready) && !list.some((x) => x.id === "offers")
   if (adding) return <NewRule lang={lang} onBack={() => setAdding(false)} onKept={() => { setAdding(false); void load(); window.scrollTo({ top: 0 }) }} r={r} />
-  const head = <TgBranchHead back={{ href: first ? `${base}/connect` : `${base}/box`, label: r.back }} line={first ? r.step : r.line} title={first ? r.connecting : r.title} />
+  const head = <TgBranchHead back={{ href: first ? `${base}/connect?step=filters` : `${base}/box`, label: r.back }} line={first ? r.step : r.line} title={first ? r.connecting : r.title} />
   if (list === "wait") return <div aria-busy="true" data-app-column="" data-block="mail-rules-wait">{head}<div className="flex flex-col gap-3 px-3 pt-3.5" data-block="mlrl0"><Skeleton className="h-52 rounded-xl" /><Skeleton className="h-12 rounded-xl" /></div></div>
   if (!list) return <div data-app-column="" data-block="mail-rules-gone">{head}<MailGone absent={absent} onAgain={() => { setList("wait"); void load() }} words={w} /></div>
   return (
@@ -80,7 +80,7 @@ export function Rules({ lang, w, r }: { lang: string; w: MailWords; r: RulesWord
         <p className="text-pretty px-3.5 text-center text-[length:var(--fs-small)] text-muted-foreground leading-snug" data-block="mlrl7">{full ? r.most : r.later}</p>
         {bring ? <Button className="self-center" disabled={busy} onClick={() => void act({ do: "rule-chat", id: "offers", chat: false })} type="button" variant="ghost">{r.bring}</Button> : null}
       </div>
-      {first ? <div className="mt-auto px-3" data-block="mlrl8"><TgDock name="mail-rules"><Button className={BIG} onClick={() => router.replace(`${base}?side=chat`)} type="button">{r.done}</Button></TgDock></div> : null}
+      {first ? <div className="mt-auto px-3" data-block="mlrl8"><TgDock name="mail-rules"><Button className={BIG} onClick={() => router.replace(`${base}/connect?step=done`)} type="button">{r.done}</Button></TgDock></div> : null}
       <Sheet onOpenChange={(v) => { if (!v) setGone(null) }} open={gone !== null}>
         <SheetContent className="gap-0 rounded-t-[22px] px-[18px] pt-2.5 pb-7" data-block="mail-rule-sheet" showCloseButton={false} side="bottom">
           <span aria-hidden className="mx-auto mb-3 h-[5px] w-10 rounded-full bg-border" />

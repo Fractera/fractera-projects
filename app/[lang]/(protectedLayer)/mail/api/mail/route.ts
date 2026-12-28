@@ -27,12 +27,16 @@ import { personOf } from "../../../tg/_libs/person"
 //   GET ?letter=<name>                    → { ok, card, record, gmail, letters, remind? }       the talk of this letter: `card.id` — the talk, `record` — the letter asked for; its text is read from the box at that minute and kept nowhere; `remind` — «Напомню сегодня в 19:00», when a reminder of it stands
 //   GET ?rules=1                          → { ok, list }                                         the rules of the person, the first one is always there (Roma, 4896)
 //   GET ?group=<rule>[&cursor]            → { ok, rule, unread, list, next }                     the letters of one rule, the unread ones first; `offers` — by mailings, with { phrase, reading }
+//   GET ?folders=1                        → { ok, list }                                         the person's own folders of Gmail (core step 1033, the drawing 83)
+//   GET ?filters=1                        → { ok, name?, found, rules, left } · { ok, file: null }  Gmail's file with its rules as it was read, wherever it came from: this page or the agent's chat (84–86)
 //   POST { do: "name", address, consent, host?, port? } → the state · { ok: false, error: "no_password" } — the box waits for the 16 letters · "servers_unknown", "no_consent", "bad_input"
 //   POST { do: "password" }               → { ok, url }                                          a one-time address of the core's secure form; 🔒 the password never comes through this element
 //   POST { do: "set", … }                 → { ok, settings, off? }
 //   POST { do: "close", value, name? } · { do: "switch", id, on } · { do: "open", id } → { ok, list }   whose letters are not read
 //   POST { do: "topic", name }            → the topics
 //   POST { do: "rule-try", text, draft? } → { ok, draft, fits, unclear? }                        how a rule was understood; nothing is kept · { do: "rule-keep", id, chat } · { do: "rule-chat", id, chat } · { do: "rule-drop", id }
+//   POST { do: "folders", take, ids }     → { ok }                                               the ticked folders are taken over, or none
+//   POST { do: "filters", file, name? }   → the reading; nothing of it works · { do: "filters-keep" } brings the rules over · { do: "filters-drop" } forgets the file. 🔒 its text goes through and stays in no table, file or log here
 //   POST { do: "group-seen", id }         → { ok }                                               the person opened the group: its card in the chat turns thin
 //   POST { do: "mark", id, topic?, state?, remember? } → { ok, thread, rule? }
 //   POST { do: "look" }                   → { ok, began }
@@ -46,6 +50,8 @@ type Got = { status: number; body: Json }
 const say = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } })
 const absent = (e: unknown) => /no element on this node gives/i.test(String((e as Error)?.message))
 const ID = /^[A-Za-z0-9_-]{1,64}$/, DAY = /^\d{4}-\d{2}-\d{2}$/
+/** Gmail's file with a few hundred rules is well under it; the screen holds the same line. */
+const FILE_MOST = 2_000_000
 const words = (v: unknown, n: number) => (typeof v === "string" && v.trim() && v.length <= n ? v.trim() : null)
 
 /** One question to the mail; its refusals come through as they are, with their words. */
@@ -69,6 +75,8 @@ export async function GET(req: NextRequest) {
     : at.get("rules") ? await ask(q("/api/mail-rules"))
     : group ? await ask(q("/api/mail-group", { id: group, cursor: at.get("cursor") }))
     : at.get("closed") ? await ask(q("/api/mail-closed"))
+    : at.get("folders") ? await ask(q("/api/mail-folders"), { ms: 30_000 })
+    : at.get("filters") ? await ask(q("/api/mail-filters"))
     : at.get("list") ? await ask(q("/api/mail-threads", { topic: at.get("topic"), state: at.get("state"), important: at.get("important"), cursor: at.get("cursor") }))
     : await ask(q("/api/mailbox"))
   const body = letter && r.status === 200 && r.body.here ? { ...shut(r.body), ...remindOf(String((r.body.card as Json | undefined)?.id ?? letter)) } : r.body
@@ -144,6 +152,12 @@ async function done(b: Json, who: string | null): Promise<Got> {
   if (b.do === "rule-keep" && id) return post("/api/mail-rules", { keep: id, chat: b.chat === true }, 45_000)
   if (b.do === "rule-chat" && id && typeof b.chat === "boolean") return post("/api/mail-rules", { id, chat: b.chat })
   if (b.do === "rule-drop" && id) return ask("/api/mail-rules", { method: "DELETE", body: { id, lang }, ms: 45_000 })
+  // what the person takes over from Gmail: the folders by the key that is here already, the rules by a file — many labels are set at once, so it may take a minute
+  if (b.do === "folders" && b.take === false) return post("/api/mail-folders", { take: false }, 45_000)
+  if (b.do === "folders" && b.take === true) { const ids = Array.isArray(b.ids) ? b.ids.filter((x) => words(x, 200)) : []; if (ids.length) return post("/api/mail-folders", { take: true, ids }, 120_000) }
+  if (b.do === "filters" && words(b.file, FILE_MOST)) return post("/api/mail-filters", { file: b.file, ...(words(b.name, 200) ? { name: words(b.name, 200) } : {}) }, 45_000)
+  if (b.do === "filters-keep") return post("/api/mail-filters", { keep: true }, 120_000)
+  if (b.do === "filters-drop") return ask("/api/mail-filters", { method: "DELETE", body: { lang } })
   if (b.do === "group-seen" && id) {
     const r = await post("/api/mail-group", { id, seen: true })
     if (r.status === 200 && await readGroup({ sql: chatSql, lang, zone: personZone(process.env) }, id)) smallNow()

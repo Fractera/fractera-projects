@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 /** The card every setting stands on. */
 export const TG_SETTING = "rounded-xl bg-[var(--tg-card)]"
 /** The shadcn switch at the size of a phone's own (50 × 30). */
-const BIG = "h-[30px] w-[50px] [&_[data-slot=switch-thumb]]:size-[26px] [&_[data-slot=switch-thumb]]:shadow-sm [&_[data-slot=switch-thumb]]:data-[state=checked]:translate-x-[21px] [&_[data-slot=switch-thumb]]:data-[state=unchecked]:translate-x-px"
+export const TG_SWITCH = "h-[30px] w-[50px] [&_[data-slot=switch-thumb]]:size-[26px] [&_[data-slot=switch-thumb]]:shadow-sm [&_[data-slot=switch-thumb]]:data-[state=checked]:translate-x-[21px] [&_[data-slot=switch-thumb]]:data-[state=unchecked]:translate-x-px"
 
 /** `media` — what stands before the words (a sender's letter); `sub` — one more quiet line under them; `onWords` — a press on the words (the hour of a digest). */
 export function TgTurn({ title, text, sub, on, disabled, onTurn, onWords, soon, media }: { title: string; text: string; sub?: string | null; on: boolean; disabled?: boolean; onTurn?: (v: boolean) => void; onWords?: () => void; soon?: string | null; media?: ReactNode }) {
@@ -29,7 +29,7 @@ export function TgTurn({ title, text, sub, on, disabled, onTurn, onWords, soon, 
       {media}
       {onWords ? <Button className={cn(box, "h-auto items-start whitespace-normal rounded-none p-0 text-left font-normal hover:bg-transparent")} onClick={onWords} type="button" variant="ghost">{words}</Button> : <div className={box} data-block="tg-turn-words">{words}</div>}
       <span className="flex shrink-0 flex-col items-center gap-1.5">
-        <Switch aria-label={title} checked={on} className={BIG} disabled={disabled} onCheckedChange={onTurn} />
+        <Switch aria-label={title} checked={on} className={TG_SWITCH} disabled={disabled} onCheckedChange={onTurn} />
         {soon ? <Badge data-block="tgtrn1" variant="secondary">{soon}</Badge> : null}
       </span>
     </div>
