@@ -37,6 +37,7 @@ import { personOf } from "../../../tg/_libs/person"
 //   POST { do: "rule-try", text, draft? } → { ok, draft, fits, unclear? }                        how a rule was understood; nothing is kept · { do: "rule-keep", id, chat } · { do: "rule-chat", id, chat } · { do: "rule-drop", id }
 //   POST { do: "folders", take, ids }     → { ok }                                               the ticked folders are taken over, or none
 //   POST { do: "filters", file, name? }   → the reading; nothing of it works · { do: "filters-keep" } brings the rules over · { do: "filters-drop" } forgets the file. 🔒 its text goes through and stays in no table, file or log here
+//   POST { do: "lock", on, sure? }        → { ok }                                               the letters with passwords (87–89): back on at once, off only with `sure` — the person's «да» to the question; else 409 `confirm`
 //   POST { do: "group-seen", id }         → { ok }                                               the person opened the group: its card in the chat turns thin
 //   POST { do: "mark", id, topic?, state?, remember? } → { ok, thread, rule? }
 //   POST { do: "look" }                   → { ok, began }
@@ -158,6 +159,9 @@ async function done(b: Json, who: string | null): Promise<Got> {
   if (b.do === "filters" && words(b.file, FILE_MOST)) return post("/api/mail-filters", { file: b.file, ...(words(b.name, 200) ? { name: words(b.name, 200) } : {}) }, 45_000)
   if (b.do === "filters-keep") return post("/api/mail-filters", { keep: true }, 120_000)
   if (b.do === "filters-drop") return ask("/api/mail-filters", { method: "DELETE", body: { lang } })
+  // 🔒 off is the person's own word to the question, never a slip of a screen: without it the mail is not even asked
+  if (b.do === "lock" && b.on === true) return post("/api/mail-settings", { lock: true }, 45_000)
+  if (b.do === "lock" && b.on === false) return b.sure === true ? post("/api/mail-settings", { lock: false, sure: true }, 45_000) : { status: 409, body: { ok: false, error: "confirm" } }
   if (b.do === "group-seen" && id) {
     const r = await post("/api/mail-group", { id, seen: true })
     if (r.status === 200 && await readGroup({ sql: chatSql, lang, zone: personZone(process.env) }, id)) smallNow()
