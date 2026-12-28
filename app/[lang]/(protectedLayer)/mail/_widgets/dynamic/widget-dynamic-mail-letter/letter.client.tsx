@@ -14,6 +14,7 @@ import { actMail, mailDoor } from "@/lib/mail/door.client"
 import { closedPage, cutOf, hourOf, type Letter, type MailRecord } from "@/lib/mail/face"
 import { readCard } from "@/lib/mail/record.mjs"
 import { fill } from "@/lib/words"
+import { LetterAsk } from "../../../_components/letter-ask.client"
 import { LetterRow } from "../../../_components/letter-rows.client"
 import { MailGone } from "../../../_components/mail-gone.client"
 import type { MailWords } from "../../../_libs/words.i18n"
@@ -87,10 +88,11 @@ export function LetterScreen({ lang, id, words: w }: { lang: string; id: string;
           <p className="flex items-start gap-2 text-balance font-semibold text-[length:var(--fs-lead)] leading-snug" data-block="mail-letter-gist"><span className="min-w-0 flex-1">{newest.closed ? w.letters.access : newest.line ?? card.who}</span>{last.spam ? <Badge data-block="mllt4" variant="secondary">{l.spam}</Badge> : null}</p>
           {body(last)}
         </section>
+        {!newest.closed && card.under ? <LetterAsk card lang={lang} under={card.under} words={w} /> : null}
         {newest.closed ? null : <TgGroup foot={said ? <p className="px-4 text-[length:var(--fs-small)]" data-block="mail-letter-said" role="status">{said}</p> : null} title={l.what}>
           <TgRowView media={<Send aria-hidden className={I} />} onPress={() => { if (!busy) void reply() }} title={l.reply.title} tone="blue">{under(l.reply.text)}</TgRowView>
           <TgRowView divided media={<CalendarPlus aria-hidden className={I} />} soon={l.soon} title={l.plan.title} tone="indigo">{under(l.plan.text)}</TgRowView>
-          <TgRowView divided media={<FileBox aria-hidden className={I} />} soon={l.soon} title={l.matter.title} tone="orange">{under(l.matter.text)}</TgRowView>
+          {card.under ? null : <TgRowView divided media={<FileBox aria-hidden className={I} />} soon={l.soon} title={l.matter.title} tone="orange">{under(l.matter.text)}</TgRowView>}
           <TgRowView divided hint={l.quiet.text} media={<Ban aria-hidden className={I} />} onPress={() => { if (!busy) void quiet() }} pressed={card.state === "know" || card.state === "noise"} title={l.quiet.title} tone="gray" />
         </TgGroup>}
         {older.length ? <TgGroup title={l.earlier}><div className="flex flex-col gap-2 p-2" data-block="mail-letter-older">{older.map(body)}</div></TgGroup> : null}

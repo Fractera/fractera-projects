@@ -1644,6 +1644,7 @@
       "usedBy": [
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-why/why.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-work/work.client.tsx",
+        "app/[lang]/(protectedLayer)/mail/_components/letter-ask.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-box/box.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-connect/connect.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-connect/steps.client.tsx",
@@ -2379,6 +2380,7 @@
         "app/[lang]/(protectedLayer)/design/_components/target-sets.client.tsx",
         "app/[lang]/(protectedLayer)/design/_widgets/dynamic/widget-dynamic-design-skills/skills.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_components/digest-sheet.client.tsx",
+        "app/[lang]/(protectedLayer)/mail/_components/letter-ask.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_components/mail-gone.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-box/box.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-closed/closed.client.tsx",

@@ -7,6 +7,7 @@ import { TgGroup } from "@/components/tg/tg-list.client"
 import { TgRowView } from "@/components/tg/tg-row"
 import { doneCard, hourOf, type Letter, rowFace } from "@/lib/mail/face"
 import type { MailWords } from "../_libs/words.i18n"
+import { LetterAsk } from "./letter-ask.client"
 
 const I = "size-[18px]"
 
@@ -21,11 +22,13 @@ export function LetterRow({ letter: l, lang, day, divided, words: w }: { letter:
       <span className={`tabular-nums ${SMALL}`}>{hourOf(l.at, day, lang)}</span>
     </TgRowView>
   )
-  return (
+  const row = (
     <TgRowView divided={divided} hint={hint} href={href} media={l.amount && !waits ? <FileText aria-hidden className={I} /> : <Mail aria-hidden className={I} />} middle title={title} tone={waits ? "blue" : mine ? "orange" : l.amount ? "teal" : "gray"}>
       <span className={`tabular-nums ${SMALL}`}>{hourOf(l.at, day, lang)}</span>
     </TgRowView>
   )
+  // the question stands beside the row, never inside its link: a press on a key opens no page under it
+  return l.under ? <div data-block="mail-row-asked">{row}<LetterAsk lang={lang} under={l.under} words={w} /></div> : row
 }
 
 /** A letter of a group (the agreed drawings of the rules and of the mailings): a dot while it is not read, who in bold, what in one line, the hour at the right. `away` — it is read in Gmail alone. */

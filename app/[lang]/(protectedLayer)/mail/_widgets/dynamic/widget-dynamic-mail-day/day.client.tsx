@@ -12,6 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { dayLine, isoOf } from "@/lib/day-words.mjs"
 import { askMail } from "@/lib/mail/door.client"
 import { type MailDay, stepOf } from "@/lib/mail/face"
+import { answeredJustNow } from "../../../_components/letter-ask.client"
 import { MailGone } from "../../../_components/mail-gone.client"
 import { useMail } from "../../../_components/use-mail.client"
 import type { MailWords } from "../../../_libs/words.i18n"
@@ -41,7 +42,7 @@ export function MailDayScreen({ lang, words: w, talk }: { lang: string; words: M
   const read = useCallback(async (fresh = true) => { const d = await askMail<MailDay>(lang, `day=${day}`, { fresh }); setGot((g) => ({ ...g, [day]: d?.waiting ? d : null })) }, [lang, day])
   useEffect(() => {
     if (step !== "day") return
-    void read(false)
+    void read(answeredJustNow())
     const back = () => { if (document.visibilityState === "visible") void read() }
     document.addEventListener("visibilitychange", back)
     return () => document.removeEventListener("visibilitychange", back)

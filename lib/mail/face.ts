@@ -27,10 +27,17 @@ export type MailState = {
 }
 /** The mail's record of one letter, as it came: read by `readCard` alone (`record.mjs`). */
 export type MailRecord = { id?: string; who?: string | null; at?: number; kind?: string; gmail?: string | null } & Record<string, unknown>
+/** `ask` — the question under a letter; `done` — how it was answered, with the way to the matter. */
+export type LetterUnder =
+  | { ask: "guess"; letter: string; matter: string; title: string; why: string | null }
+  | { ask: "matter"; letter: string; candidate: string; title: string }
+  | { done: "born" | "said"; title: string; href: string }
 /** One correspondence. `did`, `doneAt` — only of one that was dealt with: how and at what second. `id` — the talk, `letter` — its newest letter, `kind` and `record` — what the mail knows of that one; an older mail has none of the three. */
 export type Letter = {
   id: string; letter?: string; kind?: string; record?: MailRecord | null; closed?: boolean; gmail?: string | null; who: string | null; address: string | null; line: string | null; topic: string | null; state: string; request?: boolean; term?: string | null; amount?: string | null
   sure?: boolean; by?: string; letters?: number; at: number; spam?: boolean; files?: string[]; did?: "answered" | "marked"; doneAt?: number
+  /** the one question under it, or the matter the person's own word put it into (`under.mjs`) */
+  under?: LetterUnder
   /** a reply to it is ready: the day whose chat holds it */
   draft?: string
 }

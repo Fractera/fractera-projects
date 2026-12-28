@@ -8,6 +8,7 @@ export type MailWords = {
   day: { pick: string; back: string; legend: string; next: string; prev: string }
   sides: { label: string; chat: string; letters: string }
   letters: {
+    ask: { matter: string; bear: string; noNeed: string; guess: string; yes: string; no: string; born: string; in: string }
     waits: string; done: string; rest: string; quiet: string; topics: string; topicsLine: string; count: Plural; more: string
     answered: string; marked: string; empty: Said; emptyPast: Said; reading: string; sorted: string; stopped: string
     /** a letter with a key or a code in it, and the key that leads to it */
@@ -42,6 +43,7 @@ const en: MailWords = {
     count: { one: "{n} letter", other: "{n} letters" }, more: "and {n} more", answered: "You answered {at}", marked: "You marked this {at}",
     empty: { title: "No letters yet today", text: "I look every ten minutes while the computer is on." }, emptyPast: { title: "No letters that day", text: "Pick another day in the calendar." },
     reading: "Reading your letters: {done} of {total}", sorted: "Everything that waited is dealt with", stopped: "The mail is not read now", access: "Sign-in data", inGmail: "In Gmail",
+    ask: { matter: "Looks like a new matter", bear: "Start a matter", noNeed: "No need", guess: "Is this about «{t}»?", yes: "Yes", no: "No", born: "New matter «{t}»", in: "In the matter «{t}»" },
   },
   trial: {
     waiting: { title: "The mail is connected", text: "First I sort your latest 200 letters for a trial. I change nothing in Gmail and write nothing to the chat." }, running: { title: "Sorting for a trial", text: "Done {done} of {total}. You can close the app." }, counting: "Counting the letters. You can close the app.",
@@ -86,6 +88,7 @@ const ru: MailWords = {
     count: { one: "{n} письмо", few: "{n} письма", many: "{n} писем", other: "{n} письма" }, more: "и ещё {n}", answered: "Вы ответили {at}", marked: "Вы отметили это {at}",
     empty: { title: "Сегодня писем ещё не было", text: "Пока компьютер включён, смотрю каждые десять минут." }, emptyPast: { title: "В этот день писем не было", text: "Выберите другой день в календаре." },
     reading: "Читаю письма: {done} из {total}", sorted: "Все, кто ждал, получили ответ", stopped: "Почта сейчас не читается", access: "Данные для входа", inGmail: "В Gmail",
+    ask: { matter: "Похоже на новое дело", bear: "Завести дело", noNeed: "Не нужно", guess: "Это про «{t}»?", yes: "Да", no: "Нет", born: "Новое дело «{t}»", in: "В деле «{t}»" },
   },
   trial: {
     waiting: { title: "Почта подключена", text: "Сначала разберу 200 последних писем на пробу. В Gmail ничего не изменю, в чат ничего не напишу." }, running: { title: "Разбираю на пробу", text: "Готово {done} из {total}. Приложение можно закрыть." }, counting: "Считаю письма. Приложение можно закрыть.",

@@ -11,6 +11,7 @@ import { readCard } from "@/lib/mail/record.mjs"
 import { forgetLetter, reminderOf, remindOfLetter } from "@/lib/mail/remind.mjs"
 import { keepWhom, saidWill } from "@/lib/mail/say.mjs"
 import { trialDoor } from "@/lib/mail/trial.mjs"
+import { withUnder } from "@/lib/mail/under.mjs"
 import { sayCard, willRemind } from "@/lib/mail/word.mjs"
 import { coreUrlOf, neighbourFetch } from "@/lib/neighbour.mjs"
 import { personZone } from "@/lib/projects/telegram.mjs"
@@ -74,7 +75,10 @@ export async function GET(req: NextRequest) {
     : at.get("closed") ? await ask(q("/api/mail-closed"))
     : at.get("list") ? await ask(q("/api/mail-threads", { topic: at.get("topic"), state: at.get("state"), important: at.get("important"), cursor: at.get("cursor") }))
     : await ask(q("/api/mailbox"))
-  return say(letter && r.status === 200 && r.body.here ? { ...shut(r.body), ...remindOf(String((r.body.card as Json | undefined)?.id ?? letter)) } : r.body, r.status)
+  const body = letter && r.status === 200 && r.body.here ? { ...shut(r.body), ...remindOf(String((r.body.card as Json | undefined)?.id ?? letter)) } : r.body
+  // 🔒 a question that could not be read is no reason to lose the letters: they go without it
+  const asked = (day || letter) && r.status === 200 && r.body.here ? await withUnder(chatSql, body, personLang()).catch((e: unknown) => { console.error("[mail] no question under the letters:", e); return body }) : body
+  return say(asked, r.status)
 }
 
 /** 🔒 A letter with a key or a code in it goes to no screen with its words, even when they came. */
