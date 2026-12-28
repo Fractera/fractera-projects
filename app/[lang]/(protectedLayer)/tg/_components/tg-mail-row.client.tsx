@@ -21,7 +21,6 @@ const kept = (day: string): Line | null => { try { const l = JSON.parse(localSto
 function lineOf(s: MailState, d: MailDay | null, ui: MailRowUi, lang: string): string {
   const why = reasonOf(s)
   if (why) return why.title
-  if (stepOf(s) === "trial") { const t = s.trial; return t?.state === "running" ? (t.total ? fill(ui.trial.running, { done: t.done, total: t.total }) : ui.trial.running.split(":")[0]) : t?.state === "ready" ? ui.trial.ready : ui.trial.waiting }
   if (s.state === "first_pass" && s.first) return fill(ui.reading, { done: s.first.done, total: s.first.total })
   if (!d) return s.box?.address ?? ui.hint
   const n = plural(ui.letters, d.letters, lang), k = d.waiting.length + (d.more?.waiting ?? 0)
@@ -33,8 +32,8 @@ export function TgMailDay({ lang, ui }: { lang: string; ui: MailRowUi }) {
   useEffect(() => {
     let gone = false
     const read = async (fresh: boolean) => {
-      const s = await readMail(lang, fresh), step = stepOf(s), on = (step === "day" || step === "trial") && s?.settings?.on !== false
-      const d = on && step === "day" && s?.state !== "first_pass" ? await askMail<MailDay>(lang, `day=${today}`, { fresh }) : null
+      const s = await readMail(lang, fresh), step = stepOf(s), on = step === "day" && s?.settings?.on !== false
+      const d = on && s?.state !== "first_pass" ? await askMail<MailDay>(lang, `day=${today}`, { fresh }) : null
       if (gone || !s) return // silent this minute: what stood there stands
       const next = on ? { day: today, hint: lineOf(s, d?.waiting ? d : null, ui, lang) } : null
       startTransition(() => setLine(next))

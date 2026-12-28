@@ -2785,7 +2785,6 @@
       "usedBy": [
         "app/[lang]/(protectedLayer)/mail/_components/mail-gone.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-day/letters.client.tsx",
-        "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-day/trial.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/map.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/plan-sheet.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/screen.client.tsx",

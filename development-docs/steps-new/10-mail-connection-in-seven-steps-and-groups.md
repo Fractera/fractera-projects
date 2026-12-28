@@ -1,4 +1,4 @@
-# Step 10 (core step 1033): the mail's connection in seven steps and the groups. PLAN ONLY, 2026-12-28
+# Step 10 (core step 1033): the mail's connection in seven steps and the groups. ACCEPTED WHOLE by the core, 2026-12-28, 18:13; its answers to section 3 stand at the foot of `1033/contract.md`
 
 Pass: main. Branch `mail-foundation` (it already holds `main`). Sources: the data folder `1033/` (screens.md, contract.md, drawings). Goal, the person's words: «Жду результат».
 

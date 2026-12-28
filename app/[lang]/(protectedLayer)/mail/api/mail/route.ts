@@ -10,7 +10,6 @@ import { launchDay } from "@/lib/mail/launch"
 import { readCard } from "@/lib/mail/record.mjs"
 import { forgetLetter, reminderOf, remindOfLetter } from "@/lib/mail/remind.mjs"
 import { keepWhom, saidWill } from "@/lib/mail/say.mjs"
-import { trialDoor } from "@/lib/mail/trial.mjs"
 import { withUnder } from "@/lib/mail/under.mjs"
 import { sayCard, willRemind } from "@/lib/mail/word.mjs"
 import { coreUrlOf, neighbourFetch } from "@/lib/neighbour.mjs"
@@ -20,8 +19,7 @@ import { personOf } from "../../../tg/_libs/person"
 
 // THE MAIL (core step 1015, part 1; Roma, 2026-12-26, Telegram 4728, 4730, 4776). The box, the labels and the settings live in the element that gives `mailbox`; this door carries them to the screens and keeps
 // no copy. Every answer is that element's own (its `GET /api/contract`), with `here`: false — no such element on this node.
-//   GET                                   → { ok, here, state, box?, hold, trial, first?, reasons, settings, counts, looked }
-//   GET ?trial=1[&cursor]                 → { ok, state, total, done, trouble, until, counts, answered, list, next }   the trial of a box on hold; 🔒 its rows go to the screen and are kept nowhere (`lib/mail/trial.mjs`)
+//   GET                                   → { ok, here, state, box?, first?, reasons, settings, counts, looked }
 //   GET ?day=2026-12-26                   → { ok, letters, waiting, done, rest, quiet }        the letters of one day by what is to be done with them
 //   GET ?topics=1                         → { ok, since, letters, states, topics }
 //   GET ?list=1[&topic][&state][&important][&cursor] → { ok, list, next }
@@ -38,7 +36,6 @@ import { personOf } from "../../../tg/_libs/person"
 //   POST { do: "group-seen", id }         → { ok }                                               the person opened the group: its card in the chat turns thin
 //   POST { do: "mark", id, topic?, state?, remember? } → { ok, thread, rule? }
 //   POST { do: "look" }                   → { ok, began }
-//   POST { do: "trial-begin" } · { do: "trial-end" } → the trial · { do: "trial-wrong", letter, wrong: true | null } → { ok, letter, wrong, counts }   refusals: `no_hold`, `not_ready`, `no_trial`
 //   POST { do: "remind" | "unremind", id } → { ok, when }                                       «Напомнить вечером» of an urgent letter: an entry of this element's own calendar, never a thing of the mail
 // A press only from this element's own page. No model, no timer; admin only, never cached.
 export const dynamic = "force-dynamic"
@@ -68,7 +65,6 @@ export async function GET(req: NextRequest) {
   if ((day !== null && !DAY.test(day)) || (letter !== null && !ID.test(letter)) || (group !== null && !ID.test(group))) return say({ ok: false, error: "bad_input" }, 400)
   const r = day ? await ask(q("/api/mail-day", { day, zone: personZone(process.env) }))
     : letter ? await ask(q("/api/mail-letter", { id: letter, talk: "1" }), { ms: 30_000 })
-    : at.get("trial") ? await trial({ cursor: at.get("cursor") })
     : at.get("topics") ? await ask(q("/api/mail-topics"))
     : at.get("rules") ? await ask(q("/api/mail-rules"))
     : group ? await ask(q("/api/mail-group", { id: group, cursor: at.get("cursor") }))
@@ -87,8 +83,6 @@ function shut(b: Json): Json {
   if (!record || !Array.isArray(b.letters) || !readCard({ id: "", record }).closed) return b
   return { ...b, letters: (b.letters as Json[]).map((t) => (t.id === record.id ? { ...t, text: null } : t)) }
 }
-/** The trial of the box: this door carries it and keeps nothing, a log included. */
-const trial = (what: { cursor?: string | null } | { press: Json }) => trialDoor({ lang: personLang(), ask: (method, body, query) => ask(method === "GET" ? q("/api/mail-group", query ?? {}) : "/api/mail-group", { method, body: body as Json | null, ms: 30_000 }) }, what)
 const clockNow = () => ({ now: Date.now(), zone: personZone(process.env), lang: personLang() })
 /** A reminder of this talk stands: when, in words. */
 const remindOf = (id: string) => { const at = reminderOf(elementDirOf(), id); return at ? { remind: willRemind(at, clockNow()) } : {} }
@@ -155,7 +149,6 @@ async function done(b: Json, who: string | null): Promise<Got> {
     if (r.status === 200 && await readGroup({ sql: chatSql, lang, zone: personZone(process.env) }, id)) smallNow()
     return r
   }
-  if (typeof b.do === "string" && b.do.startsWith("trial-")) return trial({ press: b })
   if (b.do === "look") return post("/api/mail-look", {})
   if ((b.do === "remind" || b.do === "unremind") && id) return remind(id, b.do === "remind")
   return { status: 400, body: { ok: false, error: "bad_input" } }
