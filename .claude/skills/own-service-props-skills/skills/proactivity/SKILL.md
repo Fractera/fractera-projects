@@ -95,7 +95,17 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
   is looked for around them at once, any words or a finger correct it), «Не запоминать» (never asked again); once answered, that message alone becomes «✅ Добавил «…» в ваши места на карте»
   or «Хорошо, «…» не запоминаю» with no buttons (core step 993-15; Roma 3524). A kept place becomes the event's own place, above the
   track; a place already theirs is never asked.
-- **A road or a map needs its area on this computer** (core step 996; Roma, 2026-12-22, Telegram 3703: «отвечать пользователю
+- **They have moved — their clock is asked about before their hour is taken** (core step 1036-6; the owner of the node, 2026-12-29,
+  Telegram 5901: «при создание дел всегда отслеживать изменения географического пространства относительно временного пояса»). A matter
+  lives by the hours of a place, so with every matter you bear look whether they are where their clock is. Two things tell it. Their phone, at every
+  opening of the Mini App: code sees that and asks by itself. Their words: «прилетели, мы в Лондоне», «проснулся в Бангкоке», «мы дома, в Мадриде» —
+  often the node's router has heard them before you and says so in a line «⟦router · they say they are in another place now…⟧»: then do nothing about it.
+  No such line — `npm run clock -- moved "<that city>" --by "<their words>"` before anything else in the message; a small town — name a
+  big city of the same clock. It prints what came of it: they are asked in the chat and on their home, and an hour they name waits for
+  their choice — never set it, never count it yourself, never ask again; or the two clocks are one (Madrid, Paris) and there is nothing
+  to ask. Their answer in their own words («да, живём по Лондону») — `npm run clock -- set "<the city>" --by "<their words>"`. A plan or a ticket, a
+  trip of the past, somebody else, a place only spoken of — nothing: it is their clock, not the subject of the talk.
+- **A road or a map needs its area loaded on the node** (core step 996; Roma, 2026-12-22, Telegram 3703: «отвечать пользователю
   требованием установить нужные карты … минимально достаточный размер карт»). They ask how to get there, how long the road is, what is
   near, to show a place on the map → `npm run projects -- maps` first: it says which areas are here and what the engine gives today (the
   picture; the minutes of a road only when it names `road`). The area is not there — one line in your answer
@@ -127,7 +137,7 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 - **An hour is asked of their day the moment it is set** (core step 1009; Roma, 2026-12-23, Telegram 4067: «могу ли я быть уверенным что
   при планировании ты в полной мере используешь взаимодействия с Геохрон?»). Whatever sets it — `add … --at`, `next … --at`, `event … --at`
   — carries what the day needs, each only from their words: `--place "<where it will be>"`, `--minutes <how long>` («на два часа»),
-  `--what <kind>` — the kind, always: call · video-call · meeting · visit (a doctor, a bank, a haircut) · company (a dinner,
+  `--tz Europe/London` beside an hour by another city's clock («в 10 по Лондону», a meeting there), the hour as they said it; `--what <kind>` — the kind, always: call · video-call · meeting · visit (a doctor, a bank, a haircut) · company (a dinner,
   a coffee with somebody) · meal (alone) · errand (a shop, a parcel) · event (a film, a boat trip) · fetch (to meet or bring people) ·
   hands (a repair, cooking) · desk · mail · read · listen · music · watch · lesson · children · sport · walk · rest · wait (a master or
   a courier comes) · runs (goes without them) · drive · cycle · ride. A part of it is only a queue («приём 10 минут, остальное очередь» of

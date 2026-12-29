@@ -1,3 +1,4 @@
+import { dayOf } from "@/lib/clock.mjs"
 import { statSync } from "node:fs"
 import { MINUTE_FILES_MAX, alarmBrief, atMinute, coreDelivered, fileHref, isCheck, keepChecks, minuteText, ownFiles, reviewTask, togetherAtMinute } from "../../projects/clock.mjs"
 import { reviewRoute } from "../../matters/hand.mjs"
@@ -16,6 +17,7 @@ import { botOf, removeCard, sendWithButtons, siteOf } from "../../projects/teleg
 import { readSchedule, scheduleFileOf } from "../pen.mjs"
 import { elementDir, type CronSchedule } from "../due"
 import { noticeCore } from "../notice"
+import { trailAt } from "../../clock-confirm.mjs"
 import { lateWords } from "../late.mjs"
 import { personLang, sendToOwner } from "../telegram"
 import { dayMoved, keepDay } from "../../day/keep.mjs"
@@ -102,7 +104,7 @@ export async function nudgeTogether(list: CronSchedule[], minute: Date): Promise
 async function reviewChecks(sql: (text: string, params?: unknown[]) => Promise<Row[]>, through: { s: CronSchedule; file: Row }[]): Promise<Result> {
   const parts = []
   for (const t of through) parts.push({ file: t.file, s: t.s, brief: await alarmBrief(sql, { file: t.file, step: null }) })
-  const day = new Date().toISOString().slice(0, 10)
+  const day = dayOf()
   const route = reviewRoute()
   const r = await runMatter(sql, { chat: `review-${day}`, title: personLang() === "ru" ? "Утренний разбор" : "Morning review", text: reviewTask(parts, personLang()), why: "clock", model: route.model, effort: route.effort, kind: "review" })
   return r.ok ? { ok: true, detail: `the secretary's review ${r.started ? "started" : `queued (${r.queued})`} for ${through.length} check(s) on ${route.model}` } : { ok: false, detail: `the review did not start: ${r.reason}` }
@@ -115,7 +117,7 @@ async function nudge(through: { s: CronSchedule; file: Row }[]): Promise<Result>
     const href = fileHref(file, lang())
     return { s, file, title: String(file.title), href, link: site ? `${site}${href}` : null }
   })
-  const said = minuteText(items, personLang())
+  const said = minuteText(items, personLang(), trailAt(process.env.SERVICE_DATA_DIR))
   // 1003: the minute was covered by a restart — one line above the matters, never one per matter
   const text = { main: lateWords(items[0].s, said.main, personLang()), own: lateWords(items[0].s, said.own, personLang()) }
   // Telegram 2109 stays true: one copy of a matter's nudge in this chat — `ownBot: false` for an older core, `own` for a new one

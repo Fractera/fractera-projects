@@ -6,11 +6,13 @@
 //
 //   node scripts/test-zones.mjs <test file> …        exit 1 when a file fails in any zone
 import { spawnSync } from 'node:child_process'
+import { limit } from './proof-limit.mjs'
 
 const ZONES = ['Europe/Berlin', 'Pacific/Kiritimati', 'America/Los_Angeles']
 const files = process.argv.slice(2)
 if (!files.length) { console.log('usage: node scripts/test-zones.mjs <test file> …'); process.exit(2) }
 
+// @node — a probe: does this machine take a zone from TZ
 const offset = (tz) => spawnSync(process.execPath, ['-e', 'console.log(new Date(2027, 0, 15, 9).getTimezoneOffset())'], { env: { ...process.env, TZ: tz }, encoding: 'utf8', windowsHide: true }).stdout.trim()
 if (offset('Europe/Berlin') !== '-60' || offset('Pacific/Kiritimati') !== '-840') {
   console.log('===TEST_ZONES_SKIPPED=== this machine does not take a time zone from TZ — the calendar tests ran on its own clock only')
@@ -20,7 +22,7 @@ if (offset('Europe/Berlin') !== '-60' || offset('Pacific/Kiritimati') !== '-840'
 let bad = 0
 for (const tz of ZONES) {
   for (const f of files) {
-    const r = spawnSync(process.execPath, [f], { env: { ...process.env, TZ: tz }, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
+    const r = spawnSync(process.execPath, [f], { env: { ...process.env, TZ: tz }, encoding: 'utf8', windowsHide: true, timeout: limit(120_000) })
     if (r.status === 0) continue
     bad++
     // 921-2 (aifa.dev, 2026-12-07): the failed subtest by name with its error, not the runner's totals

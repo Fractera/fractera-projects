@@ -7,6 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { EmptyState } from "@/components/ui/empty-state"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Skeleton } from "@/components/ui/skeleton"
+import { useClock } from "@/lib/clock.client"
 import { folderDay } from "@/lib/mail/bring"
 import { actMail, askMail } from "@/lib/mail/door.client"
 import type { MailFolder } from "@/lib/mail/face"
@@ -20,7 +21,7 @@ import { Go, NOTE, StepFrame, StepTitle, Take } from "./steps.client"
 
 /** `take` — how the switch stood when the person was here last; `onNext` — was anything brought. */
 export function Folders({ lang, w, s, take, onTake, onNext }: { lang: string; w: MailWords; s: ConnectWords; take: boolean; onTake: (v: boolean) => void; onNext: (brought: boolean) => void }) {
-  const f = s.folders, [list, setList] = useState<MailFolder[] | null | "wait">("wait"), [busy, setBusy] = useState(false), [note, setNote] = useState("")
+  const f = s.folders, clock = useClock(), [list, setList] = useState<MailFolder[] | null | "wait">("wait"), [busy, setBusy] = useState(false), [note, setNote] = useState("")
   const load = useCallback(async () => { setList("wait"); const a = await askMail<{ list: MailFolder[] }>(lang, "folders=1", { fresh: true }); setList(Array.isArray(a?.list) ? a.list : null) }, [lang])
   useEffect(() => { void load() }, [load])
 
@@ -50,7 +51,7 @@ export function Folders({ lang, w, s, take, onTake, onNext }: { lang: string; w:
                     <Checkbox checked={x.on} className="mt-0.5 size-[26px] rounded-[7px] [&_svg]:size-[18px]! [&_svg]:stroke-[2.6]!" disabled={busy} id={`mail-folder-${i}`} onCheckedChange={(v) => setList((was) => (Array.isArray(was) ? was.map((y) => (y.id === x.id ? { ...y, on: v === true } : y)) : was))} />
                     <FieldLabel className="min-w-0 flex-1 items-start justify-between gap-3 font-normal" htmlFor={`mail-folder-${i}`}>
                       <span className="flex min-w-0 flex-col items-start gap-1.5"><Label color={x.color} name={x.name} /><span className={cn(NOTE, "tabular-nums")}>{plural(w.letters.count, x.letters, lang)}</span></span>
-                      <span className={cn(NOTE, "shrink-0 pt-1 tabular-nums")}>{folderDay(x.last, lang)}</span>
+                      <span className={cn(NOTE, "shrink-0 pt-1 tabular-nums")}>{folderDay(x.last, lang, clock.today())}</span>
                     </FieldLabel>
                   </Field>
                 </li>

@@ -9,7 +9,7 @@ import { TgGroup } from "@/components/tg/tg-list.client"
 import { TgRowView } from "@/components/tg/tg-row"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
-import { isoOf } from "@/lib/day-words.mjs"
+import { useClock } from "@/lib/clock.client"
 import { actMail, mailDoor } from "@/lib/mail/door.client"
 import { closedPage, cutOf, hourOf, type Letter, type MailRecord } from "@/lib/mail/face"
 import { readCard } from "@/lib/mail/record.mjs"
@@ -26,7 +26,7 @@ const I = "size-[18px]"
 
 export function LetterScreen({ lang, id, words: w }: { lang: string; id: string; words: MailWords }) {
   const [got, setGot] = useState<Got | null | "wait">("wait"), [said, setSaid] = useState(""), [busy, setBusy] = useState(false)
-  const l = w.letter, router = useRouter()
+  const clock = useClock(), l = w.letter, router = useRouter()
   const read = useCallback(async () => {
     setGot("wait")
     try { const r = await fetch(`${mailDoor(lang)}?letter=${encodeURIComponent(id)}`, { cache: "no-store" }); setGot((await r.json().catch(() => null)) as Got | null) } catch { setGot(null) }
@@ -41,7 +41,7 @@ export function LetterScreen({ lang, id, words: w }: { lang: string; id: string;
   if (shut) return (
     <div className="flex min-h-dvh flex-col" data-app-column="" data-block="mail-letter-closed">
       {head}
-      <div className="px-3 pt-3.5" data-block="mllt6"><TgGroup><LetterRow day={isoOf(new Date())} lang={lang} letter={shut} words={w} /></TgGroup></div>
+      <div className="px-3 pt-3.5" data-block="mllt6"><TgGroup><LetterRow day={clock.today()} lang={lang} letter={shut} words={w} /></TgGroup></div>
     </div>
   )
   if (!got?.ok || !card || !got.letters) return (
@@ -52,8 +52,8 @@ export function LetterScreen({ lang, id, words: w }: { lang: string; id: string;
     </div>
   )
   // the newest letter of the talk may be a closed one while an older one is read: it stands without its words, and the talk is answered in Gmail
-  const newest = readCard(card), today = isoOf(new Date()), [last, ...older] = [...got.letters].sort((a, b) => b.at - a.at)
-  const when = (at: number) => { const d = new Date(at * 1000), t = new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(d); return isoOf(d) === today ? fill(l.todayAt, { t }) : `${hourOf(at, today, lang)}, ${t}` }
+  const newest = readCard(card), today = clock.today(), [last, ...older] = [...got.letters].sort((a, b) => b.at - a.at)
+  const when = (at: number) => { const t = clock.hour(at * 1000, lang); return clock.dayAt(at * 1000) === today ? fill(l.todayAt, { t }) : `${hourOf(at, today, lang)}, ${t}` }
   const quiet = async () => {
     setBusy(true)
     const r = await actMail(lang, { do: "mark", id: card.id, state: "know", remember: "sender" })

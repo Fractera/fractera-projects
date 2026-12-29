@@ -1,0 +1,31 @@
+{
+  "about": "Lines that take the machine for the person (core step 1036-1), by kind and file, as they stood when the guard check:two-places came. The number only falls.",
+  "lawful": [
+    {
+      "kind": "words",
+      "file": "README.md",
+      "lines": 8,
+      "why": "the launch guide: the person’s own computer, where they paste the link and where a home node starts"
+    },
+    {
+      "kind": "words",
+      "file": "app/[lang]/(publicLayer)/_data/en.json",
+      "lines": 1,
+      "why": "their own computer: the Chrome with the Claude extension they opened there"
+    },
+    {
+      "kind": "words",
+      "file": "app/[lang]/(publicLayer)/_data/ru.json",
+      "lines": 1,
+      "why": "their own computer: the Chrome with the Claude extension they opened there"
+    },
+    {
+      "kind": "now",
+      "file": "components/ai-elements/prompt-input.tsx",
+      "lines": 1,
+      "why": "other people's code (AI Elements), kept as it comes: the name of a screenshot's file"
+    }
+  ],
+  "total": 0,
+  "owed": {}
+}

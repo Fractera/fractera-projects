@@ -2,7 +2,7 @@
 // @local — «Карта дня»: where the person is to be and when to set off (core step 1006-6; Roma, 2026-12-23, Telegram 3955 to the picture: «Да это то
 // что нужно»; 3916 — what runs at the same minutes opens down). The stops numbered on their own street map and the roads between them; under it the
 // two answers of this minute — when to leave, does the day hold together; then the day in its order, and what never came onto the map. The roads
-// are the engine's count (`tg/api/day?ways=`), the minute is this phone's: one that passes asks nobody. No map, no home, no engine — it says so and
+// are the engine's count (`tg/api/day?ways=`), the minute is the window's clock (`useClock()`): one that passes asks nobody. No map, no home, no engine — it says so and
 // shows the order that is known. Bound to the day's screens.
 
 import { Bike, CarFront, Check, Clock, Footprints, House, Map as MapIcon, MapPinOff, RouteOff, TriangleAlert } from "lucide-react"
@@ -110,7 +110,7 @@ export function DayMap({ matters, timeless, roads, wait, away, again, now, today
     }
   }
   const stopRow = ({ stop: m, state, on, beside }: Thread["rows"][number]): DayStop => ({
-    id: m.id, n: numbers.get(m.id) ?? 0, title: m.title, time: clockOf(m.from), state, now: on ? ui.now : null, moved: m.movedTo, matter: m, open: open(beside),
+    id: m.id, n: numbers.get(m.id) ?? 0, title: m.title, time: clockOf(m.from), state, now: on ? ui.now : null, moved: m.movedTo, mark: m.movedTo ? null : m.mark, matter: m, open: open(beside),
     hint: m.movedTo ? m.place ?? null : fill(m.assumed ? w.about : w.until, { p: m.place ?? "", t: clock(m.to) }),
   })
   const end = thread.rows.at(-1), back = end?.home ? null : end?.trip ?? null
@@ -124,8 +124,8 @@ export function DayMap({ matters, timeless, roads, wait, away, again, now, today
     ...(back && !back.to ? [{ stop: { id: "back", n: null, title: w.back, hint: null, time: clock(back.arrive), state: back.state === "done" ? "done" as const : "ahead" as const }, trip: null }] : []),
   ]
   const off = [
-    ...thread.off.map((m) => ({ id: m.id, title: m.title, href: m.chat, hint: fill(w.noPlace, { t: clockOf(m.from) }), Icon: MapPinOff })),
-    ...timeless.filter((m) => !m.done).map((m) => ({ id: m.id, title: m.title, href: m.chat, hint: w.noTime, Icon: Clock })),
+    ...thread.off.map((m) => ({ id: m.id, title: m.title, href: m.chat, hint: fill(w.noPlace, { t: clockOf(m.from) }), mark: m.movedTo ? null : m.mark, Icon: MapPinOff })),
+    ...timeless.filter((m) => !m.done).map((m) => ({ id: m.id, title: m.title, href: m.chat, hint: w.noTime, mark: null, Icon: Clock })),
   ]
   const missed = off.length ? (
     <TgGroup title={w.off}>{off.map(({ id, Icon, ...r }, i) => <TgRowView {...r} divided={i > 0} key={id} media={<Icon aria-hidden className={I} />} tone="gray" />)}</TgGroup>

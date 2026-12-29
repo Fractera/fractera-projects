@@ -1,7 +1,7 @@
 import { appendFileSync, mkdirSync, readFileSync, statSync, utimesSync, writeFileSync } from "node:fs"
 import { uptime } from "node:os"
 import { join } from "node:path"
-import { AGENT_TASK, NODE_NOTICE, TELEGRAM_MESSAGE, dueAt, elementDir, hm, readPlan, seedSchedule, ymd, type CronSchedule } from "./due"
+import { AGENT_TASK, NODE_NOTICE, TELEGRAM_MESSAGE, dueAt, elementDir, hm, readPlan, seedSchedule, ymd, type CronSchedule, wordsOf } from "./due"
 import dailyProjectReminder from "./events/daily-project-reminder"
 import mailReminder from "./events/mail-reminder"
 import starterPageLetter from "./events/starter-page-letter"
@@ -13,6 +13,10 @@ import { engineMinute, loopTurn, keepDayTrue, keepEveryTime, nudgeTogether, runB
 import { atLeave, dueAs, toldAtLeave } from "../day/leave.mjs"
 import { lastsWords } from "../day-words.mjs"
 import { CATCH_UP, CATCH_UP_STOP, firstMinute, lateWords, markLate, MINUTE } from "./late.mjs"
+import { setClock } from "../clock.mjs"
+import { trailAt } from "../clock-confirm.mjs"
+import { withRing } from "./mark.mjs"
+import { zonesOnce } from "./zoned.mjs"
 
 // ИСПОЛНИТЕЛЬ РАСПИСАНИЯ ЭЛЕМЕНТА (шаг 465). Владелец 2026-10-12 подтвердил: «сервер элемента РАЗ В МИНУТУ сверяется с часами и
 // запускает событие, чьё время пришло … Новых процессов не будет … Если компьютер выключен, запуск пропускается и потом не
@@ -34,12 +38,14 @@ import { CATCH_UP, CATCH_UP_STOP, firstMinute, lateWords, markLate, MINUTE } fro
 // следующую проверку — сразу после минуты, где сработала запись файла, в начале каждого часа и в первую минуту после старта сервера.
 // Core step 1003: the minutes this server's own stop covered (a build of the core, a deploy, a fall) are gone through at its start, a late
 // reminder says the hour it was meant for; a computer that was off — skipped, as the owner decided in 465 (`late.mjs`).
+// Core step 1036-3: every minute begins with the person's clock (`setClock`): they flew and changed it, or have just confirmed it — no restart is waited
+// for. A dated entry rings at the moment it was said for, what repeats — by today's wall; the log's slot (wall day and hour) keeps a day from ringing twice after a flight west.
 
 type Result = { ok: boolean; detail?: string }
 const EVENTS: Record<string, (s: CronSchedule, bound?: Bound) => Promise<Result>> = {
   // `{address}` в тексте — главный адрес элемента (465-5: «…от вашего календаря расположенного в проекте бла-бла-бла»).
-  [TELEGRAM_MESSAGE]: async (s) => (s.message?.trim()
-    ? sendToOwner(lateWords(s, s.message.trim(), personLang()).replaceAll("{address}", ownSiteUrl() ?? `http://localhost:${process.env.PORT ?? ""}`))
+  [TELEGRAM_MESSAGE]: async (s) => (wordsOf(s)
+    ? sendToOwner(lateWords(s, withRing(s, wordsOf(s), { lang: personLang(), trail: trailAt(process.env.SERVICE_DATA_DIR) }), personLang()).replaceAll("{address}", ownSiteUrl() ?? `http://localhost:${process.env.PORT ?? ""}`))
     : { ok: false, detail: "no message text" }),
   // 968-C2: a matter's alarm — its own executor (never pasted into the face); an entry of no file — the face, after its turn
   [AGENT_TASK]: (s, bound) => (bound ? runMatterClock(s, bound) : wakeOwnAgent(s)),
@@ -188,6 +194,13 @@ export function startCron() {
     last = Math.max(last, now)
     back = CATCH_UP
     beat()
+    setClock()
+    try {
+      const old = await zonesOnce(elementDir())
+      if (old) console.log(`[clock] the entries of before the zones have theirs now: ${old.ahead} ahead to look at (the machine's ${old.was})`)
+    } catch (e) {
+      console.warn(`[clock] the entries of before: ${(e as Error).message}`)
+    }
     for (let t = from; t <= now; t += MINUTE) await checkMinute(new Date(t))
   }
   const timer = setTimeout(() => {

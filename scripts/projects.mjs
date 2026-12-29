@@ -54,6 +54,9 @@
 //                          core step 1006-1: their day shows it — `--place` as they called it (one of their places is found by its words, an
 //                          unknown one is asked in your next `reply` by code), `--minutes` when they said how long (else 30, shown as
 //                          assumed); a day with no minute — `--at "YYYY-MM-DD"`: the reminder at 10:00, the day shows it without a time
+//                          core step 1036-7: an hour by the clock of another city or country — `--tz <its zone, as Europe/London>` beside it
+//                          (`next`, `event`, `add`); a place of theirs and a bare city («Лондон») need none, code reads their clock itself.
+//                          `--at` is always the hour as it was said. ===HOUR=== gives the words for the person, both hours in them
 //                          core step 1009: `--what` — its kind (lib/day/kinds.mjs), by it the day knows what goes together; a name of
 //                          a place («Леруа») is found on their map at once. ===PROJECTS_FIT=== says whether they make it: the words reach the
 //                          person by code with your `reply`, under it or as a question with the hours that fit — never repeat them
@@ -134,6 +137,8 @@
 // person's «не напоминай про …» (`quiet`) or closing silences it. 912-4: the same run puts every changed matter's card into this element's vector collection `threads` — the
 // core's hook searches it before each message of the person and names the matter a vague phrase means (`⟦threads · …⟧`). The three numbers count by the calendar's own rule (`lib/cron/occurs.mjs` over data/cron.json).
 // Lines start with ===PROJECTS_…=== for the agent; no key and no value is ever printed.
+import '../lib/clock-here.mjs'
+import { dayOf, wallOf } from '../lib/clock.mjs'
 import { spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
@@ -141,7 +146,10 @@ import { homedir } from 'node:os'
 import { basename, dirname, extname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { entryChecks } from '../lib/cron/occurs.mjs'
-import { catalogOf, dayLineOf, elementDirOf, entryOf, parseAt, passed, readSchedule } from '../lib/cron/pen.mjs'
+import { atMoment, catalogOf, dayLineOf, distanceOf, elementDirOf, entryOf, parseAt, passed, readSchedule, whoseHour } from '../lib/cron/pen.mjs'
+import { hourSaid as bothWalls } from '../lib/cron/mark.mjs'
+import { cityAbroad, clockInWords, placeHour, zoneOfPlace } from '../lib/cron/place-hour.mjs'
+import { sureZone } from '../lib/clock-asked.mjs'
 import { CHECK_TIME, MINUTE_FILES_MAX, agenda, coreDelivered, isCheck, isQuiet, timeLost, timeNamedSince } from '../lib/projects/clock.mjs'
 import { KINDS as RECORD_KINDS, STATES, addEvent, addEventMedia, addFolder, children, ensureTables, fileNumbers, filesUnder, getNode, isId, listEvents, mediaOfEvents, newId, numbersOf, pathOf, projectOf, setSummary } from '../lib/projects/threads.mjs'
 import { addPlanned, leadAt, leadEnds, leadWaits, markEvent, matterState, placeEnds, renamed } from '../lib/engine/moves.mjs'
@@ -186,7 +194,7 @@ import { closeDoor, deskWords, offerPlan, openDoor, talkedHere } from '../lib/en
 import { renderSnippet } from '../lib/snippet/render.mjs'
 import { runModelOf } from '../lib/chat/run-model.mjs'
 import { studioOpenOf } from '../lib/design/pages.mjs'
-import { roleOf, startWords, wallOf } from '../lib/matters/builder.mjs'
+import { roleOf, startWords, wallOf as closedTo } from '../lib/matters/builder.mjs'
 import { addItem, readItems, treeDir, writeItems } from '../app/[lang]/(protectedLayer)/tg/_libs/projects-catalog.mjs'
 import { artifactKinds } from './artifact-kinds.mjs'
 import { keywordsOf, liveBody, questionsOf, wordsLang } from '../lib/artifacts/text.mjs'
@@ -228,7 +236,7 @@ function mediaFiles() {
 async function attachMedia(event, files) {
   if (!files.length) return
   const storage = storageFor(env)
-  if (!storage) { console.log(`===PROJECTS_MEDIA_OWED=== no storage on this computer (REMOTE_DATA_URL and ELEMENT_KEY) — the record is kept without its ${files.length} file(s)`); return }
+  if (!storage) { console.log(`===PROJECTS_MEDIA_OWED=== no storage on this node (REMOTE_DATA_URL and ELEMENT_KEY) — the record is kept without its ${files.length} file(s)`); return }
   for (const f of files) {
     const id = await storage.put(readFileSync(f.path), `step-${basename(f.path)}`, f.type)
     await addEventMedia(sql, { event, media: id, type: f.type })
@@ -265,7 +273,7 @@ function placeOf(project) {
 const CAL = elementDirOf(ROOT)
 const checks = () => entryChecks(readSchedule(CAL))
 const modeOf = () => (has('work') ? 'work' : 'nudge')
-const whenOf = (s) => `${s.start} ${s.time}${s.repeat !== 'once' ? ` · ${s.repeat}${s.until ? ` until ${s.until}` : ''}` : ''}${dayLineOf(s)}`
+const whenOf = (s) => `${s.start} ${s.time}${whoseHour(s)}${s.repeat !== 'once' ? ` · ${s.repeat}${s.until ? ` until ${s.until}` : ''}` : ''}${dayLineOf(s)}`
 /** Core step 1006-1: where the step is — one of the person's own places by the words said; 1009: else the place on their map that carries the name
  *  («Леруа», «аэропорт»), the nearest to their home — said to them, so a wrong one is corrected; else the words alone. → the entry's part, its
  *  point of today and what the agent is told. */
@@ -273,6 +281,9 @@ async function whereOf(said) {
   const places = said ? await listMyPlaces(sql) : []
   const p = placeNamed(places, said)
   if (!p) return { place: null, at: null, told: '' }
+  // 1036-7: «Лондон», said in Madrid, is the city: neither a pub of this name near their home nor «паб Лондон» among their places
+  const name = String(said).replace(/\s+/g, ' ').trim()
+  if (!places.some((x) => x.name.toLowerCase() === name.toLowerCase()) && cityAbroad(name, sureZone())) return { place: { name }, at: null, told: '' }
   const at = placeOfEntry({ place: p.place }, places)
   if (p.why === 'kept') return { place: p.place, at: at?.lat === undefined ? null : at, told: '' }
   if (p.why === 'several') return { place: p.place, at: null, told: ` · «${p.place.name}» may be ${p.like.map((x) => `«${x}»`).join(', ')}: ask which one, then the same command with its whole name` }
@@ -308,8 +319,10 @@ const MODE_WORDS = { nudge: 'the person gets the words and the matter\'s link (n
 const atOf = () => {
   const raw = one('at')
   if (raw === null) return null
+  const far = raw.trim().startsWith('+') ? distanceOf(raw.trim().slice(1)) : null // 1036-3: «через два часа» — the moment itself
+  if (far) return atMoment(Date.now() + far)
   const day = /^\d{4}-\d{2}-\d{2}$/.test(raw.trim()) ? parseAt(`${raw.trim()} ${CHECK_TIME}`) : null // 1006-1: a day named with no minute
-  return (day ? { ...day, timeless: true } : parseAt(raw)) ?? fail('--at "YYYY-MM-DD HH:MM" — the minute on this computer\'s clock, or a day alone (count «tomorrow», «in two days» from `date`)', 2)
+  return (day ? { ...day, timeless: true } : parseAt(raw)) ?? fail('--at "YYYY-MM-DD HH:MM" — the minute on the person\’s clock, a day alone (count «tomorrow», «in two days» from the person\’s clock the node tells you), or a distance: --at "+2h"', 2)
 }
 /** The matter's nearest event while only its day was named, and now its hour comes for that same day (Roma, 2026-12-23, Telegram 4088: «завтра у меня приём у врача» — the
  *  hour is told later): what was said of it the first time stays — how long, where, what kind, the queue — unless it is said anew. */
@@ -317,28 +330,49 @@ const dayOnly = (plan, node, when) => {
   const own = entryOf(plan, node?.next_entry)
   return own && own.thread === node.id && own.timeless === true && own.enabled !== false && !when.timeless && own.start === when.start ? own : null
 }
+/** 1036-7: the very event that leads the matter, said again with another hour («перенеси на 12»): what was said of it stays, its place and the clock of its place too. Other words are another event. */
+const sameEvent = (plan, node, step) => {
+  const own = entryOf(plan, node?.next_entry)
+  return own && own.thread === node.id && !isCheck(own) && own.enabled !== false && own.name.toLowerCase() === clip(step, 200).toLowerCase() ? own : null
+}
+/** 1036-7: by whose clock the hour goes — the zone named beside it (`--tz`, or what code read in their words), the place's, else theirs — and what the agent is told of it. `had` — the entry it moves: the
+ *  hour of a London meeting is said by London's clock. */
+function whoseClock(when, { place, at, repeat = 'once', tz = one('tz'), of = one('of'), had = null }) {
+  const moved = when && had?.of && !tz && !when.at && !when.timeless ? { ...when, tz: had.said?.tz ?? had.tz, of: had.of } : null
+  const hour = moved ?? placeHour(when, { tz, of, place: at ?? place, repeat, zone: sureZone(), lang: LANG })
+  const blind = place && !tz && !hour.of && !hour.at && !hour.timeless && !zoneOfPlace(at ?? place)
+  return { hour, told: blind ? ` · nobody knows where «${place.name}» is, so its hour is by their own clock: when it is in another country — the same command with --tz <its zone>, as Europe/London` : '' }
+}
+const wallsOf = (entry) => { const words = bothWalls(entry, { lang: LANG }); return words ? `\n===HOUR=== say it so: «${words}»` : '' }
 /** 912-5, core step 993-10 item 7: the matter's nearest event on the clock, and its next contact by place gives way (918) — one fact (1011-2). One writer for `next --at` and for a time the router read in the words. */
-async function nextAt(id, step, when, { mode = 'nudge', say = null, repeat = 'once', until = null, minutes = null, where = null, what = null, wait = null } = {}) {
-  const plan = readSchedule(CAL)
-  const had = dayOnly(plan, await getNode(sql, id), when)
+async function nextAt(id, step, when, { mode = 'nudge', say = null, repeat = 'once', until = null, minutes = null, where = null, what = null, wait = null, tz } = {}) {
+  const plan = readSchedule(CAL), node = await getNode(sql, id)
+  const had = dayOnly(plan, node, when) ?? sameEvent(plan, node, step)
   const kept = had?.place && !where ? placeOfEntry(had, await listMyPlaces(sql)) : null
   const { place, at, told, took } = kept ? { place: had.place, at: kept.lat === undefined ? null : kept, told: '', took: undefined } : await whereOf(where)
-  const r = await leadAt(sql, CAL, id, { step, at: when, mode, say, repeat, until, minutes: minutes ?? had?.minutes ?? null, place, what: what ?? had?.what ?? null, wait: wait ?? (minutes === null ? had?.wait ?? null : null) }, { keepAt: at })
+  const whose = whoseClock(when, { place, at, repeat, tz, had: where ? null : had })
+  const r = await leadAt(sql, CAL, id, { step, at: whose.hour, mode, say, repeat, until, minutes: minutes ?? had?.minutes ?? null, place, what: what ?? had?.what ?? null, wait: wait ?? (minutes === null ? had?.wait ?? null : null) }, { keepAt: at })
   const ended = r.ended.map((x) => ` · the place plan ${x} gave way`).join('')
-  return { ...r, ended, told: `${told}${await saidOf(r.entry, took)}` }
+  return { ...r, ended, told: `${told}${whose.told}${await saidOf(r.entry, took)}${wallsOf(r.entry)}` }
 }
 /** 912-5: a planned event on its own clock. One writer for
  *  `event --at` and for a time the ears heard beside an agreed one (993-10 item 11). */
-async function stepAt(id, fields, when, { mode = 'nudge', say = null, repeat = 'once', until = null, minutes = null, where = null, what = null, wait = null } = {}) {
-  const { place, at, told, took } = await whereOf(where)
-  const r = await addPlanned(sql, CAL, id, fields, { hour: { at: when, mode, say, repeat, until, minutes, place, what, wait }, spot: place ? { name: place.name, ...(at ? { lat: at.lat, lon: at.lon } : {}) } : null })
-  return { ...r, told: `${told}${await saidOf(r.entry, took)}` }
+async function stepAt(id, fields, when, { mode = 'nudge', say = null, repeat = 'once', until = null, minutes = null, where = null, what = null, wait = null, tz } = {}) {
+  const { place, at, told, took } = await whereOf(where), whose = whoseClock(when, { place, at, repeat, tz })
+  const r = await addPlanned(sql, CAL, id, fields, { hour: { at: whose.hour, mode, say, repeat, until, minutes, place, what, wait }, spot: place ? { name: place.name, ...(at ? { lat: at.lat, lon: at.lon } : {}) } : null })
+  return { ...r, told: `${told}${whose.told}${await saidOf(r.entry, took)}${wallsOf(r.entry)}` }
+}
+/** 1036-7: the clock code hears in their words beside the hour → the zone for `whoseClock`, or null. A clock that was named and stands in no table is never let pass: an executor names its zone. */
+const heardClock = (words) => {
+  const c = clockInWords(words)
+  if (c?.unknown) throw new Error(`they named a clock code does not know («${clip(c.unknown, 60)}») — the same hour with --tz <its zone>, as Europe/London`)
+  return c?.own ? sureZone() : c?.tz ?? null
 }
 /** Core step 993-10 item 11: the time the person named in the matter's own chat, set by code at the matter's one answer — never when somebody
  *  named a time after those words (the executor in this run may know better: «напомни за час до»), the matter is closed, or it was made quiet
  *  after them. 🔒 An agreed time ahead is never replaced (no matter is lost): the new one stands beside it as a planned event.
  *  → { line, said }: the line under the answer, or null, and the words for the run's own output. */
-async function heardTime(node, { at: raw, wall, since, said, spot = null, minutes = null, what = null, wait = null }, where = null) {
+async function heardTime(node, { at: raw, since, said, spot = null, minutes = null, what = null, wait = null }, where = null) {
   const left = (why) => ({ line: null, said: ` · the time in their words is left alone: ${why}` })
   const minute = parseAt(raw.length === 10 ? `${raw} ${CHECK_TIME}` : raw)
   const when = minute && raw.length === 10 ? { ...minute, timeless: true } : minute
@@ -352,8 +386,8 @@ async function heardTime(node, { at: raw, wall, since, said, spot = null, minute
   const day = dayOnly(plan, node, when) // its day stands already and this is the hour of it: no step beside
   const agreed = !day && Boolean(own && own.thread === node.id && !isCheck(own) && own.enabled !== false && !passed(own))
   try {
-    const { entry } = agreed ? await stepAt(node.id, { kind: 'said', text: words, source: { channel: 'agent', session: env.CLAUDE_SESSION_ID ?? null } }, when, { where: spot ?? where, minutes, what, wait }) : await nextAt(node.id, day ? day.name : words, when, { where: spot ?? where, minutes, what, wait })
-    return { line: remindLine(LANG, wall.length === 10 ? `${wall} ${CHECK_TIME}` : wall), said: ` · their time set by code: ${whenOf(entry)}${agreed ? ', an event beside the agreed nearest one' : ''} · calendar entry ${entry.id}` }
+    const { entry } = agreed ? await stepAt(node.id, { kind: 'said', text: words, source: { channel: 'agent', session: env.CLAUDE_SESSION_ID ?? null } }, when, { where: spot ?? where, minutes, what, wait, tz: heardClock(said) }) : await nextAt(node.id, day ? day.name : words, when, { where: spot ?? where, minutes, what, wait, tz: heardClock(said) })
+    return { line: remindLine(LANG, entry), said: ` · their time set by code: ${whenOf(entry)}${agreed ? ', an event beside the agreed nearest one' : ''} · calendar entry ${entry.id}` }
   } catch (e) { return left(clip(e?.message ?? e, 160)) }
 }
 /** 914: the matter's check on the clock now — tomorrow at 10:00, the matter's unfired next entry gives way; the calendar first, the matter
@@ -361,7 +395,7 @@ async function heardTime(node, { at: raw, wall, since, said, spot = null, minute
 const armNow = (file, step = file.next_step) => armCheck(sql, CAL, file, new Date(), step)
 const CHECK_SAY = `say it in this same answer, the day and the hour in words — «напомню завтра в ${CHECK_TIME} — или назови своё время» — and the time they name replaces it`
 const href = (project, id) => `/${LANG}/tg/projects/${project}${id ? `/${id}` : ''}`
-const dateOf = (unix) => (unix ? new Date(unix * 1000).toISOString().slice(0, 16).replace('T', ' ') : '—')
+const dateOf = (unix) => (unix ? wallOf(new Date(unix * 1000)) : '—')
 const clip = (s, n) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t }
 const numbers = (n) => `${n.records} record(s) · ${n.withTasks} with tasks · ${n.today} today`
 const at = async (id) => `${placeOf((await getNode(sql, id)).project)} › ${(await pathOf(sql, id)).map((p) => p.title).join(' › ')}`
@@ -735,18 +769,21 @@ async function planTurn(ids, inviting = null, several = false) {
     const a = f?.state === 'done' ? JSON.parse(f.answer ?? '{}') : { road: 'waits' }, file = f?.matter ? await getNode(sql, f.matter) : null
     // 1011-11: what is asked stands in the planner's own chat; in the bot the person has only the way in. A question that waits for the answer to another one is asked there too, after it
     const asks = file ? Boolean((await sql("SELECT id FROM tg_questions WHERE matter = ? AND live = 1 AND state = 'open' AND kind NOT IN ('day', 'each', 'tell', 'shift', 'alike') LIMIT 1", [file.id]))[0]) : false
-    const reply = a.road === 'reminder' ? io.reminded(a) : a.road === 'waits' ? (LANG === 'ru' ? '🗓 Записал. Подумаю и вернусь с вопросом чуть позже.' : '🗓 Noted. I will think it over and come back with a question a little later.') : null
-    return { road: a.road, file, asks, reply, there: file ? await talkedHere(sql, file.id) : false }
+    // 1036-4: it waits for the clock, and the bot has asked them itself; a reminder that waited for anything has sent its own line
+    const clock = a.road === 'waits' && f?.why === 'clock'
+    const reply = clock || (a.road === 'reminder' && f.why) ? null : a.road === 'reminder' ? io.reminded(a) : a.road === 'waits' ? (LANG === 'ru' ? '🗓 Записал. Подумаю и вернусь с вопросом чуть позже.' : '🗓 Noted. I will think it over and come back with a question a little later.') : null
+    return { road: a.road, file, asks, reply, clock, there: file ? await talkedHere(sql, file.id) : false }
   }
+  // 1036-4: whose clock it is comes before everything else — the invitation goes and comes back once they have answered
   // 1011-14: nothing had to be asked — the invitation goes, the reminder or the card says it all; the core's own message only gives its button back
-  const goes = invited && !outs.some((o) => o.asks || o.road === 'waits'), door = !invited ? 'free' : !goes ? 'stands' : (await closeDoor(env, { of: list, keep: several })) || !several ? 'free' : 'stands'
+  const goes = invited && !outs.some((o) => o.asks || (o.road === 'waits' && !o.clock)), door = !invited ? 'free' : !goes ? 'stands' : (await closeDoor(env, { of: list, keep: several })) || !several ? 'free' : 'stands'
   if (outs.every((o) => o.road === 'face')) fail('this node has no planner behind its door yet: propose or add the matter as your instruction says')
   // `way` — `said` is the way into the planner alone: a word of the talk, nothing that was done
   const row = (o, said, way = false) => ({ road: o.road, matter: o.file?.id ?? null, title: o.file?.title ?? null, said, ...(way ? { way: true } : {}), ...(o.reply ? { reply: o.reply } : {}) })
-  if (several) console.log(`===PROJECTS_PLANNED=== ${JSON.stringify({ road: 'several', door, said: [], plans: outs.map((o) => row(o, o.there ? [] : io.heard.filter((l) => o.file && l.startsWith(`«${o.file.title}»: `)))) })}`)
+  if (several) console.log(`===PROJECTS_PLANNED=== ${JSON.stringify({ road: 'several', door, said: [], plans: outs.map((o) => row(o, o.clock ? io.heard.slice(0, 1) : o.there ? [] : io.heard.filter((l) => o.file && l.startsWith(`«${o.file.title}»: `)), o.clock)) })}`)
   else {
     const [o] = outs, said = o.asks && invited ? [invited] : o.there ? [deskWords(LANG).hello] : io.heard.length ? io.heard : o.file ? (await sql("SELECT text FROM tg_questions WHERE matter = ? AND live = 1 AND shown >= ? AND kind != 'card' ORDER BY rowid", [o.file.id, from])).map((q) => q.text) : []
-    console.log(`===PROJECTS_PLANNED=== ${JSON.stringify(row(o, said, Boolean(o.asks && invited) || o.there))}`)
+    console.log(`===PROJECTS_PLANNED=== ${JSON.stringify(row(o, said, Boolean(o.asks && invited) || o.there || o.clock))}`)
   }
   // the graph and the vectors take the matter behind this command: four seconds nobody waits for (✗ 25 December, Roma, 4448); missed — the next run catches up
   if (outs.some((o) => o.file)) spawn(process.execPath, [fileURLToPath(import.meta.url), 'mirror'], { cwd: ROOT, env: process.env, detached: true, stdio: 'ignore', windowsHide: true }).unref()
@@ -775,6 +812,8 @@ async function actsTurn(text, { hand = null, into: given = null } = {}) {
     await new Promise((r) => setTimeout(r, 1000)) // another hand thinks it over this very second
   }
   if (came.road === 'acts') await actsOut(f.fact, io, Boolean(f.again) && !io.heard.length && !io.bot.unsaid)
+  // 1036-4: an hour of the act waits for the clock, and the bot has asked them itself: that question is the answer of this turn
+  if (came.road === 'waits' && (await sql('SELECT why FROM tg_facts WHERE id = ?', [f.fact]))[0]?.why === 'clock') return 'clock'
   return came.road
 }
 /** The first line of an input as JSON, or null: it closed, or it is no such thing. */
@@ -871,9 +910,9 @@ if (cmd === 'hand') {
   if (when) {
     try {
       const step = clip(part, 200)
-      const t = await nextAt(node.id, step, when, { where: time.spot, minutes: time.minutes, what: time.what })
-      const wall = time.wall.length === 10 ? `${time.wall} ${CHECK_TIME}` : time.wall
-      told = `Code already set this matter's next time from their words: «${step}» — ${wall} on their clock (a reminder at that minute, calendar entry ${t.entry.id}). Say it in your answer in words; never set another unless they ask.`
+      const t = await nextAt(node.id, step, when, { where: time.spot, minutes: time.minutes, what: time.what, tz: heardClock(part) })
+      const wall = `${t.entry.start} ${t.entry.time}`, walls = bothWalls(t.entry, { lang: LANG })
+      told = `Code already set this matter's next time from their words: «${step}» — ${walls ? `say it so: «${walls}»` : `${wall} on their clock`} (a reminder at that minute, calendar entry ${t.entry.id}). Say it in your answer in words; never set another unless they ask.`
       console.log(`===PROJECTS_NEXT=== ${node.id} · next: ${step} · on the clock ${whenOf(t.entry)} (their ${wall}) · calendar entry ${t.entry.id}${t.dropped ? ` (replaced ${t.dropped.id})` : ''}${t.ended} — set by code from the router's reading`)
     } catch (e) { console.log(`===PROJECTS_TIME_NOT_SET=== ${clip(e?.message ?? e, 160)} — its executor sets the time from the words`) }
   }
@@ -943,7 +982,7 @@ if (cmd === 'cover') {
   let svg = ''
   try { svg = readFileSync(resolve(file), 'utf8') } catch (e) { fail(`the drawing cannot be read: ${clip(e.message, 120)}`, 2) }
   const storage = storageFor(env)
-  if (!storage) fail('no storage on this computer (REMOTE_DATA_URL) — the cover cannot be kept')
+  if (!storage) fail('no storage on this node (REMOTE_DATA_URL) — the cover cannot be kept')
   const model = runModelOf(process.env).model ?? null
   let kept
   try { kept = await keepCover(sql, storage, { node: id, svg, model }) } catch (e) { fail(e.message, 2) }
@@ -1078,7 +1117,7 @@ if (cmd === 'artifact') {
   const kinds = artifactKinds(ROOT)
   const toolId = one('tool') ?? 'artifact-markdown'
   const kind = kinds.find((k) => k.id === toolId)
-  if (!kind && roleOf(env) === 'matter') fail(`no artifact kind «${toolId}» in this element (its kinds: ${kinds.map((k) => k.id).join(', ') || 'none'}). ${wallOf(env, 'A new kind')}`, 2)
+  if (!kind && roleOf(env) === 'matter') fail(`no artifact kind «${toolId}» in this element (its kinds: ${kinds.map((k) => k.id).join(', ') || 'none'}). ${closedTo(env, 'A new kind')}`, 2)
   if (!kind) fail(`no artifact kind «${toolId}» in this element (its kinds: ${kinds.map((k) => k.id).join(', ') || 'none'}). A new kind is a TOOL, not data: parts_find first (the core's code-view highlights code, for one) — npm run tool:take -- <id> for a part, npm run tool:new -- <name> "<the task>" --artifact [--part <id>], build its view; it needs a BUILD — say so to the person and ask the build's yes (10–20 minutes) before it`, 2)
   const bodyFile = one('body-file')
   let body = one('body')
@@ -1150,7 +1189,7 @@ if (cmd === 'artifact') {
     toPut.set(p.src, { path, type })
   }
   const storage = toPut.size || held.length ? storageFor(env) : null
-  if (toPut.size && !storage) fail('no storage on this computer (REMOTE_DATA_URL and ELEMENT_KEY) — write the artifact without pictures', 2)
+  if (toPut.size && !storage) fail('no storage on this node (REMOTE_DATA_URL and ELEMENT_KEY) — write the artifact without pictures', 2)
   const put = []
   const map = new Map()
   try {
@@ -1182,9 +1221,9 @@ if (cmd === 'artifact') {
 
 const happened = (raw) => {
   if (!raw) return undefined
-  const d = Date.parse(`${raw}T12:00:00Z`)
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw) || Number.isNaN(d)) fail('--happened is YYYY-MM-DD', 2)
-  return Math.floor(d / 1000)
+  const [y, m, d] = String(raw).split('-').map(Number), noon = new Date(y, m - 1, d, 12) // 1034: noon of the person's own day — Greenwich's noon is the next day east of +12
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw) || dayOf(noon) !== raw) fail('--happened is YYYY-MM-DD', 2)
+  return Math.floor(noon / 1000)
 }
 const source = { channel: 'agent', session: env.CLAUDE_SESSION_ID ?? null }
 async function itemMustExist(project) {
@@ -1214,7 +1253,12 @@ try {
     // 1009: a matter told with its hour («завтра в 12 катер в Лос-Гигантес») is planned in the same command — its place is where it WILL be
     const when = atOf()
     if (when) {
-      const n = await nextAt(r.id, one('step') ?? plain[1], when, { mode: modeOf(), say: one('say'), repeat: one('repeat') ?? 'once', until: one('until'), minutes: minutesSaid(), where: one('place'), what: one('what'), wait: waitSaid() })
+      const n = await nextAt(r.id, one('step') ?? plain[1], when, { mode: modeOf(), say: one('say'), repeat: one('repeat') ?? 'once', until: one('until'), minutes: minutesSaid(), where: one('place'), what: one('what'), wait: waitSaid() }).catch((e) => {
+        // the matter is born and nothing of it is lost: its hour alone waits for the person's clock (1036-3)
+        if (e?.code !== 'clock') throw e
+        console.log(`===PROJECTS_CLOCK=== the matter ${r.id} is born, its hour is NOT set: nobody has confirmed this person's clock. Now: npm run clock -- ask --for "<their words with the hour> — npm run projects -- next ${r.id}"; once they have answered your own alarm wakes you with it — never add it again`)
+        process.exit(0)
+      })
       console.log(`===PROJECTS_NEXT=== ${r.id} · next: ${clip(one('step') ?? plain[1], 120)} · on the clock ${whenOf(n.entry)}: ${MODE_WORDS[modeOf()]} · calendar entry ${n.entry.id}${n.told} — say the minute to the person in words`)
     } else await sayPlace(r.event)
     if (when) { /* its hour is on the clock already: no check beside it */ } else if (r.check) console.log(`its first check is on the clock: ${whenOf(r.check)} (tomorrow), a nudge with its button — calendar entry ${r.check.id}; ${CHECK_SAY}: npm run projects -- next ${r.id} "<the nearest event>" --at "YYYY-MM-DD HH:MM"`)
@@ -1224,7 +1268,7 @@ try {
     const project = projectOf(plain[0])
     const words = plain.slice(2).join(' ').trim()
     if (!project || !plain[1] || !words) fail('build <group>/<item> "<title>" "<their words>" --chat <chat id> [--whole "<their whole phrase>"] [--msg <their Telegram message id>] [--pass main|design|texts|study] [--force] — no nearer place: business/product', 2)
-    const wall = wallOf(env, 'projects -- build')
+    const wall = closedTo(env, 'projects -- build')
     if (wall) fail(wall, 2)
     if (roleOf(env) === 'build') fail('you are the builder of one build: another one is an order of the person, given in the talk', 2)
     await itemMustExist(project)

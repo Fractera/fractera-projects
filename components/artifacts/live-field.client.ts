@@ -7,6 +7,7 @@ import { createContext, type RefObject, useCallback, useContext, useEffect, useR
 import { stampOf } from "@/_tools/thread-timeline/types/when"
 import type { blocksOf } from "@/lib/artifacts/tasks.mjs"
 import type { ArtifactView } from "@/lib/artifacts/types"
+import { useClock } from "@/lib/clock.client"
 import type { LiveUi } from "./artifact-live.i18n"
 import { type useLiveAnswers, type ValueField } from "./use-live-answers.client"
 
@@ -24,7 +25,7 @@ const same = (text: string) => text
 /** One value of a line. `clean` — the text as it is kept, null — not one yet (a lone «-»): it is not sent. */
 export function useField(part: string, field: ValueField, line: string, clean: (text: string) => string | null = same) {
   const { state, pending, saving, change, lang, ui } = useLive()
-  const kept = state?.parts[part]?.[field]
+  const clock = useClock(), kept = state?.parts[part]?.[field]
   const waits = pending[`${part}:${field}`]
   const now = waits?.value ?? kept?.text ?? ""
   const [draft, setDraft] = useState<string | null>(null)
@@ -60,6 +61,6 @@ export function useField(part: string, field: ValueField, line: string, clean: (
   }, [])
 
   const typing = draft === null ? null : clean(draft.trim())
-  const mark = typing !== null && typing !== now ? ui.keeping : waits ? (saving === "offline" ? ui.waits : ui.keeping) : kept?.text ? ui.kept.replace("{when}", stampOf(kept.at, lang, ui.yesterday)) : null
+  const mark = typing !== null && typing !== now ? ui.keeping : waits ? (saving === "offline" ? ui.waits : ui.keeping) : kept?.text ? ui.kept.replace("{when}", stampOf(kept.at, lang, ui.yesterday, clock)) : null
   return { kept, draft, shown: draft ?? now, mark, ready: Boolean(state || waits), begin, write, save, leave, setDraft }
 }

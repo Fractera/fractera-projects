@@ -61,6 +61,41 @@ same thing on the computer.
   `meta.json`: `"project": "<group>/<item>"`), its tasks in the calendar (`data/cron.json`, the same `project`). Skill
   `telegram-mini-app`, §3b.
 
+## The clock on the home (core step 1036-4; Roma, 29 Dec 2026, Telegram 5894, 5896; the screens agreed in 5939)
+
+The server stands in one place and its person in another. Until they say whose hour it is, the element knows no hour of theirs: the calendar takes none and the words that named one wait.
+- **What stands there**, above «Сегодня» (which day is today depends on it): the server's own hour, large, its seconds running; «Совпадает с вашим?»; «Да, совпадает» and «Изменить». The
+  list under it — the clock of the thing in their hand first, then the 61 clocks of the planet from west to east. A row pressed writes nothing: the clock turns and asks again. The phone shows another
+  hour than the one they said yes to — both hours stand on the keys, and the second answer is taken as it is. Confirmed — one thin line till the end of their day, then nothing.
+- **Who is asked:** a person the bot admitted, or the element's own admin who came in by the site. The architect in the panel looks at another person's element and is asked nothing.
+- **Where things are:** the screens — the tool `_tools/tool-person-clock`, its words `_components/tg-clock.i18n.ts`; the door `api/clock/route.ts` (the locks, who looks), `lib/clock-door.mjs` (what it
+  says), `lib/clock-confirm.mjs` (what a press means, the pen of `zone.json`), `lib/zones.mjs` (the clocks of the world and their names, `npm run build:zones`).
+- **An hour was named and the clock is not known** — «завтра в 14:00 катер» in the bot, or in the planner's chat: the words wait whole, and one question stands where they were said (`lib/clock-ask.mjs`): the
+  server's hour, why it is asked, the key «Сверить часы» that opens this home. An element with no address of its own has no home to open: the clocks of the world stand as keys under the input line. Asked again
+  under later words, the question leaves its older place. Once the clock is known it becomes «✓ Часы ваши: Владивосток, 23:25» with no key, the words are thought over anew (their «tomorrow» — from the moment
+  they were said), the talk of that day goes over into the person's own day, and the agent is woken with what it could not set. The agent's hand is `npm run clock`.
+- **In «Настройки» it stands for good** (core step 1036-5; the screens 5–7): the same clock, smaller, running, its city, «Изменить» with the same list under it. A clock taken says what follows before anything is
+  written — how many entries repeat and will go by the new wall, how many dated ones keep the former — and the same as done after «Да, совпадает»: `lib/clock-change.mjs`, one counting for this card and for
+  `npm run clock -- set`. A kept clock throws away the pages drawn by the former wall. The way back is the same key.
+- **They have moved** (core step 1036-6; the screens 10–12). Two roads tell it. Their device: `PhoneArrival` of the tool, mounted by `<PageClock>` in `tg/`, `mail/`, `browser/` and `admin/`, lays what the device says now — the zone
+  it names, an hour set by hand — beside what it said at its last opening here (`localStorage`, `tg-clock-device`), and only a difference is sent to the door: `POST { do: "here", phone, before }`. Their words: the node's quick router
+  marks them, or the agent runs `npm run clock -- moved`. The rule is one, `moveOf` of `lib/clock-moved.mjs`: an ARRIVAL is asked about and never a zone, so a laptop at home is silent, the second trip asks again, and Madrid → Paris is
+  silence. The question is one file, `clock-ask.json` beside `zone.json` (`lib/clock-asked.mjs`); while it stands the old clock goes on, and an hour they name waits (`clockSure`).
+  Asked in two places at the same minute — this card, on an orange edge, and one chat with the clocks of the world as keys under the input line (`raiseMove`) — and closed in both by one answer (`settleClock`): «Да, совпадает», «Остаюсь
+  по Мадриду», a clock of the list, a key in the chat (the node's code takes it, no model runs), or their words. Another person's phone and the architect in the panel ask nothing.
+- **By whose clock an hour lives** is said under the entry: «оставлено по Владивостоку: 5 января, 14:00», «создано в Нью-Йорке», «по Лондону: 10:00» — `markOf` (`lib/cron/mark.mjs`), for a screen
+  `marker(lang)` (`_libs/mark.ts`), drawn by `TgMark` (`components/tg/tg-mark.tsx`; a row takes it as `mark`, its hour as `hour`). Who never moved sees none: the zones they lived by before are the `trail` of
+  `zone.json`. A reminder says the same when it rings. Two clocks that show one hour the year round (Madrid, Paris) are no move.
+- 🔒 **The page counts no zone.** The door says the moment and how far a wall stands from Greenwich, the page adds what has run since the answer came (`askDoor` gives `came`) and prints the sum. What it says
+  of the device is only what the device shows: its zone, its hour.
+- **How a page says an hour** (core step 1036-5): `const clock = useClock()` (`lib/clock.client.ts`) in a component, `theClock()` (`lib/clock-window.mjs`) in a helper or an event: `clock.today()`,
+  `dayAt(ms)`, `timeAt(ms)`, `hour(ms, lang)`, `say(ms, lang, how)`, `momentOf(day, "14:00")`, `spanOf(day)`. A named day (`2026-12-30`) is nobody's clock: `sayDay(day, lang, how)`, `dayOn(day, 1)`
+  (`lib/clock-wall.mjs`). A phone in Tokyo and a phone in New York show one hour, their person's. `getHours()`, `toLocale…` and `Intl` with no zone are the device's: `check:two-places` refuses them;
+  how long something lasts and how old an answer is — `Date.now()`, a length has no wall. A tool takes the clock from its caller (`<ThreadTimeline clock={clock} …>`).
+- **Who tells a page whose hours these are:** `<PageClock>` (`components/shell/page-clock.tsx`), first in the layouts of `tg/`, `mail/`, `browser/` and `admin/`: the zone and when its wall changes, two
+  years each way; the door says it anew at every opening. A new branch that speaks of the element's own person prints it too. A page of other people — a visitor of the site, a customer's account —
+  does not: there the same calls show them their own hours. Set by words (`npm run clock -- set`), the clock redraws the pages as the press does (`lib/pages-redraw.mjs`).
+
 ## The branches that open from here
 
 `browser/` (the node's browser, core step 1012-2) and `mail/` (the person's mail, 1015) are branches of their own with the Mini App's look: the home pays for them with one small island each. What they share with this branch
@@ -84,7 +119,7 @@ child route and the five folders above; a new screen is a data folder, never a n
 
 ## Alive in a second (core step 1013; Roma, 25 Dec 2026, Telegram 4630, 4633)
 
-A cold opening of the home on this computer behind HTTP/2, phone network: the first button 0.9 s, the last skeleton gone 1.0 s (it was 1.0 and
+A cold opening of the home on the stand (a Mac) behind HTTP/2, phone network: the first button 0.9 s, the last skeleton gone 1.0 s (it was 1.0 and
 1.3), the first question 0.44 s (1.19), no jumps. What holds it — a new screen keeps to it:
 - **It asks with its first frame.** The widget prints `earlyStart([...])` (`lib/early-door.mjs`), the island takes the answer by `askDoor` — one
   question for all who need it — and draws it in `startTransition`, never in one piece with the waking of the screen.

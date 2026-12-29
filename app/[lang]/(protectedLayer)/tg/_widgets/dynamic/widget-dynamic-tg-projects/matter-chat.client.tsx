@@ -38,6 +38,7 @@ import { AT_WORK, type MatterFace, type StoredMessage, toChatMessage } from "@/c
 import { TgBranchHead, TgBranchTiles, TgClosedNotice, useBranchHash, useBranchState, type Here, type Tile } from "./matter-branches.client"
 import { useStayAtEnd } from "@/components/tg/tg-talk-end.client"
 import { useActs } from "@/components/tg/tg-acts.client"
+import { useClock } from "@/lib/clock.client"
 import { useMatterAsk } from "./asked.client"
 import { useMatterField } from "./matter-field.client"
 import { useMatterRun } from "./matter-run.client"
@@ -58,6 +59,7 @@ const MOVING_MS = 10_000
 export function TgMatterChat({ lang, chat, matter, ui, dialogUi, onState, stands: standWords, review }: {
   lang: string; chat: string; matter: string; ui: TreeUi["chat"]; dialogUi: AppDialogUi; onState: (s: MatterChatState) => void; stands: StandWords; review: MatterReview
 }) {
+  useClock() // its hours are drawn again when the clock is changed
   const branch = useBranchHash()
   const [rows, setRows] = useState<Stored[]>([])
   const [more, setMore] = useState(false)

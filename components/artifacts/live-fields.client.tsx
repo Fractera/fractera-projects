@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { type EarlierWords, TAKES } from "@/lib/artifacts/tasks.mjs"
+import { useClock } from "@/lib/clock.client"
 import { cn } from "@/lib/utils"
 import { photosWord } from "./artifact-live.i18n"
 import { useField, useLive } from "./live-field.client"
@@ -25,8 +26,8 @@ const QUIET = "text-[length:var(--fs-eyebrow)] text-muted-foreground tabular-num
 
 /** What another device wrote into the same field at the same time. */
 export function Earlier({ list }: { list?: EarlierWords[] }) {
-  const { lang, ui } = useLive()
-  return list?.map((e) => <p className="px-1 text-[length:var(--fs-small)] text-muted-foreground" data-block="artifact-live-earlier" key={`${e.at}-${e.text}`}>{ui.earlier.replace("{when}", stampOf(e.at, lang, ui.yesterday)).replace("{text}", e.text)}</p>)
+  const { lang, ui } = useLive(), clock = useClock()
+  return list?.map((e) => <p className="px-1 text-[length:var(--fs-small)] text-muted-foreground" data-block="artifact-live-earlier" key={`${e.at}-${e.text}`}>{ui.earlier.replace("{when}", stampOf(e.at, lang, ui.yesterday, clock)).replace("{text}", e.text)}</p>)
 }
 const Mark = ({ children }: { children: string | null }) => (children ? <p aria-live="polite" className={cn(QUIET, "px-1")} data-block="artifact-live-mark">{children}</p> : null)
 
@@ -64,7 +65,7 @@ export function NumberField({ part, line, unit }: { part: string; line: string; 
 const columnsOf = (options: string[]) => { const long = Math.max(...options.map((o) => [...o].length)); return options.length <= 3 && long <= 4 ? options.length : long <= 10 ? 2 : 1 }
 
 export function ChoiceField({ part, line, options }: { part: string; line: string; options: string[] }) {
-  const { state, pending, change, lang, saving, ui } = useLive()
+  const { state, pending, change, lang, saving, ui } = useLive(), clock = useClock()
   const kept = state?.parts[part]?.choice
   const waits = pending[slotOf(part, "choice")]
   const on = waits?.value ?? kept?.text ?? ""
@@ -85,7 +86,7 @@ export function ChoiceField({ part, line, options }: { part: string; line: strin
           </Label>
         ))}
       </RadioGroup>
-      <Mark>{waits ? (saving === "offline" ? ui.waits : ui.keeping) : kept?.text && options.includes(kept.text) ? ui.kept.replace("{when}", stampOf(kept.at, lang, ui.yesterday)) : null}</Mark>
+      <Mark>{waits ? (saving === "offline" ? ui.waits : ui.keeping) : kept?.text && options.includes(kept.text) ? ui.kept.replace("{when}", stampOf(kept.at, lang, ui.yesterday, clock)) : null}</Mark>
       <Earlier list={kept?.earlier} />
     </div>
   )
@@ -111,7 +112,7 @@ export function PhotoRow({ ids }: { ids: string[] }) {
 }
 
 export function PhotoField({ part, line }: { part: string; line: string }) {
-  const { state, pending, uploads, refused, local, media, change, give, lang, ui } = useLive()
+  const { state, pending, uploads, refused, local, media, change, give, lang, ui } = useLive(), clock = useClock()
   const pick = useRef<HTMLInputElement | null>(null)
   // a photo taken away in this screen stands dimmed until the screen is left — one tap returns it
   const [away, setAway] = useState<string[]>([])
@@ -129,7 +130,7 @@ export function PhotoField({ part, line }: { part: string; line: string }) {
   }
   const word = canShoot ? ui.photo : ui.photoPick
   const trouble = refused[part]
-  const mark = mine.some((u) => u.state === "waits") ? (mine.every((u) => u.held) ? ui.waits : ui.photoWaits) : mine.length ? ui.keeping : n && kept ? ui.photosKept.replace("{photos}", photosWord(lang, n)).replace("{when}", stampOf(kept.at, lang, ui.yesterday)) : null
+  const mark = mine.some((u) => u.state === "waits") ? (mine.every((u) => u.held) ? ui.waits : ui.photoWaits) : mine.length ? ui.keeping : n && kept ? ui.photosKept.replace("{photos}", photosWord(lang, n)).replace("{when}", stampOf(kept.at, lang, ui.yesterday, clock)) : null
   return (
     <div className="flex min-w-0 flex-col gap-1.5" data-block="artifact-live-photos" data-live-photos={n}>
       <Input accept={ACCEPT} aria-hidden className="hidden" multiple onChange={(e) => { void give(part, line, [...(e.target.files ?? [])]); e.target.value = "" }} ref={pick} tabIndex={-1} type="file" />

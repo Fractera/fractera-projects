@@ -1,14 +1,15 @@
 // What the person brings from Gmail, in words (core step 1033, the drawings 83 and 86). Pure: the day of a folder's last letter, and the one line about the rules that are not taken — made of the mail's reasons, never of a rule's own text.
+import { sayDay } from "@/lib/clock-wall.mjs"
+import { theClock } from "@/lib/clock-window.mjs"
 import type { LeftWhy } from "@/lib/mail/face"
 
 /** «сегодня», «вчера», «26 декабря», of an older year «май 2020»: by this day a live folder is told from a forgotten one. */
-export function folderDay(iso: string | null | undefined, lang: string, now = new Date()): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? "")
-  if (!m) return ""
-  const at = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])), ago = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() - at.getTime()) / 86_400_000)
+export function folderDay(iso: string | null | undefined, lang: string, today = theClock().today()): string {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return ""
+  const ago = Math.round((Date.parse(today) - Date.parse(iso)) / 86_400_000) // two named days: nobody's clock
   if (ago === 0 || ago === 1) return new Intl.RelativeTimeFormat(lang, { numeric: "auto" }).format(-ago, "day")
-  if (at.getFullYear() === now.getFullYear()) return new Intl.DateTimeFormat(lang, { day: "numeric", month: "long" }).format(at)
-  return new Intl.DateTimeFormat(lang, { month: "long", year: "numeric" }).format(at).replace(/\s*г\.$/, "")
+  if (iso.slice(0, 4) === today.slice(0, 4)) return sayDay(iso, lang, { day: "numeric", month: "long" })
+  return sayDay(iso, lang, { month: "long", year: "numeric" }).replace(/\s*г\.$/, "")
 }
 
 /** `one`, `many` — what such a rule does; `their` — the same once the letters were named; `alone` — the whole reason when it is the only one: of one rule, of several. */

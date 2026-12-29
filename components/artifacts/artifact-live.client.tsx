@@ -22,6 +22,7 @@ import { ARTIFACT_KINDS } from "@/lib/artifacts/kinds.generated"
 import { blocksOf } from "@/lib/artifacts/tasks.mjs"
 import { plainText } from "@/lib/artifacts/text.mjs"
 import type { ArtifactView } from "@/lib/artifacts/types"
+import { useClock } from "@/lib/clock.client"
 import { cn } from "@/lib/utils"
 import type { LiveUi } from "./artifact-live.i18n"
 import { LiveContext, type Task, useField, useLive } from "./live-field.client"
@@ -52,7 +53,7 @@ function Words({ body, className }: { body: string; className?: string }) {
 
 /** The text with its living lines. `article` — the page of its own: its headings carry the numbers and the addresses of the contents. */
 export function ArtifactLiveBody({ article = false }: { article?: boolean }) {
-  const live = useContext(LiveContext)
+  const live = useContext(LiveContext), clock = useClock()
   if (!live) return null
   const { artifact, pieces, state, ui, lang } = live
   const heads = article ? headingsOf(artifact.body) : []
@@ -76,7 +77,7 @@ export function ArtifactLiveBody({ article = false }: { article?: boolean }) {
           <p className="font-medium" data-block="artifact-live-old-head">{ui.old}</p>
           {state.old.map((o) => (
             <div className="flex flex-col gap-1.5" data-block="artifact-live-old-line" key={o.part}>
-              <p className="whitespace-pre-line text-muted-foreground" data-block="artifact-live-old-words">{o.line}{o.text ? <> — <span className="text-foreground">{o.text}</span></> : null} · {stampOf(o.at, lang, ui.yesterday)}</p>
+              <p className="whitespace-pre-line text-muted-foreground" data-block="artifact-live-old-words">{o.line}{o.text ? <> — <span className="text-foreground">{o.text}</span></> : null} · {stampOf(o.at, lang, ui.yesterday, clock)}</p>
               <PhotoRow ids={o.photos} />
             </div>
           ))}

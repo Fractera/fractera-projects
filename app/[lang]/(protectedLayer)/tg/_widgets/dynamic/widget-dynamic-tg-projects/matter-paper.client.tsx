@@ -6,6 +6,9 @@ import { type ReactNode, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/empty-state"
 import { Skeleton } from "@/components/ui/skeleton"
+import { sayDay } from "@/lib/clock-wall.mjs"
+import { theClock } from "@/lib/clock-window.mjs"
+import { useClock } from "@/lib/clock.client"
 import { type DoneWhen, TgDoneForm } from "../../../_components/tg-done-form.client"
 import { PAPER_QUIET, TgPaper, TgPaperPart, TgPaperRow } from "../../../_components/tg-paper.client"
 import { fill } from "../../../_libs/words"
@@ -13,21 +16,15 @@ import type { MatterEvent, useMatterPaper } from "./matter-door.client"
 import type { TreeUi } from "./ui.i18n"
 
 /** «пятница, 25 декабря» */
-export function dayLong(day: string, lang: string): string {
-  const [y, m, d] = day.split("-").map(Number)
-  return new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long" }).format(new Date(y, m - 1, d))
-}
+export const dayLong = (day: string, lang: string): string => sayDay(day, lang, { weekday: "long", day: "numeric", month: "long" })
 export const hoursOf = (e: MatterEvent) => (e.time ? `${e.time}${e.until ? `–${e.until}` : ""}` : null)
 const hint = (e: MatterEvent) => [hoursOf(e), e.place && [e.place.name, e.place.address?.split(", ")[0]].filter(Boolean).join(", ")].filter(Boolean).join(" · ") || null
 
 /** The moment an event stands on; a day with no hour — the day alone. */
-function whenOf(e: MatterEvent): DoneWhen {
-  if (!e.day) return null
-  const [y, m, d] = e.day.split("-").map(Number), [h, mi] = (e.time ?? "0:0").split(":").map(Number)
-  return { at: new Date(y, m - 1, d, h, mi), hour: Boolean(e.time) }
-}
+const whenOf = (e: MatterEvent): DoneWhen => (e.day ? { at: theClock().momentOf(e.day, e.time?.padStart(5, "0")), hour: Boolean(e.time) } : null)
 
 export function MatterPaperSide({ data, title, where, lang, ui, children }: { data: ReturnType<typeof useMatterPaper>; title: string; where: string; lang: string; ui: TreeUi["chat"]["sides"]; children: ReactNode }) {
+  useClock() // its hours are drawn again when the clock is changed
   const { paper, failed, busy, undone, read, tick } = data
   const [asked, setAsked] = useState<string | null>(null) // the event whose form stands open
   const ask = (e: MatterEvent) => setAsked((was) => (was === e.id ? null : e.id))
@@ -39,7 +36,7 @@ export function MatterPaperSide({ data, title, where, lang, ui, children }: { da
       <TgPaper line={line} title={title}>
         {paper ? days.map((day) => (
           <TgPaperPart key={day ?? "none"} title={day ? dayLong(day, lang) : ui.noDay}>
-            {paper.events.filter((e) => e.day === day).map((e) => <TgPaperRow busy={busy} done={e.done} form={open && asked === e.id ? <TgDoneForm busy={busy} done={e.done} doneAt={e.doneAt} error={undone === e.id ? ui.notDone : null} lang={lang} onNo={() => ask(e)} onYes={() => void tick(e.id, e.done).then((ok) => { if (ok) setAsked(null) })} ui={ui.form} when={whenOf(e)} /> : null} hint={hint(e)} key={e.id} onTick={open ? () => ask(e) : undefined} title={e.title} />)}
+            {paper.events.filter((e) => e.day === day).map((e) => <TgPaperRow busy={busy} done={e.done} form={open && asked === e.id ? <TgDoneForm busy={busy} done={e.done} doneAt={e.doneAt} error={undone === e.id ? ui.notDone : null} lang={lang} onNo={() => ask(e)} onYes={() => void tick(e.id, e.done).then((ok) => { if (ok) setAsked(null) })} ui={ui.form} when={whenOf(e)} /> : null} hint={hint(e)} key={e.id} mark={e.mark} onTick={open ? () => ask(e) : undefined} title={e.title} />)}
           </TgPaperPart>
         )) : failed ? <div className="flex flex-col items-start gap-3" data-block="tg-matter-paper-failed" role="alert"><p data-block="mp1fl">{ui.failed}</p><Button className="h-11" onClick={() => void read()} variant="secondary">{ui.again}</Button></div>
           : <div aria-busy="true" className="flex flex-col gap-3" data-block="tg-matter-paper-wait"><Skeleton className="h-7 w-3/5" /><Skeleton className="h-7 w-4/5" /></div>}

@@ -23,6 +23,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { H2, P } from "@/components/ui/typography"
+import { useClock } from "@/lib/clock.client"
 import { inline } from "@/lib/content/inline"
 import { openOutside } from "../../../_components/tg-location.client"
 import type { OwnArtifact } from "../../../_libs/threads"
@@ -114,6 +115,7 @@ function Panel({ artifact, search, lang, dialogUi, ui, onChange }: { artifact: O
 }
 
 export function TgArtifact({ lang, at, dialogUi, ui }: { lang: string; at: string; dialogUi: AppDialogUi; ui: TreeUi }) {
+  const clock = useClock()
   const [state, setState] = useState<State>({ kind: "loading" })
   const { set: say } = useArtifactMode()
 
@@ -153,7 +155,7 @@ export function TgArtifact({ lang, at, dialogUi, ui }: { lang: string; at: strin
     <div className="flex flex-1 flex-col gap-4" data-block="tg-artifact" data-tg-artifact="ready" {...(live ? { "data-tg-live": "" } : {})}>
       <Panel artifact={artifact} dialogUi={dialogUi} lang={lang} onChange={(a) => { setState({ kind: "ready", artifact: a, search }); say(a.isPublic) }} search={search} ui={ui.artifact} />
       {artifact.cover ? <ArtifactCover alt="" className="rounded-xl border-0" src={`${media.replace("{id}", encodeURIComponent(artifact.cover))}&wide=1`} /> : null}
-      <ArtifactCard artifact={artifact} lang={lang} line={fill(ui.artifact.updated, { when: stampOf(artifact.updatedAt, lang, ui.yesterday) })} media={media} unknown={ui.artifact.unknown}>{live ? <ArtifactLiveBody /> : undefined}</ArtifactCard>
+      <ArtifactCard artifact={artifact} lang={lang} line={fill(ui.artifact.updated, { when: stampOf(artifact.updatedAt, lang, ui.yesterday, clock) })} media={media} unknown={ui.artifact.unknown}>{live ? <ArtifactLiveBody /> : undefined}</ArtifactCard>
       {artifact.faq.length ? (
         <section className="flex flex-col gap-4 rounded-xl bg-[var(--tg-card)] p-4" data-block="tg-artifact-questions">
           <H2 data-block="fup22" variant="ui">{ui.artifact.questions}</H2>
