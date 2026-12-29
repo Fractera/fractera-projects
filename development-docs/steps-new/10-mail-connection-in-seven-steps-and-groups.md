@@ -4,6 +4,14 @@ Pass: main. Branch `mail-foundation` (it already holds `main`). Sources: the dat
 
 **What is seen:** 05–09 (count «из 7») → 83 folders → 84/85/86 Gmail's rules → step 7 = rules (10) with the lock card 87, question 88, red 89 → 94 done → 95 groups in 200 letters; 90–93 a group by hand and by voice; 96–99 a letter's group.
 
+## Two places
+| What is needed | Whose it is | By which road it comes |
+|---|---|---|
+| The day under a letter, a folder's last letter, «сегодня» | the person's | the zone they confirmed, `useClock()` in a page, `personZone` in the engine |
+| Gmail's file of rules | the person's device | the file picker of a page they opened, or a file sent to the chat |
+| The voice of a command | the person's device | the microphone of the Mini App, the transcription of the node |
+| The letters, the groups, the lock | the node | the mail's doors, by the element's key |
+
 ## 1. Where each screen lives (all under `app/[lang]/(protectedLayer)/mail/`, no new route file)
 - 05–09: `widget-dynamic-mail-connect` (`connect`, `steps`), only the count. 83–86, 94: the same widget, new `folders`, `filters`, `done`.
 - 10, 87–89: `widget-dynamic-mail-rules/rules.client` + new `lock.client`. 92, 93: `new-rule.client`. 95: new `sort.client` there, `?sort=1`; its way in is the card «Подобрать правила» and 94.
