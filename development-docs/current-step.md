@@ -315,6 +315,16 @@ Proofs: test:maps 17/17, and with the old command its new test fails (16/17); th
 The whole prebuild and a real build are run by the node at `builder -- merge`. Not deployed, and nothing here needs it: two scripts, two skills,
 a test and the tree's snapshot are read from the main folder, none of them is a part of the site's build.
 
+## Template v0.3.345 (core's order, step 859, 2026-12-29) - TAKEN by the builder (build my9bxrqi29a25f4d)
+Commit «Take the custom template v0.3.345» (91507958): 334 paths (base v0.3.342) - 268 as in the tag, 9 equal already, 57 merged, 23 of them with a conflict. Ours, the product: `README.md`, the landing's
+`en.json` and `ru.json`. The template's, the node's machinery: `thread-timeline` 2.0.0, `TOOLS.json`, `PARTS.json` (built again). Both sides kept: `package.json`, the engine (`loop`, `think`, `live`, `picks`),
+`occurs.mjs`, `lib/mail/face.ts`, the letter's screen, two screens of a matter, `tg-row`, `parts.json`, `projects.mjs`, `args.mjs`, three tests. `lib/cron/moment.cjs` is the node's own file, byte for byte: never touch it.
+New here: every hour goes by the clock the person confirmed. Nobody has confirmed it in this element yet (no `zone.json`), so after a deploy the home asks «Совпадает с вашим?», and until the answer no hour is kept: the words wait.
+Mended in our own code: an act by words moves an hour through the calendar's pen and waits for the clock; `skip`, a day left out of a repeating matter, is asked before the rule of the moment (`skipped` in
+`occurs.mjs`) and goes over with the zones; the letter that is closed, the folders of Gmail and the living checklist counted the day by the device, now by `useClock()`. The guard's old debt is 25 words «your computer», no clock.
+Form of the skills: the plan of step 10 has its table «Two places». `cron.json` needs no hand: `zonesOnce` writes the zones by itself at the first minute after the clock is confirmed.
+Not deployed. Not checked: his own phone and the live calendar.
+
 ## Template v0.3.342 (core's order, step 859, 2026-12-26) - TAKEN by the builder (build my4iekqxf7ae1424)
 Commit «Take the custom template v0.3.342» (c2a7a825): 99 paths (base v0.3.341) - 94 as in the tag (28 of them new), 1 removed (`waits-plate.client.tsx`, nobody here used it), 3 merged with no
 conflict (CLAUDE.md, TOOLS.json, PARTS.json - then built again), 1 with a conflict: `package.json`, the line `prebuild` - both sides kept, this element's seven checks of the living artifact and
