@@ -1,0 +1,13 @@
+{
+  "about": "The same lines in this element’s own code on the day it took the guard. The number only falls.",
+  "total": 25,
+  "owed": {
+    "words": {
+      "app/[lang]/(protectedLayer)/mail/_libs/rules.i18n.ts": 2,
+      "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/landing.i18n.ts": 10,
+      "assets/llms-extra/en/fractera-projects-full-description.md": 11,
+      "lib/aio/llms-extra.generated.json": 1,
+      "lib/aio/llms.ts": 1
+    }
+  }
+}
