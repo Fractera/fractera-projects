@@ -3,6 +3,7 @@ import { uptime } from "node:os"
 import { join } from "node:path"
 import { AGENT_TASK, NODE_NOTICE, TELEGRAM_MESSAGE, dueAt, elementDir, hm, readPlan, seedSchedule, ymd, type CronSchedule, wordsOf } from "./due"
 import dailyProjectReminder from "./events/daily-project-reminder"
+import browserReminder from "./events/browser-reminder"
 import mailReminder from "./events/mail-reminder"
 import starterPageLetter from "./events/starter-page-letter"
 import { personLang, sendToOwner } from "./telegram"
@@ -55,6 +56,7 @@ const EVENTS: Record<string, (s: CronSchedule, bound?: Bound) => Promise<Result>
   "starter-page-letter": starterPageLetter,
   // 1015 (the agreed screen 21): «Напомнить вечером» of an urgent letter — said again only while it still waits
   "mail-reminder": mailReminder,
+  "browser-reminder": browserReminder,
 }
 
 const logFile = () => join(elementDir(), "data", "cron-runs.jsonl")

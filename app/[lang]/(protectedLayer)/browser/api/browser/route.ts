@@ -1,13 +1,11 @@
 // @api the node's browser for this element state journal and the person's own press
 import { NextRequest, NextResponse } from "next/server"
-import { checkInit } from "@/lib/auth/telegram-ticket.mjs"
 import type { BrowserState } from "@/lib/browser/face"
 import { browserCheck, browserDoors, browserState, GATE } from "@/lib/browser/neighbour"
 import { heard } from "@/lib/browser/moved.mjs"
-import { allowed, token } from "@/lib/cron/telegram"
 import { neighbourFetch } from "@/lib/neighbour.mjs"
-import { sendWithButtons } from "@/lib/projects/telegram.mjs"
 import { adminOfMiniApp, fromOwnPage } from "../../../tg/_libs/admin-only"
+import { writeTo } from "../../_libs/link"
 import { signed } from "../../_libs/press"
 
 // «РАБОТА В БРАУЗЕРЕ» (core step 1012-2; Roma, 2026-12-25, Telegram 4664, 4667). The switch, the state and the journal live in the element that gives
@@ -67,15 +65,10 @@ async function pressed(path: string, body: object, token: string, ms: number): P
   } catch { return { status: 502, body: { ok: false, error: "silent" } } }
 }
 
-/** «Пришли ссылку на компьютер»: a message of this element's own bot, to the very person who pressed — Telegram on the computer opens the helper
- *  inside itself. Never the neighbour's page: it would open in a browser. */
-async function link(lang: string, initData: string): Promise<boolean> {
-  const who = checkInit(initData, token(), { allow: allowed() }) as { ok: boolean; user?: string }
-  if (!who.ok || !who.user) return false
-  const ru = lang === "ru"
-  const r = await sendWithButtons(process.env, { chat: who.user, text: ru ? "Откройте это сообщение в Telegram на компьютере и нажмите кнопку: продолжим подключать браузер там." : "Open this message in Telegram on the computer and press the button: we go on connecting the browser there.", buttons: [{ label: ru ? "Подключить браузер" : "Connect the browser", href: `/${lang}/browser/connect` }], max: 1 })
-  return r.ok
-}
+/** «Пришли ссылку на компьютер»: Telegram on the computer opens the helper inside itself. Never the neighbour's page: it would open in a browser. */
+const link = (lang: string, initData: string) => (lang === "ru"
+  ? writeTo(initData, "Откройте это сообщение в Telegram на компьютере и нажмите кнопку: продолжим подключать браузер там.", { label: "Подключить браузер", href: `/${lang}/browser/connect` })
+  : writeTo(initData, "Open this message in Telegram on the computer and press the button: we go on connecting the browser there.", { label: "Connect the browser", href: `/${lang}/browser/connect` }))
 
 export async function POST(req: NextRequest, ctx: { params: Promise<{ lang: string }> }) {
   const who = await adminOfMiniApp(req)

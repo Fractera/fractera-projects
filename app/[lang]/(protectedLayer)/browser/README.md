@@ -9,7 +9,7 @@ screens open inside Telegram and nothing of them leads out of it (4664, 4667). T
 | `/<lang>/tg/settings`, the row «Браузер» | the door to these screens that is always there: is it on, since when, why not (Roma, 4795: «настройки браузера должны жить внутри кнопки настройки») | — |
 | `/<lang>/browser` | the switch «Мой браузер», the live state, the ways on; the sheet «Сначала подключим браузер» | 4, 6 |
 | `/<lang>/browser/why` | every reason, the one that holds now is marked | 5 |
-| `/<lang>/browser/connect` | the helper: the person's Chromes, asked by themselves as the window opens; none of them connected — four steps by the person's word; then one page opened in the chosen one | 1042: 1, 3; the steps as in 8 |
+| `/<lang>/browser/connect` | the helper: one road for everybody, one screen at a time, from the welcome to «Браузер подключён»; a spent limit stops it and it goes on from its step | 1042: 47–50, 52–73 |
 | `/<lang>/browser/journal` | where the agent was in the person's Chrome and what it did | a row of 4 |
 
 ## Where the data lives
@@ -18,9 +18,10 @@ Nothing is kept here. The switch, the state, the journal and the helper's steps 
 («Браузер»); the door `api/browser` asks it through `lib/neighbour.mjs`. No such element on the node — the door says `here: false`, and there
 is no plate and no screen.
 
-The person's own Chromes (core step 1042) come by a second door, `api/chrome`: which are connected, one page opened in the chosen one, its picture.
-It asks the element that gives `chrome-open`; whose Chrome is which is kept here, in `lib/chrome/`. The two doors know nothing of each other.
-The connect window speaks with the second door alone; the older one answers there only words and photos on the steps 1–3, and sends the link to the computer.
+The person's own Chrome (core step 1042, plan 12) comes by a second door, `api/chrome`: which are connected and under which mail, the limit of the subscription, our page with the house opened in the one tried now
+(`(guestLayer)/chrome-page`). It asks the element that gives `chrome-open`; what the person's own presses leave — the chosen Chrome, the switch «Действовать самому», where the road stopped — is kept here, in `lib/chrome/`, and
+«Напомни» is an entry of our calendar. The two doors know nothing of each other. What stands on the road and where a key leads: `lib/chrome/road.mjs`, pure; the pictures: `_libs/pictures.ts`, code and no files.
+The connect window speaks with the second door alone; the older one answers there only typed words and photos up to the word hello.
 
 ## Who may press
 

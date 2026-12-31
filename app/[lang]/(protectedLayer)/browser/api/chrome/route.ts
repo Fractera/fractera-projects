@@ -1,79 +1,93 @@
-// @api the person's own Chromes which are connected a page opened by their press and its picture
+// @api the connection of the person's own Chrome which are connected our page opened by their press the switch the reminder
 import { NextRequest, NextResponse } from "next/server"
 import { chatSql } from "@/lib/chat/server"
-import { askList, askLook, askOpen, askPicture, isChrome, isPicture, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
-import { keepList, keepOpen, lastOf, namesOf, newCode } from "@/lib/chrome/store.mjs"
+import { askList, askLook, askOpen, isChrome, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
+import { remindOfRoad } from "@/lib/chrome/remind.mjs"
+import { KEYS, STORE } from "@/lib/chrome/road.mjs"
+import { keepList, keepMine, keepOpen, keepSelf, keepStop, lastOf } from "@/lib/chrome/store.mjs"
 import { lineOf } from "@/lib/chrome/words.mjs"
+import { zoneHere } from "@/lib/clock.mjs"
+import { elementDirOf } from "@/lib/cron/pen.mjs"
 import { ownId } from "@/lib/own-id"
 import { ownSiteUrl } from "@/lib/own-site"
 import { adminOfMiniApp, fromOwnPage } from "../../../tg/_libs/admin-only"
+import { writeTo } from "../../_libs/link"
 import { signed } from "../../_libs/press"
 
-// THE FIRST LAUNCH OF THE BROWSER OUT OF THE HQ (core step 1042, part 2, plan 11, part A). The element that gives `chrome-open` sees the person's Chromes and opens one page in one of
-// them; this door carries that to the connect window. The older door beside it, `api/browser`, speaks with another element and stays as it is.
+// THE CONNECTION OF THE PERSON'S CHROME (core step 1042, plan 12). The element that gives `chrome-open` sees the person's Chromes and opens one page in one of them; this door carries that to the
+// road of the connect window and keeps the person's own presses. The older door beside it, `api/browser`, speaks with another element and stays as it is.
 //   POST { do: "list", number }                     → an answer of a list; it opens nothing and needs no signature
-//   POST { do: "open", chrome, what, initData, number } → an answer of an opening; one press is one opening. `what`: "site" — fractera.ai, "name" — our own page «Чей это Chrome?»
+//   POST { do: "open", chrome, initData, number }   → an answer of an opening; one press is one opening, always of our own page with the house (`/<lang>/chrome-page`)
 //      `number` — the phone's own, made before it asks: cut in the middle, it looks by it. A page without one (of an older build) gets ours.
+//   POST { do: "mine", chrome } · { do: "self", on } · { do: "stop", stop: { at, until, began } | null }   → { ok }   their «Да, вижу её», the switch, where a spent limit stopped the road
+//   POST { do: "remind", at }                       → { ok }   an entry of our own calendar at that moment, ms
+//   POST { do: "link", initData }                   → { ok }   this element's bot writes them the address of the extension
 //   GET ?look=<number>                              → the same answer by its number, asked again until it is no longer `working`
-//   GET ?last=1                                     → { ok, list, opened } what the last check saw and where a page was opened last; nobody is asked
-//   GET ?picture=<number>&file=page.jpg             → the picture of an opened site
+//   GET ?last=1                                     → { ok, list, mine, self, stop, clock } what is known, nobody is asked; `clock` — the person has said whose hour is theirs
 // An answer: { ok: true, state: "working", number } · { ok: true, state: "done", number, … } · { ok: false, error, line, after? } — `error` is one of `REFUSALS`, `line` is ready to be shown.
-//   a list:     at, account (masked), chromes: [{ id, mail, on }]    none of them `on` — an empty list, which is an answer and not a refusal
-//   an opening: chrome, mail, and for a site host, title, sentence, picture
-// 🔒 The phone names no address: it says «site» or «name», the address is made here. The code of the name page is never told to the phone.
+//   a list:     at, account (masked), limit, chromes: [id]    the newest first; none — an answer and not a refusal
+//   an opening: chrome
+// 🔒 The phone names no address: it is made here, and no code stands in it.
 export const dynamic = "force-dynamic"
 
 const say = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } })
 const refuse = (error: string, lang: string, after: number | null = null) => say({ ok: false, error, line: lineOf(error, lang, after), ...(after ? { after } : {}) }, error === "none" || error === "silent" ? 502 : error === "chair_taken" ? 429 : 409)
 /** Why the core did not sign, in the words of this door. */
 const UNSIGNED: Record<string, string> = { stale: "stale", "not-owner": "not_owner" }
+const LINK: Record<string, { text: string; key: string }> = {
+  ru: { text: "Расширение Claude для Chrome. Откройте эту ссылку на компьютере, в Chrome с нужной почтой:", key: "Продолжить подключение" },
+  en: { text: "The Claude extension for Chrome. Open this link on the computer, in the Chrome with the right mail:", key: "Go on connecting" },
+}
 
 /** The number of the phone; null — it is no number, or one of another kind. */
-const numbered = (given: unknown, kind: "l" | "n" | "o") => (given === undefined ? newNumber(kind) : kindOf(given) === kind ? (given as string) : null)
+const numbered = (given: unknown, kind: "l" | "n") => (given === undefined ? newNumber(kind) : kindOf(given) === kind ? (given as string) : null)
 
 type Said = Awaited<ReturnType<typeof askLook>>
 async function told(said: Said, number: string, lang: string) {
   if (said.state === "working") return say({ ok: true, state: "working", number })
   if (said.state === "refused") return refuse(said.word, lang, said.after)
-  const { answer: a, files } = said, kind = kindOf(number), text = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null)
-  if (kind === "l") {
-    await keepList(chatSql, number, a)
+  if (kindOf(number) === "l") {
+    await keepList(chatSql, number, said.answer)
     return say({ ok: true, state: "done", number, ...(await lastOf(chatSql)).list })
   }
-  const mail = (await namesOf(chatSql)).get(a.chrome) ?? null, base = { ok: true, state: "done", number, chrome: a.chrome, mail }
-  if (kind === "n") return say(base)
-  await keepOpen(chatSql, number, a.chrome)
-  let host: string | null = null
-  try { host = new URL(a.url).hostname } catch { /* it did not say where the tab stands */ }
-  return say({ ...base, host, title: text(a.title), sentence: text(a.sentence), picture: files.find((f) => isPicture(f?.name))?.name ?? null })
+  await keepOpen(chatSql, number, said.answer.chrome)
+  return say({ ok: true, state: "done", number, chrome: said.answer.chrome })
 }
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ lang: string }> }) {
   const who = await adminOfMiniApp(req)
   if (who !== 200) return say({ ok: false }, who)
-  const q = req.nextUrl.searchParams, lang = (await ctx.params).lang, me = ownId()
-  if (q.get("last")) return say({ ok: true, ...(await lastOf(chatSql)) })
+  const q = req.nextUrl.searchParams, lang = (await ctx.params).lang
+  if (q.get("last")) return say({ ok: true, ...(await lastOf(chatSql)), clock: zoneHere().from === "person" })
   const look = q.get("look")
-  if (look !== null) return kindOf(look) ? told(await askLook(look, { me }), look, lang) : say({ ok: false, error: "bad-body" }, 400)
-  const picture = await askPicture(q.get("picture") ?? "", q.get("file") ?? "", { me })
-  if (!picture) return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } })
-  return new NextResponse(picture.body, { headers: { "Content-Type": picture.type, "X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=3600" } })
+  return kindOf(look) ? told(await askLook(look as string, { me: ownId() }), look as string, lang) : say({ ok: false, error: "bad-body" }, 400)
+}
+
+const whole = (v: unknown) => typeof v === "number" && Number.isInteger(v) && v >= 0
+/** Where the limit stopped the road, as the phone tells it: a step of the road and two numbers, nothing else is kept. */
+function stopOf(v: unknown): { at: string; until: number | null; began: number | null } | null {
+  const s = v as { at?: unknown; until?: unknown; began?: unknown } | null
+  return s && typeof s.at === "string" && Object.hasOwn(KEYS, s.at) ? { at: s.at, until: whole(s.until) ? (s.until as number) : null, began: whole(s.began) && (s.began as number) <= 100 ? (s.began as number) : null } : null
 }
 
 export async function POST(req: NextRequest, ctx: { params: Promise<{ lang: string }> }) {
   const who = await adminOfMiniApp(req)
   if (who !== 200) return say({ ok: false }, who)
   if (!fromOwnPage(req)) return say({ ok: false, error: "not-here" }, 403)
-  const lang = (await ctx.params).lang, me = ownId()
-  const b = (await req.json().catch(() => null)) as Record<string, unknown> | null
-  const kind = b?.do === "list" ? "l" : b?.what === "name" ? "n" : "o", number = numbered(b?.number, kind)
-  if (!number) return say({ ok: false, error: "bad-body" }, 400)
+  const lang = (await ctx.params).lang, me = ownId(), bad = () => say({ ok: false, error: "bad-body" }, 400)
+  const b = (await req.json().catch(() => null)) as Record<string, unknown> | null, initData = typeof b?.initData === "string" ? b.initData : ""
+  if (b?.do === "mine") return (await keepMine(chatSql, b.chrome)) ? say({ ok: true }) : bad()
+  if (b?.do === "self") { if (typeof b.on !== "boolean") return bad(); await keepSelf(chatSql, b.on); return say({ ok: true }) }
+  if (b?.do === "stop") { const stop = stopOf(b.stop); if (b.stop !== null && !stop) return bad(); await keepStop(chatSql, stop); return say({ ok: true }) }
+  if (b?.do === "remind") return whole(b.at) && (await remindOfRoad(elementDirOf(), { at: b.at as number, lang })) ? say({ ok: true }) : bad()
+  if (b?.do === "link") { const l = LINK[lang] ?? LINK.en; return (await writeTo(initData, `${l.text}\n${STORE}`, { label: l.key, href: `/${lang}/browser/connect` })) ? say({ ok: true }) : say({ ok: false, error: "not-sent" }, 502) }
+  const number = numbered(b?.number, b?.do === "list" ? "l" : "n")
+  if (!number) return bad()
   if (b?.do === "list") return told(await askList(number, { me }), number, lang)
-  if (b?.do !== "open" || !isChrome(b.chrome) || (b.what !== "site" && b.what !== "name")) return say({ ok: false, error: "bad-body" }, 400)
-  const chrome = b.chrome as string, home = ownSiteUrl()
-  if (b.what === "name" && !home) return refuse("no_address", lang)
-  const s = await signed(typeof b.initData === "string" ? b.initData : "")
+  if (b?.do !== "open" || !isChrome(b.chrome)) return bad()
+  const home = ownSiteUrl()
+  if (!home) return refuse("no_address", lang)
+  const s = await signed(initData)
   if (!s.token) return refuse(UNSIGNED[s.error ?? ""] ?? "no_press", lang)
-  const url = b.what === "name" ? `${home}/${lang}/chrome-name?code=${await newCode(chatSql, chrome)}` : `https://fractera.ai/${lang === "ru" ? "ru" : "en"}`
-  return told(await askOpen(number, { chrome, url, press: s.token, lang }, { me }), number, lang)
+  return told(await askOpen(number, { chrome: b.chrome as string, url: `${home}/${lang === "ru" ? "ru" : "en"}/chrome-page`, press: s.token, lang }, { me }), number, lang)
 }

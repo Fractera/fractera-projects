@@ -520,7 +520,7 @@
             {
               "skill": "chrome-open",
               "from": "provides:chrome-open",
-              "why": "in which Chromes of the person work is possible this minute, and one page opened in the chosen one by their own press, with its picture",
+              "why": "in which Chromes of the person work is possible this minute, and our own page opened in the chosen one by their own press",
               "protocol": "i2i",
               "via": {
                 "kind": "http",
@@ -528,7 +528,7 @@
                 "path": "/api/callers/<this element>/tools/chrome/open",
                 "base": "the core (GET /api/node/pair-key?provides=chrome-open)",
                 "key": "X-Node-Key (the pair key of that neighbour)",
-                "also": "POST …/tools/chrome/list; GET /api/callers/<this element>/jobs/<number> and its picture"
+                "also": "POST …/tools/chrome/list; GET /api/callers/<this element>/jobs/<number>"
               }
             },
             {
@@ -655,7 +655,6 @@
             "/[lang]/design/api/studio",
             "/[lang]/browser/api/browser",
             "/[lang]/browser/api/chrome",
-            "/[lang]/chrome-name/api/name",
             "/[lang]/mail/api/mail",
             "/[lang]/mail/api/talk"
           ],

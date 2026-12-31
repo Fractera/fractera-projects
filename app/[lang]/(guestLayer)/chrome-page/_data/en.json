@@ -1,0 +1,10 @@
+{
+  "title": "Personal HQ",
+  "description": "The page your agent opens in your Chrome, so that you see it on your own screen.",
+  "body": [
+    {
+      "kind": "widget-static-chrome-page",
+      "bid": "cn1k0"
+    }
+  ]
+}

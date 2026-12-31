@@ -30,6 +30,11 @@
       "id": "mail-reminder",
       "name": "A letter once more",
       "description": "The person pressed «Remind me tonight» under an urgent letter in this element's bot (core step 1015): at that minute the node's mail is asked whether the letter still waits; one that was answered or marked is not reminded of, the other is said again with the way to it. No model; the entry names the letter (field «letter») and is made only by that button."
+    },
+    {
+      "id": "browser-reminder",
+      "name": "Go on connecting the browser",
+      "description": "The person pressed «Remind me» while the limit of the Claude subscription was used up or nearly so (core step 1042): at the moment it begins anew this element's bot writes to them once, with the key back to the connection of the browser. No model, no agent woken."
     }
   ],
   "seed": {

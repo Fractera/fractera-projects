@@ -22,7 +22,7 @@ import type { Pictured, RoadUi } from "./road.i18n"
 const PICTURE: Record<Pictured, PictureName> = { avatar: "avatar", menu: "menu", create: "create", mail: "mail", ext: "extension", dots: "dots", store: "store", search: "search", install: "install", confirm: "confirm", authorize: "authorize", before: "before", next: "next", go: "go", hello: "hello", limit: "limit" }
 const pictured = (at: Place["at"]): at is Pictured => at in PICTURE
 /** When a limit begins anew, in words: an hour for the five hours, a day for the week. */
-export type When = { words: string; day: boolean }
+export type When = { words: string; day: boolean; note?: string | null }
 
 const TEXT = "text-pretty text-[16px] leading-[1.45]", QUIET = "text-pretty text-[14.5px] text-(--tg-quiet) leading-[1.45]"
 const KEY = "h-auto min-h-[46px] w-full whitespace-normal rounded-xl px-3 py-2 text-[15px] leading-tight", MAIN = "bg-foreground font-semibold text-background hover:bg-foreground/90", OTHER = "border-(--tg-note)/45 bg-(--tg-card) font-normal"
@@ -31,7 +31,7 @@ const put = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+
 export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, onKey, onTask }: {
   place: Place; ui: RoadUi; pictures: PictureWords; account: string | null; when: When | null
   /** «Действовать самому» as it stands, and a turn of it */
-  self: boolean; onSelf: (on: boolean) => void; onKey: (key: Key) => void; onTask: (words: string) => void
+  self: boolean; onSelf: (on: boolean) => void; onKey: (key: Key, label: string) => void; onTask: (words: string) => void
 }) {
   const at = place.at
   const [marks, setMarks] = useState([false, false])
@@ -72,9 +72,10 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
           {head(ui.almost.title)}
           <div data-block="brrda1">
             <Progress aria-label={ui.almost.bar} className="h-3 bg-muted [&_[data-slot=progress-indicator]]:bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))]" value={used} />
-            <p className="mt-2 flex justify-between gap-3 text-[14px] text-(--tg-quiet) tabular-nums" data-block="brrda2"><span>{put(when?.day ? ui.almost.ofWeek : ui.almost.ofFive, { n: used })}</span><span>{renews(ui.almost.atHour, ui.almost.onDay)}</span></p>
+            <p className="mt-2 flex justify-between gap-3 text-[14px] text-(--tg-quiet) tabular-nums" data-block="brrda2"><span>{put(place.limit?.window === "seven_day" ? ui.almost.ofWeek : ui.almost.ofFive, { n: used })}</span><span>{renews(ui.almost.atHour, ui.almost.onDay)}</span></p>
           </div>
           <p className={cn(TEXT, "text-[15.5px]")} data-block="brrda3">{ui.almost.text}</p>
+          {when?.note ? <p className={QUIET} data-block="brrda4">{when.note}</p> : null}
         </>
       )
     }
@@ -84,6 +85,7 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
         {place.began ? <p className="text-pretty rounded-xl bg-(--tg-tile-orange)/10 px-3.5 py-3 text-[15px] leading-[1.42]" data-block="brrds1">{ui.spent.started[0]}<b>{place.began}%</b>{ui.spent.started[1]}</p> : null}
         {when ? null : <p className={cn(TEXT, "text-[15.5px]")} data-block="brrds2">{ui.spent.unknown}</p>}
         <p className={cn(TEXT, "text-[15.5px]")} data-block="brrds3">{ui.spent.kept}</p>
+        {when?.note ? <p className={QUIET} data-block="brrds4">{when.note}</p> : null}
       </>
     )
     if (at === "account") return head(account ? <>{ui.account.text[0]}<span className="whitespace-nowrap">{account}</span>{ui.account.text[1]}</> : `${ui.account.text[0]}${ui.account.noMail}${ui.account.text[1]}`)
@@ -121,10 +123,10 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
 
   const keys = keysOf(place), main = at === "done" || (at === "spent" && !place.until) ? null : KEYS[at][0], full = pictured(at)
   return (
-    <Card className={cn("gap-3 overflow-visible rounded-2xl bg-(--tg-card) pb-0 text-foreground", full ? "px-2 pt-4" : "px-[18px] pt-5")} data-block="browser-road" data-screen={at}>
+    <Card className={cn("gap-3 overflow-clip rounded-2xl bg-(--tg-card) pb-0 text-foreground", full ? "px-2 pt-4" : "px-[18px] pt-5")} data-block="browser-road" data-screen={at}>
       {inside()}
-      <div className={cn("sticky bottom-(--road-dock,0px) z-10 flex flex-col gap-2.5 rounded-b-2xl bg-(--tg-card) pt-1.5", full ? "px-2 pb-3.5" : "pb-[18px]")} data-block="browser-road-keys">
-        {keys.map((k) => <Button className={cn(KEY, k === main ? MAIN : OTHER)} data-road-key={k} disabled={k === "open" && marks.includes(false)} key={k} onClick={() => onKey(k)} type="button" variant={k === main ? "default" : "outline"}>{label(k)}</Button>)}
+      <div className={cn("sticky bottom-(--road-dock,0px) z-10 flex flex-col gap-2.5 bg-(--tg-card) pt-1.5", full ? "px-2 pb-3.5" : "pb-[18px]")} data-block="browser-road-keys">
+        {keys.map((k) => <Button className={cn(KEY, k === main ? MAIN : OTHER)} data-road-key={k} disabled={k === "open" && marks.includes(false)} key={k} onClick={() => onKey(k, label(k))} type="button" variant={k === main ? "default" : "outline"}>{label(k)}</Button>)}
       </div>
     </Card>
   )
