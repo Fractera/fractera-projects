@@ -1,0 +1,10 @@
+{
+  "title": "Your agent’s browser",
+  "description": "The page your agent opens in a Chrome to ask whose it is.",
+  "body": [
+    {
+      "kind": "widget-dynamic-chrome-name",
+      "bid": "cn1k0"
+    }
+  ]
+}

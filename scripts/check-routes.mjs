@@ -47,6 +47,8 @@ const ALLOWED = new Map([
   ['app/[lang]/(publicLayer)/artifacts/[id]/cover.png/route.ts', 'обложка страницы публичного артефакта, два к одному; приватный — 404 (975)'],
   ['app/[lang]/(publicLayer)/artifacts/[id]/index.md/route.ts', 'markdown-двойник публичного артефакта для агентов (968-G1a-1)'],
   ['app/[lang]/(publicLayer)/artifacts/[id]/snippet.png/route.ts', 'сниппет публичного артефакта для ленты мессенджера (968-G1a-1)'],
+  ['app/[lang]/(guestLayer)/chrome-name/page.tsx', 'the branch chrome-name: «Чей это Chrome?», the page the agent opens in a Chrome of the person; its lock is the one-time code, it is in no search and no map (core step 1042)'],
+  ['app/[lang]/(guestLayer)/chrome-name/api/name/route.ts', 'the door of chrome-name: takes the mail of a Chrome by a one-time code and nothing else; it guards itself (core step 1042)'],
   ['app/api/own-service-props/route.ts', 'паспорт элемента — главная дверь (шаг узла 417; владелец 2026-10-06: «сервер который возвращает этот файл наружу, пока … без ключа»)'],
   ['app/api/a2a/route.ts', 'конечная точка A2A (привязка JSON-RPC, A2A v1.0; владелец 2026-10-05: «сейчас, делай конечную точку A2A»)'],
   ['app/.well-known/agent-card.json/route.ts', 'визитка A2A элемента (спецификация A2A v1.0, шаг узла 406-3)'],

@@ -2430,6 +2430,7 @@
       },
       "usedBy": [
         "_tools/thread-timeline/client/timeline-step.client.tsx",
+        "app/[lang]/(guestLayer)/chrome-name/_widgets/dynamic/widget-dynamic-chrome-name/name.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/clamped-chips.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
@@ -2492,6 +2493,7 @@
         "_tools/tool-person-clock/client/tg-clock.client.tsx",
         "_tools/tool-person-clock/client/tg-zone-list.client.tsx",
         "_tools/voice-input/client/voice-input.client.tsx",
+        "app/[lang]/(guestLayer)/chrome-name/_widgets/dynamic/widget-dynamic-chrome-name/name.client.tsx",
         "app/[lang]/(guestLayer)/guest/_widgets/static/widget-static-guest-account/actions.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-brief.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-colors.client.tsx",
@@ -2728,6 +2730,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(guestLayer)/chrome-name/_widgets/dynamic/widget-dynamic-chrome-name/name.client.tsx",
         "app/[lang]/(publicLayer)/artifacts/page.tsx"
       ]
     },
@@ -3025,6 +3028,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(guestLayer)/chrome-name/_widgets/dynamic/widget-dynamic-chrome-name/name.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-brief.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-colors.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-shape.client.tsx",
@@ -3149,6 +3153,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(guestLayer)/chrome-name/_widgets/dynamic/widget-dynamic-chrome-name/name.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-brief.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/feature-switches.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/field-row.client.tsx",
@@ -3763,6 +3768,7 @@
         "_tools/artifact-design/client/artifact-design.client.tsx",
         "_tools/artifact-markdown/client/artifact-markdown.client.tsx",
         "_tools/thread-timeline/client/thread-timeline.client.tsx",
+        "app/[lang]/(guestLayer)/chrome-name/_widgets/dynamic/widget-dynamic-chrome-name/name.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-brief.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/feature-switches.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/features-editor.client.tsx",

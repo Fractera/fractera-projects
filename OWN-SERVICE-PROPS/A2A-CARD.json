@@ -655,6 +655,7 @@
             "/[lang]/design/api/studio",
             "/[lang]/browser/api/browser",
             "/[lang]/browser/api/chrome",
+            "/[lang]/chrome-name/api/name",
             "/[lang]/mail/api/mail",
             "/[lang]/mail/api/talk"
           ],
