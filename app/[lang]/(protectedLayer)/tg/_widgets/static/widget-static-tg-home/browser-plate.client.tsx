@@ -24,7 +24,8 @@ export type PlateUi = { off: string; offText: string; on: string; turning: strin
 
 const KEY = "h-9 rounded-[9px] px-3 font-semibold text-[length:var(--fs-small)]"
 
-export function BrowserPlate({ lang, ui }: { lang: string; ui: PlateUi }) {
+/** `onTurned` — the switch has just been turned on here: the home reads anew which plate stands (core step 1042). */
+export function BrowserPlate({ lang, ui, onTurned }: { lang: string; ui: PlateUi; onTurned?: () => void }) {
   const { state, look, now, took } = useFreshBrowser(lang)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState("")
@@ -49,7 +50,7 @@ export function BrowserPlate({ lang, ui }: { lang: string; ui: PlateUi }) {
     const r = await press(lang, { do: "on" })
     if (r.state) took(r.state)
     setBusy(false)
-    if (r.ok) return
+    if (r.ok) return onTurned?.()
     if (r.error === "not_ready") router.push(`${href}?connect=1`)
     else setNote(r.error === "stale" || r.error === "no-data" ? ui.stale : ui.failed)
   }

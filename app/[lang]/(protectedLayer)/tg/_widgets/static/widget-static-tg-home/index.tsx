@@ -52,7 +52,7 @@ export function Widget({ lang }: { lang: string }) {
   return (
     <div className="flex flex-col gap-5 pb-10" data-block="tg-home" data-app-column="">
       {/* 1013-2: the home's two questions leave with its first frame, not after its scripts */}
-      <script dangerouslySetInnerHTML={{ __html: earlyStart([{ url: `${base}/api/agent` }, { url: `${base}/api/day`, day: true }, { url: `/${lang}/browser/api/chrome?last=1` }, { url: `${base}/api/waits` }, { url: `/${lang}/mail/api/mail` }, { url: `${base}/api/clock` }]) }} />
+      <script dangerouslySetInnerHTML={{ __html: earlyStart([{ url: `${base}/api/agent` }, { url: `${base}/api/day`, day: true }, { url: `/${lang}/browser/api/chrome?last=1` }, { url: `/${lang}/browser/api/browser` }, { url: `${base}/api/waits` }, { url: `/${lang}/mail/api/mail` }, { url: `${base}/api/clock` }]) }} />
       <TgHead line={ui.line} refresh={ui.refresh} title={elementName(lang)} />
       <div className="flex flex-col gap-6 px-3" data-block="tg-home-body">
         {/* 944-4 (core step 944, Roma 204): while the agent's Claude account stands, the home is ONE screen — why, when, one way out */}
