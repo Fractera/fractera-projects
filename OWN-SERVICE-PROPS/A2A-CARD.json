@@ -518,6 +518,20 @@
               }
             },
             {
+              "skill": "chrome-open",
+              "from": "provides:chrome-open",
+              "why": "in which Chromes of the person work is possible this minute, and one page opened in the chosen one by their own press, with its picture",
+              "protocol": "i2i",
+              "via": {
+                "kind": "http",
+                "method": "POST",
+                "path": "/api/callers/<this element>/tools/chrome/open",
+                "base": "the core (GET /api/node/pair-key?provides=chrome-open)",
+                "key": "X-Node-Key (the pair key of that neighbour)",
+                "also": "POST …/tools/chrome/list; GET /api/callers/<this element>/jobs/<number> and its picture"
+              }
+            },
+            {
               "skill": "areas",
               "from": "provides:areas",
               "why": "the street maps of the areas the person chose — found by words or a point, weighed, loaded and deleted by their press (the screen «Карты»)",
@@ -640,6 +654,7 @@
             "/[lang]/tg/api/transcribe",
             "/[lang]/design/api/studio",
             "/[lang]/browser/api/browser",
+            "/[lang]/browser/api/chrome",
             "/[lang]/mail/api/mail",
             "/[lang]/mail/api/talk"
           ],

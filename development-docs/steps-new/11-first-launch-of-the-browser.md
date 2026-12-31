@@ -41,7 +41,7 @@ A part that goes a third over its price, or a thing that does not go → stop an
 
 ## Contradictions with the old element (stays as it is), smallest remedy
 Nothing vanishes from the home (the person, 26 December, of a plate that went away: «всё исчезло»). The home plate and the settings row keep their places and today's looks, both lead to the connect window, their words come from our own record of the last answer: nothing opened yet → today's look of a browser not connected; opened → «Браузер на связи», the mail, when it was checked.
-«Управление браузером» leads to `/browser`, whose block of the state speaks from the same record; «Проверить сейчас» asks `chrome/list`.
+«Управление браузером» leads to `/browser`, whose part about the state speaks from the same record; «Проверить сейчас» asks `chrome/list`.
 The switch «Мой браузер», `/browser/why`, `/browser/journal` and the bot's word after a change of account stay untouched.
 
 ## Price and limits

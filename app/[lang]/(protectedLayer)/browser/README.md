@@ -18,6 +18,9 @@ Nothing is kept here. The switch, the state, the journal and the helper's steps 
 («Браузер»); the door `api/browser` asks it through `lib/neighbour.mjs`. No such element on the node — the door says `here: false`, and there
 is no plate and no screen.
 
+The person's own Chromes (core step 1042) come by a second door, `api/chrome`: which are connected, one page opened in the chosen one, its picture.
+It asks the element that gives `chrome-open`; whose Chrome is which is kept here, in `lib/chrome/`. The two doors know nothing of each other.
+
 ## Who may press
 
 Only the owner of the node, with a finger, from Telegram: the page sends the launch Telegram signed, the core checks it with this element's

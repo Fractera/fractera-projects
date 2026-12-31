@@ -5,9 +5,10 @@ import type { BrowserState } from "@/lib/browser/face"
 import { browserCheck, browserDoors, browserState, GATE } from "@/lib/browser/neighbour"
 import { heard } from "@/lib/browser/moved.mjs"
 import { allowed, token } from "@/lib/cron/telegram"
-import { coreUrlOf, neighbourFetch } from "@/lib/neighbour.mjs"
+import { neighbourFetch } from "@/lib/neighbour.mjs"
 import { sendWithButtons } from "@/lib/projects/telegram.mjs"
 import { adminOfMiniApp, fromOwnPage } from "../../../tg/_libs/admin-only"
+import { signed } from "../../_libs/press"
 
 // «РАБОТА В БРАУЗЕРЕ» (core step 1012-2; Roma, 2026-12-25, Telegram 4664, 4667). The switch, the state and the journal live in the element that gives
 // `browser-gate`; this door carries them to the screens of the Mini App and keeps no copy.
@@ -26,17 +27,6 @@ import { adminOfMiniApp, fromOwnPage } from "../../../tg/_libs/admin-only"
 export const dynamic = "force-dynamic"
 
 const say = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } })
-
-/** One press of the person, signed by the core; a word of refusal otherwise. */
-async function signed(initData: string): Promise<{ token?: string; error?: string }> {
-  const url = coreUrlOf(), key = process.env.SETTINGS_SECRET?.trim()
-  if (!url || !key) return { error: "no-core" }
-  try {
-    const r = await fetch(`${url}/api/node/press`, { method: "POST", headers: { "x-node-key": key, "content-type": "application/json" }, body: JSON.stringify({ initData }), cache: "no-store", signal: AbortSignal.timeout(5000) })
-    const b = (await r.json().catch(() => null)) as { ok?: boolean; token?: string; reason?: string } | null
-    return b?.ok && b.token ? { token: b.token } : { error: b?.reason ?? `core-${r.status}` }
-  } catch { return { error: "core-silent" } }
-}
 
 /** The step of the helper that holds now — worked out by «Браузер» every time, nothing passed is kept. */
 async function helper(profile: boolean): Promise<Said & { rev?: number }> {
