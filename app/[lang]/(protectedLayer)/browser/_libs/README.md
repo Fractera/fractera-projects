@@ -1,1 +1,1 @@
-# The words of the branch «browser» (`words.i18n.ts`), two languages. What the Mini App's home needs too lives in `lib/browser/` (core step 1012-2).
+# The words of the branch «browser» (`words.i18n.ts`) and its pictures: `pictures.ts` draws the person's Chrome, the store and the extension by code, `pictures.i18n.ts` holds the words inside them (core step 1042, plan 12). Two languages. What the Mini App's home needs too lives in `lib/browser/` (core step 1012-2).
