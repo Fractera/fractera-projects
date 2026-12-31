@@ -15,7 +15,7 @@ import { useTgMenu } from "./tg-shell.client"
  *  972-6: `badge` — what the thing on this screen is now, on the title's own line (an artifact: public or private). */
 type Props = { title: string; line?: string | null; back?: { href: string; label: string } | null; refresh?: string | null; wrap?: boolean; badge?: ReactNode }
 
-/** 912-2: `wrap` — a long title (a chat's) goes on two lines instead of an ellipsis, ☰ stays at its first line. */
+/** 912-2: `wrap` — a long title (a chat's) goes on two lines instead of an ellipsis, ☰ stays at its first line. 1043: its digits are full height, the font's own «00» reads as two letters. */
 export function TgHead({ title, line, back, refresh, wrap, badge }: Props) {
   const menu = useTgMenu()
   const router = useRouter()
@@ -31,7 +31,7 @@ export function TgHead({ title, line, back, refresh, wrap, badge }: Props) {
         <Button aria-label={menu.label} className="size-10 shrink-0 rounded-xl bg-[var(--tg-card)]" onClick={menu.open} size="icon" variant="ghost">
           <Menu aria-hidden className="size-5" />
         </Button>
-        <H1 data-block="k2z11" className={wrap ? "min-w-0 flex-1 py-0.5 text-[length:var(--fs-h2)] text-balance break-words md:text-[length:var(--fs-h2)] lg:text-[length:var(--fs-h2)]" : "min-w-0 flex-1 truncate py-0.5"}>{title}</H1>
+        <H1 data-block="k2z11" className={wrap ? "min-w-0 flex-1 py-0.5 text-[length:var(--fs-h2)] lining-nums text-balance break-words md:text-[length:var(--fs-h2)] lg:text-[length:var(--fs-h2)]" : "min-w-0 flex-1 truncate py-0.5"}>{title}</H1>
         {badge}
         {refresh ? (
           <Button aria-label={refresh} className="size-10 shrink-0 rounded-full bg-[var(--tg-card)] text-primary" onClick={() => { router.refresh(); window.dispatchEvent(new Event("tg-refresh")) }} size="icon" variant="ghost">

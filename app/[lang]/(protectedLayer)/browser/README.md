@@ -5,9 +5,9 @@ screens open inside Telegram and nothing of them leads out of it (4664, 4667). T
 
 | Route | What it shows | Agreed screen |
 |---|---|---|
-| `/<lang>/tg`, the plate under «Сегодня» | the switch «Мой браузер» is off — «Включить», before everything else; else «Перейдите в браузер» with the masked mail of the subscription and «Помочь», two lines, while no Chrome the person has chosen is seen; nothing when it is, and nothing when nobody is signed in to Claude on the node (then the plate of the mail is not shown either). It asks no Chrome and no Claude: it speaks by the last answer. On a node where nobody gives `chrome-open` — the former plate of the element «Браузер» | 46; 25, 26, 27 |
+| `/<lang>/tg`, the plate under «Сегодня» | the switch «Мой браузер» is off and the browser was checked at least once — «Включить», before everything else (a switch nobody ever touched is no refusal, 1043); else «Перейдите в браузер» with the masked mail of the subscription and «Помочь», two lines, while no Chrome the person has chosen is seen; nothing when it is, and nothing when nobody is signed in to Claude on the node (then the plate of the mail is not shown either). It asks no Chrome and no Claude: it speaks by the last answer. On a node where nobody gives `chrome-open` — the former plate of the element «Браузер» | 46; 25, 26, 27 |
 | `/<lang>/tg/settings`, the row «Браузер» | the door to these screens that is always there: is it on, since when, why not (Roma, 4795: «настройки браузера должны жить внутри кнопки настройки») | — |
-| `/<lang>/browser` | the switch «Мой браузер», the live state, the ways on; the sheet «Сначала подключим браузер» | 4, 6 |
+| `/<lang>/browser` | the switch «Мой браузер», the live state, the ways on («Подключить браузер заново» starts the road: there is no choice of browsers, 1043); the sheet «Сначала подключим браузер» | 4, 6 |
 | `/<lang>/browser/why` | every reason, the one that holds now is marked | 5 |
 | `/<lang>/browser/connect` | the helper: one road for everybody, one screen at a time, from the welcome to «Браузер подключён»; a spent limit stops it and it goes on from its step | 1042: 47–50, 52–73 |
 | `/<lang>/browser/journal` | where the agent was in the person's Chrome and what it did | a row of 4 |

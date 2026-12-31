@@ -1,5 +1,9 @@
 # Current step
 
+**Step 13, part R with part 0 ACTIVE (core step 1043), 31 December: the builder builds it** on the branch `build/mybmp2er341a8302`, two commits, then `builder -- merge` into main; no deploy, no real Chrome, no word to the person, one `npm run reply-core` at the very end. What rules: data folder `1043/order-R.md` and the drawings `r1`, `r2`, `r3`. The parts B, C, D of plan 13 are not ordered. The architect's words, verbatim: «настоящие экраны сразу делаю разработку и нативно шаблоне и на вечном штабе».
+- Commit 1, DONE, the small ones: «Включить» only when the switch is off AND the browser was checked once (`lib/chrome/home.mjs`); the head of the home wraps and its digits are full height, so «Личный Штаб 00» is whole at 320 and 390; `/browser` offers no choice of browsers, its key is «Подключить браузер заново»; the field says «напишите». Proof: `npm run test:chrome`, `998-artifact/bench/small43.mjs <390|320>`.
+- **Next action:** commit 2, the road: R1 «Есть ли здесь ваш аккаунт?» after the avatar, R2 «Перейдите в него», R3 «Вкладка открылась рядом» after «Нет, не вижу», R4 the title and the icon of `chrome-page`.
+
 ## Letter to my next session (31 December, 13:30)
 Where I stand: core step 1042 is done and in main (771c19e6), the core deploys it; nothing of it is left to do here. Core step 1043 (the browser's control inside the HQ): PLAN ONLY written, `steps-new/13-control-of-the-browser-inside-the-hq.md` = data folder `1043/plan.md`, reported by `npm run reply-core`. No code until the core sends an agreed plan; then order the builder (`npm run projects -- build product/value "<title>" "<order>"`, the order as a file in `1043/`), merge and deploy only by its word. Language of reports: Russian. No word to the person.
 The person's words, verbatim: «Приступай к этому объёмному режиму работы».
