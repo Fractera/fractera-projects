@@ -7,7 +7,8 @@ For B: the door gives `line` ready to be shown; `keyOf`, `typedLine` of `words.m
 **Part B is built (the same branch, not merged):** the connect window asks the list by itself (`widget-dynamic-browser-connect`, `lib/chrome/door.client.ts`); drawings 1 and 3 stand beside the built screens in `1042/built/`; the report is `1042/done-B.md`. `TgNotice` of the template got two optional places, `whose` and `body`: the template should take them.
 Decided by the builder: on the steps 1-3 «Сделал, проверь» shows the next step at once and asks the list behind it (an empty list takes 50 s, and a person with no extension must reach step 3); a step passed by the person's word is `told`, a ring and not green; from step 4 on the answer is waited for.
 For C: the page saves by its code, the window sees the name through `GET ?last=1` every four seconds and brings the list by itself. The bench: `998-artifact/bench/look11.mjs` with `chrome.mjs`. Known red of the whole prebuild since before part A: `lib/day/say.test.mjs` in other time zones.
-**Next action:** part C, ordered by the session a person talks to.
+The person, 31 December, 08:26, to parts B and C past the week's ceiling: «Продолжать» (go on).
+**Part C is being built (since 08:43).** **Next action:** end part C: `1042/done-C.md`, its picture in `1042/built/`; then the session a person talks to checks it, reports by `npm run reply-core` and stops: the core walks the whole road before D and E.
 
 **Step 1015 ACTIVE, the letters and the matters, part 2, the HQ's side (since 2026-12-27; part 1, commits 1-7, 7b and 9, is accepted by the core).** Roma's yes, card da1ac145: «Да но последовательно , Я думаю там будет медленнее и немножко дороже но зато качество будет
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор»; the drawings, card d29df406: «Да». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-2-task.md`,
