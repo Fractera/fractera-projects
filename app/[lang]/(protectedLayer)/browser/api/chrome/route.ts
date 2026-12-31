@@ -11,8 +11,9 @@ import { signed } from "../../_libs/press"
 
 // THE FIRST LAUNCH OF THE BROWSER OUT OF THE HQ (core step 1042, part 2, plan 11, part A). The element that gives `chrome-open` sees the person's Chromes and opens one page in one of
 // them; this door carries that to the connect window. The older door beside it, `api/browser`, speaks with another element and stays as it is.
-//   POST { do: "list" }                             → an answer of a list; it opens nothing and needs no signature
-//   POST { do: "open", chrome, what, initData }     → an answer of an opening; one press is one opening. `what`: "site" — fractera.ai, "name" — our own page «Чей это Chrome?»
+//   POST { do: "list", number }                     → an answer of a list; it opens nothing and needs no signature
+//   POST { do: "open", chrome, what, initData, number } → an answer of an opening; one press is one opening. `what`: "site" — fractera.ai, "name" — our own page «Чей это Chrome?»
+//      `number` — the phone's own, made before it asks: cut in the middle, it looks by it. A page without one (of an older build) gets ours.
 //   GET ?look=<number>                              → the same answer by its number, asked again until it is no longer `working`
 //   GET ?last=1                                     → { ok, list, opened } what the last check saw and where a page was opened last; nobody is asked
 //   GET ?picture=<number>&file=page.jpg             → the picture of an opened site
@@ -26,6 +27,9 @@ const say = (body: object, status = 200) => NextResponse.json(body, { status, he
 const refuse = (error: string, lang: string, after: number | null = null) => say({ ok: false, error, line: lineOf(error, lang, after), ...(after ? { after } : {}) }, error === "none" || error === "silent" ? 502 : error === "chair_taken" ? 429 : 409)
 /** Why the core did not sign, in the words of this door. */
 const UNSIGNED: Record<string, string> = { stale: "stale", "not-owner": "not_owner" }
+
+/** The number of the phone; null — it is no number, or one of another kind. */
+const numbered = (given: unknown, kind: "l" | "n" | "o") => (given === undefined ? newNumber(kind) : kindOf(given) === kind ? (given as string) : null)
 
 type Said = Awaited<ReturnType<typeof askLook>>
 async function told(said: Said, number: string, lang: string) {
@@ -62,13 +66,14 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ lang: stri
   if (!fromOwnPage(req)) return say({ ok: false, error: "not-here" }, 403)
   const lang = (await ctx.params).lang, me = ownId()
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null
-  if (b?.do === "list") { const number = newNumber("l"); return told(await askList(number, { me }), number, lang) }
+  const kind = b?.do === "list" ? "l" : b?.what === "name" ? "n" : "o", number = numbered(b?.number, kind)
+  if (!number) return say({ ok: false, error: "bad-body" }, 400)
+  if (b?.do === "list") return told(await askList(number, { me }), number, lang)
   if (b?.do !== "open" || !isChrome(b.chrome) || (b.what !== "site" && b.what !== "name")) return say({ ok: false, error: "bad-body" }, 400)
   const chrome = b.chrome as string, home = ownSiteUrl()
   if (b.what === "name" && !home) return refuse("no_address", lang)
   const s = await signed(typeof b.initData === "string" ? b.initData : "")
   if (!s.token) return refuse(UNSIGNED[s.error ?? ""] ?? "no_press", lang)
-  const number = newNumber(b.what === "name" ? "n" : "o")
   const url = b.what === "name" ? `${home}/${lang}/chrome-name?code=${await newCode(chatSql, chrome)}` : `https://fractera.ai/${lang === "ru" ? "ru" : "en"}`
   return told(await askOpen(number, { chrome, url, press: s.token, lang }, { me }), number, lang)
 }
