@@ -1948,7 +1948,7 @@
       },
       "replaces": [],
       "usedBy": [
-        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/connect.client.tsx",
+        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/opened.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-day/first.client.tsx"
       ]
     },
@@ -2433,7 +2433,6 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/clamped-chips.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
-        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/connect.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-why/why.client.tsx",
         "app/[lang]/(protectedLayer)/design/_widgets/dynamic/widget-dynamic-design-skills/skills.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_components/label.client.tsx",
@@ -2514,7 +2513,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/server-table-tools.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
-        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/connect.client.tsx",
+        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/opened.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/top.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-journal/journal.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-why/why.client.tsx",

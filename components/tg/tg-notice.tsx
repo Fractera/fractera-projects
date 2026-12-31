@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils"
 export type NoticeTone = "done" | "need" | "ask" | "stop"
 const BAR: Record<NoticeTone, string> = { done: "bg-(--tg-tile-green)/25", need: "bg-(--tg-tile-orange)/30", ask: "bg-(--tg-tile-blue)/20", stop: "bg-(--tg-tile-gray)/25" }
 
-/** `rows` — its numbers: a word and a value, a hairline above each. `aside` — the hour, at the end of the band. */
-export function TgNotice({ tone, about, aside, title, text, rows, Icon = LockKeyhole, children }: { tone: NoticeTone; about: string; aside?: string | null; title: string; text: string; rows?: { label: string; value: string }[]; Icon?: LucideIcon; children?: ReactNode }) {
+/** `rows` — its numbers: a word and a value, a hairline above each. `aside` — the hour, at the end of the band. `whose` — a second line as strong as the title, `body` — a picture and words between them and the quiet `text` (core step 1042: a page opened in a Chrome). */
+export function TgNotice({ tone, about, aside, title, whose, body, text, rows, Icon = LockKeyhole, children }: { tone: NoticeTone; about: string; aside?: string | null; title: string; whose?: string | null; body?: ReactNode; text: string; rows?: { label: string; value: string }[]; Icon?: LucideIcon; children?: ReactNode }) {
   return (
     <section className="mt-2 w-full overflow-hidden rounded-2xl bg-[var(--tg-card)] shadow-md" data-block="tg-notice" data-tone={tone}>
       <div className={cn("flex items-center justify-between gap-2 px-1.5 py-1.5", BAR[tone])} data-block="tg-notice-bar">
@@ -18,6 +18,8 @@ export function TgNotice({ tone, about, aside, title, text, rows, Icon = LockKey
       </div>
       <div className="flex flex-col gap-0.5 px-3.5 pt-3 pb-3.5" data-block="tg-notice-body">
         <p className="font-semibold text-[length:var(--fs-body)] leading-snug" data-block="tgntc1">{title}</p>
+        {whose ? <p className="truncate font-semibold text-lg leading-snug" data-block="tgntc5">{whose}</p> : null}
+        {body}
         <p className="text-pretty text-[length:var(--fs-body)] text-muted-foreground leading-snug" data-block="tgntc2">{text}</p>
         {rows?.length ? (
           <dl className="mt-2" data-block="tg-notice-rows">

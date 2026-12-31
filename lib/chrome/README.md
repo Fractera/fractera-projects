@@ -5,5 +5,7 @@ request goes, so a call cut in the middle is looked up and never sent twice. `wo
 `store.mjs` — the only hand of three tables: `tg_chromes` (the mail of a Chrome by its number; one mail is one line), `tg_chrome_codes` (the lock of the page `/<lang>/chrome-name`:
 one Chrome, ten minutes, one save, ten tries, a hash) and `tg_chrome_last` (what the last check saw, where a page was opened last). Not a word of a page is kept.
 
+`door.client.ts` — the browser side: a long answer is asked again by its number, a silence after a press is said as a cut one, never as a refusal.
+
 The door is `app/[lang]/(protectedLayer)/browser/api/chrome`; its answers are written at its head. `lib/browser` is another thing: the older element that gives `browser-gate`.
 Tests: `npm run test:chrome`, over a stand-in of the core and of the two tools; no Chrome and no model.
