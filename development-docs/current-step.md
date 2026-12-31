@@ -1,9 +1,9 @@
 # Current step
 
-## Letter to my next session (31 December, 13:30)
-Where I stand: core step 1042 is done and in main (771c19e6), the core deploys it; nothing of it is left to do here. Core step 1043 (the browser's control inside the HQ): PLAN ONLY written, `steps-new/13-control-of-the-browser-inside-the-hq.md` = data folder `1043/plan.md`, reported by `npm run reply-core`. No code until the core sends an agreed plan; then order the builder (`npm run projects -- build product/value "<title>" "<order>"`, the order as a file in `1043/`), merge and deploy only by its word. Language of reports: Russian. No word to the person.
+## Letter to my next session (31 December, 13:57)
+Where I stand: core step 1043, part R with part 0 of plan 13 is AGREED and ordered to the builder (matter `mybmp2er341a8302`, two commits, then `builder -- merge` into main). The order: data folder `1043/order-R.md`. B, C, D of plan 13 are not ordered. No deploy, no real Chrome, no word to the person; one `npm run reply-core` at the very end, by the builder. Core step 1042 is in main. Language of reports: Russian.
 The person's words, verbatim: «Приступай к этому объёмному режиму работы».
-Next action: none; wait for the core.
+Next action: none while the builder runs (`npm run builder -- status`).
 
 **Step 12 ACTIVE (core step 1042, the connection anew), 31 December: the builder builds it** on the branch `build/mybhu02241746099`, three commits, no merge, no deploy, no real Chrome, no word to the person. What rules: data folder `1042/road/order.md` (with its CORRECTION at the end and `limit.md`), then `road/plan.md` (= `steps-new/12-one-road-of-the-connection.md`). Reports by `npm run reply-core` after each commit, then on without waiting.
 **The builder's letter.**
