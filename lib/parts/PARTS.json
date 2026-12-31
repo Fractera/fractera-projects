@@ -1767,6 +1767,7 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/screens.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/themes.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/browser-plate.client.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/plates.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/today.client.tsx"
       ]
     },
@@ -2011,7 +2012,8 @@
       "replaces": [],
       "usedBy": [
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/browser-plate.client.tsx",
-        "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/mail-plate.client.tsx"
+        "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/mail-plate.client.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/plates.client.tsx"
       ]
     },
     {
@@ -2598,6 +2600,7 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/themes.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-waits/feed.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/browser-plate.client.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/plates.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/hq-screen.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-cta.client.tsx",

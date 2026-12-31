@@ -18,7 +18,7 @@ export type BrowserWords = {
 const en: BrowserWords = {
   back: "Back", title: "Work in the browser", line: "The browser of your node",
   mine: { title: "My browser", text: "Visit sites in your Chrome while we talk" },
-  self: { title: "Act by itself in matters", text: "Write to people in your name when you are away. You set the limits in each matter" },
+  self: { title: "Act by itself", text: "Write to people in your name when you are away. For now the choice is only remembered" },
   ready: { title: "Connected", text: "Chrome on the laptop, “{name}”" }, readyNoName: "Chrome on the laptop", checked: "Checked {ago}", claude: "Claude account {account}", checkNow: "Check now",
   notChecked: { title: "I could not check it", text: "“Browser” did not answer. Try once more" },
   checking: { title: "Checking", text: "It takes a few seconds" },
@@ -44,7 +44,7 @@ const en: BrowserWords = {
 const ru: BrowserWords = {
   back: "Назад", title: "Работа в браузере", line: "Браузер вашего узла",
   mine: { title: "Мой браузер", text: "Заходить на сайты в вашем Chrome, пока мы разговариваем" },
-  self: { title: "Действовать самому в делах", text: "Писать людям от вашего имени, когда вас нет рядом. Рамку вы задаёте в каждом деле" },
+  self: { title: "Действовать самому", text: "Писать людям от вашего имени, когда вас нет рядом. Пока выбор только запоминается" },
   ready: { title: "На связи", text: "Chrome на ноутбуке, «{name}»" }, readyNoName: "Chrome на ноутбуке", checked: "Проверено {ago}", claude: "Аккаунт Claude {account}", checkNow: "Проверить сейчас",
   notChecked: { title: "Проверить не вышло", text: "«Браузер» не ответил. Попробуйте ещё раз" },
   checking: { title: "Проверяю", text: "Это несколько секунд" },

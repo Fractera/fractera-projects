@@ -5,7 +5,7 @@ screens open inside Telegram and nothing of them leads out of it (4664, 4667). T
 
 | Route | What it shows | Agreed screen |
 |---|---|---|
-| `/<lang>/tg`, the plate under «Сегодня» | «Браузер выключен · Включить», «Браузер недоступен · Помочь»; on the day it was turned on — one thin line in its place, the way in (4793); then nothing | 25, 26, 27 |
+| `/<lang>/tg`, the plate under «Сегодня» | «Перейдите в браузер» with the masked mail of the subscription and «Помочь», two lines, while no Chrome the person has chosen is seen; nothing when it is, and nothing when nobody is signed in to Claude on the node (then the plate of the mail is not shown either). It asks no Chrome and no Claude: it speaks by the last answer. On a node where nobody gives `chrome-open` — the former plate of the element «Браузер» | 46; 25, 26, 27 |
 | `/<lang>/tg/settings`, the row «Браузер» | the door to these screens that is always there: is it on, since when, why not (Roma, 4795: «настройки браузера должны жить внутри кнопки настройки») | — |
 | `/<lang>/browser` | the switch «Мой браузер», the live state, the ways on; the sheet «Сначала подключим браузер» | 4, 6 |
 | `/<lang>/browser/why` | every reason, the one that holds now is marked | 5 |
@@ -34,6 +34,6 @@ launch — the press is refused. Never add a way round it.
 The Mini App pays for the browser with one small island (`widget-static-tg-home/browser-plate.client.tsx`) and one question asked with its
 first frame; the branch's code loads when it is opened (Telegram 4630). What two branches share is `lib/browser/`.
 
-A row with no code behind it yet carries «скоро»: «Действовать самому в делах», «Мои согласия по сайтам».
+A row with no code behind it yet carries «скоро»: «Мои согласия по сайтам». «Действовать самому» is one value with screen 72 of the connection (`lib/chrome/store.mjs`, `self`): for now it is only remembered.
 
 Build cost: three route files, four data folders, `revalidate = 30`; no page asks anything before hydration except the plate.

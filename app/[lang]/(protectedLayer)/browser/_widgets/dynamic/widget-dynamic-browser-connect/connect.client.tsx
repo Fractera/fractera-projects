@@ -1,6 +1,6 @@
 "use client"
 // @local — the helper that connects the person's Chrome (core step 1042, plan 12): one road for everybody, one screen at a time. What stands and where a key leads is `lib/chrome/road.mjs`; here the presses are carried out:
-// the list of Chromes and one page are asked of the element that gives `chrome-open`, the person's own choices are kept by our door. The key pressed closes its screen and leaves a line of it.
+// the list of Chromes and one page are asked of the element that gives `chrome-open`, the person's own choices are kept by our door. The key pressed closes its screen and leaves a line of it, all but a plain «Дальше».
 // Claude is asked for these two things alone, so the helper speaks at an empty limit too. A question typed by the person is answered as before: up to the word hello by the older element (`browser-gate`), from it on by a line.
 // This talk is kept nowhere. Drawn by the chat tool as every talk of the Mini App; the screen stands in its `bottom`.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
@@ -155,9 +155,26 @@ export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; 
     n.current += 1
     spoke.current = false
     const id = `c${n.current}`
-    setLines((l) => [...l, { id, from: "user", text: ui.chose.replace("{what}", () => label), note: {} }])
+    // a plain «Дальше» says nothing worth a line: five of them in a row pushed the picture down
+    if (key !== "further") setLines((l) => [...l, { id, from: "user", text: ui.chose.replace("{what}", () => label), note: {} }])
     try { await carry(place, key) } finally { working.current = false }
   }, [carry, place, ui])
+
+  /** A task of the last screen: their words go into the HQ's chat of the day and become one matter. One press — one number: pressed again after a break, it finds what was done. */
+  const task = useRef<{ words: string; press: string } | null>(null)
+  const onTask = useCallback(async (words: string) => {
+    if (working.current) return
+    working.current = true
+    if (task.current?.words !== words) task.current = { words, press: crypto.randomUUID() }
+    setBusy(ui.sending)
+    let ok = false
+    try { ok = ((await (await fetch(`/${lang}/tg/api/plan`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ do: "seek", press: task.current.press, text: words }) })).json()) as { ok?: boolean }).ok === true } catch { /* said below */ }
+    working.current = false
+    if (!alive.current) return
+    if (ok) return router.push(`/${lang}/tg/plan`)
+    setBusy(null)
+    add("assistant", ui.notGiven)
+  }, [add, lang, router, ui])
 
   function whenOf(p: Place, at: number): When {
     const c = theClock(), day = p.at === "almost" ? p.limit?.window === "seven_day" : at - now() > FIVE_HOURS
@@ -191,7 +208,7 @@ export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; 
       {/* the keys of a screen stand above the field while it is scrolled, so the box of the talk between them does not scroll by itself: the page does */}
       <div className="flex flex-1 flex-col px-1.5 [&_[data-chat-row]]:scroll-mt-20 [&_[data-block=browser-road]]:scroll-mt-20 [&_[role=log]>div]:overflow-visible! [&_[role=log]]:overflow-visible!" data-block="browser-connect-talk" ref={box}>
         <Chat
-          bottom={place && !busy ? <RoadScreen account={account} key={round} onKey={(k, label) => void onKey(k, label)} onSelf={setSelf} onTask={() => {}} pictures={pictures} place={place} self={self} ui={road} when={end ? whenOf(place, end) : null} /> : null}
+          bottom={place && !busy ? <RoadScreen account={account} key={round} onKey={(k, label) => void onKey(k, label)} onSelf={setSelf} onTask={(words) => void onTask(words)} pictures={pictures} place={place} self={self} ui={road} when={end ? whenOf(place, end) : null} /> : null}
           className="flex-1"
           composerClassName={`${TG_DOCK} -mx-1.5!`}
           keysBusy={busy !== null}

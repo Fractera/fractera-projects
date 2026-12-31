@@ -8,6 +8,7 @@
 // today's notices; the same three items stand in the drawer, first after «Главная». 1006-3: another day by the calendar beside it.
 // 1012-2 (the screens 25–27 agreed in Telegram 4571–4577): the browser's plate between «Сегодня» and the agent, only when it needs the person.
 // 1015 (Roma, 2026-12-26, Telegram 4853, 4857, 4860): under it, apart, the plate of the mail while it is not connected; then «Ждёт вас» — the node's cards, the matters' questions, the letters — and «Уведомления», above the agent.
+// 1042 (the agreed screen 46): the browser's plate says «Перейдите в браузер» while the person's own Chrome is not seen; the home asks our last answer of it and nobody else.
 // 1036-4 (Roma, 2026-12-29, Telegram 5894, 5896; the screens 1–4 agreed in 5939): above «Сегодня» — the clock, until the person says whose hour it is: which day is today depends on it.
 
 import { elementName } from "../../../_libs/element-name"
@@ -35,8 +36,7 @@ import { projectsSummary } from "../../../_libs/projects"
 import { fill, plural } from "../../../_libs/words"
 import { homeUi } from "./ui.i18n"
 import { TgToday } from "./today.client"
-import { BrowserPlate } from "./browser-plate.client"
-import { MailPlateView } from "./mail-plate.client"
+import { HomePlates } from "./plates.client"
 
 /** 951: the tile of a kind of apps — the same on home, in the drawer and in «Настройки». */
 const KIND_ICON: Record<string, string> = { telegram: "send", android: "smartphone", ios: "apple" }
@@ -52,7 +52,7 @@ export function Widget({ lang }: { lang: string }) {
   return (
     <div className="flex flex-col gap-5 pb-10" data-block="tg-home" data-app-column="">
       {/* 1013-2: the home's two questions leave with its first frame, not after its scripts */}
-      <script dangerouslySetInnerHTML={{ __html: earlyStart([{ url: `${base}/api/agent` }, { url: `${base}/api/day`, day: true }, { url: `/${lang}/browser/api/browser` }, { url: `${base}/api/waits` }, { url: `/${lang}/mail/api/mail` }, { url: `${base}/api/clock` }]) }} />
+      <script dangerouslySetInnerHTML={{ __html: earlyStart([{ url: `${base}/api/agent` }, { url: `${base}/api/day`, day: true }, { url: `/${lang}/browser/api/chrome?last=1` }, { url: `${base}/api/waits` }, { url: `/${lang}/mail/api/mail` }, { url: `${base}/api/clock` }]) }} />
       <TgHead line={ui.line} refresh={ui.refresh} title={elementName(lang)} />
       <div className="flex flex-col gap-6 px-3" data-block="tg-home-body">
         {/* 944-4 (core step 944, Roma 204): while the agent's Claude account stands, the home is ONE screen — why, when, one way out */}
@@ -70,8 +70,7 @@ export function Widget({ lang }: { lang: string }) {
           title={ui.today}
           words={tgDayUi(lang)}
         />
-        <BrowserPlate lang={lang} ui={ui.browser} />
-        <MailPlateView lang={lang} ui={ui.mail} />
+        <HomePlates browser={ui.browser} go={ui.go} lang={lang} mail={ui.mail} />
         <TgHomeAgent dialogUi={appDialogUi(lang)} lang={lang} ui={tgAgentUi(lang)} waitUi={tgWaitUi(lang)} />
         <TgIntro ui={tgIntroUi(lang)} />
         <TgGroup>

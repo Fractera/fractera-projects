@@ -16,6 +16,7 @@ import { agoOf } from "@/lib/browser/ago.mjs"
 import { hearMessage, press } from "@/lib/browser/door.client"
 import { cardOf, reasonOf } from "@/lib/browser/face"
 import { useFreshBrowser } from "@/lib/browser/fresh.client"
+import { lastSeen, tell } from "@/lib/chrome/door.client"
 import { type BrowserWords, put } from "../../../_libs/words.i18n"
 
 export function Work({ lang, words: w }: { lang: string; words: BrowserWords }) {
@@ -23,6 +24,7 @@ export function Work({ lang, words: w }: { lang: string; words: BrowserWords }) 
   const [turning, setTurning] = useState<boolean | null>(null) // where the finger has put the switch, until the answer
   const [sheet, setSheet] = useState(false)
   const [note, setNote] = useState("")
+  const [self, setSelf] = useState<boolean | null>(null) // «Действовать самому»; null — not known yet
   const base = `/${lang}/browser`
 
   useEffect(() => {
@@ -30,6 +32,16 @@ export function Work({ lang, words: w }: { lang: string; words: BrowserWords }) 
     if (new URLSearchParams(window.location.search).get("connect") === "1") { setSheet(true); window.history.replaceState(null, "", window.location.pathname) }
     void hearMessage(lang).then((over) => { if (over) tgPost("web_app_close") })
   }, [lang])
+
+  // one value with the last screen but one of the connection (core step 1042): for now the choice is only remembered
+  useEffect(() => { void lastSeen(lang).then((l) => setSelf(l ? l.self : null)) }, [lang])
+  const turnSelf = async (on: boolean) => {
+    setNote("")
+    setSelf(on)
+    if (await tell(lang, { do: "self", on })) return
+    setSelf(!on)
+    setNote(w.failed)
+  }
 
   const turn = async (on: boolean) => {
     setNote("")
@@ -69,7 +81,7 @@ export function Work({ lang, words: w }: { lang: string; words: BrowserWords }) 
         {state.allowed && line.title !== w.checking.title ? <Button className="-mt-2 ml-5 h-9 self-start px-0 font-normal text-[length:var(--fs-body)]" data-block="browser-check-now" onClick={check} type="button" variant="link">{w.checkNow}</Button> : null}
       </div>
       {note ? <p className="px-3.5 text-[length:var(--fs-small)] text-destructive" data-block="browser-note" role="alert">{note}</p> : null}
-      <div className={cn(TG_SETTING, "px-3.5 py-3")} data-block="browser-self"><TgTurn {...w.self} disabled on={false} soon={w.soon} /></div>
+      <div className={cn(TG_SETTING, "px-3.5 py-3")} data-block="browser-self"><TgTurn disabled={self === null} on={self === true} onTurn={(v) => void turnSelf(v)} text={w.self.text} title={w.self.title} /></div>
       <div className="flex flex-col gap-2" data-block="browser-ways">
         <TgWay href={`${base}/connect`} title={w.other} />
         <TgWay soon={w.soon} title={w.consents} />

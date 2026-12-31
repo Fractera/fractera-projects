@@ -7,6 +7,7 @@ import { dayChat } from "@/lib/engine/day-chat.mjs"
 import { comeIn, press, takeUp, write } from "@/lib/engine/desk-door.mjs"
 import { isDay, seenNow, stateOf } from "@/lib/engine/desk.mjs"
 import { matterSheet, tickEvent, untickEvent } from "@/lib/engine/matter-sheet.mjs"
+import { PRESS, seek } from "@/lib/engine/seek.mjs"
 import { personZone } from "@/lib/projects/telegram.mjs"
 import { getNode } from "@/lib/projects/threads.mjs"
 import { adminOfMiniApp, fromOwnPage } from "../../_libs/admin-only"
@@ -22,6 +23,7 @@ import { personOf } from "../../_libs/person"
 //   POST { do: "in", point? }                              → { ok }   they opened it: the bot's button goes, an unanswered question comes over from the day before
 //   POST { do: "offer", offer }                             → { ok, begun }   they came by the key «Запланировать» under an ordinary answer: what it kept becomes a plan, once
 //   POST { do: "write", text, day?, model?, effort?, by?, change? } → { ok, stopped?, erase? }   their words, into the chat of today or of a day ahead; never the router's
+//   POST { do: "seek", press, text }                       → { ok, matter }   a task given by one press on the last screen of the browser's connection (core step 1042): their words here, a matter, one search; `press` — the phone's number of it
 //   POST { do: "press", question, v, place?, keep? }       → { ok, picked?, model? }   one key
 // `seen=1` — the screen itself, open before their eyes, asks: only this marks them present (the bot then sends no way in).
 // Refusals: 400 a bad body · 403 not from this very page · 409 `gone`, `nothing`, `no-button`, `need-place` (with `as`: whose place this key wants) and those of `tg/api/ask`. No thought is waited for: `thinking`
@@ -74,6 +76,11 @@ export async function POST(req: NextRequest) {
       const r = await takeUp(at, { offer: b.offer as string })
       if (r.begun) turnNow()
       return say(r)
+    }
+    if (b?.do === "seek" && PRESS.test(text(b.press, 36) ?? "") && text(b.text, 200)?.trim()) {
+      // the words were pressed on a screen in the language of this address: what is said back is in it too
+      const r = await seek({ ...at, lang: req.nextUrl.pathname.split("/")[1] === "ru" ? "ru" : "en" }, { press: b.press as string, text: b.text as string })
+      return r.ok ? say(r) : say({ ok: false, error: r.why }, 502)
     }
     if (b?.do === "write" && text(b.text, 4000)?.trim()) {
       const r = await write(at, { text: b.text as string, model: text(b.model, 12), effort: text(b.effort, 12), by: b.by === "person" ? "person" : null, change: text(b.change, 64), day: text(b.day, 10) })

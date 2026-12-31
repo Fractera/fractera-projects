@@ -7,7 +7,7 @@ export type ConnectUi = {
   /** while `chrome/list` or `chrome/open` is asked */
   beginning: string; looking: string; opening: string; sending: string; thinking: string
   told: Record<Told, string>; linkSent: string; linkFailed: string; copied: string; notCopied: string
-  remindedAt: string; remindedOn: string; notReminded: string; noClock: string
+  remindedAt: string; remindedOn: string; notReminded: string; noClock: string; notGiven: string
   limit: string; stale: string; noAnswer: string; busy: string; onlyPhoto: string
   chat: ChatUi
   field: { model: string; effort: string; effortShort: string; models: Record<string, string>; efforts: Record<string, string> }
@@ -22,7 +22,7 @@ const en: ConnectUi = {
     foreign: "I do not see this Chrome. Claude answered there under another subscription. Check the mail, first in the extension, then in the profile.",
   },
   linkSent: "Done. The bot has sent you the link: open Telegram on the computer and press it there.", linkFailed: "The message did not go. Try once more or copy the link.", copied: "The link is copied. Open it on the computer.", notCopied: "I could not copy it. Here is the link:",
-  remindedAt: "All right, I will write to you at {when}.", remindedOn: "All right, I will write to you on {when}.", notReminded: "The reminder was not set. Try once more.", noClock: "I do not know your clock yet, so the time is by the clock of your node.",
+  remindedAt: "All right, I will write to you at {when}.", remindedOn: "All right, I will write to you on {when}.", notReminded: "The reminder was not set. Try once more.", noClock: "I do not know your clock yet, so the time is by the clock of your node.", notGiven: "The task did not go. Press it once more.",
   limit: "Claude's limit is used up, so I cannot look at it now. Go on by the buttons.",
   stale: "Telegram's signature is out of date. Close the app and open it again.", noAnswer: "I could not answer now. Go on by the buttons or ask again.", busy: "I am still answering the last question.", onlyPhoto: "I can look only at a photo here.",
   chat: { emptyTitle: "", emptyNote: " ", placeholder: "Answer by a button or write…", send: "Send", attach: "Photo of the screen", place: "Place", event: "Event", forwarded: "from", remove: "Remove" },
@@ -38,7 +38,7 @@ const ru: ConnectUi = {
     foreign: "Этого Chrome я не вижу. Claude там ответил под другой подпиской. Проверьте почту сначала в расширении, потом в профиле.",
   },
   linkSent: "Готово. Бот прислал вам ссылку: откройте Telegram на компьютере и нажмите её там.", linkFailed: "Сообщение не ушло. Попробуйте ещё раз или скопируйте ссылку.", copied: "Ссылка скопирована. Откройте её на компьютере.", notCopied: "Скопировать не вышло. Вот ссылка:",
-  remindedAt: "Хорошо, напишу вам в {when}.", remindedOn: "Хорошо, напишу вам {when}.", notReminded: "Напоминание не записалось. Попробуйте ещё раз.", noClock: "Ваших часов я пока не знаю, поэтому время стоит по часам узла.",
+  remindedAt: "Хорошо, напишу вам в {when}.", remindedOn: "Хорошо, напишу вам {when}.", notReminded: "Напоминание не записалось. Попробуйте ещё раз.", noClock: "Ваших часов я пока не знаю, поэтому время стоит по часам узла.", notGiven: "Просьба не ушла. Нажмите её ещё раз.",
   limit: "Лимит Claude исчерпан, посмотреть сейчас не могу. Продолжайте кнопками.",
   stale: "Подпись Telegram устарела. Закройте приложение и откройте его снова.", noAnswer: "Сейчас не смог ответить. Продолжайте кнопками или спросите ещё раз.", busy: "Ещё отвечаю на прошлый вопрос.", onlyPhoto: "Здесь я смотрю только фото.",
   chat: { emptyTitle: "", emptyNote: " ", placeholder: "Ответь кнопкой или напиши словами…", send: "Отправить", attach: "Фото экрана", place: "Место", event: "Событие", forwarded: "от", remove: "Убрать" },

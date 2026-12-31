@@ -1,13 +1,14 @@
 // @api the connection of the person's own Chrome which are connected our page opened by their press the switch the reminder
 import { NextRequest, NextResponse } from "next/server"
 import { chatSql } from "@/lib/chat/server"
-import { askList, askLook, askOpen, isChrome, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
+import { askList, askLook, askOpen, CHROME, isChrome, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
 import { remindOfRoad } from "@/lib/chrome/remind.mjs"
 import { KEYS, STORE } from "@/lib/chrome/road.mjs"
-import { keepList, keepMine, keepOpen, keepSelf, keepStop, lastOf } from "@/lib/chrome/store.mjs"
+import { keepList, keepMine, keepOpen, keepOut, keepSelf, keepStop, lastOf } from "@/lib/chrome/store.mjs"
 import { lineOf } from "@/lib/chrome/words.mjs"
 import { zoneHere } from "@/lib/clock.mjs"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
+import { neighbourDoor } from "@/lib/neighbour.mjs"
 import { ownId } from "@/lib/own-id"
 import { ownSiteUrl } from "@/lib/own-site"
 import { adminOfMiniApp, fromOwnPage } from "../../../tg/_libs/admin-only"
@@ -23,7 +24,7 @@ import { signed } from "../../_libs/press"
 //   POST { do: "remind", at }                       → { ok }   an entry of our own calendar at that moment, ms
 //   POST { do: "link", initData }                   → { ok }   this element's bot writes them the address of the extension
 //   GET ?look=<number>                              → the same answer by its number, asked again until it is no longer `working`
-//   GET ?last=1                                     → { ok, list, mine, self, stop, clock } what is known, nobody is asked; `clock` — the person has said whose hour is theirs
+//   GET ?last=1                                     → { ok, list, mine, self, out, stop, clock, here } what is known, no Chrome and no Claude is asked; `out` — nobody is signed in to Claude; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`
 // An answer: { ok: true, state: "working", number } · { ok: true, state: "done", number, … } · { ok: false, error, line, after? } — `error` is one of `REFUSALS`, `line` is ready to be shown.
 //   a list:     at, account (masked), limit, chromes: [id]    the newest first; none — an answer and not a refusal
 //   an opening: chrome
@@ -45,6 +46,7 @@ const numbered = (given: unknown, kind: "l" | "n") => (given === undefined ? new
 type Said = Awaited<ReturnType<typeof askLook>>
 async function told(said: Said, number: string, lang: string) {
   if (said.state === "working") return say({ ok: true, state: "working", number })
+  if (said.state === "refused" && said.word === "not_signed_in" && kindOf(number) === "l") await keepOut(chatSql, number)
   if (said.state === "refused") return refuse(said.word, lang, said.after)
   if (kindOf(number) === "l") {
     await keepList(chatSql, number, said.answer)
@@ -54,11 +56,14 @@ async function told(said: Said, number: string, lang: string) {
   return say({ ok: true, state: "done", number, chrome: said.answer.chrome })
 }
 
+/** Does somebody on this node give `chrome-open`? The core alone is asked, and its answer is kept by the process. A silent core — yes: an element is not gone because the core was restarted. */
+const given = () => neighbourDoor(CHROME).then(() => true, (e) => !/no element on this node gives/i.test(String((e as Error)?.message)))
+
 export async function GET(req: NextRequest, ctx: { params: Promise<{ lang: string }> }) {
   const who = await adminOfMiniApp(req)
   if (who !== 200) return say({ ok: false }, who)
   const q = req.nextUrl.searchParams, lang = (await ctx.params).lang
-  if (q.get("last")) return say({ ok: true, ...(await lastOf(chatSql)), clock: zoneHere().from === "person" })
+  if (q.get("last")) return say({ ok: true, ...(await lastOf(chatSql)), clock: zoneHere().from === "person", here: await given() })
   const look = q.get("look")
   return kindOf(look) ? told(await askLook(look as string, { me: ownId() }), look as string, lang) : say({ ok: false, error: "bad-body" }, 400)
 }

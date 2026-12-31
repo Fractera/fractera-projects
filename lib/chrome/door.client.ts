@@ -1,6 +1,7 @@
 "use client"
 // The browser side of `browser/api/chrome` (core step 1042): a long answer is asked again by its number, so no request of the phone lasts over 90 s.
 // An opening carries the launch Telegram signed for this very person; the core signs one press by it. `line` of a refusal comes ready to be shown.
+import { askDoor } from "@/lib/early-door.mjs"
 import type { Limit } from "./road.mjs"
 import { lineOf } from "./words.mjs"
 
@@ -8,13 +9,14 @@ export type Refused = { ok: false; error: string; line: string; after?: number }
 export type Listed = { ok: true; at: number; account: string | null; chromes: string[]; limit: Limit | null }
 export type Opened = { ok: true; number: string; chrome: string }
 export type Stop = { at: string; until: number | null; began: number | null }
-/** What is known with nobody asked. `clock` — the person has said whose hour is theirs. */
-export type Last = { list: Omit<Listed, "ok"> | null; mine: { chrome: string; on: boolean } | null; self: boolean; stop: Stop | null; clock: boolean }
+/** What is known with nobody asked. `out` — nobody is signed in to Claude on the node; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`. */
+export type Last = { list: Omit<Listed, "ok"> | null; mine: { chrome: string; on: boolean } | null; self: boolean; out: boolean; stop: Stop | null; clock: boolean; here: boolean }
 
 const LOOK_EVERY = 3000, LOOK_FOR = 150_000, LOOK_MOST = 20_000
 /** A cut request may still be on its way to the browser (a signature, a key): so many looks its number may be unknown there. */
 const UNHEARD = 5
 export const doorOfChrome = (lang: string) => `/${lang}/browser/api/chrome`
+export const lastOfChrome = (lang: string) => `${doorOfChrome(lang)}?last=1`
 const rest = (ms: number) => new Promise((r) => setTimeout(r, ms))
 type Answer = { ok?: boolean; state?: string; error?: string; line?: string; after?: number }
 
@@ -47,6 +49,6 @@ export const openIn = (lang: string, chrome: string) => whole<Opened>(lang, "n",
 export async function tell(lang: string, body: { do: "mine"; chrome: string } | { do: "self"; on: boolean } | { do: "stop"; stop: Stop | null } | { do: "remind"; at: number } | { do: "link" }): Promise<boolean> {
   try { const r = await fetch(doorOfChrome(lang), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body.do === "link" ? { ...body, initData: launch() } : body) }); return ((await r.json()) as Answer).ok === true } catch { return false }
 }
-export async function lastSeen(lang: string): Promise<Last | null> {
-  try { const b = (await (await fetch(`${doorOfChrome(lang)}?last=1`, { cache: "no-store" })).json()) as { ok?: boolean } & Last; return b.ok ? b : null } catch { return null }
+export async function lastSeen(lang: string, fresh = true): Promise<Last | null> {
+  try { const { body: b } = await askDoor<{ ok?: boolean } & Last>(lastOfChrome(lang), { fresh }); return b?.ok ? b : null } catch { return null }
 }
