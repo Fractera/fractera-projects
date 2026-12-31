@@ -9,7 +9,7 @@ screens open inside Telegram and nothing of them leads out of it (4664, 4667). T
 | `/<lang>/tg/settings`, the row «Браузер» | the door to these screens that is always there: is it on, since when, why not (Roma, 4795: «настройки браузера должны жить внутри кнопки настройки») | — |
 | `/<lang>/browser` | the switch «Мой браузер», the live state, the ways on («Подключить браузер заново» starts the road: there is no choice of browsers, 1043); the sheet «Сначала подключим браузер» | 4, 6 |
 | `/<lang>/browser/why` | every reason, the one that holds now is marked | 5 |
-| `/<lang>/browser/connect` | the helper: one road for everybody, one screen at a time, from the welcome to «Браузер подключён»; a spent limit stops it and it goes on from its step | 1042: 47–50, 52–73 |
+| `/<lang>/browser/connect` | the helper: one road for everybody, one screen at a time, from the welcome to «Браузер подключён»; a spent limit stops it and it goes on from its step. Core step 1043: after the avatar it asks whether the account stands among the profiles of this Chrome already, leads into it name by name, and «Нет, не вижу» shows where the opened tab stands and opens nothing | 1042: 47–50, 52–73; 1043: r1, r2, r3 |
 | `/<lang>/browser/journal` | where the agent was in the person's Chrome and what it did | a row of 4 |
 
 ## Where the data lives

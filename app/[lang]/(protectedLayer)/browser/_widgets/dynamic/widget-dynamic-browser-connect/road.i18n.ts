@@ -1,4 +1,4 @@
-// The words of the road that connects the person's Chrome (core step 1042, plan 12; the agreed screens 47–50 and 52–73): code, never a model, so the helper speaks at an empty limit too. Two languages, as the Mini App's.
+// The words of the road that connects the person's Chrome (core step 1042, plan 12; the agreed screens 47–50 and 52–73; 1043 — r1, r2, r3): code, never a model, so the helper speaks at an empty limit too. Two languages, as the Mini App's.
 import type { Key, Screen } from "@/lib/chrome/road.mjs"
 
 /** A screen that is one picture: the number of the first four, its heading, what a screen reader hears of the picture. */
@@ -15,6 +15,8 @@ export type RoadUi = {
   remindAt: string; remindOn: string
   /** 54: the words with the mail; `noMail` stands in its place when the node did not say it */
   account: { text: [string, string]; noMail: string; needs: string }
+  /** 1043: is their account here — `noMail` stands in the place of `{mail}` when the node did not say it; the switch to it; the tab we opened stands beside */
+  here: { title: string; text: string; noMail: string; alt: string }; into: { title: string; text: string; alt: string }; beside: { title: string; text: string; alt: string }
   link: string
   ready: { title: string; text: string; marks: [string, string] }
   seen: { title: string; alt: string }
@@ -26,7 +28,7 @@ export type Drawn = Exclude<Screen, Pictured>
 const en: RoadUi = {
   keys: {
     start: "Start connecting", why: "Why should I connect the browser?", further: "Next", goOn: "Let us go on", did: "Done", unclear: "I do not understand what “sign in to the account” means", got: "It worked", notGot: "It did not work",
-    chat: "The chat opened", asks: "It asks to sign in", none: "The sign is nowhere", link: "Send the link to the computer", copy: "Copy the link", answered: "It answered", says: "It writes about a limit", open: "Open it", yes: "Yes, I see it", no: "No, I do not see it", home: "Back to the Personal HQ",
+    chat: "The chat opened", asks: "It asks to sign in", none: "The sign is nowhere", link: "Send the link to the computer", copy: "Copy the link", answered: "It answered", says: "It writes about a limit", open: "Open it", yes: "Yes, I see it", no: "No, I do not see it", there: "It is open already", inList: "I see it in the list", absent: "It is not there", right: "The mail is right, next", other: "Not the one, I look at the next", nowYes: "Now I see it", noTab: "There is no such tab", home: "Back to the Personal HQ",
   },
   shown: {
     avatar: { n: 1, title: "Press the round picture at the top right", alt: "The top of a Chrome window, the round picture of the profile is circled" },
@@ -56,6 +58,9 @@ const en: RoadUi = {
   spent: { title: "The limit of the subscription is used up", atHour: "We go on at {when}", onDay: "We go on on {when}", started: ["When we began, ", " were already used. The connection itself takes little."], kept: "All you have done is kept. We go on from this very step.", unknown: "Claude did not say when it renews. Come back later." },
   remindAt: "Remind me at {when}", remindOn: "Remind me on {when}",
   account: { text: ["Open the computer, start Chrome and sign in to the account ", "."], noMail: "with the mail of your Claude subscription", needs: "Needed: {mail}" },
+  here: { title: "Is your account here?", text: "We look for {mail}. Press the round picture and look here:", noMail: "the mail of your Claude subscription", alt: "The menu of the profile: the open account with its mail is circled, and so is the list of the other profiles" },
+  into: { title: "Go to it", text: "Press the name. Another Chrome window opens, check the mail in it.", alt: "The menu of the profile in the new window: the mail you need stands at the top, with a green tick" },
+  beside: { title: "The tab has opened beside", text: "It is the last one, on the right. Press it and you will see the house.", alt: "The strip of tabs, the last tab “Click here” with an orange house is circled" },
   link: "Or open the page of the extension by its link, on the computer.",
   ready: { title: "I will open a tab on your computer", text: "Tick when it is ready", marks: ["I am not using the browser for anything else now", "All the tabs I do not need are closed"] }, // @person — their own computer with their own Chrome
   seen: { title: "Has a tab with this picture opened?", alt: "A tab with an orange house and the words “This is your computer”" }, // @person — their own computer with their own Chrome
@@ -66,7 +71,7 @@ const en: RoadUi = {
 const ru: RoadUi = {
   keys: {
     start: "Начать подключение", why: "Зачем мне подключать браузер?", further: "Дальше", goOn: "Продолжаем", did: "Выполнено", unclear: "Не понимаю, что значит «войти в аккаунт»", got: "Получилось", notGot: "Не получилось",
-    chat: "Чат открылся", asks: "Просит войти", none: "Значка нигде нет", link: "Пришли ссылку на компьютер", copy: "Скопировать ссылку", answered: "Ответил", says: "Пишет про лимит", open: "Открывай", yes: "Да, вижу её", no: "Нет, не вижу", home: "Вернуться в «Личный Штаб»",
+    chat: "Чат открылся", asks: "Просит войти", none: "Значка нигде нет", link: "Пришли ссылку на компьютер", copy: "Скопировать ссылку", answered: "Ответил", says: "Пишет про лимит", open: "Открывай", yes: "Да, вижу её", no: "Нет, не вижу", there: "Он уже открыт", inList: "Вижу его в списке", absent: "Его нет", right: "Почта та, дальше", other: "Не та, смотрю следующий", nowYes: "Теперь вижу", noTab: "Такой вкладки нет", home: "Вернуться в «Личный Штаб»",
   },
   shown: {
     avatar: { n: 1, title: "Нажмите на аватарку справа вверху", alt: "Верх окна Chrome, обведена аватарка" },
@@ -96,6 +101,9 @@ const ru: RoadUi = {
   spent: { title: "Лимит подписки закончился", atHour: "Продолжим в {when}", onDay: "Продолжим {when}", started: ["Когда мы начали, было израсходовано уже ", ". Само подключение тратит немного."], kept: "Всё сделанное сохранено. Продолжим с этого же шага.", unknown: "Когда он обновится, Claude не сказал. Загляните сюда позже." },
   remindAt: "Напомни в {when}", remindOn: "Напомни {when}",
   account: { text: ["Откройте компьютер, запустите Chrome и войдите в аккаунт ", "."], noMail: "с почтой вашей подписки Claude", needs: "Нужна почта {mail}" },
+  here: { title: "Есть ли здесь ваш аккаунт?", text: "Ищем {mail}. Нажмите на аватарку и посмотрите сюда:", noMail: "почту вашей подписки Claude", alt: "Меню профиля: обведены открытый аккаунт с его почтой и список других профилей" },
+  into: { title: "Перейдите в него", text: "Нажмите на имя. Откроется другое окно Chrome, проверьте почту в нём.", alt: "Меню профиля в новом окне: сверху нужная почта с зелёной галочкой" },
+  beside: { title: "Вкладка открылась рядом", text: "Она справа, последняя. Нажмите на неё, и увидите домик.", alt: "Полоса вкладок, обведена последняя вкладка «Нажмите сюда» с оранжевым домиком" },
   link: "Или откройте страницу расширения по прямой ссылке, на компьютере.",
   ready: { title: "Открою вкладку на вашем компьютере", text: "Отметьте, когда будет готово", marks: ["Я сейчас не использую браузер для других дел", "Все неиспользуемые вкладки закрыты"] }, // @person — their own computer with their own Chrome
   seen: { title: "Открылась вкладка с такой картинкой?", alt: "Вкладка с оранжевым домиком и словами «Это ваш компьютер»" }, // @person — their own computer with their own Chrome

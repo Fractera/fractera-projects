@@ -28,7 +28,7 @@ const FRESH = 10 * 60_000
 /** A window of five hours ends sooner than that: a moment further off is named by its day. */
 const FIVE_HOURS = 5 * 3600_000
 /** Which of its own steps the older element is asked about, by the screen of ours; from hello on — nobody. */
-const OLD_STEP: Partial<Record<Place["at"], number>> = { hello: 0, limit: 0, ready: 0, seen: 0, self: 0, done: 0, account: 2, avatar: 2, menu: 2, create: 2, mail: 2, ext: 3, dots: 3, store: 3, search: 3, install: 3, confirm: 3, authorize: 3, before: 3, next: 3, go: 3 }
+const OLD_STEP: Partial<Record<Place["at"], number>> = { hello: 0, limit: 0, ready: 0, seen: 0, beside: 0, self: 0, done: 0, account: 2, avatar: 2, here: 2, into: 2, menu: 2, create: 2, mail: 2, ext: 3, dots: 3, store: 3, search: 3, install: 3, confirm: 3, authorize: 3, before: 3, next: 3, go: 3 }
 const now = () => theClock().now()
 
 export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; ui: ConnectUi; road: RoadUi; pictures: PictureWords; workWord: string }) {

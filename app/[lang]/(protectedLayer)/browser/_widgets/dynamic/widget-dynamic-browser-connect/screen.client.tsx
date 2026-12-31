@@ -1,5 +1,5 @@
 "use client"
-// @local — one screen of the road that connects the person's Chrome (core step 1042, plan 12; the agreed drawings 47–50, 52–73): a card with its heading, its picture and its keys. It decides nothing: the place, the keys and what they do come from outside.
+// @local — one screen of the road that connects the person's Chrome (core step 1042, plan 12; the agreed drawings 47–50, 52–73; 1043 — r1, r2, r3): a card with its heading, its picture and its keys. It decides nothing: the place, the keys and what they do come from outside.
 // 🔒 The keys stand at the bottom of the card and stay in sight above the field while the rest is scrolled (`--road-dock` — the height of the field): on a short phone no key is below the edge.
 import { ChevronRight, Check } from "lucide-react"
 import { type ReactNode, useState } from "react"
@@ -11,7 +11,7 @@ import { Progress } from "@/components/ui/progress"
 import { Switch } from "@/components/ui/switch"
 import { H2 } from "@/components/ui/typography"
 import { TG_SWITCH } from "@/components/tg/tg-settings.client"
-import { KEYS, type Key, keysOf, type Place } from "@/lib/chrome/road.mjs"
+import { KEYS, type Key, keysOf, MAIN as MAIN_OF, type Place } from "@/lib/chrome/road.mjs"
 import { cn } from "@/lib/utils"
 import { Picture } from "../../../_components/picture"
 import type { PictureName } from "../../../_libs/pictures"
@@ -89,6 +89,10 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
       </>
     )
     if (at === "account") return head(account ? <>{ui.account.text[0]}<span className="whitespace-nowrap">{account}</span>{ui.account.text[1]}</> : `${ui.account.text[0]}${ui.account.noMail}${ui.account.text[1]}`)
+    // 1043: is their account among the profiles of this Chrome, how to go to it, and where the tab we opened stands
+    if (at === "here") return <><div data-block="brrdg1">{head(ui.here.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdg2">{put(ui.here.text, { mail: account ?? ui.here.noMail })}</p></div>{draw("here", ui.here.alt)}</>
+    if (at === "into") return <><div data-block="brrdg3">{head(ui.into.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdg4">{ui.into.text}</p></div>{draw("into", ui.into.alt)}</>
+    if (at === "beside") return <><div data-block="brrdg5">{head(ui.beside.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdg6">{ui.beside.text}</p></div>{draw("beside", ui.beside.alt)}</>
     if (at === "ready") return (
       <>
         <div data-block="brrdr1">{head(ui.ready.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdr2">{ui.ready.text}</p></div>
@@ -121,7 +125,7 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
     )
   }
 
-  const keys = keysOf(place), main = at === "done" || (at === "spent" && !place.until) ? null : KEYS[at][0], full = pictured(at)
+  const keys = keysOf(place), main = at === "done" || (at === "spent" && !place.until) ? null : MAIN_OF[at] ?? KEYS[at][0], full = pictured(at)
   return (
     <Card className={cn("gap-3 overflow-clip rounded-2xl bg-(--tg-card) pb-0 text-foreground", full ? "px-2 pt-4" : "px-[18px] pt-5")} data-block="browser-road" data-screen={at}>
       {inside()}
