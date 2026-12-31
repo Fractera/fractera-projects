@@ -1,5 +1,7 @@
 # Current step
 
+**Step 12, PLAN ONLY, written 31 December and waiting for the core (core step 1042, the connection anew).** `steps-new/12-one-road-of-the-connection.md`; it takes the place of plan 11. No code until the core's yes.
+
 **Step 11 ACTIVE (core step 1042, part 2, since 2026-12-31): the first launch of the browser out of the HQ.** The plan `steps-new/11-first-launch-of-the-browser.md` is agreed; its papers lie in the data folder `1042/` (`answers.md` above the rest, `contract.md`, `drawings/`). The lock on the code is open until 3 January, 01:57 UTC.
 **31 December, 09:16: parts A, B, C and the mended test 4f206f5e are in main (9392cdfd), prebuild 180 checks red 0, not deployed; the one line of point 3 is sent. STOPPED: parts D and E wait for the core's order.** The lines below up to step 1015 are the history of the orders, nothing in them is still to do.
 **31 December, about 09:36, the core's check of the live road (before the person's first press), done once:** `chrome/open` with a wrong signature → 403 `press_bad: the press is not signed by the core of this node; press the key again`, 91 ms; the name page's address is `https://kub97.throughsongs.com/ru/chrome-name?code=…`. Reported; nothing mended, stopped.
