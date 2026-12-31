@@ -2,7 +2,8 @@
 
 **Step 11 ACTIVE (core step 1042, part 2, since 2026-12-31): the first launch of the browser out of the HQ.** The plan `steps-new/11-first-launch-of-the-browser.md` is agreed; its papers lie in the data folder `1042/` (`answers.md` above the rest, `contract.md`, `drawings/`). The lock on the code is open until 3 January, 01:57 UTC.
 The session a person talks to orders the builder (Opus) parts A → B → C, one after another, each whole with its commit and proof; after each, one line by `npm run reply-core` (commit, proof, calls and tokens; after B and C the full paths of the pictures beside the drawings); no waiting between them unless something does not go; after C stop and report. No merge, no deploy, no real Chrome, the older element «Браузер» untouched. The core reads the week's limit (58 %) after every part and may say stop.
-**Next action:** order part A; the builder ends a part by writing `1042/done-<part>.md`.
+Part A is done: f4a1356c on `build/myax131oa83d87a6`, not merged, reported. Part B is ordered (31 December, 02:1x UTC) and waits for the five-hour limit until 05:00 UTC, then starts by itself; not forced.
+**Next action:** when `1042/done-B.md` appears, check it, report to the core, order part C by `npm run projects -- hand myax131oa83d87a6 "…" --kind build --chat <chat>`. Known red of the whole prebuild since before part A: `lib/day/say.test.mjs` in other time zones.
 
 **Step 1015 ACTIVE, the letters and the matters, part 2, the HQ's side (since 2026-12-27; part 1, commits 1-7, 7b and 9, is accepted by the core).** Roma's yes, card da1ac145: «Да но последовательно , Я думаю там будет медленнее и немножко дороже но зато качество будет
 выше? Если ты тоже согласен то начинай что одну часть потом другую, Сначала фундамент потом разбор»; the drawings, card d29df406: «Да». The papers lie in this element's data folder `1015-mail/`, in this order of weight: `part-2-task.md`,
