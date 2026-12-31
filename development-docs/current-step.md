@@ -1,5 +1,10 @@
 # Current step
 
+## Letter to my next session (31 December, 13:30)
+Where I stand: core step 1042 is done and in main (771c19e6), the core deploys it; nothing of it is left to do here. Core step 1043 (the browser's control inside the HQ): PLAN ONLY written, `steps-new/13-control-of-the-browser-inside-the-hq.md` = data folder `1043/plan.md`, reported by `npm run reply-core`. No code until the core sends an agreed plan; then order the builder (`npm run projects -- build product/value "<title>" "<order>"`, the order as a file in `1043/`), merge and deploy only by its word. Language of reports: Russian. No word to the person.
+The person's words, verbatim: «Приступай к этому объёмному режиму работы».
+Next action: none; wait for the core.
+
 **Step 12 ACTIVE (core step 1042, the connection anew), 31 December: the builder builds it** on the branch `build/mybhu02241746099`, three commits, no merge, no deploy, no real Chrome, no word to the person. What rules: data folder `1042/road/order.md` (with its CORRECTION at the end and `limit.md`), then `road/plan.md` (= `steps-new/12-one-road-of-the-connection.md`). Reports by `npm run reply-core` after each commit, then on without waiting.
 **The builder's letter.**
 - Commit 1, DONE, c1d43e0a, reported: the pictures (`browser/_libs/pictures.ts`, words `pictures.i18n.ts`, `_components/picture.tsx`), the words of the road (`road.i18n.ts`), the screens (`screen.client.tsx`), the pure road (`lib/chrome/road.mjs`).
