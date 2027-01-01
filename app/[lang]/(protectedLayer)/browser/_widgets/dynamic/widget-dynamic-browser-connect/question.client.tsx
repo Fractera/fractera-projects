@@ -33,20 +33,23 @@ export function Question({ lang, view, ask, ui, quiet, onAnswer, onHold, onSaid 
   const [ticked, setTicked] = useState(() => new Set(ask.options.filter((o) => o.on).map((o) => o.name))), [value, setValue] = useState(""), [fits, setFits] = useState(false), [other, setOther] = useState(false) // `other` — another mail than the account's
   const said = (o: Option) => sayWords(o, tongue, today), asked = sayWords(ask.question, tongue, today)
   const many = ask.kind === "many" && ask.options.length > 0, unknown = ask.kind === "unknown" || asksNothing(ask), own = ask.field && ask.account ? ask.account : null, bare = Boolean(ask.go) && !ask.options.length && !ask.field
-  const button = ask.go ? ask.go.local ?? ask.go.name : "", goLabel = ask.kind === "send" ? ui.send.go : put(ui.send.press, { button })
+  const button = ask.go ? ask.go.local ?? ask.go.name : "", sending = ask.kind === "send", goLabel = sending ? ui.send.go : put(ui.send.press, { button })
   const answerOf = (c: Chosen) => c.passed ? ui.blank : sayChosen(c, tongue, today) ?? (c.none ? ui.none : ui.unread)
 
-  const given = ask.chosen.filter((c) => !c.button), last = ask.chosen.at(-1), broke = quiet ? null : brokeWords(view.broke, lang), first = !last
+  const given = ask.chosen.filter((c) => !c.button), last = ask.chosen.at(-1), inMine = (w: string | null) => (w === ask.question.page ? asked : w === ask.go?.name ? button : w), broke = quiet ? null : brokeWords(view.broke && { ...view.broke, again: inMine(view.broke.again) }, lang), first = !last
   const line = quiet ? <Dot tone="bg-(--tg-tile-orange)" words={view.act === "press" ? ui.pressing : ui.passing} />
+    : view.word ? <p className="text-pretty text-[15.5px] text-destructive leading-[1.4]" data-block="brqstg" role="alert">{waitingLine(view.word, lang, { after: view.after, press: view.act === "press" })}</p>
     : broke ? <div className="flex flex-col gap-1.5" data-block="brqst2" data-show-broke=""><Dot tone="bg-(--tg-tile-orange)" words={broke.title} />{broke.text.map((t) => <p className={HINT} data-block="brqst3" key={t}>{t}</p>)}</div>
       : last ? <Dot words={last.button ? put(ui.pressed, { what: answerOf(last) }) : last.passed ? put(ui.passed, { what: sayWords(last.question, tongue, today) }) : put(last.answers.length || !last.typed ? ui.picked : ui.typed, { what: answerOf(last) })} /> : <Dot words={ui.ruling} />
   const openedAt = ask.chrome.system ? put(ui.openedOn, { system: /^mac/i.test(ask.chrome.system) ? "Mac" : ask.chrome.system }) : ui.opened
-  const heading = other ? ui.mail.title : unknown ? ui.unknown.title : bare ? ui.send.title : asked || ui.noWords
+  const heading = other ? ui.mail.title : unknown ? ui.unknown.title : bare && (sending || !asked) ? ui.send.title : asked || ui.noWords
   const hint = other ? ui.mail.text : unknown || bare ? null : ask.options.length ? ui.hints[ask.kind] : null
   const words = (t: string, id: string) => <p className={cn(TEXT, "break-words")} data-block="brqst4" key={id}>{t}</p>
 
   const key = (name: string, label: ReactNode, main: boolean, press: () => void, id = name, off = false) => <Button className={cn(KEY, "font-semibold", main ? MAIN : OTHER)} data-show-key={name} disabled={quiet || off} key={id} onClick={press} type="button" variant={main ? "default" : "outline"}>{label}</Button>
-  const write = (e: FormEvent) => { e.preventDefault(); const v = value.trim(); if (v && fits && !quiet) onAnswer({ do: "type", value: v }, sayChosen({ question: ask.question, answers: [], text: { page: v, local: null }, typed: true, passed: false, none: false, button: false }, tongue, today) ?? v) }
+  /** A mail is shown masked in the talk too. */
+  const masked = (v: string) => (typeOf(ask) === "email" ? v.replace(/^(.{1,2})[^@]*(?=@)/, "$1…") : v)
+  const write = (e: FormEvent) => { e.preventDefault(); const v = value.trim(); if (v && fits && !quiet) onAnswer({ do: "type", value: v }, sayChosen({ question: ask.question, answers: [], text: { page: masked(v), local: null }, typed: true, passed: false, none: false, button: false }, tongue, today) ?? masked(v)) }
   const takeOwn = (label: string) => onAnswer({ do: "type", value: "account" }, label), typing = ask.field && (!own || other)
 
   const keys: ReactNode[] = []
@@ -64,7 +67,7 @@ export function Question({ lang, view, ask, ui, quiet, onAnswer, onHold, onSaid 
       {unknown && asked ? words(put(ui.unknown.written, { what: asked }), "written") : null}
       {unknown && !asked && ask.other.length ? words(put(ui.unknown.written, { what: ask.other.join(", ") }), "other") : null}
       {unknown ? <p className={HINT} data-block="brqst5">{ui.unknown.text}</p> : null}
-      {bare && !unknown && asked && asked !== button ? words(asked, "page") : null}
+      {bare && sending && asked && asked !== button ? words(asked, "page") : null}
       {hint ? <p className={HINT} data-block="brqst6">{hint}</p> : null}
       {view.ask && !ask.front && !quiet ? words(ui.notFront, "front") : null}
       {ask.options.length && !other ? (
@@ -87,9 +90,8 @@ export function Question({ lang, view, ask, ui, quiet, onAnswer, onHold, onSaid 
           <Input aria-label={ask.field?.name || asked || heading} autoComplete="off" className="h-12 rounded-xl border-(--tg-note)/45 px-3.5 text-[16px] md:text-[16px]" disabled={quiet} id={field} onChange={(e) => { setValue(e.target.value); setFits(e.target.validity.valid) }} placeholder={typeOf(ask) === "email" ? ui.mail.example : undefined} step={ask.field?.type === "number" ? "any" : undefined} type={typeOf(ask)} value={value} />
         </form>
       ) : null}
-      {ask.go && given.length ? <dl data-block="brqstb" data-show-chosen="">{given.map((c, i) => <div className={ROW} data-block="brqstc" key={`${i}-${c.question.page}`}><dt className="min-w-0 break-words text-(--tg-quiet)" data-block="brqstd">{sayWords(c.question, tongue, today)}</dt><dd className="min-w-0 max-w-[60%] break-words text-right font-semibold" data-block="brqste">{answerOf(c)}</dd></div>)}</dl> : null}
-      {ask.go ? <p className={HINT} data-block="brqstf">{put(ui.send.text, { key: goLabel, button })}</p> : null}
-      {view.word && !quiet ? <p className="text-pretty text-[15px] text-destructive leading-[1.4]" data-block="brqstg" role="alert">{waitingLine(view.word, lang, { after: view.after, press: view.act === "press" })}</p> : null}
+      {ask.go && given.length ? <dl data-block="brqstb" data-show-chosen="">{given.map((c, i) => <div className={ROW} data-block="brqstc" key={`${i}-${c.question.page}`}><dt className="min-w-0 flex-1 break-words text-(--tg-quiet)" data-block="brqstd">{sayWords(c.question, tongue, today)}</dt><dd className="max-w-[60%] shrink-0 break-words text-right font-semibold" data-block="brqste">{answerOf(c)}</dd></div>)}</dl> : null}
+      {ask.go ? <p className={HINT} data-block="brqstf">{put(sending ? ui.send.text : ui.send.may, { key: goLabel, button })}</p> : null}
       <div className={cn("sticky bottom-(--road-dock,0px) z-10 flex flex-col gap-2.5 bg-(--tg-card) pb-[18px]", keys.length ? "pt-1.5" : "")} data-block="browser-show-keys">{keys}</div>
     </>
   )

@@ -8,7 +8,7 @@ export type QuestionUi = {
   /** a hint of the kind of a question, where it has one */ hints: Partial<Record<string, string>>
   noWords: string; nothing: string; choose: string; write: string; skip: string
   mail: { own: string; other: string; title: string; text: string; take: string; example: string }
-  send: { title: string; text: string; go: string; press: string; hold: string }
+  send: { title: string; text: string; /** a button that is not the last one */ may: string; go: string; press: string; hold: string }
   unknown: { title: string; written: string; text: string; further: string }
 }
 export type ShowUi = {
@@ -28,7 +28,7 @@ const en: ShowUi = {
     hints: { day: "These are the free days of the site.", time: "These are the free hours of the site.", many: "You can choose several." },
     noWords: "What shall I answer?", nothing: "None of these", choose: "Choose", write: "Type it in", skip: "Skip",
     mail: { own: "the mail of your Claude account", other: "Another mail", title: "Write the address", text: "I will type it in on the site.", take: "Take {mail}", example: "name@example.com" },
-    send: { title: "It only has to be sent", text: "After “{key}” I will press “{button}” on the site.", go: "Send it", press: "Press “{button}”", hold: "Do not send" },
+    send: { title: "It only has to be sent", text: "After “{key}” I will press “{button}” on the site.", may: "The button “{button}” may send everything above.", go: "Send it", press: "Press “{button}”", hold: "Do not send" },
     unknown: { title: "I do not know how to answer this", written: "The site says: {what}", text: "You can answer in the tab yourself or leave it as it is. Then press “Go on”.", further: "Go on" },
   },
   ended: {
@@ -47,7 +47,7 @@ const ru: ShowUi = {
     hints: { day: "Это свободные дни с сайта.", time: "Это свободные часы с сайта.", many: "Можно выбрать несколько." },
     noWords: "Что ответить сайту?", nothing: "Ничего из этого", choose: "Выбрать", write: "Вписать", skip: "Пропустить",
     mail: { own: "почта вашего аккаунта Claude", other: "Другая почта", title: "Напишите адрес", text: "Впишу его на сайте.", take: "Взять {mail}", example: "name@example.com" },
-    send: { title: "Осталось отправить", text: "После «{key}» нажму на сайте кнопку «{button}».", go: "Отправляй", press: "Нажать «{button}»", hold: "Не отправлять" },
+    send: { title: "Осталось отправить", text: "После «{key}» нажму на сайте кнопку «{button}».", may: "Кнопка «{button}» может отправить всё, что выше.", go: "Отправляй", press: "Нажать «{button}»", hold: "Не отправлять" },
     unknown: { title: "Не знаю, как на это ответить", written: "На сайте написано: {what}", text: "Можно ответить самому во вкладке или оставить как есть. Потом нажмите «Дальше».", further: "Дальше" },
   },
   ended: {

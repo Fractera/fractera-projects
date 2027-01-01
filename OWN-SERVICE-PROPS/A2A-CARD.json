@@ -528,7 +528,7 @@
                 "path": "/api/callers/<this element>/tools/chrome/open",
                 "base": "the core (GET /api/node/pair-key?provides=chrome-open)",
                 "key": "X-Node-Key (the pair key of that neighbour)",
-                "also": "POST …/tools/chrome/list, …/tools/chrome/show (a test page filled in and sent by two presses); GET /api/callers/<this element>/jobs/<number>"
+                "also": "POST …/tools/chrome/list, …/tools/chrome/show (a test page led move by move, one press of the person — one move); GET /api/callers/<this element>/jobs/<number>"
               }
             },
             {

@@ -155,7 +155,7 @@ export function Show({ lang, ui, going, on, pick, doors, elsewhere }: {
   }
 
   return (
-    <Card className="gap-3 overflow-clip rounded-2xl bg-(--tg-card) px-[18px] pt-5 pb-0 text-foreground" data-block="browser-road" data-screen="show" data-show={view ? view.phase : "ask"} data-show-move={view?.ask?.move}>
+    <Card className="gap-3 overflow-clip rounded-2xl bg-(--tg-card) px-[18px] pt-5 pb-0 text-foreground" data-block="browser-road" data-screen="show" data-show={!view ? "ask" : held ? "moving" : view.phase} data-show-move={view?.ask?.move}>
       {title ? <RoadHead small words={title} /> : null}
       {body}
       {view?.ask ? null : <div className={cn("sticky bottom-(--road-dock,0px) z-10 flex flex-col gap-2.5 bg-(--tg-card) pb-[18px]", keys.length ? "pt-1.5" : "")} data-block="browser-show-keys">

@@ -1,4 +1,4 @@
-# 14. The choice of the computer and the show by steps (core step 1043, part V) — AGREED; part 1 (A, C, A6, one piece in every opening) BUILT 1 January 2027, part 2 (B, D) waits for the contract of the engine
+# 14. The choice of the computer and the show by steps (core step 1043, part V) — AGREED; part 1 (A, C, A6, one piece in every opening) BUILT 1 January 2027, part 2 (B, D) BUILT the same evening by `1043/contract-steps.md` and `1043/go-on-part2.md`, which beat this plan where they differ (one screen from the engine's answer, no question of a page in the code)
 Order: data folder `1043/order-steps.md`, drawings `signs-1..3`, `steps-1` (screens 2-4), `steps-2`; engine `1043/engine-plan-steps.md`.
 ## 1. The goal, the person's words
 «хочу выбирать среди тех идентификаторов которые итак видны» (6799); «Это должно касаться не только тестовых сайтов а любого управления любым сайтом верно?» (6807); «Весь этот новый кейс отправляй в работу» (6803).
