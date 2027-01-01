@@ -1,5 +1,5 @@
 // ONE PRESS OF THE PERSON, SIGNED BY THE CORE (core steps 1012-2, 1042): the launch Telegram signed for this element's bot goes to the core, the core checks it and that the person
-// owns the node, and signs one press, good for a minute. Three doors of this branch take it: `api/browser`, `api/chrome` and `api/show`. `what` (1043) — the one act the press is for, sha256 in hex: «Отправляй» of a show. This element signs nothing itself.
+// owns the node, and signs one press, good for a minute. Three doors of this branch take it: `api/browser`, `api/chrome` and `api/show`. `what` (1043) — the one act the press is for, sha256 in hex: one move of a show. This element signs nothing itself.
 import { coreUrlOf } from "@/lib/neighbour.mjs"
 
 /** The signature, or a word of refusal. */

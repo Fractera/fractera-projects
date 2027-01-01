@@ -50,6 +50,13 @@ export function personLang(): "ru" | "en" {
   }
 }
 
+/** The language of the person's profile as it was said, whatever it is («pt-br»); null — nobody said it. For a page of somebody else's that speaks more languages than this element does. */
+export function personTongue(): string | null {
+  const d = dir()
+  if (!d) return null
+  try { const { lang } = JSON.parse(readFileSync(join(d, "person.json"), "utf8")) as { lang?: unknown }; return typeof lang === "string" ? lang : null } catch { return null }
+}
+
 /** Отправить текст каждому допущенному. Ответ — для журнала запусков. */
 export async function sendToOwner(text: string): Promise<{ ok: boolean; detail: string }> {
   const t = token()

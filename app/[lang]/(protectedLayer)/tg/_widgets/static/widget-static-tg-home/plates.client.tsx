@@ -26,7 +26,7 @@ export type GoUi = { title: string; noMail: string; help: string; choose: string
 export function HomePlates({ lang, browser, go, mail }: { lang: string; browser: PlateUi; go: GoUi; mail: MailPlateUi }) {
   const { last, is, asked, slow, check } = useBrowserIs(lang)
   const card = is ?? "checking", k = checkWords(lang), ended = last?.check?.runs === false ? last.check : null, href = `/${lang}/browser`, road = `${href}/connect`
-  // a show waits for its person two minutes: the app closed and opened again stands on its screen (1043). Once an opening, so the way home stays open
+  // a show waits for its person five minutes: the app closed and opened again stands on its screen (1043). Once an opening, so the way home stays open
   const router = useRouter(), going = last?.show === true
   useEffect(() => { if (asked && broughtBack() && going) router.replace(road) }, [asked, going, road, router])
   const sign = <MousePointer2 aria-hidden className="size-5 fill-current" />

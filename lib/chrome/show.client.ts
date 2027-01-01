@@ -1,20 +1,21 @@
 "use client"
-// The browser side of `browser/api/show` (core step 1043): the two presses, and the state asked again until its step has ended — never after an answer.
+// The browser side of `browser/api/show` (core step 1043, part V-2): one press — one move, and the state asked again until its step has ended, never after an answer.
 import { askDoor } from "@/lib/early-door.mjs"
 import { launch } from "./door.client"
+import type { Ask, Broke, Words } from "./question.mjs"
+import type { Page } from "./site.mjs"
 import { lineOf } from "./words.mjs"
 
-export type Pick = { service: string } | { place: string; guests: number }
-export type ShowPage = "barbershop" | "restaurant"
-/** `now`, `until` — the server's clock; `came` — this device's own moment when the answer came: what is left is counted from their difference, so a wrong clock changes nothing. */
+export type ShowPage = Page
+/** `now`, `until` — the server's clock; `came` — this device's own moment when the answer came: what is left is counted from their difference, so a wrong clock changes nothing. `tongue` — the language of the person's profile: days and hours are said in it. */
 export type ShowView = {
-  id: string; page: ShowPage; pick: Pick; phase: "filling" | "wait" | "sending" | "done" | "late" | "refused"; now: number; until: number | null; came: number
-  chosen: Record<string, string | number> | null; mail: string | null; front: boolean; picture: boolean; outcome: "sent" | "not_sent" | "unknown" | null; word: string | null; after: number | null
+  id: string; page: ShowPage; tongue: string; phase: "opening" | "asks" | "moving" | "done" | "late" | "refused"; now: number; until: number | null; came: number
+  ask: Ask | null; act: string | null; broke: Broke | null; pressed: boolean; outcome: "told" | "unknown" | "held" | null; said: Words | null; word: string | null; after: number | null
 }
+export type Answered = { do: "pick"; options: string[] } | { do: "type"; value: string } | { do: "skip" } | { do: "press" }
 type Answer = { ok?: boolean; given?: boolean; show?: Omit<ShowView, "came"> | null; error?: string; line?: string }
 const door = (lang: string) => `/${lang}/browser/api/show`
-export const pictureOfShow = (lang: string, id: string) => `${door(lang)}?picture=${id}`
-export const moving = (s: ShowView) => s.phase === "filling" || s.phase === "sending"
+export const moving = (s: ShowView) => s.phase === "opening" || s.phase === "moving"
 /** What is left of a show that waits, ms. */
 export const leftOf = (s: ShowView, now = Date.now()) => Math.max(0, (s.until ?? 0) - s.now - (now - s.came))
 
@@ -29,7 +30,7 @@ export async function lookShow(lang: string): Promise<ShowView | null | undefine
   try { const a = (await (await fetch(`${door(lang)}?wait=1`, { cache: "no-store" })).json()) as Answer; return a.ok ? whole(a) : undefined } catch { return undefined }
 }
 /** One press. A broken answer is told apart from a refusal: the show itself is asked then. */
-export async function pressShow(lang: string, body: { do: "fill"; id: string; page: ShowPage; pick: Pick } | { do: "send"; id: string }): Promise<{ show: ShowView } | { off: string } | { lost: true }> {
+export async function pressShow(lang: string, body: { id: string } & ({ do: "open"; page: ShowPage } | { do: "hold" } | ({ move: string | number } & Answered))): Promise<{ show: ShowView } | { off: string } | { lost: true }> {
   try {
     const a = (await (await fetch(door(lang), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, initData: launch() }) })).json()) as Answer, show = whole(a)
     return a.error === "switched_off" ? { off: a.line ?? lineOf("switched_off", lang) } : show ? { show } : { lost: true }

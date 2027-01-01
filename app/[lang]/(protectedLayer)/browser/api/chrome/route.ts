@@ -8,7 +8,7 @@ import { isOff } from "@/lib/chrome/home.mjs"
 import { askLook, askOpen, chromeGiven, isChrome, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
 import { remindOfRoad } from "@/lib/chrome/remind.mjs"
 import { KEYS, STORE } from "@/lib/chrome/road.mjs"
-import { keepGone, keepList, keepOpen, keepOut, keepSelf, keepStop, keepSwitch, isLive, lastOf, showOf } from "@/lib/chrome/store.mjs"
+import { keepGone, keepList, keepOpen, keepOut, keepSelf, keepStop, keepSwitch, holdsChrome, lastOf, showOf } from "@/lib/chrome/store.mjs"
 import { lineOf } from "@/lib/chrome/words.mjs"
 import { zoneHere } from "@/lib/clock.mjs"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
@@ -134,7 +134,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ lang: stri
   }
   const number = numbered(b?.number, b?.do === "list" ? "l" : "n")
   if (!number) return bad()
-  if (b?.do === "list" || b?.do === "open") { const s = await showOf(chatSql), now = Date.now(); if (isLive(s, now)) return refuse("chair_taken", lang, s?.phase === "wait" ? Math.ceil(((s.until ?? now) - now) / 1000) : null) }
+  if (b?.do === "list" || b?.do === "open") { const s = await showOf(chatSql), now = Date.now(); if (holdsChrome(s, now)) return refuse("chair_taken", lang, s?.phase === "asks" || s?.phase === "done" ? Math.ceil(((s.until ?? now) - now) / 1000) : null) }
   if (b?.do === "list") {
     const r = await beginCheck(checkIo(), { number })
     if (r.held !== undefined) return refuse("chair_taken", lang)

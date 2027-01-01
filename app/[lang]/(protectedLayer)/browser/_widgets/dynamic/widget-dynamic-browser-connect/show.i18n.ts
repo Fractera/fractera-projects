@@ -1,44 +1,60 @@
-// The words of the show that ends the road (core step 1043, the six agreed screens, Telegram 6681). What is said of a refusal — `lib/chrome/show-words.mjs`. What the page itself says (a service, a day, an hour) comes in its own English and is not put into words here.
+// The words of the show that ends the road (core step 1043, part V-2; the agreed drawings steps-1, 2 to 4, and steps-2, and of the earlier ones the choice, the waiting and the end). What is said of a refusal — `lib/chrome/show-words.mjs`, of a break — `lib/chrome/words.mjs`.
+// 🔒 No question, option or title of a page stands here (the architect, 6810): what the page asks comes with the engine's answer, in the person's language. The two sites are named, for the person chooses which one opens.
 import type { ShowPage } from "@/lib/chrome/show.client"
 
-type Ended = { title: string; text: string[] }
+export type QuestionUi = {
+  opened: string; openedOn: string; ruling: string; asks: string; notFront: string; passing: string; pressing: string
+  /** what has just been done on the site */ picked: string; typed: string; passed: string; blank: string; none: string; unread: string
+  /** a hint of the kind of a question, where it has one */ hints: Partial<Record<string, string>>
+  noWords: string; nothing: string; choose: string; write: string; skip: string
+  mail: { own: string; other: string; title: string; text: string; take: string; example: string }
+  send: { title: string; text: string; go: string; press: string; hold: string }
+  unknown: { title: string; written: string; text: string; further: string }
+}
 export type ShowUi = {
   ask: { title: string; text: string }; pages: Record<ShowPage, string>; notNow: string
-  what: { title: string; text: string }; services: Record<string, string>
-  where: string; places: Record<string, string>; guests: string
-  watch: { title: string; text: string; find: string; alt: Record<ShowPage, string>; doing: string }
-  ready: { title: string; alt: string; rows: Record<"service" | "place" | "day" | "time" | "guests" | "mail", string>; left: string; bar: string; notFront: string; sending: string }
-  send: string
-  ended: Record<"sent" | "not_sent" | "unknown", Ended>; noMail: string; other: Record<ShowPage, string>; done: string
-  late: { title: string; text: string }; again: string
+  watch: { title: string; text: string; find: string; doing: string }
+  question: QuestionUi
+  ended: { told: { title: string; text: string }; unknown: { title: string; text: string }; held: { title: string; text: string } }; other: Record<ShowPage, string>; done: string
+  late: { title: string; pressed: string; text: string }; again: string
 }
 
 const en: ShowUi = {
   ask: { title: "The browser is connected. Shall I show you how I work?", text: "The booking will not be real: these are our test pages. There is nothing to pay." }, pages: { barbershop: "To the test barbershop", restaurant: "To the test restaurant" }, notNow: "Not now",
-  what: { title: "What shall I book for you?", text: "I will take the first free day and time." }, services: { Haircut: "Haircut", Styling: "Styling", "Haircut + styling": "Haircut and styling" },
-  where: "Where is the table?", places: { Outside: "Outside", Inside: "Inside" }, guests: "For how many people?",
-  watch: { title: "Look at Chrome", text: "Stay on the tab that opened. The circle shows where I press.", find: "Don't see the tab? It is the last one on the right.", alt: { barbershop: "The page of the test barbershop, a circle stands on the chosen service", restaurant: "The page of the test restaurant, a circle stands on the chosen table" }, doing: "I am choosing and typing in the mail. It usually takes about a minute." },
-  ready: { title: "All is ready, it only has to be sent", alt: "The page in your Chrome, filled in", rows: { service: "Service", place: "Table", day: "Day", time: "Time", guests: "Guests", mail: "Mail" }, left: "The booking waits for you {left} more", bar: "How long the booking still waits", notFront: "The tab stands behind another one: go to it in Chrome.", sending: "Sending it" },
-  send: "Send it",
+  watch: { title: "Look at Chrome", text: "Stay on the tab that opens. What the site asks will come here, and your answers I will press there.", find: "Don't see the tab? It is the last one on the right.", doing: "I am opening the site. It usually takes up to half a minute." },
+  question: {
+    opened: "The site is open in your Chrome", openedOn: "The site is open in Chrome on {system}", ruling: "I lead the browser. Look at the screen", asks: "The site asks: {what}", notFront: "The tab stands behind another one: go to it in Chrome.", passing: "I am giving your answer to the site", pressing: "I am pressing the button on the site",
+    picked: "Chosen on the site: {what}", typed: "Typed in on the site: {what}", passed: "Left without an answer: {what}", blank: "no answer", none: "none of these", unread: "answered, look at the site",
+    hints: { day: "These are the free days of the site.", time: "These are the free hours of the site.", many: "You can choose several." },
+    noWords: "What shall I answer?", nothing: "None of these", choose: "Choose", write: "Type it in", skip: "Skip",
+    mail: { own: "the mail of your Claude account", other: "Another mail", title: "Write the address", text: "I will type it in on the site.", take: "Take {mail}", example: "name@example.com" },
+    send: { title: "It only has to be sent", text: "After “{key}” I will press “{button}” on the site.", go: "Send it", press: "Press “{button}”", hold: "Do not send" },
+    unknown: { title: "I do not know how to answer this", written: "The site says: {what}", text: "You can answer in the tab yourself or leave it as it is. Then press “Go on”.", further: "Go on" },
+  },
   ended: {
-    sent: { title: "The letter is sent", text: ["Check {mail}, and look into spam too. The letter says that it was a test.", "I can work on other sites in the same way when you allow it."] },
-    not_sent: { title: "The booking went through, but the letter did not", text: ["No more than two letters a day go to one address."] },
-    unknown: { title: "I do not know whether the letter went", text: ["Look at the tab in Chrome and into your mail. I will not send it a second time by myself."] },
-  }, noMail: "the mail of your Claude subscription", other: { barbershop: "Show the barbershop", restaurant: "Show the restaurant" }, done: "Done",
-  late: { title: "The time is over, nothing was sent", text: "The booking waited two minutes. The page is still in Chrome, you can close it." }, again: "Show it again",
+    told: { title: "The site has answered", text: "I can work on other sites in the same way when you allow it." },
+    unknown: { title: "I do not know what the site answered", text: "The button may have been pressed. Look at the tab and into your mail. I will not press it a second time." },
+    held: { title: "Nothing more was pressed", text: "I left the last button of the site alone. The tab can be closed." },
+  }, other: { barbershop: "Show the barbershop", restaurant: "Show the restaurant" }, done: "Done",
+  late: { title: "The time is over, nothing was sent", pressed: "The time is over", text: "The site waited for your answer five minutes. The tab can be closed." }, again: "Show it again",
 }
 const ru: ShowUi = {
   ask: { title: "Браузер подключён. Показать, как я работаю?", text: "Запись будет ненастоящей: это наши тестовые страницы. Платить не придётся." }, pages: { barbershop: "В тестовую парикмахерскую", restaurant: "В тестовый ресторан" }, notNow: "Не сейчас",
-  what: { title: "На что вас записать?", text: "День и время возьму первые свободные." }, services: { Haircut: "Стрижка", Styling: "Укладка", "Haircut + styling": "Стрижка и укладка" },
-  where: "Где столик?", places: { Outside: "На улице", Inside: "Внутри" }, guests: "На сколько человек?",
-  watch: { title: "Смотрите на Chrome", text: "Останьтесь на открытой вкладке. Круг показывает, куда я нажимаю.", find: "Не видите вкладку? Она справа, последняя.", alt: { barbershop: "Страница тестовой парикмахерской, круг стоит на выбранной услуге", restaurant: "Страница тестового ресторана, круг стоит на выбранном столике" }, doing: "Выбираю и вписываю почту. Обычно это около минуты." },
-  ready: { title: "Всё готово, осталось отправить", alt: "Заполненная страница в вашем Chrome", rows: { service: "Услуга", place: "Столик", day: "День", time: "Время", guests: "Гостей", mail: "Почта" }, left: "Запись подождёт вас ещё {left}", bar: "Сколько ещё подождёт запись", notFront: "Вкладка стоит за другой: перейдите к ней в Chrome.", sending: "Отправляю" },
-  send: "Отправляй",
+  watch: { title: "Смотрите на Chrome", text: "Останьтесь на открытой вкладке. Вопросы сайта придут сюда, а ваши ответы я нажму там.", find: "Не видите вкладку? Она справа, последняя.", doing: "Открываю сайт. Обычно это до половины минуты." },
+  question: {
+    opened: "Сайт открыт в вашем Chrome", openedOn: "Сайт открыт в Chrome на {system}", ruling: "Управляю браузером. Смотрите на экран", asks: "Сайт спрашивает: {what}", notFront: "Вкладка стоит за другой: перейдите к ней в Chrome.", passing: "Передаю ваш ответ сайту", pressing: "Нажимаю кнопку на сайте",
+    picked: "На сайте выбрано: {what}", typed: "На сайте вписано: {what}", passed: "Оставили без ответа: {what}", blank: "без ответа", none: "ничего из этого", unread: "ответ дан, посмотрите на сайте",
+    hints: { day: "Это свободные дни с сайта.", time: "Это свободные часы с сайта.", many: "Можно выбрать несколько." },
+    noWords: "Что ответить сайту?", nothing: "Ничего из этого", choose: "Выбрать", write: "Вписать", skip: "Пропустить",
+    mail: { own: "почта вашего аккаунта Claude", other: "Другая почта", title: "Напишите адрес", text: "Впишу его на сайте.", take: "Взять {mail}", example: "name@example.com" },
+    send: { title: "Осталось отправить", text: "После «{key}» нажму на сайте кнопку «{button}».", go: "Отправляй", press: "Нажать «{button}»", hold: "Не отправлять" },
+    unknown: { title: "Не знаю, как на это ответить", written: "На сайте написано: {what}", text: "Можно ответить самому во вкладке или оставить как есть. Потом нажмите «Дальше».", further: "Дальше" },
+  },
   ended: {
-    sent: { title: "Письмо отправлено", text: ["Проверьте {mail}, загляните и в спам. В письме сказано, что это был тест.", "Так же я смогу работать на других сайтах, когда вы это разрешите."] },
-    not_sent: { title: "Запись прошла, а письмо не ушло", text: ["На один адрес уходит не больше двух писем в сутки."] },
-    unknown: { title: "Не знаю, ушло ли письмо", text: ["Посмотрите на вкладку в Chrome и в почту. Второй раз сам не отправлю."] },
-  }, noMail: "почту вашей подписки Claude", other: { barbershop: "Показать парикмахерскую", restaurant: "Показать ресторан" }, done: "Готово",
-  late: { title: "Время вышло, ничего не отправлено", text: "Запись ждала две минуты. Страница осталась в Chrome, её можно закрыть." }, again: "Показать ещё раз",
+    told: { title: "Сайт ответил", text: "Так же я смогу работать на других сайтах, когда вы это разрешите." },
+    unknown: { title: "Не знаю, что ответил сайт", text: "Кнопка могла быть нажата. Посмотрите во вкладку и в почту. Второй раз сам не нажму." },
+    held: { title: "Больше ничего не нажимал", text: "Последнюю кнопку на сайте не тронул. Вкладку можно закрыть." },
+  }, other: { barbershop: "Показать парикмахерскую", restaurant: "Показать ресторан" }, done: "Готово",
+  late: { title: "Время вышло, ничего не отправлено", pressed: "Время вышло", text: "Сайт ждал вашего ответа пять минут. Вкладку можно закрыть." }, again: "Показать ещё раз",
 }
 export const showUi = (lang: string): ShowUi => (lang === "ru" ? ru : en)
