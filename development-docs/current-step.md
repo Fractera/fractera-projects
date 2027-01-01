@@ -9,10 +9,9 @@
 - Proof: `npm run test:chrome` (21), `road43.mjs <390|320> [ru|en]` and `look42.mjs` in `998-artifact/bench/`; spoiled («Нет» opens again) both are red, the count of openings is two. The pictures: `1043/built/`. Not tried: a real Chrome.
 - **Next action:** `builder -- merge` into main, one `npm run reply-core`, then nothing: the deploy is the core's.
 
-## Letter to my next session (31 December, 13:57)
-Where I stand: core step 1043, part R with part 0 of plan 13 is AGREED and ordered to the builder (matter `mybmp2er341a8302`, two commits, then `builder -- merge` into main). The order: data folder `1043/order-R.md`. B, C, D of plan 13 are not ordered. No deploy, no real Chrome, no word to the person; one `npm run reply-core` at the very end, by the builder. Core step 1042 is in main. Language of reports: Russian.
-The person's words, verbatim: «Приступай к этому объёмному режиму работы».
-The builder is done; its letter stands above. Next action: none, the deploy is the core's.
+## Letter to my next session (1 January)
+Where I stand: core step 1043, part R is built and in main (fc5639b5). Part W (the browser's widget always on the home, one state on three screens) is agreed (Telegram 6674) and goes to the builder; its order: data folder `1043/order-W.md`. Stand-in only, merge into main, no deploy; one `npm run reply-core` at the end, by the builder. Language of reports: Russian.
+Next action: none while the builder runs (`npm run builder -- status`).
 
 **Step 12 ACTIVE (core step 1042, the connection anew), 31 December: the builder builds it** on the branch `build/mybhu02241746099`, three commits, no merge, no deploy, no real Chrome, no word to the person. What rules: data folder `1042/road/order.md` (with its CORRECTION at the end and `limit.md`), then `road/plan.md` (= `steps-new/12-one-road-of-the-connection.md`). Reports by `npm run reply-core` after each commit, then on without waiting.
 **The builder's letter.**
