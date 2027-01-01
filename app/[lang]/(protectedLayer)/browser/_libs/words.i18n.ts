@@ -9,6 +9,8 @@ export type BrowserWords = {
   /** the switch is off and the last look found the browser not ready (the agreed screen 6). `choose` has no sentence: the road connects one Chrome and offers no choice (core step 1043) */
   notYet: string; lack: Record<Reason, string>
   why: Record<Reason, Said>; seenAs: string; now: string; whyTitle: string; whyLine: string; whyWork: string
+  /** core step 1043, part W: the state by the element that gives `chrome-open`; `checkedWhen` — after the mail; `asking` — a list takes that long */
+  connected: string; off: Said; checkedWhen: string; neverChecked: string; asking: string
   other: string; consents: string; journal: string; soon: string
   connect: Said; later: string; help: string
   silent: string; again: string; stale: string; failed: string; notOwner: string
@@ -34,6 +36,7 @@ const en: BrowserWords = {
     claude_limit: { title: "Claude's limit is used up", text: "I go on when it renews" },
   },
   seenAs: "The extension is there, but not signed in as {account}", now: "now", whyTitle: "Not now", whyLine: "My browser", whyWork: "Everything is ready: there is no reason to stop now",
+  connected: "Connected", off: { title: "The browser is off", text: "You can turn it on at any moment" }, checkedWhen: "checked {when}", neverChecked: "It was never checked", asking: "It takes about ten seconds",
   other: "Connect the browser anew", consents: "My consents by site", journal: "Journal: where it was and what it did", soon: "soon",
   connect: { title: "Let us connect the browser first", text: "It takes Google Chrome on a computer and the Claude extension. I lead you step by step and check each one myself." }, later: "Later", help: "Help me connect",
   silent: "“Browser” does not answer now", again: "Try again", stale: "Telegram's signature is out of date. Close the app and open it again.", failed: "It did not go through. Try again.", notOwner: "Only the owner of the node moves this switch.",
@@ -60,6 +63,7 @@ const ru: BrowserWords = {
     claude_limit: { title: "Лимит Claude исчерпан", text: "Продолжу, когда он обновится" },
   },
   seenAs: "Расширение есть, но никто не вошёл как {account}", now: "сейчас", whyTitle: "Сейчас нельзя", whyLine: "Мой браузер", whyWork: "Всё готово: сейчас причин нет",
+  connected: "Подключён", off: { title: "Браузер выключен", text: "Включить можно в любой момент" }, checkedWhen: "проверен {when}", neverChecked: "Проверки ещё не было", asking: "Это около десяти секунд",
   other: "Подключить браузер заново", consents: "Мои согласия по сайтам", journal: "Журнал: где был и что сделал", soon: "скоро",
   connect: { title: "Сначала подключим браузер", text: "Нужен Google Chrome на компьютере и расширение Claude. Проведу по шагам и сам проверю каждый." }, later: "Позже", help: "Помочь подключить",
   silent: "«Браузер» сейчас не отвечает", again: "Попробовать ещё раз", stale: "Подпись Telegram устарела. Закройте приложение и откройте его снова.", failed: "Не вышло. Попробуйте ещё раз.", notOwner: "Этот переключатель двигает только владелец узла.",

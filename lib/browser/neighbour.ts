@@ -1,5 +1,6 @@
 // What this element asks of the one that gives `browser-gate`, without a press (core steps 1012-2, 1015): the state, a check of this minute, «it was read». One file for the door of the branch and for the word of the core.
 import type { BrowserState } from "./face"
+import { chromeGiven } from "@/lib/chrome/neighbour.mjs"
 import { neighbourFetch } from "@/lib/neighbour.mjs"
 
 export const GATE = "provides:browser-gate"
@@ -23,4 +24,4 @@ export async function browserCheck(seen = false): Promise<BrowserState | null> {
 }
 
 /** The doors as `moved.mjs` takes them. */
-export const browserDoors = { env: process.env as Record<string, string | undefined>, state: browserState, check: () => browserCheck(), seen: () => browserCheck(true) }
+export const browserDoors = { env: process.env as Record<string, string | undefined>, state: browserState, check: () => browserCheck(), seen: () => browserCheck(true), chrome: () => chromeGiven() }

@@ -19,7 +19,7 @@ export type HomeUi = {
   geo: string; geoHint: TgGeoHintUi
   /** 1012-2: the plate of the browser under «Сегодня» */
   browser: PlateUi
-  /** 1042: the way to the person's own Chrome, in its place */
+  /** 1042, 1043: the person's own Chrome, in its place: the way to it, connected, off */
   go: GoUi
   /** 1015: the plate of the mail under it */
   mail: MailPlateUi
@@ -44,7 +44,7 @@ const en: HomeUi = {
     works: "The browser is connected", checked: "Checked {ago}", checking: "Checking the browser…", checkingText: "It takes a few seconds",
     why: { forbidden: "It is off", chrome_closed: "Chrome on the laptop is closed", away: "The laptop is asleep or offline", no_extension: "The extension is missing", not_seen: "Signed in with another account", choose: "There are several under the new account", claude_limit: "Claude's limit is used up" },
   },
-  go: { title: "Go to the browser", noMail: "With the mail of your Claude subscription", help: "Help" },
+  go: { title: "Go to the browser", noMail: "With the mail of your Claude subscription", help: "Help", on: "The browser is connected", checked: "checked {when}", off: "The browser is off", offText: "You can turn it on at any moment" },
   mail: { none: "The mail is not connected", noneText: "Connect Gmail and I will tell you who waits for an answer", lost: "The mail is not read", lostText: "Google does not take the password any more. Give a new one", works: "The mail is connected" },
 }
 
@@ -70,7 +70,7 @@ const ru: HomeUi = {
     works: "Браузер на связи", checked: "Проверено {ago}", checking: "Проверяю браузер…", checkingText: "Это несколько секунд",
     why: { forbidden: "Он выключен", chrome_closed: "Chrome на ноутбуке закрыт", away: "Ноутбук спит или без сети", no_extension: "Нет расширения", not_seen: "Вход под другим аккаунтом", choose: "Под новым аккаунтом их несколько", claude_limit: "Лимит Claude исчерпан" },
   },
-  go: { title: "Перейдите в браузер", noMail: "С почтой вашей подписки Claude", help: "Помочь" },
+  go: { title: "Перейдите в браузер", noMail: "С почтой вашей подписки Claude", help: "Помочь", on: "Браузер подключён", checked: "проверен {when}", off: "Браузер выключен", offText: "Включить можно в любой момент" },
   mail: { none: "Почта не подключена", noneText: "Подключите Gmail, и я скажу, кто ждёт ответа", lost: "Почта не читается", lostText: "Google больше не принимает пароль. Дайте новый", works: "Почта подключена" },
 }
 

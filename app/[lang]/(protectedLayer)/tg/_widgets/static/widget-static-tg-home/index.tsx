@@ -9,6 +9,7 @@
 // 1012-2 (the screens 25–27 agreed in Telegram 4571–4577): the browser's plate between «Сегодня» and the agent, only when it needs the person.
 // 1015 (Roma, 2026-12-26, Telegram 4853, 4857, 4860): under it, apart, the plate of the mail while it is not connected; then «Ждёт вас» — the node's cards, the matters' questions, the letters — and «Уведомления», above the agent.
 // 1042 (the agreed screen 46): the browser's plate says «Перейдите в браузер» while the person's own Chrome is not seen; the home asks our last answer of it and nobody else.
+// 1043, part W (the architect, 1 January 2027, Telegram 6670, 6674): the browser's card stands there always — connected, off or the way to it.
 // 1036-4 (Roma, 2026-12-29, Telegram 5894, 5896; the screens 1–4 agreed in 5939): above «Сегодня» — the clock, until the person says whose hour it is: which day is today depends on it.
 // 1043: the head wraps: «Личный Штаб 00» lost its number to an ellipsis, and the number says which HQ this is.
 

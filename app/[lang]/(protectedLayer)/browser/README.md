@@ -5,10 +5,10 @@ screens open inside Telegram and nothing of them leads out of it (4664, 4667). T
 
 | Route | What it shows | Agreed screen |
 |---|---|---|
-| `/<lang>/tg`, the plate under «Сегодня» | the switch «Мой браузер» is off and the browser was checked at least once — «Включить», before everything else (a switch nobody ever touched is no refusal, 1043); else «Перейдите в браузер» with the masked mail of the subscription and «Помочь», two lines, while no Chrome the person has chosen is seen; nothing when it is, and nothing when nobody is signed in to Claude on the node (then the plate of the mail is not shown either). It asks no Chrome and no Claude: it speaks by the last answer. On a node where nobody gives `chrome-open` — the former plate of the element «Браузер» | 46; 25, 26, 27 |
-| `/<lang>/tg/settings`, the row «Браузер» | the door to these screens that is always there: is it on, since when, why not (Roma, 4795: «настройки браузера должны жить внутри кнопки настройки») | — |
-| `/<lang>/browser` | the switch «Мой браузер», the live state, the ways on («Подключить браузер заново» starts the road: there is no choice of browsers, 1043); the sheet «Сначала подключим браузер» | 4, 6 |
-| `/<lang>/browser/why` | every reason, the one that holds now is marked | 5 |
+| `/<lang>/tg`, the card under «Сегодня» | it stands always (1043, part W). Connected — a calm white card: the masked mail and the hour of the last check, to `/browser`; the switch «Мой браузер» off and the browser checked at least once — a calm grey one, «Включить можно в любой момент», to `/browser` (a switch nobody ever touched is no refusal); else «Перейдите в браузер» with «Помочь», to the road. Nobody is signed in to Claude on the node — no card, and no plate of the mail either. It asks no Chrome and no Claude: it speaks by the last answer. On a node where nobody gives `chrome-open` — the former plate of the element «Браузер» | w-widget-always; 46; 25, 26, 27 |
+| `/<lang>/tg/settings`, the row «Браузер» | the door to these screens that is always there, with the same state in two words (Roma, 4795: «настройки браузера должны жить внутри кнопки настройки») | — |
+| `/<lang>/browser` | the switch «Мой браузер» and the journal of the older element; the line of the state and «Проверить сейчас» — by `chrome-open`: the check is one list, it opens nothing (1043, part W); the ways on («Подключить браузер заново» starts the road: there is no choice of browsers, 1043); the sheet «Сначала подключим браузер» | 4, 6 |
+| `/<lang>/browser/why` | every reason of the older element, the one that holds now is marked; only a node without `chrome-open` leads here | 5 |
 | `/<lang>/browser/connect` | the helper: one road for everybody, one screen at a time, from the welcome to «Браузер подключён»; a spent limit stops it and it goes on from its step. Core step 1043: after the avatar it asks whether the account stands among the profiles of this Chrome already, leads into it name by name, and «Нет, не вижу» shows where the opened tab stands and opens nothing | 1042: 47–50, 52–73; 1043: r1, r2, r3 |
 | `/<lang>/browser/journal` | where the agent was in the person's Chrome and what it did | a row of 4 |
 
@@ -20,7 +20,7 @@ is no plate and no screen.
 
 The person's own Chrome (core step 1042, plan 12) comes by a second door, `api/chrome`: which are connected and under which mail, the limit of the subscription, our page with the house opened in the one tried now
 (`(guestLayer)/chrome-page`). It asks the element that gives `chrome-open`; what the person's own presses leave — the chosen Chrome, the switch «Действовать самому», where the road stopped — is kept here, in `lib/chrome/`, and
-«Напомни» is an entry of our calendar. The two doors know nothing of each other. What stands on the road and where a key leads: `lib/chrome/road.mjs`, pure; the pictures: `_libs/pictures.ts`, code and no files.
+«Напомни» is an entry of our calendar. The two doors know nothing of each other. How the browser stands is one word for the home, for `/browser` and for «Настройки»: `stateOf` of `lib/chrome/home.mjs`, by the hook `lib/chrome/state.client.ts`; of the older element it reads the switch alone. What stands on the road and where a key leads: `lib/chrome/road.mjs`, pure; the pictures: `_libs/pictures.ts`, code and no files.
 The connect window speaks with the second door alone; the older one answers there only typed words and photos up to the word hello.
 
 ## Who may press

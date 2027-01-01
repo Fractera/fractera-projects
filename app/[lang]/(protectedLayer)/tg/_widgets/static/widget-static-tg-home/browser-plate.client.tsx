@@ -2,6 +2,7 @@
 // @local — the card of the browser under «Сегодня» (core step 1012-2, the screens 25–27 agreed in Telegram 4571–4577, 4664; 1015, the drawing agreed in 4888, 4907): it is off — «Включить» turns it on right here; the last answer is old — it
 // is asked again by itself, «Проверяю браузер…» in an orange frame that breathes; it answered — white and thin, with the hour of the answer; it did not — orange with the exact reason, matters waiting or not.
 // 🔒 White means «it answered just now» and nothing else (Roma, 2026-12-26, Telegram 4868: «Дай гарантию что если я вижу белую кнопку то браузер действительно подключён работает»).
+// 1043, part W: it stands only where nobody on the node gives `chrome-open` (`plates.client.tsx`); elsewhere nobody is offered a choice of browsers.
 // 🔒 The Mini App pays for the browser with this file alone (Telegram 4630): its screens live in the branch `browser/` and load when opened.
 import { MousePointer2 } from "lucide-react"
 import { useRouter } from "next/navigation"
@@ -24,8 +25,7 @@ export type PlateUi = { off: string; offText: string; on: string; turning: strin
 
 const KEY = "h-9 rounded-[9px] px-3 font-semibold text-[length:var(--fs-small)]"
 
-/** `onTurned` — the switch has just been turned on here: the home reads anew which plate stands (core step 1042). */
-export function BrowserPlate({ lang, ui, onTurned }: { lang: string; ui: PlateUi; onTurned?: () => void }) {
+export function BrowserPlate({ lang, ui }: { lang: string; ui: PlateUi }) {
   const { state, look, now, took } = useFreshBrowser(lang)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState("")
@@ -50,7 +50,7 @@ export function BrowserPlate({ lang, ui, onTurned }: { lang: string; ui: PlateUi
     const r = await press(lang, { do: "on" })
     if (r.state) took(r.state)
     setBusy(false)
-    if (r.ok) return onTurned?.()
+    if (r.ok) return
     if (r.error === "not_ready") router.push(`${href}?connect=1`)
     else setNote(r.error === "stale" || r.error === "no-data" ? ui.stale : ui.failed)
   }

@@ -1,14 +1,13 @@
 // @api the connection of the person's own Chrome which are connected our page opened by their press the switch the reminder
 import { NextRequest, NextResponse } from "next/server"
 import { chatSql } from "@/lib/chat/server"
-import { askList, askLook, askOpen, CHROME, isChrome, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
+import { askList, askLook, askOpen, chromeGiven, isChrome, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
 import { remindOfRoad } from "@/lib/chrome/remind.mjs"
 import { KEYS, STORE } from "@/lib/chrome/road.mjs"
 import { keepList, keepMine, keepOpen, keepOut, keepSelf, keepStop, lastOf } from "@/lib/chrome/store.mjs"
 import { lineOf } from "@/lib/chrome/words.mjs"
 import { zoneHere } from "@/lib/clock.mjs"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
-import { neighbourDoor } from "@/lib/neighbour.mjs"
 import { ownId } from "@/lib/own-id"
 import { ownSiteUrl } from "@/lib/own-site"
 import { adminOfMiniApp, fromOwnPage } from "../../../tg/_libs/admin-only"
@@ -56,14 +55,11 @@ async function told(said: Said, number: string, lang: string) {
   return say({ ok: true, state: "done", number, chrome: said.answer.chrome })
 }
 
-/** Does somebody on this node give `chrome-open`? The core alone is asked, and its answer is kept by the process. A silent core — yes: an element is not gone because the core was restarted. */
-const given = () => neighbourDoor(CHROME).then(() => true, (e) => !/no element on this node gives/i.test(String((e as Error)?.message)))
-
 export async function GET(req: NextRequest, ctx: { params: Promise<{ lang: string }> }) {
   const who = await adminOfMiniApp(req)
   if (who !== 200) return say({ ok: false }, who)
   const q = req.nextUrl.searchParams, lang = (await ctx.params).lang
-  if (q.get("last")) return say({ ok: true, ...(await lastOf(chatSql)), clock: zoneHere().from === "person", here: await given() })
+  if (q.get("last")) return say({ ok: true, ...(await lastOf(chatSql)), clock: zoneHere().from === "person", here: await chromeGiven() })
   const look = q.get("look")
   return kindOf(look) ? told(await askLook(look as string, { me: ownId() }), look as string, lang) : say({ ok: false, error: "bad-body" }, 400)
 }
