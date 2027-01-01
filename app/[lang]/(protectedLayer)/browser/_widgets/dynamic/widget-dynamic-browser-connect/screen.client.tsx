@@ -108,7 +108,7 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
         </div>
       </>
     )
-    if (at === "seen") return <>{head(ui.seen.title)}{draw("house", ui.seen.alt)}</>
+    if (at === "seen") return <><div data-block="brrdg7">{head(ui.seen.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdg8">{ui.seen.find}</p></div>{draw("house", ui.seen.alt)}</>
     if (at === "self") return (
       <>
         {head(ui.self.title)}<p className={TEXT} data-block="brrdf1">{ui.self.text}</p>{draw("self", ui.self.alt)}

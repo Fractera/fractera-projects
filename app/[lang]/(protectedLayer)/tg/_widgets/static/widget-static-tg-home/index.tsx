@@ -10,6 +10,7 @@
 // 1015 (Roma, 2026-12-26, Telegram 4853, 4857, 4860): under it, apart, the plate of the mail while it is not connected; then «Ждёт вас» — the node's cards, the matters' questions, the letters — and «Уведомления», above the agent.
 // 1042 (the agreed screen 46): the browser's plate says «Перейдите в браузер» while the person's own Chrome is not seen; the home asks our last answer of it and nobody else.
 // 1043, part W (the architect, 1 January 2027, Telegram 6670, 6674): the browser's card stands there always — connected, off or the way to it.
+// Order T (the architect, 6709): every opening asks the browser first, «Проверяю браузер…» in a breathing frame stands in the made page itself.
 // 1036-4 (Roma, 2026-12-29, Telegram 5894, 5896; the screens 1–4 agreed in 5939): above «Сегодня» — the clock, until the person says whose hour it is: which day is today depends on it.
 // 1043: the head wraps: «Личный Штаб 00» lost its number to an ellipsis, and the number says which HQ this is.
 
@@ -18,6 +19,7 @@ import { PersonClock } from "@/_tools/tool-person-clock/client/person-clock.clie
 import { tgClockUi } from "../../../_components/tg-clock.i18n"
 import { TgHomeAgent } from "../../../_components/tg-home-agent.client"
 import { TgAgent } from "../../../_components/tg-agent.client"
+import { restStart } from "@/lib/chrome/rest.mjs"
 import { earlyStart } from "@/lib/early-door.mjs"
 import { APP_KINDS, appsOf, elementApps, placeOf } from "@/lib/tg-apps.mjs"
 import { TgStopGate } from "../../../_components/tg-claude-stop.client"
@@ -54,7 +56,7 @@ export function Widget({ lang }: { lang: string }) {
   return (
     <div className="flex flex-col gap-5 pb-10" data-block="tg-home" data-app-column="">
       {/* 1013-2: the home's two questions leave with its first frame, not after its scripts */}
-      <script dangerouslySetInnerHTML={{ __html: earlyStart([{ url: `${base}/api/agent` }, { url: `${base}/api/day`, day: true }, { url: `/${lang}/browser/api/chrome?last=1` }, { url: `/${lang}/browser/api/browser` }, { url: `${base}/api/waits` }, { url: `/${lang}/mail/api/mail` }, { url: `${base}/api/clock` }]) }} />
+      <script dangerouslySetInnerHTML={{ __html: `${restStart()};${earlyStart([{ url: `${base}/api/agent` }, { url: `${base}/api/day`, day: true }, { url: `/${lang}/browser/api/chrome?last=1` }, { url: `/${lang}/browser/api/browser` }, { url: `${base}/api/waits` }, { url: `/${lang}/mail/api/mail` }, { url: `${base}/api/clock` }])}` }} />
       <TgHead line={ui.line} refresh={ui.refresh} title={elementName(lang)} wrap />
       <div className="flex flex-col gap-6 px-3" data-block="tg-home-body">
         {/* 944-4 (core step 944, Roma 204): while the agent's Claude account stands, the home is ONE screen — why, when, one way out */}

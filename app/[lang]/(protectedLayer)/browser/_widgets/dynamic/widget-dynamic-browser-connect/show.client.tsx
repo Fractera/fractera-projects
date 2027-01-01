@@ -136,6 +136,7 @@ export function Show({ lang, ui, going, on }: {
     body = (
       <>
         {say(ui.watch.text)}
+        {say(ui.watch.find)}
         <img alt={ui.watch.alt[v.page]} className={FRAME} data-block="brshw2" src={READY[v.page]} />
         <p className="text-pretty text-(--tg-quiet) text-[15.5px] leading-[1.45]" data-block="brshw3" role="status"><span aria-hidden className="mr-2.5 inline-block size-3 rounded-full bg-(--tg-tile-orange)" />{ui.watch.doing}</p>
       </>

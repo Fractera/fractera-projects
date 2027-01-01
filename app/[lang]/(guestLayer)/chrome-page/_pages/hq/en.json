@@ -1,0 +1,10 @@
+{
+  "title": "Personal HQ",
+  "description": "The page your Personal HQ opens in your Chrome to show which browser it works with.",
+  "body": [
+    {
+      "kind": "widget-static-chrome-hq",
+      "bid": "cn2k0"
+    }
+  ]
+}

@@ -48,6 +48,7 @@ const ALLOWED = new Map([
   ['app/[lang]/(publicLayer)/artifacts/[id]/index.md/route.ts', 'markdown-двойник публичного артефакта для агентов (968-G1a-1)'],
   ['app/[lang]/(publicLayer)/artifacts/[id]/snippet.png/route.ts', 'сниппет публичного артефакта для ленты мессенджера (968-G1a-1)'],
   ['app/[lang]/(guestLayer)/chrome-page/page.tsx', 'the branch chrome-page: the page with the orange house the agent opens in the Chrome of the person by their press, so that they say whether they see it; static, no data, no code, in no search and no map (core step 1042)'],
+  ['app/[lang]/(guestLayer)/chrome-page/[slug]/page.tsx', 'a page of that branch: `hq` — which of their browsers the HQ works with, opened by «Открыть браузер»; static, no data, no mail on it (core step 1043, T3)'],
   ['app/api/own-service-props/route.ts', 'паспорт элемента — главная дверь (шаг узла 417; владелец 2026-10-06: «сервер который возвращает этот файл наружу, пока … без ключа»)'],
   ['app/api/a2a/route.ts', 'конечная точка A2A (привязка JSON-RPC, A2A v1.0; владелец 2026-10-05: «сейчас, делай конечную точку A2A»)'],
   ['app/.well-known/agent-card.json/route.ts', 'визитка A2A элемента (спецификация A2A v1.0, шаг узла 406-3)'],

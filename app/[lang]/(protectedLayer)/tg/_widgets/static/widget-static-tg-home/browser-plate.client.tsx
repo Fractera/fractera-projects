@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { ChatSmallView } from "@/_tools/chat/client/chat-small.client"
 import Link from "@/components/tg/tg-link.client"
-import { TgPlate } from "@/components/tg/tg-plate"
+import { TgFrame, TgPlate } from "@/components/tg/tg-plate"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { agoOf } from "@/lib/browser/ago.mjs"
@@ -40,7 +40,7 @@ export function BrowserPlate({ lang, ui }: { lang: string; ui: PlateUi }) {
     return (
       <div aria-busy={checking} aria-live="polite" className="-mt-3.5 relative" data-block="tg-browser-thin" data-card={card}>
         <ChatSmallView small={smallCard({ title: checking ? ui.checking : ui.works, line, sign: checking ? "⏳" : "🌐", href })} />
-        {checking ? <span aria-hidden className="pointer-events-none absolute inset-0 animate-[frame-breathe_2s_ease-in-out_infinite] rounded-xl border-(--tg-tile-orange) border-2 ring-(--tg-tile-orange)/25 ring-4 motion-reduce:animate-none" data-block="tg-browser-frame" /> : null}
+        {checking ? <TgFrame /> : null}
       </div>
     )
   }

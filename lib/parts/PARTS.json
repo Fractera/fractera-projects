@@ -1743,6 +1743,7 @@
       "usedBy": [
         "_tools/tool-person-clock/client/tg-clock.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-why/why.client.tsx",
+        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-work/open.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-work/work.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_components/letter-ask.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-box/box.client.tsx",
@@ -2520,6 +2521,7 @@
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/top.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-journal/journal.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-why/why.client.tsx",
+        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-work/open.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-work/work.client.tsx",
         "app/[lang]/(protectedLayer)/design/_components/prototype-view.client.tsx",
         "app/[lang]/(protectedLayer)/design/_components/target-sets.client.tsx",
@@ -2649,6 +2651,7 @@
         "components/shell/shell-toggles.client.tsx",
         "components/tg/tg-branch-head.tsx",
         "components/tg/tg-day-pick.client.tsx",
+        "components/tg/tg-plate.tsx",
         "components/tg/tg-row.tsx",
         "components/tg/tg-settings.client.tsx"
       ]
@@ -3512,7 +3515,6 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/matter-paper.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-projects/sorts.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-waits/feed.client.tsx",
-        "app/[lang]/(protectedLayer)/tg/_widgets/static/widget-static-tg-home/plates.client.tsx",
         "app/[lang]/(publicLayer)/artifacts/_components/artifact-private.client.tsx",
         "components/tg/tg-screen-wait.tsx"
       ]
@@ -3775,6 +3777,7 @@
         "_tools/artifact-design/client/artifact-design.client.tsx",
         "_tools/artifact-markdown/client/artifact-markdown.client.tsx",
         "_tools/thread-timeline/client/thread-timeline.client.tsx",
+        "app/[lang]/(guestLayer)/chrome-page/_widgets/static/widget-static-chrome-hq/index.tsx",
         "app/[lang]/(guestLayer)/chrome-page/_widgets/static/widget-static-chrome-page/index.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-brief.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/feature-switches.client.tsx",
