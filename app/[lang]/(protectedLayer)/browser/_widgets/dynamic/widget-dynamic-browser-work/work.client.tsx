@@ -15,13 +15,14 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
+import type { PickWords } from "@/_tools/tool-computer-pick/types/computer-pick"
 import { agoOf, dayAndHour } from "@/lib/browser/ago.mjs"
 import { hearMessage, press } from "@/lib/browser/door.client"
 import { cardOf, reasonOf } from "@/lib/browser/face"
 import { useFreshBrowser } from "@/lib/browser/fresh.client"
 import { lastSeen, tell } from "@/lib/chrome/door.client"
 import { useBrowserIs } from "@/lib/chrome/state.client"
-import { checkWords, lineOf, wasLine } from "@/lib/chrome/words.mjs"
+import { checkWords, lineOf, othersWords, wasLine } from "@/lib/chrome/words.mjs"
 import { type BrowserWords, put } from "../../../_libs/words.i18n"
 import { OpenBrowser, useOpening } from "./open.client"
 
@@ -32,7 +33,7 @@ type Line = { dot: Dot; title: string; text: string }
 /** A turn of «Мой браузер»: done, the browser is to be connected first, or the words of a failure. */
 type Turned = "ok" | "connect" | (string & {})
 
-export function Work({ lang, words: w }: Props) {
+export function Work({ lang, words: w, pick }: Props & { pick: PickWords }) {
   const s = useBrowserIs(lang)
   useEffect(() => { void hearMessage(lang).then((over) => { if (over) tgPost("web_app_close") }) }, [lang])
   const opening = useOpening(lang, s)
@@ -46,6 +47,8 @@ export function Work({ lang, words: w }: Props) {
     on: { dot: "green", title: w.connected, text: [list?.account, list ? put(w.checkedWhen, { when: dayAndHour(list.at, lang) }) : null].filter(Boolean).join(", ") } as Line,
     off: { dot: "gray", ...w.off } as Line,
     out: { dot: "orange", title: w.notYet, text: lineOf("not_signed_in", lang) } as Line,
+    // others are seen: «Не подключён. Откройте Chrome» would be untrue (part V, C)
+    others: { dot: "orange", ...othersWords(lang, list?.chromes.length ?? 0) } as Line,
     none: { dot: "orange", title: w.notYet, text: last.mine ? w.notSeen.open : w.notSeen.connect } as Line,
     unknown: { dot: "gray", title: k.unknown, text: `${why} ${was}` } as Line, busy: { dot: "gray", title: k.unknown, text: `${why} ${was}` } as Line,
     plan: { dot: "gray", title: wasLine(last, lang), text: ended ? lineOf(ended.word, lang, ended.after) : w.saved } as Line,
@@ -57,7 +60,7 @@ export function Work({ lang, words: w }: Props) {
     return "ok"
   }
   const on = last.allowed ?? (s.is !== "off" && (last.mine?.on === true || s.gate?.allowed === true))
-  return <Body busy={s.is === "checking"} journal={s.gate?.here !== false} lang={lang} line={line} mine={{ on, turn }} onCheck={s.is === "off" || opening.phase === "opening" ? null : s.check} open={<OpenBrowser lang={lang} opening={opening} words={w} />} words={w} />
+  return <Body busy={s.is === "checking"} journal={s.gate?.here !== false} lang={lang} line={line} mine={{ on, turn }} onCheck={s.is === "off" || opening.phase === "opening" || opening.picking ? null : s.check} open={<OpenBrowser lang={lang} opening={opening} pick={pick} words={w} />} words={w} />
 }
 
 const Wait = () => (

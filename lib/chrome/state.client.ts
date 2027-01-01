@@ -17,8 +17,8 @@ function watchIn(lang: string) {
     w = watchOf({
       last: (fresh) => lastSeen(lang, fresh), gate: (fresh) => readBrowser(lang, fresh), check: (how) => checkNow(lang, how),
       kept: () => { try { return JSON.parse(localStorage.getItem(KEPT) ?? "null") as Known | null } catch { return null } },
-      // the numbers of the Chromes stay with the node; a check and a show are asked of anew
-      keep: ({ last, gate, came }, is) => { try { localStorage.setItem(KEPT, JSON.stringify({ last: last && { ...last, show: false, busy: false, check: null, list: last.list && { ...last.list, chromes: [] } }, gate, came, rest: is === "off" || is === "former" })) } catch { /* no storage */ } },
+      // the numbers of the Chromes stay with the node, how many they are is kept; a check and a show are asked of anew
+      keep: ({ last, gate, came }, is) => { try { localStorage.setItem(KEPT, JSON.stringify({ last: last && { ...last, show: false, busy: false, check: null, list: last.list && { ...last.list, chromes: last.list.chromes.map(() => "") } }, gate, came, rest: is === "off" || is === "former" })) } catch { /* no storage */ } },
     })
     watches.set(lang, w)
   }

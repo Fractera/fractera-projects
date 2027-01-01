@@ -5,9 +5,12 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import ComputerPick from "@/_tools/tool-computer-pick/client/computer-pick.client"
+import type { PickDoors, PickWords } from "@/_tools/tool-computer-pick/types/computer-pick"
 import { Progress } from "@/components/ui/progress"
 import { endShow, leftOf, lookShow, moving, type Pick, pictureOfShow, pressShow, type ShowPage, type ShowView } from "@/lib/chrome/show.client"
 import { refusedWords, waitingLine } from "@/lib/chrome/show-words.mjs"
+import { othersWords } from "@/lib/chrome/words.mjs"
 import { cn } from "@/lib/utils"
 import barber from "./show-barbershop.webp"
 import restaurant from "./show-restaurant.webp"
@@ -25,8 +28,8 @@ const clock = (ms: number) => { const s = Math.ceil(ms / 1000); return `${Math.f
 type At = { s: "ask" } | { s: "pick"; page: ShowPage; place?: string } | { s: "view"; view: ShowView }
 type Act = { key: string; label: string; main?: boolean; quiet?: boolean; do: () => void }
 
-export function Show({ lang, ui, going, on }: {
-  lang: string; ui: ShowUi; /** the show that stood when the window was opened */ going: ShowView | null
+export function Show({ lang, ui, going, on, pick, doors, elsewhere }: {
+  lang: string; ui: ShowUi; /** the choice of the computer (part V): the chosen one is not there and others are; `elsewhere` — none of them is theirs */ pick: PickWords; doors: PickDoors; elsewhere: () => void; /** the show that stood when the window was opened */ going: ShowView | null
   on: { chose: (label: string) => void; home: () => void; turned: () => void; off: (line: string) => void; spent: (line: string, until: number | null) => void }
 }) {
   const [at, setAt] = useState<At>(going ? { s: "view", view: going } : { s: "ask" })
@@ -172,6 +175,16 @@ export function Show({ lang, ui, going, on }: {
     body = say(w.text)
     keys = w.again ? [again(v), notNow] : [{ ...notNow, main: true }]
   }
+
+  // the chosen computer is not there and others are: the same choice as everywhere, and the show they asked for begins by itself on the chosen one
+  if (view?.phase === "refused" && view.word === "others") return (
+    <Card className="gap-3 overflow-clip rounded-2xl bg-(--tg-card) px-[18px] pt-5 pb-[18px] text-foreground" data-block="browser-road" data-screen="show" data-show="others">
+      <ComputerPick doors={doors} lang={lang} on={{
+        chose: on.chose, turned: on.turned, none: () => { void endShow(lang, view.id); elsewhere() }, done: () => void begin(view.page, view.pick),
+        refused: (r) => { if (r.error === "switched_off") { on.off(r.line); return false } if (r.error !== "plan_limit") return false; void endShow(lang, view.id); on.spent(r.line, r.after ? Date.now() + r.after * 1000 : null); return true },
+      }} title={Object.values(othersWords(lang, 2)).join(". ")} words={pick} />
+    </Card>
+  )
 
   return (
     <Card className="gap-3 overflow-clip rounded-2xl bg-(--tg-card) px-[18px] pt-5 pb-0 text-foreground" data-block="browser-road" data-screen="show" data-show={screen}>

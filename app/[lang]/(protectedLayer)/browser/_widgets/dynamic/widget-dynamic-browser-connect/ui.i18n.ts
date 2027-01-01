@@ -4,8 +4,8 @@ import type { Told } from "@/lib/chrome/road.mjs"
 
 export type ConnectUi = {
   crumb: string; title: string; menu: string; home: string; chose: string
-  /** while `chrome/list` or `chrome/open` is asked */
-  beginning: string; looking: string; opening: string; sending: string; thinking: string
+  /** while `chrome/list` is asked */
+  beginning: string; looking: string; sending: string; thinking: string
   told: Record<Told, string>; linkSent: string; linkFailed: string; copied: string; notCopied: string
   remindedAt: string; remindedOn: string; notReminded: string; noClock: string; notGiven: string
   limit: string; stale: string; noAnswer: string; busy: string; onlyPhoto: string
@@ -15,7 +15,7 @@ export type ConnectUi = {
 
 const en: ConnectUi = {
   crumb: "Browser", title: "Connection", menu: "Menu", home: "Home", chose: "You chose: {what}",
-  beginning: "Looking at your subscription, up to 20 seconds", looking: "Looking for your Chrome, up to 20 seconds", opening: "Opening the tab, up to two minutes", sending: "Sending", thinking: "Looking",
+  beginning: "Looking at your subscription, up to 20 seconds", looking: "Looking for your Chrome, up to 20 seconds", sending: "Sending", thinking: "Looking",
   told: {
     without: "Without this account the agent cannot lead the browser. Let us walk through it once more.",
     elsewhere: "Then the tab opens on another computer. Let us begin from the first step, at the computer you sit at.", // @person — their own computers
@@ -31,7 +31,7 @@ const en: ConnectUi = {
 
 const ru: ConnectUi = {
   crumb: "Браузер", title: "Подключение", menu: "Меню", home: "Главная", chose: "Вы выбрали: {what}",
-  beginning: "Смотрю на вашу подписку, до 20 секунд", looking: "Ищу ваш Chrome, до 20 секунд", opening: "Открываю вкладку, до двух минут", sending: "Отправляю", thinking: "Смотрю",
+  beginning: "Смотрю на вашу подписку, до 20 секунд", looking: "Ищу ваш Chrome, до 20 секунд", sending: "Отправляю", thinking: "Смотрю",
   told: {
     without: "Без этого аккаунта агент не сможет вести браузер. Пройдём ещё раз.",
     elsewhere: "Значит, вкладка открывается на другом компьютере. Начнём с первого шага за тем компьютером, где вы сидите.", // @person — their own computers

@@ -92,10 +92,9 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
       </>
     )
     if (at === "account") return head(account ? <>{ui.account.text[0]}<span className="whitespace-nowrap">{account}</span>{ui.account.text[1]}</> : `${ui.account.text[0]}${ui.account.noMail}${ui.account.text[1]}`)
-    // 1043: is their account among the profiles of this Chrome, how to go to it, and where the tab we opened stands
+    // 1043: is their account among the profiles of this Chrome, how to go to it
     if (at === "here") return <><div data-block="brrdg1">{head(ui.here.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdg2">{put(ui.here.text, { mail: account ?? ui.here.noMail })}</p></div>{draw("here", ui.here.alt)}</>
     if (at === "into") return <><div data-block="brrdg3">{head(ui.into.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdg4">{ui.into.text}</p></div>{draw("into", ui.into.alt)}</>
-    if (at === "beside") return <><div data-block="brrdg5">{head(ui.beside.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdg6">{ui.beside.text}</p></div>{draw("beside", ui.beside.alt)}</>
     if (at === "ready") return (
       <>
         <div data-block="brrdr1">{head(ui.ready.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdr2">{ui.ready.text}</p></div>
@@ -108,7 +107,6 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
         </div>
       </>
     )
-    if (at === "seen") return <><div data-block="brrdg7">{head(ui.seen.title)}<p className={cn(QUIET, "mt-1.5")} data-block="brrdg8">{ui.seen.find}</p></div>{draw("house", ui.seen.alt)}</>
     if (at === "self") return (
       <>
         {head(ui.self.title)}<p className={TEXT} data-block="brrdf1">{ui.self.text}</p>{draw("self", ui.self.alt)}

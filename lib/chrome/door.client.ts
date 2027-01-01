@@ -6,7 +6,7 @@ import type { Check } from "./home.mjs"
 import type { Limit } from "./road.mjs"
 import { lineOf } from "./words.mjs"
 
-export type Refused = { ok: false; error: string; line: string; after?: number }
+export type Refused = { ok: false; error: string; line: string; after?: number; /** the number it was asked under: a page may stand open all the same */ number?: string }
 export type Listed = { ok: true; at: number; account: string | null; chromes: string[]; limit: Limit | null }
 /** `front` — the tab was brought forward. On a server it usually cannot be (1043, T4): then the words lead to it. */
 export type Opened = { ok: true; number: string; chrome: string; front?: boolean }
@@ -25,7 +25,7 @@ type Answer = { ok?: boolean; state?: string; number?: string; error?: string; l
 /** `lost` — what a silence means here: a list is asked again, a page may stand open in the Chrome already. 🔒 The number is made here, before the request goes: the wait of a phone is
  *  cut by a network, by a machine between or by its own sleep while the page opens all the same, so a break is told only after that number was asked. The request itself goes once. */
 async function whole<T>(lang: string, kind: "l" | "n", body: object, lost: "silent" | "cut_short"): Promise<T | Refused> {
-  const no = (word: string, line?: string, after?: number): Refused => ({ ok: false, error: word, line: line ?? lineOf(word, lang), ...(after ? { after } : {}) }), door = doorOfChrome(lang)
+  const no = (word: string, line?: string, after?: number): Refused => ({ ok: false, error: word, line: line ?? lineOf(word, lang), ...(after ? { after } : {}), number }), door = doorOfChrome(lang)
   let number = `${kind}-${crypto.randomUUID()}`
   /** null — the door did not answer: no network, or somebody else spoke in its place (a refusal of the door always brings its line). */
   const ask = async (url: string, init: RequestInit): Promise<Answer | null> => {
@@ -48,15 +48,15 @@ async function whole<T>(lang: string, kind: "l" | "n", body: object, lost: "sile
 
 export const askChromes = (lang: string) => whole<Listed>(lang, "l", { do: "list" }, "silent")
 export const launch = () => { try { return sessionStorage.getItem("tg-init") ?? "" } catch { return "" /* no storage: the core refuses */ } }
-/** One press of the person, one page: ours, with the house. */
-export const openIn = (lang: string, chrome: string, page?: "hq") => whole<Opened>(lang, "n", { do: "open", chrome, initData: launch(), ...(page ? { page } : {}) }, "cut_short")
+/** One press of the person, one page: ours, with the house; `round` — of «Открыть на всех», one for all its openings. */
+export const openIn = (lang: string, chrome: string, { page, round }: { page?: "hq"; round?: string } = {}) => whole<Opened>(lang, "n", { do: "open", chrome, initData: launch(), ...(page ? { page } : {}), ...(round ? { round } : {}) }, "cut_short")
 /** «Открыть браузер» (1043, T3): our page in the chosen Chrome. The door opens it by a list of this minute alone, so an older one is asked anew first. */
 export async function openHere(lang: string, chrome: string): Promise<Opened | Refused> {
-  const a = await openIn(lang, chrome, "hq")
+  const a = await openIn(lang, chrome, { page: "hq" })
   if (a.ok || a.error !== "old_list") return a
   const l = await askChromes(lang)
   if (!l.ok) return l
-  return l.chromes.includes(chrome) ? openIn(lang, chrome, "hq") : { ok: false, error: "chrome_gone", line: lineOf("chrome_gone", lang) }
+  return l.chromes.includes(chrome) ? openIn(lang, chrome, { page: "hq" }) : { ok: false, error: "chrome_gone", line: lineOf("chrome_gone", lang) }
 }
 /** The one check of the HQ: begun or joined (`auto` — nobody pressed), or waited for. null — our own door did not answer. */
 export async function checkNow(lang: string, how: { auto: boolean } | "wait"): Promise<Last | null> {
@@ -65,8 +65,8 @@ export async function checkNow(lang: string, how: { auto: boolean } | "wait"): P
     return ((await r.json()) as { last?: Last }).last ?? null
   } catch { return null }
 }
-/** What the person's own press leaves with us: the chosen Chrome, the two switches, where the road stopped, the reminder, the link. */
-export async function tell(lang: string, body: { do: "mine"; chrome: string } | { do: "self" | "switch"; on: boolean } | { do: "stop"; stop: Stop | null } | { do: "remind"; at: number } | { do: "link" }): Promise<boolean> {
+/** What the person's own press leaves with us: the two switches, where the road stopped, the reminder, the link. */
+export async function tell(lang: string, body: { do: "self" | "switch"; on: boolean } | { do: "stop"; stop: Stop | null } | { do: "remind"; at: number } | { do: "link" }): Promise<boolean> {
   try { const r = await fetch(doorOfChrome(lang), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body.do === "link" ? { ...body, initData: launch() } : body) }); return ((await r.json()) as Answer).ok === true } catch { return false }
 }
 export async function lastSeen(lang: string, fresh = true): Promise<Last | null> {

@@ -15,12 +15,10 @@ export type RoadUi = {
   remindAt: string; remindOn: string
   /** 54: the words with the mail; `noMail` stands in its place when the node did not say it */
   account: { text: [string, string]; noMail: string; needs: string }
-  /** 1043: is their account here — `noMail` stands in the place of `{mail}` when the node did not say it; the switch to it; the tab we opened stands beside */
-  here: { title: string; text: string; noMail: string; alt: string }; into: { title: string; text: string; alt: string }; beside: { title: string; text: string; alt: string }
+  /** 1043: is their account here — `noMail` stands in the place of `{mail}` when the node did not say it; the switch to it */
+  here: { title: string; text: string; noMail: string; alt: string }; into: { title: string; text: string; alt: string }
   link: string
   ready: { title: string; text: string; marks: [string, string] }
-  /** `find` — where the tab stands: it usually opens behind the others (1043, T4) */
-  seen: { title: string; find: string; alt: string }
   self: { title: string; text: string; alt: string; name: string; on: [string, string]; off: [string, string]; quiet: string }
   done: { title: string; text: string; tasks: [string, string][]; quiet: string }
 }
@@ -29,7 +27,7 @@ export type Drawn = Exclude<Screen, Pictured>
 const en: RoadUi = {
   keys: {
     start: "Start connecting", why: "Why should I connect the browser?", further: "Next", goOn: "Let us go on", did: "Done", unclear: "I do not understand what “sign in to the account” means", got: "It worked", notGot: "It did not work",
-    chat: "The chat opened", asks: "It asks to sign in", none: "The sign is nowhere", link: "Send the link to the computer", copy: "Copy the link", answered: "It answered", says: "It writes about a limit", open: "Open it", yes: "Yes, I see it", no: "No, I do not see it", there: "It is open already", inList: "I see it in the list", absent: "It is not there", right: "The mail is right, next", other: "Not the one, I look at the next", nowYes: "Now I see it", noTab: "There is no such tab", home: "Back to the Personal HQ",
+    chat: "The chat opened", asks: "It asks to sign in", none: "The sign is nowhere", link: "Send the link to the computer", copy: "Copy the link", answered: "It answered", says: "It writes about a limit", open: "Open it", there: "It is open already", inList: "I see it in the list", absent: "It is not there", right: "The mail is right, next", other: "Not the one, I look at the next", home: "Back to the Personal HQ",
   },
   shown: {
     avatar: { n: 1, title: "Press the round picture at the top right", alt: "The top of a Chrome window, the round picture of the profile is circled" },
@@ -61,10 +59,8 @@ const en: RoadUi = {
   account: { text: ["Open the computer, start Chrome and sign in to the account ", "."], noMail: "with the mail of your Claude subscription", needs: "Needed: {mail}" },
   here: { title: "Is your account here?", text: "We look for {mail}. Press the round picture and look here:", noMail: "the mail of your Claude subscription", alt: "The menu of the profile: the open account with its mail is circled, and so is the list of the other profiles" },
   into: { title: "Go to it", text: "Press the name. Another Chrome window opens, check the mail in it.", alt: "The menu of the profile in the new window: the mail you need stands at the top, with a green tick" },
-  beside: { title: "The tab has opened beside", text: "It is the last one, on the right. Press it and you will see the house.", alt: "The strip of tabs, the last tab “Click here” with an orange house is circled" },
   link: "Or open the page of the extension by its link, on the computer.",
   ready: { title: "I will open a tab on your computer", text: "Tick when it is ready", marks: ["I am not using the browser for anything else now", "All the tabs I do not need are closed"] }, // @person — their own computer with their own Chrome
-  seen: { title: "Has a tab with this picture opened?", find: "Don't see it? It is the last one on the right, with the house.", alt: "A tab with an orange house and the words “This is your computer”" }, // @person — their own computer with their own Chrome
   self: { title: "May the agent answer for you?", text: "You asked to book a haircut. There is no place tomorrow, but the hairdresser will write if somebody cancels.", alt: "Soon: the hairdresser writes that a place is free, and the agent answers by itself", name: "Act by itself", on: ["On:", " for now the choice is only remembered."], off: ["Off:", " it does only what you ask. For example: “Find a restaurant that brings vegetarian food home”."], quiet: "You can change it any day, in the settings of the browser." },
   done: { title: "The browser is connected", text: "Try it right now:", tasks: [["💇", "Find a free time for a haircut near me"], ["🍽️", "Find a table for two for Friday evening"]], quiet: "For now I will search the internet and open a matter. Free hours in Chrome and the booking itself come later." },
 }
@@ -72,7 +68,7 @@ const en: RoadUi = {
 const ru: RoadUi = {
   keys: {
     start: "Начать подключение", why: "Зачем мне подключать браузер?", further: "Дальше", goOn: "Продолжаем", did: "Выполнено", unclear: "Не понимаю, что значит «войти в аккаунт»", got: "Получилось", notGot: "Не получилось",
-    chat: "Чат открылся", asks: "Просит войти", none: "Значка нигде нет", link: "Пришли ссылку на компьютер", copy: "Скопировать ссылку", answered: "Ответил", says: "Пишет про лимит", open: "Открывай", yes: "Да, вижу её", no: "Нет, не вижу", there: "Он уже открыт", inList: "Вижу его в списке", absent: "Его нет", right: "Почта та, дальше", other: "Не та, смотрю следующий", nowYes: "Теперь вижу", noTab: "Такой вкладки нет", home: "Вернуться в «Личный Штаб»",
+    chat: "Чат открылся", asks: "Просит войти", none: "Значка нигде нет", link: "Пришли ссылку на компьютер", copy: "Скопировать ссылку", answered: "Ответил", says: "Пишет про лимит", open: "Открывай", there: "Он уже открыт", inList: "Вижу его в списке", absent: "Его нет", right: "Почта та, дальше", other: "Не та, смотрю следующий", home: "Вернуться в «Личный Штаб»",
   },
   shown: {
     avatar: { n: 1, title: "Нажмите на аватарку справа вверху", alt: "Верх окна Chrome, обведена аватарка" },
@@ -104,10 +100,8 @@ const ru: RoadUi = {
   account: { text: ["Откройте компьютер, запустите Chrome и войдите в аккаунт ", "."], noMail: "с почтой вашей подписки Claude", needs: "Нужна почта {mail}" },
   here: { title: "Есть ли здесь ваш аккаунт?", text: "Ищем {mail}. Нажмите на аватарку и посмотрите сюда:", noMail: "почту вашей подписки Claude", alt: "Меню профиля: обведены открытый аккаунт с его почтой и список других профилей" },
   into: { title: "Перейдите в него", text: "Нажмите на имя. Откроется другое окно Chrome, проверьте почту в нём.", alt: "Меню профиля в новом окне: сверху нужная почта с зелёной галочкой" },
-  beside: { title: "Вкладка открылась рядом", text: "Она справа, последняя. Нажмите на неё, и увидите домик.", alt: "Полоса вкладок, обведена последняя вкладка «Нажмите сюда» с оранжевым домиком" },
   link: "Или откройте страницу расширения по прямой ссылке, на компьютере.",
   ready: { title: "Открою вкладку на вашем компьютере", text: "Отметьте, когда будет готово", marks: ["Я сейчас не использую браузер для других дел", "Все неиспользуемые вкладки закрыты"] }, // @person — their own computer with their own Chrome
-  seen: { title: "Открылась вкладка с такой картинкой?", find: "Не видите? Она справа, последняя, с домиком.", alt: "Вкладка с оранжевым домиком и словами «Это ваш компьютер»" }, // @person — their own computer with their own Chrome
   self: { title: "Можно ли агенту отвечать за вас?", text: "Вы попросили записать вас на стрижку. На завтра мест нет, но мастер напишет, если кто-то откажется.", alt: "Скоро: парикмахерская пишет, что место освободилось, и агент отвечает сам", name: "Действовать самому", on: ["Включено:", " пока выбор только запоминается."], off: ["Выключено:", " он выполняет только ваши просьбы. Например: «Найди ресторан с вегетарианской едой на дом»."], quiet: "Изменить можно в любой день, в настройках браузера." },
   done: { title: "Браузер подключён", text: "Попробуйте прямо сейчас:", tasks: [["💇", "Найди свободное время на стрижку рядом со мной"], ["🍽️", "Найди столик на двоих на вечер пятницы"]], quiet: "Пока я поищу в интернете и заведу дело. Свободные часы в Chrome и сама запись — позже." },
 }

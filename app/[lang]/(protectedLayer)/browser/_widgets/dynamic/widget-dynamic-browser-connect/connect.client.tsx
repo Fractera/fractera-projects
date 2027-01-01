@@ -11,9 +11,13 @@ import { TG_DOCK } from "@/components/tg/tg-dock"
 import { agoOf } from "@/lib/browser/ago.mjs"
 import { hearMessage, press as askOlder } from "@/lib/browser/door.client"
 import { oneKeyboard } from "@/lib/chat/one-keyboard.mjs"
-import { askChromes, lastSeen, type Listed, openIn, tell } from "@/lib/chrome/door.client"
+import ComputerPick from "@/_tools/tool-computer-pick/client/computer-pick.client"
+import type { PickWords } from "@/_tools/tool-computer-pick/types/computer-pick"
+import { askChromes, lastSeen, type Listed, type Refused, tell } from "@/lib/chrome/door.client"
+import { pickDoors } from "@/lib/chrome/pick.client"
 import { seeShow, type ShowView } from "@/lib/chrome/show.client"
-import { begun, enough, type Key, looked, opened, type Place, press, returned, STORE, whose } from "@/lib/chrome/road.mjs"
+import { Card } from "@/components/ui/card"
+import { begun, cutShort, enough, type Key, looked, nowhere, picked, type Place, press, returned, STORE, whose } from "@/lib/chrome/road.mjs"
 import { typedLine } from "@/lib/chrome/words.mjs"
 import { theClock } from "@/lib/clock-window.mjs"
 import type { PictureWords } from "../../../_libs/pictures.i18n"
@@ -31,10 +35,10 @@ const FRESH = 10 * 60_000
 /** A window of five hours ends sooner than that: a moment further off is named by its day. */
 const FIVE_HOURS = 5 * 3600_000
 /** Which of its own steps the older element is asked about, by the screen of ours; from hello on — nobody. */
-const OLD_STEP: Partial<Record<Place["at"], number>> = { hello: 0, limit: 0, ready: 0, seen: 0, beside: 0, self: 0, done: 0, show: 0, account: 2, avatar: 2, here: 2, into: 2, menu: 2, create: 2, mail: 2, ext: 3, dots: 3, store: 3, search: 3, install: 3, confirm: 3, authorize: 3, before: 3, next: 3, go: 3 }
+const OLD_STEP: Partial<Record<Place["at"], number>> = { hello: 0, limit: 0, ready: 0, pick: 0, self: 0, done: 0, show: 0, account: 2, avatar: 2, here: 2, into: 2, menu: 2, create: 2, mail: 2, ext: 3, dots: 3, store: 3, search: 3, install: 3, confirm: 3, authorize: 3, before: 3, next: 3, go: 3 }
 const now = () => theClock().now()
 
-export function Connect({ lang, ui, road, show, pictures, workWord }: { lang: string; ui: ConnectUi; road: RoadUi; show: ShowUi; pictures: PictureWords; workWord: string }) {
+export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { lang: string; ui: ConnectUi; road: RoadUi; show: ShowUi; pick: PickWords; pictures: PictureWords; workWord: string }) {
   const [lines, setLines] = useState<ChatMessage[]>([])
   const [place, setPlace] = useState<Place | null>(null)
   const [round, setRound] = useState(0) // the same screen shown again begins anew: nothing is ticked beforehand
@@ -107,12 +111,11 @@ export function Connect({ lang, ui, road, show, pictures, workWord }: { lang: st
   }, [lang])
 
   /** Where an answer leads, and what is said on the way. */
-  const settle = useCallback((r: { place: Place; line?: boolean; told?: keyof ConnectUi["told"] }, line?: string, off = false) => {
+  const settle = useCallback((r: { place: Place; line?: boolean; told?: keyof ConnectUi["told"] }, line?: string) => {
     if (r.told) add("assistant", ui.told[r.told])
-    else if (r.line && line && off) add("assistant", line, { buttons: [[{ label: workWord, press: "switch" }]] })
     else if (r.line && line) add("assistant", line)
     stand(r.place)
-  }, [add, stand, ui, workWord])
+  }, [add, stand, ui])
 
   const carry = useCallback(async (p: Place, key: Key) => {
     const r = press(p, key)
@@ -125,13 +128,6 @@ export function Connect({ lang, ui, road, show, pictures, workWord }: { lang: st
       if (r.act === "whose" && enough(seen.current?.limit && now() - seen.current.at < FRESH ? seen.current.limit : null, now())) return stand({ ...p, at: "limit", again: false })
       const a = await ask(ui.looking)
       return a ? settle(r.act === "look" ? looked(p, a, now()) : whose(p, a, now()), a.ok ? undefined : a.line) : undefined
-    }
-    if (r.act === "open") {
-      setBusy(ui.opening)
-      const a = await openIn(lang, p.chromes?.[0] ?? "")
-      if (!alive.current) return
-      setBusy(null)
-      return settle(opened(p, a, now()), a.ok ? undefined : a.line, !a.ok && a.error === "switched_off")
     }
     if (r.act === "link" || r.act === "copy") {
       const sent = r.act === "link"
@@ -151,7 +147,6 @@ export function Connect({ lang, ui, road, show, pictures, workWord }: { lang: st
       add("assistant", (w.day ? ui.remindedOn : ui.remindedAt).replace("{when}", w.words), { buttons: [[{ label: road.keys.home, press: "home" }]] })
       return setPlace(null)
     }
-    if (r.act === "mine") void tell(lang, { do: "mine", chrome: p.chromes?.[0] ?? "" })
     if (r.act === "self") void tell(lang, { do: "self", on: self })
     settle(r)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `whenOf` reads the clock alone
@@ -164,12 +159,25 @@ export function Connect({ lang, ui, road, show, pictures, workWord }: { lang: st
     const id = `c${n.current}`
     setLines((l) => [...l, { id, from: "user", text: ui.chose.replace("{what}", () => label), note: {} }])
   }, [ui])
+  const off = useCallback((line: string) => add("assistant", line, { buttons: [[{ label: workWord, press: "switch" }]] }), [add, workWord])
   const onShow = useMemo(() => ({
     // the road a limit had stopped goes on with the first choice, as with any other step
     chose: (label: string) => { if (stopped.current) { stopped.current = false; void tell(lang, { do: "stop", stop: null }) } chose(label) }, home: () => router.push(`/${lang}/tg`), turned: () => { spoke.current = false; setRound((r) => r + 1) },
-    off: (line: string) => add("assistant", line, { buttons: [[{ label: workWord, press: "switch" }]] }),
+    off,
     spent: (line: string, until: number | null) => { add("assistant", line); stand({ at: "spent", spentAt: "show", until, began: null, show: true }) },
-  }), [add, chose, lang, router, stand, workWord])
+  }), [add, chose, lang, off, router, stand])
+
+  /** On which computer the page opens: for the road itself and, with other computers there, for the show. Nowhere left — the road begins at theirs. */
+  const doors = useMemo(() => pickDoors(lang), [lang])
+  const elsewhere = useCallback(() => settle(nowhere(place ?? { at: "pick" })), [place, settle])
+  const onPick = useMemo(() => ({
+    chose, turned: onShow.turned, done: () => { if (place) stand(picked(place)) }, none: elsewhere,
+    refused: (r: Refused) => {
+      if (!place || (r.error !== "switched_off" && r.error !== "plan_limit")) return false
+      if (r.error === "switched_off") { off(r.line); stand({ ...place, at: "ready" }) } else { add("assistant", r.line); stand(cutShort(place, r.after, now())) }
+      return true
+    },
+  }), [add, chose, elsewhere, off, onShow, place, stand])
 
   const onKey = useCallback(async (key: Key, label: string) => {
     if (!place || working.current) return
@@ -228,7 +236,9 @@ export function Connect({ lang, ui, road, show, pictures, workWord }: { lang: st
       {/* the keys of a screen stand above the field while it is scrolled, so the box of the talk between them does not scroll by itself: the page does */}
       <div className="flex flex-1 flex-col px-1.5 [&_[data-chat-row]]:scroll-mt-20 [&_[data-block=browser-road]]:scroll-mt-20 [&_[role=log]>div]:overflow-visible! [&_[role=log]]:overflow-visible!" data-block="browser-connect-talk" ref={box}>
         <Chat
-          bottom={place?.at === "show" ? <Show going={going} lang={lang} on={onShow} ui={show} /> : place && !busy ? <RoadScreen account={account} key={round} onKey={(k, label) => void onKey(k, label)} onSelf={setSelf} onTask={(words) => void onTask(words)} pictures={pictures} place={place} self={self} ui={road} when={end ? whenOf(place, end) : null} /> : null}
+          bottom={place?.at === "show" ? <Show doors={doors} elsewhere={elsewhere} going={going} lang={lang} on={onShow} pick={pick} ui={show} />
+            : place?.at === "pick" ? <Card className="gap-3 overflow-clip rounded-2xl bg-(--tg-card) px-[18px] pt-5 pb-[18px] text-foreground" data-block="browser-road" data-screen="pick"><ComputerPick direct doors={doors} lang={lang} on={onPick} words={pick} /></Card>
+            : place && !busy ? <RoadScreen account={account} key={round} onKey={(k, label) => void onKey(k, label)} onSelf={setSelf} onTask={(words) => void onTask(words)} pictures={pictures} place={place} self={self} ui={road} when={end ? whenOf(place, end) : null} /> : null}
           className="flex-1"
           composerClassName={`${TG_DOCK} -mx-1.5!`}
           keysBusy={busy !== null}
