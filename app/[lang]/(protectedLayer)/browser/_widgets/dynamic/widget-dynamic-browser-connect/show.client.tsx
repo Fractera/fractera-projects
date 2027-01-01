@@ -92,7 +92,7 @@ export function Show({ lang, ui, going, on, pick, doors, elsewhere }: {
       // the lines of the talk as they stood
       const today = theClock().today()
       on.chose(ui.pages[going.page])
-      for (const c of going.ask?.chosen ?? []) { const said = c.passed ? null : sayChosen(c, going.tongue, today); if (said) on.chose(said) }
+      for (const c of going.ask?.chosen ?? []) { const said = c.passed || c.button ? null : sayChosen(c, going.tongue, today); if (said) on.chose(said) }
       if (going.phase === "refused") take(going)
       if (moving(going)) void follow(going, () => setAt({ s: "ask" }))
     }

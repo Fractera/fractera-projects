@@ -4,7 +4,7 @@ import type { ShowPage } from "@/lib/chrome/show.client"
 
 export type QuestionUi = {
   opened: string; openedOn: string; ruling: string; asks: string; notFront: string; passing: string; pressing: string
-  /** what has just been done on the site */ picked: string; typed: string; passed: string; blank: string; none: string; unread: string
+  /** what has just been done on the site */ picked: string; typed: string; passed: string; pressed: string; blank: string; none: string; unread: string
   /** a hint of the kind of a question, where it has one */ hints: Partial<Record<string, string>>
   noWords: string; nothing: string; choose: string; write: string; skip: string
   mail: { own: string; other: string; title: string; text: string; take: string; example: string }
@@ -24,7 +24,7 @@ const en: ShowUi = {
   watch: { title: "Look at Chrome", text: "Stay on the tab that opens. What the site asks will come here, and your answers I will press there.", find: "Don't see the tab? It is the last one on the right.", doing: "I am opening the site. It usually takes up to half a minute." },
   question: {
     opened: "The site is open in your Chrome", openedOn: "The site is open in Chrome on {system}", ruling: "I lead the browser. Look at the screen", asks: "The site asks: {what}", notFront: "The tab stands behind another one: go to it in Chrome.", passing: "I am giving your answer to the site", pressing: "I am pressing the button on the site",
-    picked: "Chosen on the site: {what}", typed: "Typed in on the site: {what}", passed: "Left without an answer: {what}", blank: "no answer", none: "none of these", unread: "answered, look at the site",
+    picked: "Chosen on the site: {what}", typed: "Typed in on the site: {what}", passed: "Left without an answer: {what}", pressed: "Pressed on the site: {what}", blank: "no answer", none: "none of these", unread: "answered, look at the site",
     hints: { day: "These are the free days of the site.", time: "These are the free hours of the site.", many: "You can choose several." },
     noWords: "What shall I answer?", nothing: "None of these", choose: "Choose", write: "Type it in", skip: "Skip",
     mail: { own: "the mail of your Claude account", other: "Another mail", title: "Write the address", text: "I will type it in on the site.", take: "Take {mail}", example: "name@example.com" },
@@ -43,7 +43,7 @@ const ru: ShowUi = {
   watch: { title: "Смотрите на Chrome", text: "Останьтесь на открытой вкладке. Вопросы сайта придут сюда, а ваши ответы я нажму там.", find: "Не видите вкладку? Она справа, последняя.", doing: "Открываю сайт. Обычно это до половины минуты." },
   question: {
     opened: "Сайт открыт в вашем Chrome", openedOn: "Сайт открыт в Chrome на {system}", ruling: "Управляю браузером. Смотрите на экран", asks: "Сайт спрашивает: {what}", notFront: "Вкладка стоит за другой: перейдите к ней в Chrome.", passing: "Передаю ваш ответ сайту", pressing: "Нажимаю кнопку на сайте",
-    picked: "На сайте выбрано: {what}", typed: "На сайте вписано: {what}", passed: "Оставили без ответа: {what}", blank: "без ответа", none: "ничего из этого", unread: "ответ дан, посмотрите на сайте",
+    picked: "На сайте выбрано: {what}", typed: "На сайте вписано: {what}", passed: "Оставили без ответа: {what}", pressed: "На сайте нажато: {what}", blank: "без ответа", none: "ничего из этого", unread: "ответ дан, посмотрите на сайте",
     hints: { day: "Это свободные дни с сайта.", time: "Это свободные часы с сайта.", many: "Можно выбрать несколько." },
     noWords: "Что ответить сайту?", nothing: "Ничего из этого", choose: "Выбрать", write: "Вписать", skip: "Пропустить",
     mail: { own: "почта вашего аккаунта Claude", other: "Другая почта", title: "Напишите адрес", text: "Впишу его на сайте.", take: "Взять {mail}", example: "name@example.com" },
