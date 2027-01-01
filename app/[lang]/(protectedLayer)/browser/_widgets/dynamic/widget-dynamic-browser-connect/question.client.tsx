@@ -17,7 +17,7 @@ import { KEY, put, RoadHead, TEXT } from "./screen.client"
 import type { QuestionUi } from "./show.i18n"
 
 const MAIN = "bg-foreground text-background hover:bg-foreground/90", OTHER = "border-(--tg-note)/45 bg-(--tg-card)"
-const HINT = "text-pretty text-[15.5px] text-(--tg-quiet) leading-[1.45]", ROW = "flex justify-between gap-4 border-(--tg-note)/25 border-t py-2.5 text-[16px] leading-tight"
+const HINT = "text-pretty text-[15.5px] text-(--tg-quiet) leading-[1.45]", ROW = "flex flex-wrap justify-between gap-x-4 gap-y-1 border-(--tg-note)/25 border-t py-2.5 text-[16px] leading-tight"
 /** What the phone's own keyboard is for a field; anything else is plain text. */
 const TYPES: Record<string, string> = { day: "date", time: "time", number: "number", mail: "email" }
 const typeOf = (a: Ask) => TYPES[a.field?.type ?? ""] ?? "text"
@@ -90,7 +90,7 @@ export function Question({ lang, view, ask, ui, quiet, onAnswer, onHold, onSaid 
           <Input aria-label={ask.field?.name || asked || heading} autoComplete="off" className="h-12 rounded-xl border-(--tg-note)/45 px-3.5 text-[16px] md:text-[16px]" disabled={quiet} id={field} onChange={(e) => { setValue(e.target.value); setFits(e.target.validity.valid) }} placeholder={typeOf(ask) === "email" ? ui.mail.example : undefined} step={ask.field?.type === "number" ? "any" : undefined} type={typeOf(ask)} value={value} />
         </form>
       ) : null}
-      {ask.go && given.length ? <dl data-block="brqstb" data-show-chosen="">{given.map((c, i) => <div className={ROW} data-block="brqstc" key={`${i}-${c.question.page}`}><dt className="min-w-0 flex-1 break-words text-(--tg-quiet)" data-block="brqstd">{sayWords(c.question, tongue, today)}</dt><dd className="max-w-[60%] shrink-0 break-words text-right font-semibold" data-block="brqste">{answerOf(c)}</dd></div>)}</dl> : null}
+      {ask.go && given.length ? <dl data-block="brqstb" data-show-chosen="">{given.map((c, i) => <div className={ROW} data-block="brqstc" key={`${i}-${c.question.page}`}><dt className="max-w-full break-words text-(--tg-quiet)" data-block="brqstd">{sayWords(c.question, tongue, today)}</dt><dd className="ml-auto max-w-full break-words text-right font-semibold" data-block="brqste">{answerOf(c)}</dd></div>)}</dl> : null}
       {ask.go ? <p className={HINT} data-block="brqstf">{put(sending ? ui.send.text : ui.send.may, { key: goLabel, button })}</p> : null}
       <div className={cn("sticky bottom-(--road-dock,0px) z-10 flex flex-col gap-2.5 bg-(--tg-card) pb-[18px]", keys.length ? "pt-1.5" : "")} data-block="browser-show-keys">{keys}</div>
     </>
