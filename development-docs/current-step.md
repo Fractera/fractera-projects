@@ -1,5 +1,9 @@
 # Current step
 
+## Letter to my next session (1 January, 16:06)
+Where I stand: core step 1043, parts R and W are accepted and in main; the core deploys. Next, the show after the road (six screens, Telegram 6681) goes to the builder; its order: data folder `1043/order-show.md`, `contract-show.md`, drawings `s-show-1.png`, `s-show-2.png`. Stand-in only, no live `chrome/show`, merge into main, no deploy; one `npm run reply-core` at the end, by the builder. Language of reports: Russian.
+Next action: none while the builder runs (`npm run builder -- status`).
+
 **Step 13, part W BUILT (core step 1043), 1 January: the browser's widget always stands on the home, and three screens say one thing.** Built by the builder on `build/myd55fbuad7d4f72`, then `builder -- merge` into main; no deploy, no real Chrome, no word to the person in Telegram, one `npm run reply-core` at the end. What rules: data folder `1043/order-W.md`, the drawing `1043/drawings/w-widget-always.png`. The architect's words, verbatim (6670): «Почему у нас браузер не подключен в виджета на главной нет? Зачем вообще скрывается этот виджет?», and to the drawing (6674): «Да начинай».
 - W1, W2: `stateOf` (`lib/chrome/home.mjs`, in the place of `plateOf`) is the one word: `on`, `none`, `off`, `out`, `former`. The hook `lib/chrome/state.client.ts` gives it to the home (`plates.client.tsx`), to `/browser` (`work.client.tsx`) and to the row of «Настройки» (`browser-row.client.tsx`); the last answer is kept in the phone, no timer. `TgPlate` has a calm look, green or grey. «Проверить сейчас» is one `chrome/list`.
 - W3: the digits of the title in the face of the text (Georgia has no lining ones, `lining-nums` changed nothing); the words of a choice are said only where nobody gives `chrome-open`; 64 (after a hello nobody saw) and 69 lead to R1.
