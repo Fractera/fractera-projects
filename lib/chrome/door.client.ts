@@ -9,8 +9,8 @@ export type Refused = { ok: false; error: string; line: string; after?: number }
 export type Listed = { ok: true; at: number; account: string | null; chromes: string[]; limit: Limit | null }
 export type Opened = { ok: true; number: string; chrome: string }
 export type Stop = { at: string; until: number | null; began: number | null }
-/** What is known with nobody asked. `out` — nobody is signed in to Claude on the node; `allowed` — the switch «Мой браузер» as it stands with us, null — never moved here; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`. */
-export type Last = { list: Omit<Listed, "ok"> | null; mine: { chrome: string; on: boolean } | null; allowed?: boolean | null; self: boolean; out: boolean; stop: Stop | null; clock: boolean; here: boolean }
+/** What is known with nobody asked. `out` — nobody is signed in to Claude on the node; `allowed` — the switch «Мой браузер» as it stands with us, null — never moved here; `show` — a show goes on at this instant; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`. */
+export type Last = { list: Omit<Listed, "ok"> | null; mine: { chrome: string; on: boolean } | null; allowed?: boolean | null; self: boolean; out: boolean; show?: boolean; stop: Stop | null; clock: boolean; here: boolean }
 
 const LOOK_EVERY = 3000, LOOK_FOR = 150_000, LOOK_MOST = 20_000
 /** A cut request may still be on its way to the browser (a signature, a key): so many looks its number may be unknown there. */
@@ -42,7 +42,7 @@ async function whole<T>(lang: string, kind: "l" | "n", body: object, lost: "sile
 }
 
 export const askChromes = (lang: string) => whole<Listed>(lang, "l", { do: "list" }, "silent")
-const launch = () => { try { return sessionStorage.getItem("tg-init") ?? "" } catch { return "" /* no storage: the core refuses */ } }
+export const launch = () => { try { return sessionStorage.getItem("tg-init") ?? "" } catch { return "" /* no storage: the core refuses */ } }
 /** One press of the person, one page: ours, with the house. */
 export const openIn = (lang: string, chrome: string) => whole<Opened>(lang, "n", { do: "open", chrome, initData: launch() }, "cut_short")
 /** What the person's own press leaves with us: the chosen Chrome, the two switches, where the road stopped, the reminder, the link. */

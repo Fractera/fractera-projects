@@ -24,9 +24,12 @@ const pictured = (at: Place["at"]): at is Pictured => at in PICTURE
 /** When a limit begins anew, in words: an hour for the five hours, a day for the week. */
 export type When = { words: string; day: boolean; note?: string | null }
 
-const TEXT = "text-pretty text-[16px] leading-[1.45]", QUIET = "text-pretty text-[14.5px] text-(--tg-quiet) leading-[1.45]"
-const KEY = "h-auto min-h-[46px] w-full whitespace-normal rounded-xl px-3 py-2 text-[15px] leading-tight", MAIN = "bg-foreground font-semibold text-background hover:bg-foreground/90", OTHER = "border-(--tg-note)/45 bg-(--tg-card) font-normal"
-const put = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (h, k: string) => (k in v ? String(v[k]) : h))
+export const TEXT = "text-pretty text-[16px] leading-[1.45]", QUIET = "text-pretty text-[14.5px] text-(--tg-quiet) leading-[1.45]"
+export const KEY = "h-auto min-h-[46px] w-full whitespace-normal rounded-xl px-3 py-2 text-[15px] leading-tight", MAIN = "bg-foreground font-semibold text-background hover:bg-foreground/90", OTHER = "border-(--tg-note)/45 bg-(--tg-card) font-normal"
+export const put = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (h, k: string) => (k in v ? String(v[k]) : h))
+
+/** The heading of a card of this window. */
+export const RoadHead = ({ words, small = false }: { words: ReactNode; small?: boolean }) => <H2 aria-level={2} className={cn("text-pretty font-bold normal-case leading-tight tracking-normal", small ? "text-[19px] md:text-[19px]" : "text-[20px] md:text-[20px]")} data-block="brrdh1" variant="ui">{words}</H2>
 
 export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, onKey, onTask }: {
   place: Place; ui: RoadUi; pictures: PictureWords; account: string | null; when: When | null
@@ -37,7 +40,7 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
   const [marks, setMarks] = useState([false, false])
   const label = (k: Key) => (k === "remind" ? put(when?.day ? ui.remindOn : ui.remindAt, { when: when?.words ?? "" }) : ui.keys[k])
   const draw = (name: PictureName, alt: string) => <Picture account={account} alt={alt} name={name} words={pictures} />
-  const head = (words: ReactNode, small = false) => <H2 aria-level={2} className={cn("text-pretty font-bold normal-case leading-tight tracking-normal", small ? "text-[19px] md:text-[19px]" : "text-[20px] md:text-[20px]")} data-block="brrdh1" variant="ui">{words}</H2>
+  const head = (words: ReactNode, small = false) => <RoadHead small={small} words={words} />
   const renews = (hour: string, day: string) => (when ? put(when.day ? day : hour, { when: when.words }) : null)
 
   const inside = (): ReactNode => {

@@ -2516,6 +2516,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/server-table-tools.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/screen.client.tsx",
+        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/show.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/top.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-journal/journal.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-why/why.client.tsx",
@@ -2732,6 +2733,7 @@
       },
       "usedBy": [
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/screen.client.tsx",
+        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/show.client.tsx",
         "app/[lang]/(publicLayer)/artifacts/page.tsx"
       ]
     },
@@ -3302,6 +3304,7 @@
       "usedBy": [
         "_tools/chat/client/chat-card.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/screen.client.tsx",
+        "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/show.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-day/letters.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_components/tg-home-agent.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-build/parts.tsx",

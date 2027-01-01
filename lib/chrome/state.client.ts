@@ -23,8 +23,8 @@ export function useBrowserIs(lang: string) {
     had.current = { ...had.current, ...more }
     setKnown(had.current)
     const { last, gate } = had.current
-    // the numbers of the Chromes stay with the node
-    try { localStorage.setItem(KEPT, JSON.stringify({ last: last && { ...last, list: last.list && { ...last.list, chromes: [] } }, gate })) } catch { /* no storage */ }
+    // the numbers of the Chromes stay with the node; a show is asked of anew: what was known of it is over in two minutes
+    try { localStorage.setItem(KEPT, JSON.stringify({ last: last && { ...last, show: false, list: last.list && { ...last.list, chromes: [] } }, gate })) } catch { /* no storage */ }
   }, [])
   const read = useCallback(async (fresh: boolean) => {
     await Promise.all([

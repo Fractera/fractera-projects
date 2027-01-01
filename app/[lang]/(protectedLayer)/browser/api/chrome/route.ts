@@ -6,7 +6,7 @@ import { isOff } from "@/lib/chrome/home.mjs"
 import { askList, askLook, askOpen, chromeGiven, isChrome, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
 import { remindOfRoad } from "@/lib/chrome/remind.mjs"
 import { KEYS, STORE } from "@/lib/chrome/road.mjs"
-import { keepList, keepMine, keepOpen, keepOut, keepSelf, keepStop, keepSwitch, lastOf } from "@/lib/chrome/store.mjs"
+import { keepList, keepMine, keepOpen, keepOut, keepSelf, keepStop, keepSwitch, isLive, lastOf, showOf } from "@/lib/chrome/store.mjs"
 import { lineOf } from "@/lib/chrome/words.mjs"
 import { zoneHere } from "@/lib/clock.mjs"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
@@ -25,11 +25,12 @@ import { signed } from "../../_libs/press"
 //   POST { do: "remind", at }                       → { ok }   an entry of our own calendar at that moment, ms
 //   POST { do: "link", initData }                   → { ok }   this element's bot writes them the address of the extension
 //   GET ?look=<number>                              → the same answer by its number, asked again until it is no longer `working`
-//   GET ?last=1                                     → { ok, list, mine, allowed, self, out, stop, clock, here } what is known, no Chrome and no Claude is asked; `out` — nobody is signed in to Claude; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`
+//   GET ?last=1                                     → { ok, list, mine, allowed, self, out, show, stop, clock, here } what is known, no Chrome and no Claude is asked; `out` — nobody is signed in to Claude; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`
 // An answer: { ok: true, state: "working", number } · { ok: true, state: "done", number, … } · { ok: false, error, line, after? } — `error` is one of `REFUSALS`, `line` is ready to be shown.
 //   a list:     at, account (masked), limit, chromes: [id]    the newest first; none — an answer and not a refusal
 //   an opening: chrome
 // 🔒 The switch off — nothing is opened: the word is `switched_off`, and neither the core nor the neighbour is asked.
+// 🔒 A show holds the Chrome from its first press to its end (1043, `api/show`): until then nobody is asked for a list or an opening, `chair_taken` is said at once.
 // 🔒 The phone names no address: it is made here, and no code stands in it.
 export const dynamic = "force-dynamic"
 
@@ -64,7 +65,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ lang: strin
   const q = req.nextUrl.searchParams, lang = (await ctx.params).lang
   if (q.get("last")) return say({ ok: true, ...(await lastOf(chatSql)), clock: zoneHere().from === "person", here: await chromeGiven() })
   const look = q.get("look")
-  return kindOf(look) ? told(await askLook(look as string, { me: ownId() }), look as string, lang) : say({ ok: false, error: "bad-body" }, 400)
+  return ["l", "n"].includes(kindOf(look) ?? "") ? told(await askLook(look as string, { me: ownId() }), look as string, lang) : say({ ok: false, error: "bad-body" }, 400)
 }
 
 /** Our own record; while the person has never moved it here, the older element is asked. */
@@ -93,6 +94,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ lang: stri
   if (b?.do === "link") { const l = LINK[lang] ?? LINK.en; return (await writeTo(initData, `${l.text}\n${STORE}`, { label: l.key, href: `/${lang}/browser/connect` })) ? say({ ok: true }) : say({ ok: false, error: "not-sent" }, 502) }
   const number = numbered(b?.number, b?.do === "list" ? "l" : "n")
   if (!number) return bad()
+  if (b?.do === "list" || b?.do === "open") { const s = await showOf(chatSql), now = Date.now(); if (isLive(s, now)) return refuse("chair_taken", lang, s?.phase === "wait" ? Math.ceil(((s.until ?? now) - now) / 1000) : null) }
   if (b?.do === "list") return told(await askList(number, { me }), number, lang)
   if (b?.do !== "open" || !isChrome(b.chrome)) return bad()
   if (await switchedOff()) return refuse("switched_off", lang)

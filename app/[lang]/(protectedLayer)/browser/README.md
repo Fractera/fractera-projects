@@ -10,6 +10,7 @@ screens open inside Telegram and nothing of them leads out of it (4664, 4667). T
 | `/<lang>/browser` | the switch «Мой браузер» — our own record where somebody gives `chrome-open`: it turns both ways at once, the older element is told and its refusal changes nothing; off, nothing is opened (1043); the journal of the older element; the line of the state and «Проверить сейчас» — by `chrome-open`: the check is one list, it opens nothing (1043, part W); the ways on («Подключить браузер заново» starts the road: there is no choice of browsers, 1043); the sheet «Сначала подключим браузер» | 4, 6 |
 | `/<lang>/browser/why` | every reason of the older element, the one that holds now is marked; only a node without `chrome-open` leads here | 5 |
 | `/<lang>/browser/connect` | the helper: one road for everybody, one screen at a time, from the welcome to «Браузер подключён»; a spent limit stops it and it goes on from its step. Core step 1043: after the avatar it asks whether the account stands among the profiles of this Chrome already, leads into it name by name, and «Нет, не вижу» shows where the opened tab stands and opens nothing | 1042: 47–50, 52–73; 1043: r1, r2, r3 |
+| …its end, where the node gives `chrome/show` (1043, in the place of 73) | a show on one of our two test pages: what to book, the person looks at Chrome, «Отправляй», the end or the time that is over. Two presses, each signed by the core; its state is the server's, so the app closed and opened again stands on the same screen. Without `chrome/show` the road ends with 73 | s-show-1, s-show-2 |
 | `/<lang>/browser/journal` | where the agent was in the person's Chrome and what it did | a row of 4 |
 
 ## Where the data lives
@@ -20,7 +21,7 @@ is no plate and no screen.
 
 The person's own Chrome (core step 1042, plan 12) comes by a second door, `api/chrome`: which are connected and under which mail, the limit of the subscription, our page with the house opened in the one tried now
 (`(guestLayer)/chrome-page`). It asks the element that gives `chrome-open`; what the person's own presses leave — the chosen Chrome, the switch «Действовать самому», where the road stopped — is kept here, in `lib/chrome/`, and
-«Напомни» is an entry of our calendar. The two doors know nothing of each other. How the browser stands is one word for the home, for `/browser` and for «Настройки»: `stateOf` of `lib/chrome/home.mjs`, by the hook `lib/chrome/state.client.ts`; of the older element it reads the switch alone, and only until the person has moved it here. What stands on the road and where a key leads: `lib/chrome/road.mjs`, pure; the pictures: `_libs/pictures.ts`, code and no files.
+«Напомни» is an entry of our calendar. The two doors know nothing of each other. A third, `api/show`, carries the show (`lib/chrome/show.mjs`): the picture of the page passes through it and is kept nowhere. How the browser stands is one word for the home, for `/browser` and for «Настройки»: `stateOf` of `lib/chrome/home.mjs`, by the hook `lib/chrome/state.client.ts`; of the older element it reads the switch alone, and only until the person has moved it here. What stands on the road and where a key leads: `lib/chrome/road.mjs`, pure; the pictures: `_libs/pictures.ts`, code and no files.
 The connect window speaks with the second door alone; the older one answers there only typed words and photos up to the word hello.
 
 ## Who may press
@@ -36,4 +37,4 @@ first frame; the branch's code loads when it is opened (Telegram 4630). What two
 
 A row with no code behind it yet carries «скоро»: «Мои согласия по сайтам». «Действовать самому» is one value with screen 72 of the connection (`lib/chrome/store.mjs`, `self`): for now it is only remembered.
 
-Build cost: three route files, four data folders, `revalidate = 30`; no page asks anything before hydration except the plate.
+Build cost: four doors, three route files, four data folders, `revalidate = 30`; no page asks anything before hydration except the plate.

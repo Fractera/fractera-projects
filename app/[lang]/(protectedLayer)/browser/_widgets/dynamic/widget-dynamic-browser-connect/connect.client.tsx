@@ -12,6 +12,7 @@ import { agoOf } from "@/lib/browser/ago.mjs"
 import { hearMessage, press as askOlder } from "@/lib/browser/door.client"
 import { oneKeyboard } from "@/lib/chat/one-keyboard.mjs"
 import { askChromes, lastSeen, type Listed, openIn, tell } from "@/lib/chrome/door.client"
+import { seeShow, type ShowView } from "@/lib/chrome/show.client"
 import { begun, enough, type Key, looked, opened, type Place, press, returned, STORE, whose } from "@/lib/chrome/road.mjs"
 import { typedLine } from "@/lib/chrome/words.mjs"
 import { theClock } from "@/lib/clock-window.mjs"
@@ -19,6 +20,8 @@ import type { PictureWords } from "../../../_libs/pictures.i18n"
 import { shrink } from "./photo.client"
 import type { RoadUi } from "./road.i18n"
 import { RoadScreen, type When } from "./screen.client"
+import { Show } from "./show.client"
+import type { ShowUi } from "./show.i18n"
 import { ConnectTop } from "./top.client"
 import type { ConnectUi } from "./ui.i18n"
 
@@ -28,16 +31,17 @@ const FRESH = 10 * 60_000
 /** A window of five hours ends sooner than that: a moment further off is named by its day. */
 const FIVE_HOURS = 5 * 3600_000
 /** Which of its own steps the older element is asked about, by the screen of ours; from hello on — nobody. */
-const OLD_STEP: Partial<Record<Place["at"], number>> = { hello: 0, limit: 0, ready: 0, seen: 0, beside: 0, self: 0, done: 0, account: 2, avatar: 2, here: 2, into: 2, menu: 2, create: 2, mail: 2, ext: 3, dots: 3, store: 3, search: 3, install: 3, confirm: 3, authorize: 3, before: 3, next: 3, go: 3 }
+const OLD_STEP: Partial<Record<Place["at"], number>> = { hello: 0, limit: 0, ready: 0, seen: 0, beside: 0, self: 0, done: 0, show: 0, account: 2, avatar: 2, here: 2, into: 2, menu: 2, create: 2, mail: 2, ext: 3, dots: 3, store: 3, search: 3, install: 3, confirm: 3, authorize: 3, before: 3, next: 3, go: 3 }
 const now = () => theClock().now()
 
-export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; ui: ConnectUi; road: RoadUi; pictures: PictureWords; workWord: string }) {
+export function Connect({ lang, ui, road, show, pictures, workWord }: { lang: string; ui: ConnectUi; road: RoadUi; show: ShowUi; pictures: PictureWords; workWord: string }) {
   const [lines, setLines] = useState<ChatMessage[]>([])
   const [place, setPlace] = useState<Place | null>(null)
   const [round, setRound] = useState(0) // the same screen shown again begins anew: nothing is ticked beforehand
   const [busy, setBusy] = useState<string | null>(null) // the words of the cloud while somebody is asked
   const [account, setAccount] = useState<string | null>(null)
   const [self, setSelf] = useState(false)
+  const [going, setGoing] = useState<ShowView | null>(null) // the show that stood when the window was opened
   const [clock, setClock] = useState(true)
   const [how, setHow] = useState({ model: "sonnet", effort: "medium" })
   const seen = useRef<Omit<Listed, "ok"> | null>(null), stopped = useRef(false), alive = useRef(true), working = useRef(false), n = useRef(0)
@@ -65,14 +69,17 @@ export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; 
     if (started.current) return
     started.current = true
     void hearMessage(lang)
-    void lastSeen(lang).then((l) => {
+    void Promise.all([lastSeen(lang), seeShow(lang)]).then(([l, s]) => {
       if (!alive.current) return
       seen.current = l?.list ?? null
       setAccount(l?.list?.account ?? null)
       setSelf(l?.self === true)
       setClock(l?.clock !== false)
       stopped.current = Boolean(l?.stop)
-      setPlace(returned(l?.stop, now()))
+      const back = returned(l?.stop, now()), given = s?.given === true
+      // a show that goes on, or has just ended, stands where it stood; a limit has its own screen
+      if (s?.show && (!l?.stop || l.show)) { setGoing(s.show); setPlace({ at: "show", show: given }); return }
+      setPlace({ ...back, at: back.at === "show" && !given ? "done" : back.at, show: given })
     })
   }, [lang])
 
@@ -150,16 +157,28 @@ export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; 
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `whenOf` reads the clock alone
   }, [add, ask, lang, road, router, self, settle, stand, ui])
 
-  const onKey = useCallback(async (key: Key, label: string) => {
-    if (!place || working.current) return
-    working.current = true
+  /** A line of a press of the person, as every key of this window leaves it. */
+  const chose = useCallback((label: string) => {
     n.current += 1
     spoke.current = false
     const id = `c${n.current}`
+    setLines((l) => [...l, { id, from: "user", text: ui.chose.replace("{what}", () => label), note: {} }])
+  }, [ui])
+  const onShow = useMemo(() => ({
+    // the road a limit had stopped goes on with the first choice, as with any other step
+    chose: (label: string) => { if (stopped.current) { stopped.current = false; void tell(lang, { do: "stop", stop: null }) } chose(label) }, home: () => router.push(`/${lang}/tg`), turned: () => { spoke.current = false; setRound((r) => r + 1) },
+    off: (line: string) => add("assistant", line, { buttons: [[{ label: workWord, press: "switch" }]] }),
+    spent: (line: string, until: number | null) => { add("assistant", line); stand({ at: "spent", spentAt: "show", until, began: null, show: true }) },
+  }), [add, chose, lang, router, stand, workWord])
+
+  const onKey = useCallback(async (key: Key, label: string) => {
+    if (!place || working.current) return
+    working.current = true
+    spoke.current = false
     // a plain «Дальше» says nothing worth a line: five of them in a row pushed the picture down
-    if (key !== "further") setLines((l) => [...l, { id, from: "user", text: ui.chose.replace("{what}", () => label), note: {} }])
+    if (key !== "further") chose(label)
     try { await carry(place, key) } finally { working.current = false }
-  }, [carry, place, ui])
+  }, [carry, chose, place])
 
   /** A task of the last screen: their words go into the HQ's chat of the day and become one matter. One press — one number: pressed again after a break, it finds what was done. */
   const task = useRef<{ words: string; press: string } | null>(null)
@@ -209,7 +228,7 @@ export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; 
       {/* the keys of a screen stand above the field while it is scrolled, so the box of the talk between them does not scroll by itself: the page does */}
       <div className="flex flex-1 flex-col px-1.5 [&_[data-chat-row]]:scroll-mt-20 [&_[data-block=browser-road]]:scroll-mt-20 [&_[role=log]>div]:overflow-visible! [&_[role=log]]:overflow-visible!" data-block="browser-connect-talk" ref={box}>
         <Chat
-          bottom={place && !busy ? <RoadScreen account={account} key={round} onKey={(k, label) => void onKey(k, label)} onSelf={setSelf} onTask={(words) => void onTask(words)} pictures={pictures} place={place} self={self} ui={road} when={end ? whenOf(place, end) : null} /> : null}
+          bottom={place?.at === "show" ? <Show going={going} lang={lang} on={onShow} ui={show} /> : place && !busy ? <RoadScreen account={account} key={round} onKey={(k, label) => void onKey(k, label)} onSelf={setSelf} onTask={(words) => void onTask(words)} pictures={pictures} place={place} self={self} ui={road} when={end ? whenOf(place, end) : null} /> : null}
           className="flex-1"
           composerClassName={`${TG_DOCK} -mx-1.5!`}
           keysBusy={busy !== null}

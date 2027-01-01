@@ -5,11 +5,14 @@
 // Which of them — `lib/chrome/home.mjs`, one word for this screen, for «Работа в браузере» and for «Настройки». It speaks by the last known answer and asks neither a Chrome nor Claude (`lib/chrome/state.client.ts`); while that answer is on
 // its way the place is held by a card of the same height, and a silence leaves the last card with its hour. Nothing was ever known and nobody answers — the way to connect it.
 import { MousePointer2 } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { useEffect } from "react"
 import Link from "@/components/tg/tg-link.client"
 import { TgPlate } from "@/components/tg/tg-plate"
 import { buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { dayAndHour } from "@/lib/browser/ago.mjs"
+import { broughtBack } from "@/lib/chrome/show.client"
 import { useBrowserIs } from "@/lib/chrome/state.client"
 import { cn } from "@/lib/utils"
 import { fill } from "../../../_libs/words"
@@ -21,6 +24,9 @@ export type GoUi = { title: string; noMail: string; help: string; on: string; ch
 export function HomePlates({ lang, browser, go, mail }: { lang: string; browser: PlateUi; go: GoUi; mail: MailPlateUi }) {
   const { last, is, asked } = useBrowserIs(lang)
   const card = is ?? (asked ? "none" : null), href = `/${lang}/browser`, road = `${href}/connect`
+  // a show waits for its person two minutes: the app closed and opened again stands on its screen (1043). Once an opening, so the way home stays open
+  const router = useRouter(), going = last?.show === true
+  useEffect(() => { if (asked && broughtBack() && going) router.replace(road) }, [asked, going, road, router])
   const sign = <MousePointer2 aria-hidden className="size-5 fill-current" />
   return (
     <>
