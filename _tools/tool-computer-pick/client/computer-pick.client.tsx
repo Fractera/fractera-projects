@@ -1,5 +1,6 @@
 "use client"
 // @part tool-computer-pick — on which of their own computers a page opens (core step 1043, part V; the agreed drawings signs-1, signs-2, signs-3): one piece for every opening of the browser. It asks, opens our page with the house and waits for the button pressed ON that computer; then it is done by itself.
+// @person — every computer named here is the person's own
 //   none is known by its signs yet — «Вижу N ваших компьютера», «Открыть на всех» · else the list by the signs, the chosen one or the first ticked · «Не вижу домик» — the list without that computer, and «Открыть на всех»
 // On all of them: one after another, each by a press signed anew. The first button pressed is the choice and is shown at once; the others are still opened, for their signs are what the person chooses by later. Only after the last one it goes on.
 // 🔒 The press is waited for by one held request, repeated only while somebody may still press, this screen stands and the app is in front of their eyes. No timer.
@@ -173,7 +174,7 @@ export default function ComputerPick({ lang, words: w, doors, title, without = [
     <div className="flex flex-col gap-3" data-block="computer-pick" data-pick={at.s}>
       {body}
       {note ? <p className="text-pretty text-[15px] text-destructive leading-[1.4]" data-block="pick-note" role="alert">{note}</p> : null}
-      {keys.length ? <div className="sticky bottom-(--road-dock,0px) z-10 flex flex-col gap-2.5 bg-(--tg-card) pt-1.5" data-block="pick-keys">{keys}</div> : null}
+      {keys.length ? <div className="sticky bottom-(--road-dock,0px) z-10 flex flex-col gap-2.5 bg-(--tg-card) pt-1" data-block="pick-keys">{keys}</div> : null}
     </div>
   )
 }

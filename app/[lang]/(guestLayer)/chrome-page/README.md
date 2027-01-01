@@ -1,5 +1,6 @@
 # chrome-page — the page with the orange house (core step 1042, plan 12)
 
+<!-- @person — the computer of this page is the person's own -->
 The page the agent opens in the person's Chrome by their press (`browser/api/chrome`, `do: "open"`). Part V of 1043 (the agreed drawing `signs-1.png`): it reads the signs of its computer by itself, shows them, and its button «Управлять этим компьютером» chooses this computer; the phone goes on by itself. The same page stands in small in the choice on the phone (`_tools/tool-computer-pick`): change the title, the button and that picture together.
 
 - **It names itself in the strip of tabs** (core step 1043): its title is «Нажмите сюда», «Click here» in English, its icon is the orange house. The tab may open behind another one, so the phone names it by this very word.

@@ -11,7 +11,7 @@ const en: PickWords = {
   late: "The button waits for ten minutes, and they are over. Open the house once more.", missed: "I could not open it on all of them. Not opened: {n}.", lost: "No answer. Try again.", again: "Try again",
 }
 const ru: PickWords = {
-  all: { title: { one: "Вижу {n} ваш компьютер", few: "Вижу {n} ваших компьютера", many: "Вижу {n} ваших компьютеров", other: "Вижу {n} ваших компьютера" }, text: "Открою домик на каждом по очереди и запишу, что это за компьютер. Нажмите кнопку на том, за которым сидите.", quiet: "Около 20 секунд на каждый.", key: "Открыть на всех" },
+  all: { title: { one: "Вижу {n} ваш компьютер", few: "Вижу {n} ваших компьютера", many: "Вижу {n} ваших компьютеров", other: "Вижу {n} ваших компьютера" }, text: "Открою домик на каждом по очереди и запишу, что это за компьютер. Нажмите кнопку на том, за которым сидите.", quiet: "Около 20 секунд на каждый.", key: "Открыть на всех" }, // @person — their own computers
   list: { title: "На каком компьютере открыть окно?", other: "Попробуем другой компьютер", head: "Выберите компьютер", key: "Открыть на выбранном" },
   opening: { title: "Открываю домик", quiet: "Обычно это около 20 секунд." },
   walk: { title: "Открываю домик: {i} из {n}", text: "Нажмите кнопку на том, за которым сидите.", chosen: "Вы выбрали: {what}", left: "Осталось записать: {n}." },

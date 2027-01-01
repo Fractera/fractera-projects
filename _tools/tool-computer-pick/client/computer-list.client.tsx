@@ -38,7 +38,7 @@ export function ComputerList({ computers, chosen, head, onChoose }: { computers:
       </CollapsibleTrigger>
       <CollapsibleContent data-block="pick-open">
         {scrolls
-          // the inner box of the scroll is a table that grows with its longest line: made a block, its rows are cut instead
+          // the inner box of the scroll is a table that grows with its longest line: laid out as plain rows, they are cut instead
           ? <ScrollArea className="[&_[data-slot=scroll-area-scrollbar]]:w-2 [&_[data-slot=scroll-area-scrollbar]]:p-0.5 [&_[data-slot=scroll-area-thumb]]:bg-(--tg-note)/70 [&_[data-slot=scroll-area-viewport]>div]:block! [&_[data-slot=scroll-area-viewport]]:overscroll-contain" data-block="pick-scroll" style={{ height: WHOLE * ROW + EDGE }} type="always">{rows}</ScrollArea>
           : rows}
       </CollapsibleContent>
