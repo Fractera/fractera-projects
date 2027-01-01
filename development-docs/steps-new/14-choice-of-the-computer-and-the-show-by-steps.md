@@ -4,7 +4,7 @@ Order: data folder `1043/order-steps.md`, drawings `signs-1..3`, `steps-1` (scre
 «хочу выбирать среди тех идентификаторов которые итак видны» (6799); «Это должно касаться не только тестовых сайтов а любого управления любым сайтом верно?» (6807); «Весь этот новый кейс отправляй в работу» (6803).
 ## 2. What they see and do
 - A1 «Вижу N ваших компьютера», «Открыть на всех»: the house opens on each, one after another, about 20 s each.
-- A2 on the computer: «Это ваш компьютер», the signs, «Управлять этим компьютером»; the press there confirms, the phone goes on by itself.
+- A2 on the computer: «Это ваш компьютер», the signs, «Управлять этим компьютером»; the press there confirms, the phone goes on by itself. After the first confirmation the OTHERS ARE STILL opened: the phone shows the confirmed computer at once and how many are left to write down; the show begins after them, never in the middle.
 - A3 later: the list of signs, «Открыть на выбранном». A4 «Не вижу домик»: the list without it, and «Открыть на всех». A5 unknown signs: system and the hour it connected.
 - A6 (6805): three rows whole and the very start of the fourth, vertical scroll inside the list; three or fewer: no scroll, no edge. One row, one height: a long card name is cut by «…».
 - B2 «Ресторан открыт…», place; B3 guests; B4 day, then time the same way; B5 which mail; B6 «Другая почта»; B7 «Отправляй» / «Не отправлять». One press, one move.
@@ -25,12 +25,12 @@ Order: data folder `1043/order-steps.md`, drawings `signs-1..3`, `steps-1` (scre
 ## How the two hard points work
 - Button: each opening has its own secret after `#k=` (not sent to servers); the server keeps `hash(secret) → chrome id`, 10 minutes, one press. Without a live secret a stranger sees their own signs, no button, nothing is stored.
 - The phone learns of the press by a held request (25 s), repeated only while the secret lives and the screen is open, and once on return.
-- Kept in this element's database, never in git: id, account print, signs, last seen; 90 days unseen. New account → new ids: identical signs take the old choice, only if exactly one matches.
-- The chosen Chrome stays chosen: openings go to it when listed, never to the last joined. «Открыть на всех»: a fresh signed press before each opening; stops at the first confirmation.
+- Kept in this element's database, never in git: id, account print, signs, last opening; forgotten after 90 days without an opening, each opening renews them. New account → new ids: identical signs take the old choice, only if exactly one matches.
+- The chosen Chrome stays chosen: openings go to it when listed, never to the last joined. «Открыть на всех»: one fresh signed press before each opening (the core signs any number from one launch, good for 24 hours); the first confirmation is the choice and does not stop the loop.
 ## 5. What may be impossible — checked
 - Memory: sources say `deviceMemory` is capped at 8; this Mac's Chrome 150 returned 16 = real (`page-sees.mjs`). An older Chrome may say 8.
 - Screen: headless gave a made 1280×720; real pixels are `screen × devicePixelRatio`, which page zoom may change. Twin computers or two profiles of one give equal signs.
-- Not checked: several signed presses from one Telegram launch and its age (`stale`); whether `chrome/open` keeps `#k=`; a scroll inside the chat's scroll on a real iPhone.
+- Asked of the engine's contract: whether `chrome/open` keeps `#k=`, ISO days, the word of a break. Not checked: a scroll inside the chat's scroll on a real iPhone.
 - `options` are the page's words (English), the drawing shows «Суббота, 2 января»: the contract must give ISO dates and time values.
 ## Needed from `contract-steps.md`
 `chrome{name,system}`, `asks` keys, `options{value,label,date}`, what the page shows selected, `until`, masked mail, refusal words, a word for a dropped connection, and whether the same show lives on after it.
@@ -39,4 +39,4 @@ Order: data folder `1043/order-steps.md`, drawings `signs-1..3`, `steps-1` (scre
 2. B and D, the show by steps (~40k, after the contract): stand-in of 2.0.0, each screen, double tap, drop, time over. 3. Walks 390/320 ru/en beside the drawings, tsc, prebuild (~8k).
 Total about 95k written, 1-2 million read. Only their Chrome shows: real signs on Windows and Mac, the press, seconds of a move, a drop.
 ## 8. Not done
-No screen beside the named ones, no names, no `Book` on a live page, no real Chrome, no other site, no change of the older element or the engine. For the core to confirm: 90 days; stop at the first confirmation; C also when nothing was ever chosen.
+No screen beside the named ones, no names, no `Book` on a live page, no real Chrome, no other site, no change of the older element or the engine. Decided here, for the core: a second press on another computer after the first changes nothing.
