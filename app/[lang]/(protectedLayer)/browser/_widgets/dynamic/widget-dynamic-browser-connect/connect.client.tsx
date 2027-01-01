@@ -100,11 +100,12 @@ export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; 
   }, [lang])
 
   /** Where an answer leads, and what is said on the way. */
-  const settle = useCallback((r: { place: Place; line?: boolean; told?: keyof ConnectUi["told"] }, line?: string) => {
+  const settle = useCallback((r: { place: Place; line?: boolean; told?: keyof ConnectUi["told"] }, line?: string, off = false) => {
     if (r.told) add("assistant", ui.told[r.told])
+    else if (r.line && line && off) add("assistant", line, { buttons: [[{ label: workWord, press: "switch" }]] })
     else if (r.line && line) add("assistant", line)
     stand(r.place)
-  }, [add, stand, ui])
+  }, [add, stand, ui, workWord])
 
   const carry = useCallback(async (p: Place, key: Key) => {
     const r = press(p, key)
@@ -123,7 +124,7 @@ export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; 
       const a = await openIn(lang, p.chromes?.[0] ?? "")
       if (!alive.current) return
       setBusy(null)
-      return settle(opened(p, a, now()), a.ok ? undefined : a.line)
+      return settle(opened(p, a, now()), a.ok ? undefined : a.line, !a.ok && a.error === "switched_off")
     }
     if (r.act === "link" || r.act === "copy") {
       const sent = r.act === "link"
@@ -214,7 +215,7 @@ export function Connect({ lang, ui, road, pictures, workWord }: { lang: string; 
           keysBusy={busy !== null}
           look="bubbles"
           messages={oneKeyboard(lines, { closed: busy !== null })}
-          onKey={(k: ChatButton) => { if (k.press === "home") router.push(`/${lang}/tg`) }}
+          onKey={(k: ChatButton) => { if (k.press === "home" || k.press === "switch") router.push(k.press === "home" ? `/${lang}/tg` : `/${lang}/browser`) }}
           onSend={onSend}
           photos="large"
           pickers={pickers}

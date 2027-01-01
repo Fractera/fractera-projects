@@ -2,7 +2,7 @@
 
 `road.mjs` — the one road, pure: the screens, the keys of each, where a key leads, what an answer or a refusal makes of it, what a spent limit keeps. `neighbour.mjs` — the way to the element that gives `chrome-open`:
 `chrome/list`, `chrome/open`, the same request by its number. The number is made by the phone before the request goes, so a call cut in the middle is looked up and never sent twice.
-`store.mjs` — the only hand of one table, `tg_chrome_last`: the last list (with `limitOf`, the one reader of the limit), where a page was opened last, the chosen Chrome, the switch, where the road stopped. The tables of the older road
+`store.mjs` — the only hand of one table, `tg_chrome_last`: the last list (with `limitOf`, the one reader of the limit), where a page was opened last, the chosen Chrome, the switches «Мой браузер» and «Действовать самому», where the road stopped. The tables of the older road
 (`tg_chromes`, `tg_chrome_codes`) stay unread. Not a word of a page is kept. `remind.mjs` — «Напомни», an entry of our calendar; its event is `lib/cron/events/browser-reminder.ts`. `words.mjs` — one line for every word of refusal, Russian and English.
 `home.mjs` — how the browser stands, one word for three screens (the home, «Работа в браузере», «Настройки»), pure; `state.client.ts` — the hook that gives it to them: the last known answer, kept in the phone, no timer, and the check by a press.
 `door.client.ts` — the browser side: a long answer is asked again by its number, a silence after a press is said as a cut one, never as a refusal.

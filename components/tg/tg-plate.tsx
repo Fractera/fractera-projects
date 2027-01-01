@@ -1,5 +1,6 @@
 // @part tg-plate — a plate of the home that needs the person (core step 1012-2, the browser's; 1015, «Ждут вас», the agreed screens 1 and 2): a sign on orange with a mark on its corner, what it is, one sentence. With a key of its own it
 // opens by the words and acts by the key; without one the whole plate is the way, and an arrow says so. Two unlike things are two plates with air between them (Roma, 2026-12-26, Telegram 4768).
+// With a key beside it the title goes onto a second line when it is long, and the key stays whole (1043: at 320 points «Перейдите в браузер» was cut).
 // `calm` (1043, part W) — the same plate when nothing is wanted of the person: a white card, its sign green (it works) or grey (they turned it off), as high as the orange one, so nothing moves when one takes the other's place.
 import { ChevronRight } from "lucide-react"
 import type { ReactNode } from "react"
@@ -19,7 +20,7 @@ export function TgPlate({ href, sign, mark, title, text, alert, calm, children, 
           {mark ? <span className="-top-2 -right-2 absolute grid h-[21px] min-w-[21px] place-items-center rounded-full border-2 border-[var(--tg-page)] bg-(--tg-tile-red) px-0.5 font-bold text-[13px] tabular-nums leading-none">{mark}</span> : null}
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-px">
-          <span className="truncate font-semibold text-[length:var(--fs-body)] leading-tight">{title}</span>
+          <span className={cn("font-semibold text-[length:var(--fs-body)] leading-tight", children ? "text-pretty break-words" : "truncate")}>{title}</span>
           <span className="whitespace-pre-line text-pretty break-words text-[length:var(--fs-small)] text-foreground leading-snug" role={alert ? "alert" : undefined}>{text}</span>
         </span>
         {children ? null : <ChevronRight aria-hidden className="size-4 shrink-0 opacity-60" />}

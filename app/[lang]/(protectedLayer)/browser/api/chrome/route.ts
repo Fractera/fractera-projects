@@ -1,10 +1,12 @@
 // @api the connection of the person's own Chrome which are connected our page opened by their press the switch the reminder
 import { NextRequest, NextResponse } from "next/server"
+import { browserState } from "@/lib/browser/neighbour"
 import { chatSql } from "@/lib/chat/server"
+import { isOff } from "@/lib/chrome/home.mjs"
 import { askList, askLook, askOpen, chromeGiven, isChrome, kindOf, newNumber } from "@/lib/chrome/neighbour.mjs"
 import { remindOfRoad } from "@/lib/chrome/remind.mjs"
 import { KEYS, STORE } from "@/lib/chrome/road.mjs"
-import { keepList, keepMine, keepOpen, keepOut, keepSelf, keepStop, lastOf } from "@/lib/chrome/store.mjs"
+import { keepList, keepMine, keepOpen, keepOut, keepSelf, keepStop, keepSwitch, lastOf } from "@/lib/chrome/store.mjs"
 import { lineOf } from "@/lib/chrome/words.mjs"
 import { zoneHere } from "@/lib/clock.mjs"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
@@ -19,14 +21,15 @@ import { signed } from "../../_libs/press"
 //   POST { do: "list", number }                     → an answer of a list; it opens nothing and needs no signature
 //   POST { do: "open", chrome, initData, number }   → an answer of an opening; one press is one opening, always of our own page with the house (`/<lang>/chrome-page`)
 //      `number` — the phone's own, made before it asks: cut in the middle, it looks by it. A page without one (of an older build) gets ours.
-//   POST { do: "mine", chrome } · { do: "self", on } · { do: "stop", stop: { at, until, began } | null }   → { ok }   their «Да, вижу её», the switch, where a spent limit stopped the road
+//   POST { do: "mine", chrome } · { do: "switch", on } · { do: "self", on } · { do: "stop", stop: { at, until, began } | null }   → { ok }   their «Да, вижу её», the switch «Мой браузер», «Действовать самому», where a spent limit stopped the road
 //   POST { do: "remind", at }                       → { ok }   an entry of our own calendar at that moment, ms
 //   POST { do: "link", initData }                   → { ok }   this element's bot writes them the address of the extension
 //   GET ?look=<number>                              → the same answer by its number, asked again until it is no longer `working`
-//   GET ?last=1                                     → { ok, list, mine, self, out, stop, clock, here } what is known, no Chrome and no Claude is asked; `out` — nobody is signed in to Claude; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`
+//   GET ?last=1                                     → { ok, list, mine, allowed, self, out, stop, clock, here } what is known, no Chrome and no Claude is asked; `out` — nobody is signed in to Claude; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`
 // An answer: { ok: true, state: "working", number } · { ok: true, state: "done", number, … } · { ok: false, error, line, after? } — `error` is one of `REFUSALS`, `line` is ready to be shown.
 //   a list:     at, account (masked), limit, chromes: [id]    the newest first; none — an answer and not a refusal
 //   an opening: chrome
+// 🔒 The switch off — nothing is opened: the word is `switched_off`, and neither the core nor the neighbour is asked.
 // 🔒 The phone names no address: it is made here, and no code stands in it.
 export const dynamic = "force-dynamic"
 
@@ -64,6 +67,12 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ lang: strin
   return kindOf(look) ? told(await askLook(look as string, { me: ownId() }), look as string, lang) : say({ ok: false, error: "bad-body" }, 400)
 }
 
+/** Our own record; while the person has never moved it here, the older element is asked. */
+async function switchedOff(): Promise<boolean> {
+  const { allowed } = await lastOf(chatSql)
+  return isOff(allowed, allowed === null ? await browserState() : null)
+}
+
 const whole = (v: unknown) => typeof v === "number" && Number.isInteger(v) && v >= 0
 /** Where the limit stopped the road, as the phone tells it: a step of the road and two numbers, nothing else is kept. */
 function stopOf(v: unknown): { at: string; until: number | null; began: number | null } | null {
@@ -78,7 +87,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ lang: stri
   const lang = (await ctx.params).lang, me = ownId(), bad = () => say({ ok: false, error: "bad-body" }, 400)
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null, initData = typeof b?.initData === "string" ? b.initData : ""
   if (b?.do === "mine") return (await keepMine(chatSql, b.chrome)) ? say({ ok: true }) : bad()
-  if (b?.do === "self") { if (typeof b.on !== "boolean") return bad(); await keepSelf(chatSql, b.on); return say({ ok: true }) }
+  if (b?.do === "self" || b?.do === "switch") { if (typeof b.on !== "boolean") return bad(); await (b.do === "self" ? keepSelf : keepSwitch)(chatSql, b.on); return say({ ok: true }) }
   if (b?.do === "stop") { const stop = stopOf(b.stop); if (b.stop !== null && !stop) return bad(); await keepStop(chatSql, stop); return say({ ok: true }) }
   if (b?.do === "remind") return whole(b.at) && (await remindOfRoad(elementDirOf(), { at: b.at as number, lang })) ? say({ ok: true }) : bad()
   if (b?.do === "link") { const l = LINK[lang] ?? LINK.en; return (await writeTo(initData, `${l.text}\n${STORE}`, { label: l.key, href: `/${lang}/browser/connect` })) ? say({ ok: true }) : say({ ok: false, error: "not-sent" }, 502) }
@@ -86,6 +95,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ lang: stri
   if (!number) return bad()
   if (b?.do === "list") return told(await askList(number, { me }), number, lang)
   if (b?.do !== "open" || !isChrome(b.chrome)) return bad()
+  if (await switchedOff()) return refuse("switched_off", lang)
   const home = ownSiteUrl()
   if (!home) return refuse("no_address", lang)
   const s = await signed(initData)

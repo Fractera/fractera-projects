@@ -1,5 +1,5 @@
 "use client"
-// The browser of the person as every screen shows it (core step 1043, part W): the last known answer of the element that gives `chrome-open` and the switch of the older one, made one word by `stateOf` (`home.mjs`).
+// The browser of the person as every screen shows it (core step 1043, part W): the last known answer of the element that gives `chrome-open` and the switch, ours or until it is moved here the older one's, made one word by `stateOf` (`home.mjs`).
 // 🔒 No timer and no check by itself: our last answer is read again when a screen opens, when the person comes back to it or refreshes it. A Chrome is asked by their press alone (`check`): the same list as «Начать подключение» makes, it opens nothing.
 // What was known last is kept in the phone, so a screen stands from its first frame, and a silence leaves it with its own hour.
 import { useCallback, useEffect, useRef, useState } from "react"
@@ -58,5 +58,5 @@ export function useBrowserIs(lang: string) {
     document.addEventListener("visibilitychange", back)
     return () => { live.current = false; window.removeEventListener("tg-refresh", again); document.removeEventListener("visibilitychange", back) }
   }, [read])
-  return { ...known, is: stateOf(known.last, known.gate), asked, checking, trouble, check: () => void check(), again: () => void read(true), tookGate: (gate: BrowserState) => take({ gate }) }
+  return { ...known, is: stateOf(known.last, known.gate), asked, checking, trouble, check: () => void check(), again: () => void read(true), tookGate: (gate: BrowserState) => take({ gate }), tookSwitch: (allowed: boolean) => { const { last } = had.current; if (last) take({ last: { ...last, allowed } }) } }
 }

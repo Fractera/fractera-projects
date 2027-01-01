@@ -3,7 +3,7 @@
 // reason, the ways on. The switch moves at once and comes back by itself when the browser is not ready — then the sheet offers to connect it. What
 // has no code behind it yet is named «скоро», never hidden and never a dead button.
 // Core step 1043, part W: where the node gives `chrome-open`, the line of the state and «Проверить сейчас» speak with it (`lib/chrome/state.client.ts`): one word with the home and «Настройки», by the last list; the check is a list, it opens
-// nothing. The switch and the journal stay with the older element, and nobody asks that one for a check of its own: it is a run of a model whose answer this screen would not show. Nobody gives `chrome-open` — the page as it was (`Former`).
+// nothing. The switch is our own record there and turns both ways at once: the older element is told after it, and whatever it answers moves nothing and opens no road. The journal stays with the older element, and nobody asks that one for a check of its own: it is a run of a model whose answer this screen would not show. Nobody gives `chrome-open` — the page as it was (`Former`).
 import { ChevronRight } from "lucide-react"
 import { useEffect, useState } from "react"
 import Link from "@/components/tg/tg-link.client"
@@ -16,7 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 import { agoOf, dayAndHour } from "@/lib/browser/ago.mjs"
 import { hearMessage, press } from "@/lib/browser/door.client"
-import { type BrowserState, cardOf, reasonOf } from "@/lib/browser/face"
+import { cardOf, reasonOf } from "@/lib/browser/face"
 import { useFreshBrowser } from "@/lib/browser/fresh.client"
 import { lastSeen, tell } from "@/lib/chrome/door.client"
 import { useBrowserIs } from "@/lib/chrome/state.client"
@@ -27,6 +27,8 @@ const STATE = "flex items-center gap-2 border-border border-t pt-3"
 
 type Props = { lang: string; words: BrowserWords }
 type Line = { dot: Dot; title: string; text: string }
+/** A turn of «Мой браузер»: done, the browser is to be connected first, or the words of a failure. */
+type Turned = "ok" | "connect" | (string & {})
 
 export function Work({ lang, words: w }: Props) {
   const s = useBrowserIs(lang)
@@ -38,7 +40,14 @@ export function Work({ lang, words: w }: Props) {
     : s.is === "on" ? { dot: "green", title: w.connected, text: facts }
     : s.is === "off" ? { dot: "gray", ...w.off }
     : { dot: "orange", title: w.notYet, text: s.is === "out" ? lineOf("not_signed_in", lang) : facts }
-  return <Body busy={s.checking} gate={s.gate ?? null} lang={lang} line={line} onCheck={s.is === "off" ? null : s.check} took={s.tookGate} trouble={s.trouble} words={w} />
+  const turn = async (on: boolean): Promise<Turned> => {
+    if (!(await tell(lang, { do: "switch", on }))) return w.failed
+    s.tookSwitch(on)
+    void press(lang, { do: on ? "on" : "off" }).then((r) => { if (r.state) s.tookGate(r.state) })
+    return "ok"
+  }
+  const on = s.last?.allowed ?? (s.is !== "off" && (s.is === "on" || s.gate?.allowed === true))
+  return <Body busy={s.checking} journal={s.gate?.here !== false} lang={lang} line={line} mine={{ on, turn }} onCheck={s.is === "off" ? null : s.check} trouble={s.trouble} words={w} />
 }
 
 const Wait = () => (
@@ -63,16 +72,21 @@ function Former({ lang, words: w }: Props) {
     : why ? { dot: why === "forbidden" ? "gray" : "orange", title: w.why[why].title, text: why === "not_seen" && state.account ? put(w.seenAs, { account: state.account }) : w.why[why].text }
     : card === "broken" ? { dot: "orange", ...w.notChecked }
     : { dot: "green", title: w.ready.title, text: [state.browser?.name ? put(w.ready.text, { name: state.browser.name }) : w.readyNoName, state.claude ? put(w.claude, { account: state.claude }) : null, state.checkedAt ? put(w.checked, { ago: agoOf(state.checkedAt, { lang, now }) }) : null].filter(Boolean).join(". ") }
-  return <Body busy={line.title === w.checking.title} gate={state} lang={lang} line={line} onCheck={state.allowed ? check : null} took={took} why={why ? `/${lang}/browser/why` : null} words={w} />
+  const turn = async (on: boolean): Promise<Turned> => {
+    const r = await press(lang, { do: on ? "on" : "off" })
+    if (r.state) took(r.state)
+    return r.ok ? "ok" : r.error === "not_ready" ? "connect" : r.error === "stale" || r.error === "no-data" ? w.stale : r.error === "not-owner" || r.error === "not-hq" ? w.notOwner : w.failed
+  }
+  return <Body busy={line.title === w.checking.title} journal lang={lang} line={line} mine={{ on: state.allowed === true, slow: true, turn }} onCheck={state.allowed ? check : null} why={why ? `/${lang}/browser/why` : null} words={w} />
 }
 
-/** `gate` — the older element, whose the switch and the journal are: null — silent, the switch waits for it; `why` — the page of its reasons; `onCheck` — null: there is nothing to check; `trouble` — why a check brought nothing. */
-function Body({ lang, words: w, gate, line: stands, busy: looking, why = null, onCheck, trouble = null, took }: Props & { gate: BrowserState | null; line: Line; busy: boolean; why?: string | null; onCheck: (() => void) | null; trouble?: string | null; took: (s: BrowserState) => void }) {
+/** `mine` — «Мой браузер» and its turn, `slow` — a turn is a check of the older element and says so; `journal` — somebody keeps one; `why` — the page of its reasons; `onCheck` — null: there is nothing to check; `trouble` — why a check brought nothing. */
+function Body({ lang, words: w, mine, journal, line: stands, busy: looking, why = null, onCheck, trouble = null }: Props & { mine: { on: boolean; slow?: boolean; turn: (on: boolean) => Promise<Turned> }; journal: boolean; line: Line; busy: boolean; why?: string | null; onCheck: (() => void) | null; trouble?: string | null }) {
   const [turning, setTurning] = useState<boolean | null>(null) // where the finger has put the switch, until the answer
   const [sheet, setSheet] = useState(false)
   const [note, setNote] = useState("")
   const [self, setSelf] = useState<boolean | null>(null) // «Действовать самому»; null — not known yet
-  const base = `/${lang}/browser`, busy = looking || turning !== null, line: Line = turning !== null ? { dot: "gray", ...w.checking } : stands, said = note || trouble
+  const base = `/${lang}/browser`, slow = turning !== null && mine.slow === true, busy = looking || slow, line: Line = slow ? { dot: "gray", ...w.checking } : stands, said = note || trouble
 
   useEffect(() => {
     // the plate of the home could not turn it on: the sheet stands at once
@@ -92,21 +106,19 @@ function Body({ lang, words: w, gate, line: stands, busy: looking, why = null, o
   const turn = async (on: boolean) => {
     setNote("")
     setTurning(on)
-    const r = await press(lang, { do: on ? "on" : "off" })
-    if (r.state) took(r.state)
+    const how = await mine.turn(on)
     setTurning(null)
-    if (r.ok) return
-    if (r.error === "not_ready") setSheet(true)
-    else setNote(r.error === "stale" || r.error === "no-data" ? w.stale : r.error === "not-owner" || r.error === "not-hq" ? w.notOwner : w.failed)
+    if (how === "connect") setSheet(true)
+    else if (how !== "ok") setNote(how)
   }
 
   return (
     <div className="flex flex-col gap-3 px-3 pt-3.5" data-block="browser-work-body">
       <div className={cn(TG_SETTING, "flex flex-col gap-3 px-3.5 py-3")} data-block="browser-mine">
-        {gate?.here === false ? null : <TgTurn {...w.mine} disabled={turning !== null || !gate} on={turning ?? Boolean(gate?.allowed)} onTurn={(v) => void turn(v)} />}
+        <TgTurn {...w.mine} disabled={turning !== null} on={turning ?? mine.on} onTurn={(v) => void turn(v)} />
         {why
           ? <Link className={STATE} data-block="browser-mine-state" href={why}><TgStateLine busy={busy} dot={line.dot} text={line.text} title={line.title} /><ChevronRight aria-hidden className="size-4 text-muted-foreground opacity-60" /></Link>
-          : <div aria-live="polite" className={cn(STATE, gate?.here === false && "border-t-0 pt-0")} data-block="browser-mine-state"><TgStateLine busy={busy} dot={line.dot} text={line.text} title={line.title} /></div>}
+          : <div aria-live="polite" className={STATE} data-block="browser-mine-state"><TgStateLine busy={busy} dot={line.dot} text={line.text} title={line.title} /></div>}
         {onCheck && !busy ? <Button className="-mt-2 ml-5 h-9 self-start px-0 font-normal text-[length:var(--fs-body)]" data-block="browser-check-now" onClick={() => { setNote(""); onCheck() }} type="button" variant="link">{w.checkNow}</Button> : null}
       </div>
       {said ? <p className="px-3.5 text-[length:var(--fs-small)] text-destructive" data-block="browser-note" role="alert">{said}</p> : null}
@@ -114,7 +126,7 @@ function Body({ lang, words: w, gate, line: stands, busy: looking, why = null, o
       <div className="flex flex-col gap-2" data-block="browser-ways">
         <TgWay href={`${base}/connect`} title={w.other} />
         <TgWay soon={w.soon} title={w.consents} />
-        {gate?.here === false ? null : <TgWay href={`${base}/journal`} title={w.journal} />}
+        {journal ? <TgWay href={`${base}/journal`} title={w.journal} /> : null}
       </div>
       <Sheet onOpenChange={setSheet} open={sheet}>
         <SheetContent className="gap-0 rounded-t-[22px] px-[18px] pt-2.5 pb-7" data-block="browser-connect-sheet" showCloseButton={false} side="bottom">
