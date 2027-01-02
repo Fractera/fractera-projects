@@ -1,8 +1,11 @@
 # Current step
 
-## Letter to my next session (2 January, the plan of the bridge)
-Where I stand: the order `1043/order-bridge-plan.md` of the data folder asked for a PLAN and no code: the planner gets the browser when a matter needs it. The architect, verbatim (6964): «планировщик должен получить доступ к инструменту управления браузером тогда когда он нужен»; (6967): «если необходимо двигать расписание это нужно согласовывать». It is written: `1043/plan-bridge.md`. The account's limit came at the end of the reading.
-Next action: none until the core has assessed it and the architect has said yes; then part 1 of its section 8. Before that code, check what its section 6 lists under «Not checked»: the text of the pack `planner`, the order of the questions on the two pages, the zone by which `choices.mjs` and `fit.mjs` count a day.
+## Letter to my next session (2 January, 04:30: two plans, no code)
+Where I stand: the core ordered two PLANS and no code; both are written in the data folder `1043/` and reported, the core assesses them, the architect says yes, only then the code.
+- `plan-bridge.md` (order `order-bridge-plan.md`): the planner gets the browser when a matter needs it. The architect, verbatim (6964): «планировщик должен получить доступ к инструменту управления браузером тогда когда он нужен»; (6967): «если необходимо двигать расписание это нужно согласовывать». Its section 5 has his word 6979: every card names the site and has «Перейти на сайт» (`drawings/bridge-2.png`).
+- `plan-limit-banner.md` (order `order-limit-banner.md`): the card «Лимит подписки закончился» that does not go away. The architect, verbatim (6981, 6983): «я уже лимит обновил но избавиться от этого баннера не могу», «боюсь что ты начнёшь делать одно сломаешь другое». The cause: the row `stop` of `tg_chrome_last` keeps the hour, `returned` (`lib/chrome/road.mjs`) believes the hour alone, and no good answer is compared with it.
+Next action: none until the yes. Then the plan that was agreed, part 1 first. The architect's reminder `browser-reminder` stands in our calendar at 06:31 UTC of 2 January: take it off only by the core's word or his.
+Before the code of the bridge, check what its section 6 lists under «Not checked»: the text of the pack `planner`, the order of the questions on the two pages, the zone by which `choices.mjs` and `fit.mjs` count a day.
 
 ## Letter to my next session (2 January, 03:15)
 Where I stand: step 15 (the permissions of sites, a wish said beforehand, the road that goes by itself) is in main, 71d3dc04; no deploy by us. On top of it one small order of the core, `1043/order-picture-2.md` (it replaced `order-picture.md`, and nothing of that one is left): the drawing on «Нажмите кнопку на компьютере» has no black key and no ring, the words over it name the key. The architect, verbatim (6931): «Просто в этой картинке подсказки убери чёрную кнопку и все будет нормально». `lib/chrome/sites.test.mjs` is in the prebuild now.
