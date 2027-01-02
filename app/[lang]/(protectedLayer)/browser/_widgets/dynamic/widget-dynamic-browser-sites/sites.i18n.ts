@@ -1,5 +1,5 @@
 // The words of «Разрешения по сайтам» (core step 1043, part W2; the agreed drawing sites-1, word for word). What the drawing has no state for is marked: the line of a site that is gone through by itself, the second switch turned on, the phrase of the barbershop.
-import type { Page, Switch } from "@/lib/chrome/site.mjs"
+import { type Page, SITE_NAMES, type Switch } from "@/lib/chrome/site.mjs"
 
 export type SitesUi = {
   back: string; title: string; line: string; trial: string; names: Record<Page, string>
@@ -10,7 +10,7 @@ export type SitesUi = {
 }
 
 const ru: SitesUi = {
-  back: "Назад", title: "Разрешения по сайтам", line: "Решаете вы, агент запоминает", trial: "Для пробы, стоят всегда", names: { restaurant: "Ресторан, тест", barbershop: "Парикмахерская, тест" },
+  back: "Назад", title: "Разрешения по сайтам", line: "Решаете вы, агент запоминает", trial: "Для пробы, стоят всегда", names: SITE_NAMES.ru,
   by: { person: "Каждый шаг выбираете вы", steps: "Агент проходит сам", send: "Агент проходит и отправляет сам" },
   own: "Ваши сайты", none: { title: "Пока пусто", text: "Перед первым заходом на новый сайт агент спросит вас. Ответ он запомнит, и отказ тоже" },
   never: { title: "Чего агент не делает никогда", text: "Не платит, не заводит аккаунты, не вводит пароли и коды. Страницы узла и claude.ai для него закрыты" },
@@ -24,7 +24,7 @@ const ru: SitesUi = {
   stays: "Этот сайт стоит здесь всегда, удалить его нельзя.", again: "Ещё раз", silent: "Не дошёл до вашего Штаба. Проверьте интернет и нажмите «Ещё раз».",
 }
 const en: SitesUi = {
-  back: "Back", title: "Permissions by site", line: "You decide, the agent remembers", trial: "For a try, always here", names: { restaurant: "Restaurant, test", barbershop: "Barbershop, test" },
+  back: "Back", title: "Permissions by site", line: "You decide, the agent remembers", trial: "For a try, always here", names: SITE_NAMES.en,
   by: { person: "You choose every step", steps: "The agent goes by itself", send: "The agent goes and sends by itself" },
   own: "Your sites", none: { title: "Nothing yet", text: "Before the first visit to a new site the agent asks you. It remembers the answer, a refusal too" },
   never: { title: "What the agent never does", text: "It does not pay, open accounts or type passwords and codes. The pages of the node and claude.ai are closed to it" },
