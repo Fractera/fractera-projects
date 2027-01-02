@@ -60,7 +60,7 @@ export function Work({ lang, words: w, pick }: Props & { pick: PickWords }) {
     return "ok"
   }
   const on = last.allowed ?? (s.is !== "off" && (last.mine?.on === true || s.gate?.allowed === true))
-  return <Body busy={s.is === "checking"} journal={s.gate?.here !== false} lang={lang} line={line} mine={{ on, turn }} onCheck={s.is === "off" || opening.phase === "opening" || opening.picking ? null : s.check} open={<OpenBrowser lang={lang} opening={opening} pick={pick} words={w} />} words={w} />
+  return <Body busy={s.is === "checking"} journal={s.gate?.here !== false} lang={lang} line={line} mine={{ on, turn }} onCheck={s.is === "off" || opening.phase === "opening" || opening.reading || opening.picking ? null : s.check} open={<OpenBrowser lang={lang} opening={opening} pick={pick} words={w} />} words={w} />
 }
 
 const Wait = () => (

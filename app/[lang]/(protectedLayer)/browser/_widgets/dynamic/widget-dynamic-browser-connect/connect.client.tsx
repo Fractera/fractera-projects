@@ -86,7 +86,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     void hearMessage(lang)
     const asked = new URLSearchParams(window.location.search).get("wish")
     if (asked) window.history.replaceState(null, "", window.location.pathname)
-    known.current = Promise.all([lastSeen(lang), seeShow(lang, asked)]).then(([l, s]) => {
+    known.current = Promise.all([lastSeen(lang), seeShow(lang, asked), pickDoors(lang).where("", 0)]).then(([l, s, all]) => {
       if (!alive.current) return
       seen.current = l?.list ?? null
       setAccount(l?.list?.account ?? null)
@@ -102,6 +102,8 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
       }
       // a show that goes on, or has just ended, stands where it stood; a limit has its own screen
       if (s?.show && (!l?.stop || l.show)) { setGoing(s.show); setPlace({ at: "show", show: given }); return }
+      // «Открыть на всех» goes on without the phone: the window stands where it is
+      if (all && all !== "gone") { setPlace({ at: "pick", show: given }); return }
       setPlace({ ...back, at: back.at === "show" && !given ? "done" : back.at, show: given })
     })
   }, [add, lang, ui, wished])

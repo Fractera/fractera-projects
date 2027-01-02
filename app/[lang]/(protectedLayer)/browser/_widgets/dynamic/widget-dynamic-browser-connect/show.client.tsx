@@ -1,10 +1,11 @@
 "use client"
 // @local — the show that ends the road of the connection (core step 1043, part V-2): which of our two test sites, the site opens, its questions one by one (`question.client.tsx`), its end or the time that is over. What stands is said by the server
 // (`lib/chrome/show.mjs`), the phone draws it: closed and opened again it is the same question. After an answer nobody is asked again, but once when the person comes back to the app.
-// 🔒 A press goes quiet with the tap itself (`held`), before any answer; that only one move goes is held by the server. 🔒 What came from the page is drawn as text.
+// 🔒 With the tap itself, before any answer, the question goes away and a card says what was pressed (`held`; the architect, 6901); a refusal or a break brings it back as it stood; that only one move goes is held by the server. 🔒 What came from the page is drawn as text.
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { Spinner } from "@/components/ui/spinner"
 import ComputerPick from "@/_tools/tool-computer-pick/client/computer-pick.client"
 import type { PickDoors, PickWords } from "@/_tools/tool-computer-pick/types/computer-pick"
 import { sayChosen, sayWords } from "@/lib/chrome/question.mjs"
@@ -14,20 +15,28 @@ import { brokeWords, othersWords } from "@/lib/chrome/words.mjs"
 import { theClock } from "@/lib/clock-window.mjs"
 import { cn } from "@/lib/utils"
 import { Going, Question, Rows } from "./question.client"
-import { KEY, RoadHead, TEXT } from "./screen.client"
-import type { ShowUi } from "./show.i18n"
+import { KEY, put, RoadHead, TEXT } from "./screen.client"
+import type { QuestionUi, ShowUi } from "./show.i18n"
 
 const LOST_EVERY = 3000
 
 type At = { s: "ask" } | { s: "view"; view: ShowView }
 type Act = { key: string; label: string; main?: boolean; do: () => void }
 
+/** What stands in the place of a question from the tap to the answer of the site; a show found on its way has no words of the press. «Не отправлять» goes to no site. */
+export const Passing = ({ held, ui }: { held: { act: string; label: string } | null; ui: QuestionUi }) => (
+  <div className="flex flex-col gap-2.5 pb-[18px]" data-block="brshw6" data-show-passing="" role="status">
+    {held ? <RoadHead small words={put(ui.thanks, { what: held.label })} /> : null}
+    <p className={cn(TEXT, "flex items-center gap-2.5 text-(--tg-quiet)")} data-block="brshw7"><Spinner aria-hidden className="shrink-0" />{held?.act === "hold" ? null : ui.passing}</p>
+  </div>
+)
+
 export function Show({ lang, ui, going, wish, on, pick, doors, elsewhere }: {
   lang: string; ui: ShowUi; /** the choice of the computer (part V): the chosen one is not there and others are; `elsewhere` — none of them is theirs */ pick: PickWords; doors: PickDoors; elsewhere: () => void; /** the show that stood when the window was opened */ going: ShowView | null; /** said beforehand (part W2): its show begins by itself, for their words or the key in the bot were the press */ wish: Waits | null
   on: { chose: (label: string) => void; home: () => void; turned: () => void; off: (line: string) => void; spent: (line: string, until: number | null) => void }
 }) {
   const [at, setAt] = useState<At>(going ? { s: "view", view: going } : { s: "ask" })
-  const [held, setHeld] = useState<string | null>(null) // a press is on its way, by its word of the contract
+  const [held, setHeld] = useState<{ act: string; label: string } | null>(null) // a press is on its way: its word of the contract and what was pressed
   const [stopping, setStopping] = useState(false) // «Не отправлять» on the road that goes by itself
   const live = useRef(true), busy = useRef(false), began = useRef(false)
   const view = at.s === "view" ? at.view : null
@@ -87,7 +96,7 @@ export function Show({ lang, ui, going, wish, on, pick, doors, elsewhere }: {
     if (busy.current || !v.ask) return
     busy.current = true
     const move = v.ask.move
-    setHeld(body.do)
+    setHeld({ act: body.do, label })
     on.chose(label)
     const a = await pressShow(lang, body.do === "hold" ? { do: "hold", id: v.id } : { ...body, id: v.id, move })
     if (live.current) {
@@ -147,6 +156,7 @@ export function Show({ lang, ui, going, wish, on, pick, doors, elsewhere }: {
     </Card>
   )
 
+  const sent = view?.phase === "moving" || held !== null
   let title = "", body: React.ReactNode = null, keys: Act[] = []
   const say = (t: string) => <p className={cn(TEXT, "break-words")} data-block="brshw1" key={t}>{t}</p>
   if (!view) { title = ui.ask.title; body = say(ui.ask.text); keys = [page("barbershop", ui.pages.barbershop, true), page("restaurant", ui.pages.restaurant, true), notNow] }
@@ -155,7 +165,12 @@ export function Show({ lang, ui, going, wish, on, pick, doors, elsewhere }: {
     title = ui.watch.title
     body = <>{say(ui.watch.text)}{say(ui.watch.find)}<p className="text-pretty text-(--tg-quiet) text-[15.5px] leading-[1.45]" data-block="brshw3" role="status"><span aria-hidden className="mr-2.5 inline-block size-3 rounded-full bg-(--tg-tile-orange)" />{ui.watch.doing}</p></>
   }
-  else if (view.ask) body = <Question ask={view.ask} key={`${view.id}-${view.ask.move}`} lang={lang} onAnswer={(a, label) => void answer(view, a, label)} onHold={() => void answer(view, { do: "hold" }, ui.question.send.hold)} onSaid={on.chose} quiet={view.phase === "moving" || held !== null} ui={ui.question} view={held ? { ...view, act: held } : view} />
+  else if (view.ask) body = (
+    <>
+      {sent ? <Passing held={held} ui={ui.question} /> : null}
+      <div className={sent ? "hidden" : "contents"} data-block="brshw5"><Question ask={view.ask} key={`${view.id}-${view.ask.move}`} lang={lang} onAnswer={(a, label) => void answer(view, a, label)} onHold={() => void answer(view, { do: "hold" }, ui.question.send.hold)} onSaid={on.chose} quiet={sent} ui={ui.question} view={view} /></div>
+    </>
+  )
   else if (view.phase === "done") {
     const end = view.outcome ?? "unknown", left = brokeWords(view.broke, lang, true), site = view.said && end === "told" ? sayWords(view.said, view.tongue, theClock().today()) : null, other: ShowPage = view.page === "barbershop" ? "restaurant" : "barbershop"
     title = ui.ended[end].title
