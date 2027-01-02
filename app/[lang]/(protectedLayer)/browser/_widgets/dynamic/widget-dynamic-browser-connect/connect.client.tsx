@@ -73,7 +73,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     if (started.current) return
     started.current = true
     void hearMessage(lang)
-    void Promise.all([lastSeen(lang), seeShow(lang)]).then(([l, s]) => {
+    void Promise.all([lastSeen(lang), seeShow(lang), pickDoors(lang).where("", 0)]).then(([l, s, all]) => {
       if (!alive.current) return
       seen.current = l?.list ?? null
       setAccount(l?.list?.account ?? null)
@@ -83,6 +83,8 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
       const back = returned(l?.stop, now()), given = s?.given === true
       // a show that goes on, or has just ended, stands where it stood; a limit has its own screen
       if (s?.show && (!l?.stop || l.show)) { setGoing(s.show); setPlace({ at: "show", show: given }); return }
+      // «Открыть на всех» goes on without the phone: the window stands where it is
+      if (all && all !== "gone") { setPlace({ at: "pick", show: given }); return }
       setPlace({ ...back, at: back.at === "show" && !given ? "done" : back.at, show: given })
     })
   }, [lang])

@@ -19,7 +19,7 @@ type Phase = "idle" | "opening" | "opened"
 
 /** The press and what came of it. It lives above the key: while the browser is asked again the key is away, and the opened tab is not forgotten. */
 export function useOpening(lang: string, s: ReturnType<typeof useBrowserIs>) {
-  const [phase, setPhase] = useState<Phase>("idle"), [front, setFront] = useState(false), [trouble, setTrouble] = useState<string | null>(null)
+  const [phase, setPhase] = useState<Phase>("idle"), [front, setFront] = useState<boolean | null>(null), [trouble, setTrouble] = useState<string | null>(null)
   const [picking, setPicking] = useState<{ without: string[] } | null>(null)
   const busy = useRef(false), live = useRef(true), chrome = s.last?.mine?.chrome, router = useRouter()
   useEffect(() => { live.current = true; return () => { live.current = false } }, [])
@@ -28,7 +28,9 @@ export function useOpening(lang: string, s: ReturnType<typeof useBrowserIs>) {
     busy.current = true
     setTrouble(null)
     setPhase("opening")
-    const a = await s.during(() => openHere(lang, chrome))
+    setFront(null)
+    // the tab stands open: whether it came forward is known only with the whole answer
+    const a = await s.during(() => openHere(lang, chrome, () => { if (live.current) setPhase("opened") }))
     // the hour of a list asked on the way, a Chrome that has gone: every screen says it
     await s.read()
     busy.current = false
@@ -39,7 +41,7 @@ export function useOpening(lang: string, s: ReturnType<typeof useBrowserIs>) {
   }
   const choose = (without: string[] = []) => { setTrouble(null); setPhase("idle"); setPicking({ without }) }
   return {
-    phase, front, trouble, picking, choose, open: () => void open(), stands: s.is === "on" || phase === "opening" || (phase === "opened" && s.is === "checking"), others: s.is === "others",
+    phase, front, /** the tab stands open, Claude still reads it */ reading: phase === "opened" && front === null, trouble, picking, choose, open: () => void open(), stands: s.is === "on" || phase === "opening" || (phase === "opened" && s.is === "checking"), others: s.is === "others",
     /** the chosen one, while another computer is connected beside it */
     beside: chrome && (s.last?.list?.chromes.length ?? 0) > 1 ? chrome : null,
     doors: pickDoors(lang, s.during),
@@ -58,10 +60,10 @@ export function OpenBrowser({ lang, opening: o, words: w, pick }: { lang: string
       {opened ? (
         <div className="rounded-xl bg-(--tg-tile-green)/10 px-3.5 py-3 text-[length:var(--fs-body)] leading-snug" data-block="browser-open-done" role="status">
           <p className="font-semibold" data-block="browser-open-title">{w.open.done}</p><p className="text-pretty" data-block="browser-open-find">{w.open.find}</p>
-          {o.front ? null : <p className="mt-1 text-pretty" data-block="browser-open-behind">{w.open.behind}</p>}
+          {o.front !== false ? null : <p className="mt-1 text-pretty" data-block="browser-open-behind">{w.open.behind}</p>}
         </div>
       ) : null}
-      <Button aria-busy={opening} className={KEY} data-block="browser-open-key" disabled={opening} onClick={o.open} type="button" variant={opened ? "secondary" : "default"}>{opening ? w.open.opening : opened ? w.open.again : w.open.key}</Button>
+      <Button aria-busy={opening} className={KEY} data-block="browser-open-key" disabled={opening || o.reading} onClick={o.open} type="button" variant={opened ? "secondary" : "default"}>{opening ? w.open.opening : opened ? w.open.again : w.open.key}</Button>
       {o.trouble ? <p className="text-pretty text-[length:var(--fs-small)] text-destructive" data-block="browser-open-trouble" role="alert">{o.trouble}</p> : null}
       {opened ? (beside ? <Button className="h-9 self-center px-0 font-normal text-[length:var(--fs-body)]" data-block="browser-open-other" onClick={() => o.choose([beside])} type="button" variant="link">{w.open.other}</Button> : <Link className={WAY} href={`/${lang}/browser/connect`}>{w.open.other}</Link>)
         : <p className="text-pretty text-[length:var(--fs-small)] text-muted-foreground" data-block="browser-open-text">{w.open.text}</p>}

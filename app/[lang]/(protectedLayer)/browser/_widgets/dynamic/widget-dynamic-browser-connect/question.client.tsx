@@ -1,7 +1,7 @@
 "use client"
 // @local — one question of a page led in the person's Chrome (core step 1043, part V-2; the agreed drawings steps-1, 2 to 4, and steps-2), ONE screen for every question of every page (the architect, 6810: «не должна быть каких-то хардкор решений»).
 // 🔒 It is drawn from what the engine said and from nothing else: `options` are keys (ticks for `many`), `field` is a field, `go` is a button that may send, so all that was answered stands before it. `kind` only chooses a hint and a heading; one that nobody has heard of is drawn by the same three.
-// 🔒 What came from the page is drawn as text. A press goes quiet at once (`quiet`); that one move alone goes is held by the server.
+// 🔒 What came from the page is drawn as text. A press takes the whole question away at once (`show.client.tsx`), and it is kept as it stood for a refusal; that one move alone goes is held by the server.
 import { type FormEvent, type ReactNode, useId, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -36,9 +36,8 @@ export function Question({ lang, view, ask, ui, quiet, onAnswer, onHold, onSaid 
   const button = ask.go ? ask.go.local ?? ask.go.name : "", sending = ask.kind === "send", goLabel = sending ? ui.send.go : put(ui.send.press, { button })
   const answerOf = (c: Chosen) => c.passed ? ui.blank : sayChosen(c, tongue, today) ?? (c.none ? ui.none : ui.unread)
 
-  const given = ask.chosen.filter((c) => !c.button), last = ask.chosen.at(-1), inMine = (w: string | null) => (w === ask.question.page ? asked : w === ask.go?.name ? button : w), broke = quiet ? null : brokeWords(view.broke && { ...view.broke, again: inMine(view.broke.again) }, lang), first = !last
-  const line = quiet ? <Dot tone="bg-(--tg-tile-orange)" words={view.act === "press" ? ui.pressing : ui.passing} />
-    : view.word ? <p className="text-pretty text-[15.5px] text-destructive leading-[1.4]" data-block="brqstg" role="alert">{waitingLine(view.word, lang, { after: view.after, press: view.act === "press" })}</p>
+  const given = ask.chosen.filter((c) => !c.button), last = ask.chosen.at(-1), inMine = (w: string | null) => (w === ask.question.page ? asked : w === ask.go?.name ? button : w), broke = brokeWords(view.broke && { ...view.broke, again: inMine(view.broke.again) }, lang), first = !last
+  const line = view.word ? <p className="text-pretty text-[15.5px] text-destructive leading-[1.4]" data-block="brqstg" role="alert">{waitingLine(view.word, lang, { after: view.after, press: view.act === "press" })}</p>
     : broke ? <div className="flex flex-col gap-1.5" data-block="brqst2" data-show-broke=""><Dot tone="bg-(--tg-tile-orange)" words={broke.title} />{broke.text.map((t) => <p className={HINT} data-block="brqst3" key={t}>{t}</p>)}</div>
       : last ? <Dot words={last.button ? put(ui.pressed, { what: answerOf(last) }) : last.passed ? put(ui.passed, { what: sayWords(last.question, tongue, today) }) : put(last.answers.length || !last.typed ? ui.picked : ui.typed, { what: answerOf(last) })} /> : <Dot words={ui.ruling} />
   const openedAt = ask.chrome.system ? put(ui.openedOn, { system: /^mac/i.test(ask.chrome.system) ? "Mac" : ask.chrome.system }) : ui.opened

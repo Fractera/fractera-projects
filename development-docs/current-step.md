@@ -4,6 +4,8 @@
 Where I stand: step 14 is BUILT whole: part 1 (the choice of the computer) is merged, part 2 (the show by steps) is built by the builder on `build/mydkezuq885995ee` and goes into main by `builder -- merge`; no deploy, no real Chrome, no call of the live `chrome/open` or `chrome/show`. What rules: data folder `1043/go-on-part2.md`, `1043/contract-steps.md` with its section 7, the drawings `steps-1` (2 to 4) and `steps-2`. Language of reports: Russian.
 Next action: the deploy is the core's, together with the engine (Browser-use 1.6.0): the two speak the new contract only to each other. The permissions for sites (`steps-new/15`) are PLANNED, no code: wait for the core's assessment and the person's yes.
 
+**Step 16 DONE (core step 1043, the five small mendings of the walk), 2 January 2027:** `steps-done/16.md`. Built on `build/myds0pix47c6f8f3`, then `builder -- merge`; no deploy, it is the core's. Next: the permissions for sites (`steps-new/15`) go on top of this.
+
 **Step 14, part 2 (core step 1043, part V, B and D), 1 January 2027.** The architect, verbatim (6810): «не должна быть каких-то хардкор решений».
 - One screen for every question of every page, `question.client.tsx`, drawn from `options`, `field`, `go`; `kind` is a hint alone. `lib/chrome/question.mjs` (pure), `show.mjs` (opening, asks, moving, done, refused), `site.mjs` (eighteen addresses by the profile, English on a 404), `brokeWords` in `words.mjs`. The two ready pictures and the door of the picture are gone.
 - The engine does not repeat typed words (section 7), so they are kept by their question until the show ends, and replaced when given anew; a mail never.
