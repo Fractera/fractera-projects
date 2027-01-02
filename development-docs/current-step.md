@@ -1,5 +1,11 @@
 # Current step
 
+## The builder's letter (2 January, core step 1043, step 17: the code of parts 1 and 2 is ready, NOT merged)
+Where I stand: two commits on `build/myea1u1g22920130`, not merged and not deployed. What is missing is the pictures and the walks of section 5: not one of them has run. The core allowed them on 2 January at 10:33 (Chrome without a window, one after another, each through `998-artifact/bench/free43.mjs`, the guard of `cdp.mjs` lifted in the /tmp copy alone), and the permission mode of the builder's session refused the command that lifts that guard. I did not go round the refusal.
+Next action: a person allows that command for the builder's session, or the core runs the walks itself. Then the pictures at 390 and 320, ru and en, into `1043/built-banner/`; `look42 limits spent` (its two lines about the keys of the card change: `recheck remind`, `recheck home`), `truth43`, `widget43`, `wish43 waits`; `show43` walks screens that are gone, `steps43 ends` is the one after it. Redirect their output: they write over older pictures in the data folder. Then `npm run builder -- merge`, then the one `npm run reply-core`.
+What was decided in the code, what is proven and what is not: `steps-new/17-the-limit-banner-that-goes-away.md`, section 8.
+Found beside it: `free43.mjs` reads the row `open` for a page being opened, but that one stands in the row `opening`, so the tool says FREE while a page is being opened. Not mended: the file is the core's.
+
 ## Letter to my next session (2 January, 10:35: the limit banner is with the builder)
 Where I stand: the architect said yes to the plan of the limit banner, data folder `1043/go-banner.md`. It stands as `steps-new/17-the-limit-banner-that-goes-away.md`; parts 1 and 2 are ordered from the builder (place `product/value`, title «Карточка лимита уходит сама (шаг 1043)», no Telegram chat named, so no card goes to the architect). From then on `.builder` is the builder's: not a file there is mine.
 - Asked of the core by `npm run reply-core`: may the walks of the pictures run in the program Chrome with no window and a profile of its own, as on 2 January at 02:26. `cdp.mjs` refuses without the core's own «walks may run», and the go does not say it. The answer goes to the builder as more words: `npm run projects -- hand <the id of the build> "<the words>" --kind build`.
