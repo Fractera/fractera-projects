@@ -9,6 +9,7 @@ export type ConnectUi = {
   told: Record<Told, string>; linkSent: string; linkFailed: string; copied: string; notCopied: string
   remindedAt: string; remindedOn: string; notReminded: string; noClock: string; notGiven: string
   limit: string; stale: string; noAnswer: string; busy: string; onlyPhoto: string
+  /** part W2: another site waits for the person, and this wish begins after it; a wish whose button came too late */ waits: string; hold: string; oldWish: string
   chat: ChatUi
   field: { model: string; effort: string; effortShort: string; models: Record<string, string>; efforts: Record<string, string> }
 }
@@ -25,6 +26,7 @@ const en: ConnectUi = {
   remindedAt: "All right, I will write to you at {when}.", remindedOn: "All right, I will write to you on {when}.", notReminded: "The reminder was not set. Try once more.", noClock: "I do not know your clock yet, so the time is by the clock of your node.", notGiven: "The task did not go. Press it once more.",
   limit: "Claude's limit is used up, so I cannot look at it now. Go on by the buttons.",
   stale: "Telegram's signature is out of date. Close the app and open it again.", noAnswer: "I could not answer now. Go on by the buttons or ask again.", busy: "I am still answering the last question.", onlyPhoto: "I can look only at a photo here.",
+  waits: "Another site waits for you now: {site}. I begin your wish when that one is over. Answer there or stop it.", hold: "Do not send", oldWish: "This wish waits no more. Say it once again.",
   chat: { emptyTitle: "", emptyNote: " ", placeholder: "Answer by a button or write…", send: "Send", attach: "Photo of the screen", place: "Place", event: "Event", forwarded: "from", remove: "Remove" },
   field: { model: "Model", effort: "Effort", effortShort: "effort {e}", models: { opus: "the strongest, costs more", sonnet: "texts and talk", haiku: "simple things, fast and cheap" }, efforts: { low: "quick", medium: "as a rule", high: "thinks longer" } },
 }
@@ -41,6 +43,7 @@ const ru: ConnectUi = {
   remindedAt: "Хорошо, напишу вам в {when}.", remindedOn: "Хорошо, напишу вам {when}.", notReminded: "Напоминание не записалось. Попробуйте ещё раз.", noClock: "Ваших часов я пока не знаю, поэтому время стоит по часам узла.", notGiven: "Просьба не ушла. Нажмите её ещё раз.",
   limit: "Лимит Claude исчерпан, посмотреть сейчас не могу. Продолжайте кнопками.",
   stale: "Подпись Telegram устарела. Закройте приложение и откройте его снова.", noAnswer: "Сейчас не смог ответить. Продолжайте кнопками или спросите ещё раз.", busy: "Ещё отвечаю на прошлый вопрос.", onlyPhoto: "Здесь я смотрю только фото.",
+  waits: "Сейчас вас ждёт другой сайт: {site}. Вашу просьбу начну, когда закончим там. Ответьте ему или остановите.", hold: "Не отправлять", oldWish: "Эта просьба уже не ждёт. Скажите её ещё раз.",
   chat: { emptyTitle: "", emptyNote: " ", placeholder: "Ответьте кнопкой или напишите словами…", send: "Отправить", attach: "Фото экрана", place: "Место", event: "Событие", forwarded: "от", remove: "Убрать" },
   field: { model: "Модель", effort: "Усилие", effortShort: "усилие {e}", models: { opus: "сильнее всех, дороже", sonnet: "тексты и разговор", haiku: "простое, быстро и дёшево" }, efforts: { low: "быстро", medium: "обычно", high: "думает дольше" } },
 }

@@ -2,12 +2,16 @@
 // then bring the tab before their eyes — only macOS can, so the core does it for every element, with no model:
 //   npm run browser -- focus <https://… or a host>                     the tab with that address comes onto their screen
 //   npm run browser -- open <https://…> [--profile <Chrome profile name>]  open a page before their eyes
+//   npm run browser -- wish "<their words, whole>" --chat <chat id> --form '<JSON>' [--matter <matter id>]   core step 1043, part W2: «закажи столик в тестовом ресторане: …» — one of the two
+//                          test sites, led in THEIR Chrome. You read the words, code does the rest: the person gets one message with one key, say nothing after it. The form, the
+//                          days and what each answer means — skill `book-on-a-site`. `--matter` — a project asks and not the person: it is refused while they have not allowed it
 // You get «found / opened» or the reason — never their other tabs. A wish OUTSIDE your field is not yours: `npm run tell-core` with
 // their words, nothing else; the core's main agent decides who does it. The browser of the computer is the architect's: an element on
 // its own person's subscription, or a node of several owners, is refused.
 // 🔒 The core is reached on loopback, its port asked from the node (NODE_DOMAIN_FILE → logs/runtime.json), with the node key — as ask-core.
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { linkLang } from '../lib/projects/telegram.mjs'
 
 const root = process.cwd()
 const fail = (msg) => { console.error(`===BROWSER_FAILED=== ${msg}`); process.exit(1) }
@@ -45,7 +49,24 @@ function coreUrl() {
 }
 
 const args = process.argv.slice(2)
-const flag = (name) => { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v ?? null }
+if (args[0] === 'wish') await wish()
+/** To this element's own server, with its own key: the road is led there, for a command ends and the road goes on. */
+async function wish() {
+  const chat = flag('--chat'), form = flag('--form'), matter = flag('--matter'), words = args[1], role = env.FRACTERA_RUN_ROLE, key = env.SETTINGS_SECRET?.trim()
+  const use = `npm run browser -- wish "<their words>" --chat <chat id> --form '{"site":"restaurant"|"barbershop","said":[{"about":"…","words":"…","day":"…","time":"…"}]}' [--matter <matter id>]`
+  // a run of a matter is a project, whatever it says of itself
+  if (role === 'build' || (role === 'matter' && !matter)) fail(role === 'build' ? 'a builder asks for nothing in the person\'s name' : 'the run of a matter asks as a project: add --matter <its id>')
+  let read = null
+  try { read = JSON.parse(form ?? '') } catch { /* said below */ }
+  if (!words || !chat || !read || !key) fail(use)
+  try {
+    const r = await fetch(`http://127.0.0.1:${env.PORT?.trim() || '3000'}/${linkLang(env)}/browser/api/wish`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-node-key': key }, body: JSON.stringify({ words, form: read, chat, ...(matter ? { matter } : {}) }), signal: AbortSignal.timeout(60_000) }), b = await r.json().catch(() => ({}))
+    if (b.ok && b.sent) console.log(`===BROWSER_WISH=== ${b.kind} — the person has the message with its key: say nothing after it`)
+    else { console.log(`===BROWSER_WISH_FAILED=== ${b.ok ? `${b.kind}, but the message was not sent: ${b.why}` : b.error === 'no-wish' ? 'the form names neither restaurant nor barbershop' : b.error === 'no-matter' ? 'there is no such matter' : b.error ?? r.status}`); process.exitCode = 1 }
+  } catch (e) { fail(`this element's server did not answer — ${e instanceof Error ? e.message : e}`) }
+  process.exit()
+}
+function flag(name) { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v ?? null }
 const id = ownId()
 const core = coreUrl()
 const key = env.SETTINGS_SECRET?.trim()

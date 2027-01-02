@@ -2,6 +2,7 @@
 // @local — the helper that connects the person's Chrome (core step 1042, plan 12): one road for everybody, one screen at a time. What stands and where a key leads is `lib/chrome/road.mjs`; here the presses are carried out:
 // the list of Chromes and one page are asked of the element that gives `chrome-open`, the person's own choices are kept by our door. The key pressed closes its screen and leaves a line of it, all but a plain «Дальше».
 // Claude is asked for these two things alone, so the helper speaks at an empty limit too. A question typed by the person is answered as before: up to the word hello by the older element (`browser-gate`), from it on by a line.
+// Part W2 (1043): a wish about one of our sites, typed here or brought by the key of the bot (`?wish=`), begins the show with what was said; an address in the person's words is masked in the talk.
 // This talk is kept nowhere. Drawn by the chat tool as every talk of the Mini App; the screen stands in its `bottom`.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -15,7 +16,9 @@ import ComputerPick from "@/_tools/tool-computer-pick/client/computer-pick.clien
 import type { PickWords } from "@/_tools/tool-computer-pick/types/computer-pick"
 import { askChromes, lastSeen, type Listed, type Refused, tell } from "@/lib/chrome/door.client"
 import { pickDoors } from "@/lib/chrome/pick.client"
-import { seeShow, type ShowView } from "@/lib/chrome/show.client"
+import { maskMails } from "@/lib/chrome/question.mjs"
+import { lookShow, moving, pressShow, sayWish, seeShow, type ShowView, type Waits } from "@/lib/chrome/show.client"
+import { SITE_NAMES } from "@/lib/chrome/site.mjs"
 import { Card } from "@/components/ui/card"
 import { begun, cutShort, enough, type Key, looked, nowhere, picked, type Place, press, returned, STORE, whose } from "@/lib/chrome/road.mjs"
 import { typedLine } from "@/lib/chrome/words.mjs"
@@ -46,6 +49,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
   const [account, setAccount] = useState<string | null>(null)
   const [self, setSelf] = useState(false)
   const [going, setGoing] = useState<ShowView | null>(null) // the show that stood when the window was opened
+  const [wish, setWish] = useState<Waits | null>(null), next = useRef<{ wish: Waits; show: ShowView } | null>(null), hears = useRef(false) // `next` — it waits for another show to end; `hears` — the chosen Chrome is known, so words may be a wish
   const [clock, setClock] = useState(true)
   const [how, setHow] = useState({ model: "sonnet", effort: "medium" })
   const seen = useRef<Omit<Listed, "ok"> | null>(null), stopped = useRef(false), alive = useRef(true), working = useRef(false), n = useRef(0)
@@ -67,25 +71,40 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     else if (stopped.current) { stopped.current = false; void tell(lang, { do: "stop", stop: null }) }
   }, [lang])
 
+  /** A wish begins its show; while another one is live it is never pushed out: a line says so, with the key that stops it. */
+  const wished = useCallback((w: Waits, show: ShowView | null) => {
+    if (!show || show.wish === w.id || !(moving(show) || show.phase === "asks")) return setWish(w)
+    next.current = { wish: w, show }
+    add("assistant", ui.waits.replace("{site}", SITE_NAMES[lang === "ru" ? "ru" : "en"][show.page]), { buttons: [[{ label: ui.hold, press: "hold" }]] })
+  }, [add, lang, ui])
+
   const started = useRef(false)
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   useEffect(() => {
     if (started.current) return
     started.current = true
     void hearMessage(lang)
-    void Promise.all([lastSeen(lang), seeShow(lang)]).then(([l, s]) => {
+    const asked = new URLSearchParams(window.location.search).get("wish")
+    if (asked) window.history.replaceState(null, "", window.location.pathname)
+    void Promise.all([lastSeen(lang), seeShow(lang, asked)]).then(([l, s]) => {
       if (!alive.current) return
       seen.current = l?.list ?? null
       setAccount(l?.list?.account ?? null)
       setSelf(l?.self === true)
       setClock(l?.clock !== false)
+      hears.current = s?.given === true && l?.mine != null
       stopped.current = Boolean(l?.stop)
       const back = returned(l?.stop, now()), given = s?.given === true
+      // the key of the bot was their press: the wish begins, unless its show is there already
+      if (asked && s?.given && s.show?.wish !== asked) {
+        if (s.wish) { const live = s.show && (moving(s.show) || s.show.phase === "asks") ? s.show : null; setGoing(live); setPlace({ at: "show", show: true }); return wished(s.wish, live) }
+        add("assistant", ui.oldWish)
+      }
       // a show that goes on, or has just ended, stands where it stood; a limit has its own screen
       if (s?.show && (!l?.stop || l.show)) { setGoing(s.show); setPlace({ at: "show", show: given }); return }
       setPlace({ ...back, at: back.at === "show" && !given ? "done" : back.at, show: given })
     })
-  }, [lang])
+  }, [add, lang, ui, wished])
 
   // the field's height, for the keys that stand above it; and where the eye goes: to what was just said, else to the head of the screen
   useEffect(() => {
@@ -214,7 +233,14 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     const photo = files[0]
     if (photo && !photo.mediaType.startsWith("image/")) { add("assistant", ui.onlyPhoto); throw new Error("not a photo") }
     const url = photo ? await shrink(photo.url) : null, step = OLD_STEP[place?.at ?? "welcome"] ?? 1
-    add("user", text, url ? { attachments: [{ kind: "image", url, mediaType: "image/jpeg" }] } : {})
+    add("user", maskMails(text), url ? { attachments: [{ kind: "image", url, mediaType: "image/jpeg" }] } : {})
+    if (text.trim() && !url && (hears.current || place?.at === "show")) {
+      setBusy(ui.thinking)
+      const w = await sayWish(lang, text), s = w ? await seeShow(lang) : null
+      if (!alive.current) return
+      setBusy(null)
+      if (w) { if (place?.at !== "show") { setGoing(s?.show ?? null); stand({ at: "show", show: true }) } return wished(w, s?.show ?? null) }
+    }
     // from the word hello on no model answers: what the last check saw, and where a question belongs; the keys of the screen stay alive
     if (!step) { const s = seen.current; add("assistant", typedLine(s, s ? agoOf(Math.floor(s.at / 1000), { lang }) : "", lang)); return }
     setBusy(ui.thinking)
@@ -222,7 +248,18 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     if (!alive.current) return
     setBusy(null)
     add("assistant", r.ok && typeof r.answer === "string" ? r.answer : r.error === "busy" ? ui.busy : r.error === "claude_limit" ? ui.limit : r.error === "stale" || r.error === "no-data" ? ui.stale : ui.noAnswer)
-  }, [add, how, lang, place, ui])
+  }, [add, how, lang, place, stand, ui, wished])
+
+  /** «Не отправлять» of the line above: that show ends, then the wish that waited begins. */
+  const onHold = useCallback(async () => {
+    const n = next.current
+    if (!n) return
+    next.current = null
+    chose(ui.hold)
+    await pressShow(lang, { do: "hold", id: n.show.id })
+    for (let v = await lookShow(lang); alive.current && v && moving(v);) v = await lookShow(lang, v.turn)
+    if (alive.current) setWish(n.wish)
+  }, [chose, lang, ui])
 
   const f = ui.field
   const pickers: ChatPicker[] = [
@@ -236,7 +273,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
       {/* the keys of a screen stand above the field while it is scrolled, so the box of the talk between them does not scroll by itself: the page does */}
       <div className="flex flex-1 flex-col px-1.5 [&_[data-chat-row]]:scroll-mt-20 [&_[data-block=browser-road]]:scroll-mt-20 [&_[role=log]>div]:overflow-visible! [&_[role=log]]:overflow-visible!" data-block="browser-connect-talk" ref={box}>
         <Chat
-          bottom={place?.at === "show" ? <Show doors={doors} elsewhere={elsewhere} going={going} lang={lang} on={onShow} pick={pick} ui={show} />
+          bottom={place?.at === "show" ? <Show doors={doors} elsewhere={elsewhere} going={going} lang={lang} on={onShow} pick={pick} ui={show} wish={wish} />
             : place?.at === "pick" ? <Card className="gap-3 overflow-clip rounded-2xl bg-(--tg-card) px-[18px] pt-5 pb-[18px] text-foreground" data-block="browser-road" data-screen="pick"><ComputerPick direct doors={doors} lang={lang} on={onPick} words={pick} /></Card>
             : place && !busy ? <RoadScreen account={account} key={round} onKey={(k, label) => void onKey(k, label)} onSelf={setSelf} onTask={(words) => void onTask(words)} pictures={pictures} place={place} self={self} ui={road} when={end ? whenOf(place, end) : null} /> : null}
           className="flex-1"
@@ -244,7 +281,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
           keysBusy={busy !== null}
           look="bubbles"
           messages={oneKeyboard(lines, { closed: busy !== null })}
-          onKey={(k: ChatButton) => { if (k.press === "home" || k.press === "switch") router.push(k.press === "home" ? `/${lang}/tg` : `/${lang}/browser`) }}
+          onKey={(k: ChatButton) => { if (k.press === "hold") void onHold(); else if (k.press === "home" || k.press === "switch") router.push(k.press === "home" ? `/${lang}/tg` : `/${lang}/browser`) }}
           onSend={onSend}
           photos="large"
           pickers={pickers}
