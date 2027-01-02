@@ -1,4 +1,4 @@
-# 17. The limit banner that goes away by itself (core step 1043) — APPROVED 2 January 2027, 10:25; parts 1 and 2 are written, not walked and not merged
+# 17. The limit banner that goes away by itself (core step 1043) — APPROVED 2 January 2027, 10:25; parts 1 and 2 are in main since 11:50 (0fd8e086, 6f9358ef), not deployed, seen by nobody
 Order: data folder `1043/go-banner.md` (it rules) and `1043/order-limit-banner.md`; this text is the copy of `1043/plan-limit-banner.md`. The architect, verbatim (6984): «продолжай всё … я тебе даю разрешение на все то что ты считаешь нужным»; (6981): «Решать её нужно на максимальном усилий … боюсь что ты начнёшь делать одно сломаешь другое»; (6983): «я уже лимит обновил но избавиться от этого баннера не могу». W is the connection window, `widget-dynamic-browser-connect/connect.client.tsx`.
 
 ## 0. What the go of the core added
@@ -66,11 +66,12 @@ The answer is written by a model of «Браузер». W:250 sends it the words
 ## 7. Parts, price, limits
 **1.** The card (sections 3, 4), about 10 thousand tokens written. **2.** The home and the planner, about 6. **3.** The names of the keys, about 4 and the wish. Each has its own commit and is shown alone; one prebuild, one deploy by the core. Reading: about 1 million in all. These are estimates; tests and pictures are not timed. **Not checked:** what a refused list costs, a real spent limit after the mend, the text of «Браузер». **Not done:** no new record of the limit for all tools, no change of the show, the sites or the engine.
 
-## 8. Built: parts 1 and 2, 2 January 2027 (not merged, no walk has run)
+## 8. Built: parts 1 and 2, 2 January 2027 (in main without the walks, on the core's word of 11:40, data `1043/go-banner-merge.md`; the report: data `1043/banner-report.md`)
 **Where.** `lib/chrome/room.mjs` (the one function the news comes to: `roomCame`, and `forgetRoad` for the reminder), `liftStop` in `store.mjs`, `heldBy` and `renewed` in `road.mjs`, the window `connect.client.tsx`, `freed` in `app/api/hq/hq.mjs`, `holdsBack` in `home.mjs`. No timer, no new record of the limit, the show, the sites and the engine are untouched.
 **Two places where the plan was read by the builder, to be confirmed by the core:**
 - Rule 1 says that a good answer deletes `stop`. So it does for a road stopped at the welcome, as on that night. For a later step the row loses its hour and keeps the step (`free: true`) until the next press: else a check by the home would throw away the step, and the card promises «Продолжим с этого же шага».
 - Section 6 says that no model is asked while the card stands, rule 3 says that the window asks after an answer by a model. The order names sections 3 and 4, so rule 3 is built: a model is asked as before, and the check goes after its answer. Until part 3 it can name a wrong key again.
 **Smaller:** a refusal of this very minute is not asked anew by itself, by the server's moment; with no hour known and nobody able to say, the step stands, as before. A letter that waits for its text and for the limit at once (`text N; limit`) is not set free: it is no word of the person.
 **Proven:** `npm run test:chrome` (41, 20, 18, 18), `test:hq` (5), `loop.test.mjs` (15), `clock-ask.test.mjs` (17), the types. The window itself runs in `chrome.test.mjs` over the real door, with a small stand-in of React's hooks. Twenty-five rules taken out one at a time, each red; a changed comment alone stays green. Old lines changed: `:263`, `:210`, and the base of the tests has the table `tg_facts` now.
-**Not proven:** the look of the screens, any walk, a real Chrome, a real spent limit, the whole prebuild.
+The whole prebuild and a real build by `builder -- merge`: RC=0, 787 s; it holds no walk.
+**Not proven:** the look of every screen of the two parts, any walk, a real Chrome, a real spent limit, a real change of the account.

@@ -44,9 +44,9 @@
       "17"
     ],
     "current": "17",
-    "state": "building",
-    "next": "Parts 1 and 2 of the limit banner are with the builder; the deploy is the core's; then part 1 of the bridge on the core's word",
-    "at": "2027-01-02T10:26:32.359Z"
+    "state": "waiting",
+    "next": "Parts 1 and 2 of the limit banner are in main, not seen by eye; the deploy and then part 1 of the bridge wait for the core's word",
+    "at": "2027-01-02T11:51:10.855Z"
   },
   "telegramBots": {
     "h2a": {
