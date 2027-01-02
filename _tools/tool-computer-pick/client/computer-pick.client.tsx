@@ -35,7 +35,7 @@ export type ComputerPickProps = {
 }
 
 export default function ComputerPick({ lang, words: w, doors, title, without = [], direct = false, on }: ComputerPickProps) {
-  const [all, setAll] = useState<PickComputer[]>([]), [no, setNo] = useState(without), [other, setOther] = useState(without.length > 0), [at, setAt] = useState<At>({ s: "load" }), [pick, setPick] = useState<string | null>(null), [note, setNote] = useState<string | null>(null), [came, setCame] = useState<string | null>(null), [tapped, setTapped] = useState(false)
+  const [all, setAll] = useState<PickComputer[]>([]), [no, setNo] = useState(without), [other, setOther] = useState(without.length > 0), [at, setAt] = useState<At>({ s: "load" }), [pick, setPick] = useState<string | null>(null), [note, setNote] = useState<string | null>(null), [came, setCame] = useState<string | null>(null)
   const live = useRef(true), busy = useRef(false), before = useRef<Promise<unknown>>(Promise.resolve()), given = useRef({ doors, on }), turn = useRef(0), last = useRef<string | null>(null) // `turn` — of the openings: an older one is waited for no longer; `last` — the computer opened alone, null — all of them; `before` — the opening whose page is still being read
   given.current = { doors, on }
 
@@ -159,9 +159,6 @@ export default function ComputerPick({ lang, words: w, doors, title, without = [
   }, [])
   useEffect(() => { live.current = true; void begin(); return () => { live.current = false } }, [begin])
 
-  const lit = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  /** The drawing was pressed: the line under it answers for two seconds, and nobody is asked anything. */
-  const tap = () => { clearTimeout(lit.current); setTapped(true); lit.current = setTimeout(() => { if (live.current) setTapped(false) }, 2000) }
   const key = (name: string, label: string, act: () => void, main: boolean, off = false) => <Button className={cn(KEY, main ? MAIN : OTHER)} data-pick-key={name} disabled={off} key={name} onClick={act} type="button" variant={main ? "default" : "outline"}>{label}</Button>
   const head = (words: string) => <H2 aria-level={2} className="font-bold text-[19px] normal-case leading-tight tracking-normal md:text-[19px]" data-block="pick-title" variant="ui">{words}</H2>
   const left = all.filter((c) => !no.includes(c.id)), chosen = all.find((c) => c.id === came), tried = all.find((c) => c.id === pick)
@@ -184,31 +181,13 @@ export default function ComputerPick({ lang, words: w, doors, title, without = [
     body = (
       <>
         <div data-block="pick-wait">{head(at.s === "hint" ? (at.behind ? w.hint.behind : w.hint.title) : w.wait.title)}<p className={cn(QUIET, "mt-1.5")} data-block="pick-wait-text">{hint ? w.hint.text : w.wait.text}</p></div>
-        {hint ? (
-          <div aria-label={w.hint.alt} className="overflow-hidden rounded-[14px] border border-(--tg-note)/40 bg-[color-mix(in_oklab,var(--tg-tile-orange)_9%,var(--tg-card))]" data-block="pick-page" role="img">
-            <div className="flex h-[52px] items-end justify-end gap-1.5 bg-(--tg-note)/20 px-2" data-block="pick-page-tabs"><span className="mr-auto flex h-[30px] min-w-0 items-center overflow-hidden whitespace-nowrap rounded-t-lg bg-(--tg-card) px-2 text-(--tg-quiet) text-[12px]">{w.hint.others}</span><span className="mb-1 shrink-0 rounded-[5px] bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))] px-1.5 py-0.5 font-semibold text-(--tg-tile-fg) text-[12px]">Claude</span><span className="mb-1 flex h-[31px] shrink-0 items-center gap-1.5 rounded-[9px] bg-(--tg-card) px-2.5 font-semibold text-[12px] outline-(--tg-tile-orange) outline-[3px]"><span className="grid size-[17px] place-items-center rounded-[5px] bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))] text-(--tg-tile-fg)"><House className="size-3" strokeWidth={2.4} /></span>{w.page.tab}</span></div>
-            <div className="flex flex-col items-center gap-2.5 px-4 py-5" data-block="pick-page-body">
-              <span className="grid size-[72px] place-items-center rounded-[20px] bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))] text-(--tg-tile-fg)"><House className="size-10" strokeWidth={1.9} /></span>
-              <span className="font-semibold text-[15px]">{w.page.title}</span>
-            </div>
+        <div aria-label={hint ? w.hint.alt : w.page.alt} className="overflow-hidden rounded-[14px] border border-(--tg-note)/40 bg-[color-mix(in_oklab,var(--tg-tile-orange)_9%,var(--tg-card))]" data-block="pick-page" role="img">
+          <div className={cn("flex items-end justify-end bg-(--tg-note)/20 px-2", hint ? "h-[52px] gap-1.5" : "h-9")} data-block="pick-page-tabs">{hint ? <><span className="mr-auto flex h-[30px] min-w-0 items-center overflow-hidden whitespace-nowrap rounded-t-lg bg-(--tg-card) px-2 text-(--tg-quiet) text-[12px]">{w.hint.others}</span><span className="mb-1 shrink-0 rounded-[5px] bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))] px-1.5 py-0.5 font-semibold text-(--tg-tile-fg) text-[12px]">Claude</span></> : null}<span className={cn("flex items-center gap-1.5 bg-(--tg-card) px-2.5 font-semibold text-[12px]", hint ? "mb-1 h-[31px] shrink-0 rounded-[9px] outline-(--tg-tile-orange) outline-[3px]" : "h-7 rounded-t-lg")}><span className="grid size-[17px] place-items-center rounded-[5px] bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))] text-(--tg-tile-fg)"><House className="size-3" strokeWidth={2.4} /></span>{w.page.tab}</span></div>
+          <div className="flex flex-col items-center gap-2.5 px-4 py-5" data-block="pick-page-body">
+            <span className="grid size-[72px] place-items-center rounded-[20px] bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))] text-(--tg-tile-fg)"><House className="size-10" strokeWidth={1.9} /></span>
+            <span className="font-semibold text-[15px]">{w.page.title}</span>
           </div>
-        ) : (
-          <div className="flex flex-col gap-2.5" data-block="pick-picture">
-            {/* the screen of a laptop over its base: a picture of the page on the computer, never a key of this phone (the architect pressed it again and again, 2 January 2027) */}
-            <div aria-label={w.page.alt} className="mx-auto flex w-full max-w-[268px] flex-col items-center" data-block="pick-laptop" onClick={tap} role="img">
-              <div className="w-[88%] overflow-hidden rounded-t-[12px] border-(--tg-note)/70 border-[6px] border-b-[8px] bg-[color-mix(in_oklab,var(--tg-tile-orange)_9%,var(--tg-card))]" data-block="pick-laptop-screen">
-                <div className="flex h-6 items-end justify-end bg-(--tg-note)/20 px-1.5" data-block="pick-laptop-tabs"><span className="flex h-[19px] items-center gap-1 rounded-t-md bg-(--tg-card) px-1.5 font-semibold text-[9px]"><span className="grid size-3 place-items-center rounded-[3px] bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))] text-(--tg-tile-fg)"><House className="size-2" strokeWidth={2.4} /></span>{w.page.tab}</span></div>
-                <div className="flex flex-col items-center gap-1.5 px-2 py-3" data-block="pick-laptop-body">
-                  <span className="grid size-10 place-items-center rounded-[11px] bg-[color-mix(in_oklab,var(--tg-tile-red)_45%,var(--tg-tile-orange))] text-(--tg-tile-fg)"><House className="size-[22px]" strokeWidth={1.9} /></span>
-                  <span className="font-semibold text-[10px]">{w.page.title}</span>
-                  <span className="rounded-[6px] bg-foreground px-2 py-1 text-center font-semibold text-[9px] text-background">{w.page.key}</span>
-                </div>
-              </div>
-              <span aria-hidden className="h-[9px] w-full rounded-b-[9px] bg-(--tg-note)/70" />
-            </div>
-            <p className={cn("text-center text-[15px] leading-[1.45] transition-colors", tapped ? "font-semibold text-primary" : "text-(--tg-quiet)")} data-block="pick-picture-line" data-tapped={tapped || undefined} role="status">{w.page.picture}</p>
-          </div>
-        )}
+        </div>
       </>
     )
     keys = hint ? [key("seen", w.hint.seen, () => { given.current.on.chose?.(w.hint.seen); show({ s: "wait" }) }, true), key("no-tab", w.hint.none, () => {

@@ -29,6 +29,6 @@ export type PickWords = {
   /** the tab is not seen: where it stands; `behind` — the heading when it is known that it did not come forward; `others` — the tabs before it in the picture */
   hint: { title: string; behind: string; text: string; seen: string; none: string; alt: string; others: string }
   /** the page as it stands there, in small: its tab, its heading, its button */
-  page: { tab: string; title: string; key: string; alt: string; /** a line under the drawing: it is no live key */ picture: string }
+  page: { tab: string; title: string; alt: string }
   late: string; missed: string; /** the round was broken off */ gone: string; lost: string; again: string
 }

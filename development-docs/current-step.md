@@ -1,8 +1,8 @@
 # Current step
 
-## Letter to my next session (2 January, 03:00)
-Where I stand: step 15 (the permissions of sites, a wish said beforehand, the road that goes by itself) is in main, 71d3dc04; no deploy by us. On top of it one small order of the core, `1043/order-picture.md`: the drawing on «Нажмите кнопку на компьютере» stands in the outline of a laptop, with no ring round its key, the line «Это картинка. Нажимать надо на компьютере.» under it answers a tap for two seconds. The architect, verbatim (6923): «эта кнопка просто больше не нажимается я 500 раз пробовал нажать». Nobody has looked at this drawing in a browser: the core had closed all browsers, for the architect was at his Chrome.
-Next action: a picture of that screen at 390, ru, into `1043/built-picture/` when the core allows a browser; the deploy is the core's. Not walked after the five mendings: another wish while a show waits, `end-held` and `end-unknown`, the typed wish, the project, the sites, English, 320. `lib/chrome/sites.test.mjs` stands in `test:chrome` and not in `prebuild`: it waits for the core's word.
+## Letter to my next session (2 January, 03:15)
+Where I stand: step 15 (the permissions of sites, a wish said beforehand, the road that goes by itself) is in main, 71d3dc04; no deploy by us. On top of it one small order of the core, `1043/order-picture-2.md` (it replaced `order-picture.md`, and nothing of that one is left): the drawing on «Нажмите кнопку на компьютере» has no black key and no ring, the words over it name the key. The architect, verbatim (6931): «Просто в этой картинке подсказки убери чёрную кнопку и все будет нормально». `lib/chrome/sites.test.mjs` is in the prebuild now.
+Next action: none of ours; the deploy is the core's, and the core looks at that screen itself. Not walked after the five mendings: another wish while a show waits, `end-held` and `end-unknown`, the typed wish, the project, the sites, English, 320.
 The pack `wish` rides in the next core build: until then words typed into the browser window are answered as before, and a wish goes by the bot alone (`1043/pack-wish.md`).
 
 **Step 15 (core step 1043, part W2), 2 January 2027.** The architect, verbatim (6812): «а если переключатель будет переведён в положение допустить автоматизацию то агент пройдёт все эти шаги самостоятельно».
