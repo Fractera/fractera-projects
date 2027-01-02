@@ -1,4 +1,4 @@
-# 15. Permissions for sites and their three switches (core step 1043, part W2) — BUILT 2 January 2027, waits for the deploy of the core together with the engine
+# 15. Permissions for sites and their three switches (core step 1043, part W2) — BUILT 2 January 2027, in main as 71d3dc04, waits for the deploy of the core
 Order: data folder `1043/order-sites.md`, drawing `drawings/sites-1.png`, `contract-steps.md`. Copy: data `1043/plan-sites.md`.
 ## 1. The goal, the person's words
 «у нас есть список разрешенных действий на сайте в этом списке по дефолту без возможности удалить будут два этих сайта» (6812); «будем считать что они согласованы отправляй их в работу» (6820).

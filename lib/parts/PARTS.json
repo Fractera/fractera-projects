@@ -280,7 +280,7 @@
         "en": "The choice of a computer",
         "ru": "Выбор компьютера"
       },
-      "version": "1.0.3",
+      "version": "1.0.4",
       "parts": [],
       "scope": "any",
       "what": {
@@ -332,7 +332,7 @@
         "components/ui/typography",
         "lib/utils"
       ],
-      "bodyHash": "dbf94a91532f4ddf"
+      "bodyHash": "e6cf5bd7a8a89ec8"
     },
     {
       "id": "tool-flow-view",

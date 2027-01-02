@@ -354,7 +354,7 @@
       "id": "tool-computer-pick",
       "entry": "client/computer-pick.client.tsx",
       "dir": "_tools/tool-computer-pick",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "parts": [],
       "scope": "any",
       "needs": [
