@@ -21,6 +21,8 @@ The person speaks by voice and in their own language: their word goes in the sec
 | **neighbour** | «сосед» | Another element of the same node. |
 | **element admin layer** | «Администрирование», «слой администратора элемента» | This element's private pages for its administrator — the branches `admin`, `staff`, `finance` and the Telegram Mini App `tg` — open to the element's own admin (`OWN_ADMIN_ROLE`) and the architect. On screen it is «Администрирование»; never «the architect layer», which is the core's (node step 821, the owner's Telegram 409). |
 | **live site** | «живой сайт», «Preview» | The element's running build as a visitor sees it, shown on the core's page of the element. |
+| **wish** | «просьба» | What the person, or a project, said beforehand about a visit of one of the sites: the site and pairs «about — words» (`lib/chrome/wish.mjs`). It is no matter and no event. |
+| **road by itself** | «дорога» | The moves of a show made without a press under the person's switch «Проходить шаги самому», one `go` for one move (`lib/chrome/show.mjs`). The road of the connection (`road.mjs`) is another thing. |
 | **Preview & Deploy** | «предпросмотр», «развёртывание», «Принять» | A new version built next to the running one; «Accept» switches to it, «Reject» drops it. Skill `deploy-element`. |
 
 ## Two processes — name which one before any task

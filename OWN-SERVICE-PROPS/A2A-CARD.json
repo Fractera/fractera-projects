@@ -657,6 +657,8 @@
             "/[lang]/browser/api/chrome",
             "/[lang]/chrome-page/api/computer",
             "/[lang]/browser/api/show",
+            "/[lang]/browser/api/sites",
+            "/[lang]/browser/api/wish",
             "/[lang]/mail/api/mail",
             "/[lang]/mail/api/talk"
           ],

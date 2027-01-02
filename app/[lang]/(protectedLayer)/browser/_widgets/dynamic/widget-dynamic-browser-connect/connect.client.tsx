@@ -49,7 +49,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
   const [account, setAccount] = useState<string | null>(null)
   const [self, setSelf] = useState(false)
   const [going, setGoing] = useState<ShowView | null>(null) // the show that stood when the window was opened
-  const [wish, setWish] = useState<Waits | null>(null), next = useRef<{ wish: Waits; show: ShowView } | null>(null), hears = useRef(false) // `next` — it waits for another show to end; `hears` — the chosen Chrome is known, so words may be a wish
+  const [wish, setWish] = useState<Waits | null>(null), next = useRef<{ wish: Waits; show: ShowView } | null>(null), hears = useRef(false), known = useRef<Promise<void> | null>(null) // `next` — it waits for another show to end; `hears` — the chosen Chrome is known, so words may be a wish; `known` — how things stand has been read: words typed sooner wait for it
   const [clock, setClock] = useState(true)
   const [how, setHow] = useState({ model: "sonnet", effort: "medium" })
   const seen = useRef<Omit<Listed, "ok"> | null>(null), stopped = useRef(false), alive = useRef(true), working = useRef(false), n = useRef(0)
@@ -86,7 +86,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     void hearMessage(lang)
     const asked = new URLSearchParams(window.location.search).get("wish")
     if (asked) window.history.replaceState(null, "", window.location.pathname)
-    void Promise.all([lastSeen(lang), seeShow(lang, asked)]).then(([l, s]) => {
+    known.current = Promise.all([lastSeen(lang), seeShow(lang, asked)]).then(([l, s]) => {
       if (!alive.current) return
       seen.current = l?.list ?? null
       setAccount(l?.list?.account ?? null)
@@ -234,6 +234,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     if (photo && !photo.mediaType.startsWith("image/")) { add("assistant", ui.onlyPhoto); throw new Error("not a photo") }
     const url = photo ? await shrink(photo.url) : null, step = OLD_STEP[place?.at ?? "welcome"] ?? 1
     add("user", maskMails(text), url ? { attachments: [{ kind: "image", url, mediaType: "image/jpeg" }] } : {})
+    if (text.trim() && !url) { setBusy(ui.thinking); await known.current; if (!alive.current) return; setBusy(null) }
     if (text.trim() && !url && (hears.current || place?.at === "show")) {
       setBusy(ui.thinking)
       const w = await sayWish(lang, text), s = w ? await seeShow(lang) : null
