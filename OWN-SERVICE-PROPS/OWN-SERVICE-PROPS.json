@@ -41,12 +41,13 @@
   },
   "development": {
     "steps": [
-      "17"
+      "17",
+      "18"
     ],
-    "current": "17",
-    "state": "waiting",
-    "next": "Parts 1 and 2 of the limit banner are in main, not seen by eye; the deploy and then part 1 of the bridge wait for the core's word",
-    "at": "2027-01-02T11:51:10.855Z"
+    "current": "18",
+    "state": "building",
+    "next": "Part 1 of the bridge between the planner and the browser is with the builder; the limit banner waits for the core's deploy",
+    "at": "2027-01-02T12:45:54.698Z"
   },
   "telegramBots": {
     "h2a": {
