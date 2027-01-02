@@ -11,7 +11,7 @@ import { finishOwed } from "../../engine/hand.mjs"
 import { work } from "../../engine/loop.mjs"
 import { liveIo } from "../../engine/live.mjs"
 import { lookBack, mailFind } from "../../engine/look-back.mjs"
-import { siteOver, siteTool } from "../../engine/sites.mjs"
+import { siteOver, siteStands, siteTool } from "../../engine/sites.mjs"
 import { natives } from "../../engine/tools.mjs"
 import { browserState } from "../../browser/neighbour"
 import { isOff } from "../../chrome/home.mjs"
@@ -207,10 +207,12 @@ type Executor = Awaited<ReturnType<typeof executor>>
 const showIo = (sql: Executor): Io => ({
   sql, me: ownId(), sign: async () => ({ word: "no_press" }),
   off: async () => { const { allowed } = await lastOf(sql); return isOff(allowed, allowed === null ? await browserState() : null) },
-  over: siteEnded,
+  over: siteEnded, stands: siteStandsNow,
 })
 /** A show that does an action of the planner is over: its matter hears it, and the loop turns. */
 export async function siteEnded(show: Show): Promise<void> { await siteOver(await executor(), elementDir(), show, { lang: personLang() }); turnNow() }
+/** Does the visit of that show still stand where the site was told it does. */
+export async function siteStandsNow(show: Show) { return siteStands(await executor(), elementDir(), show) }
 /** The instrument of the sites that book. */
 export async function sitesHere() {
   const sql = await executor(), io = showIo(sql)

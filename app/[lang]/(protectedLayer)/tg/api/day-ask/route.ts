@@ -1,5 +1,6 @@
 // @api what the day asks the person — an hour that does not fit and the ones that do, or a lighter day proposed; one press moves the matters, leaves them, or takes the press back
 import { NextRequest, NextResponse } from "next/server"
+import { turnNow } from "@/lib/cron/events/thread-bound"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
 import { leaveTime, takeTime } from "@/lib/day/answer.mjs"
 import { getDayAsk } from "@/lib/day/asks.mjs"
@@ -41,11 +42,13 @@ export async function POST(req: NextRequest) {
   const b = (await req.json().catch(() => null)) as { id?: unknown; do?: unknown; to?: unknown } | null
   const id = typeof b?.id === "string" ? b.id : ""
   const how = { lang: langOf(req), person: personOf(req) }
+  // an hour may have moved: a booking on its way for the hour of before is held now, not at the minute (core step 1043, the bridge)
+  const moved = (r: object) => { turnNow(); return answer({ ok: true, ...r }) }
   try {
     const kind = (await getDayAsk(sql, id))?.kind
-    if (b?.do === "accept") return answer({ ok: true, ...(await takePlan(sql, elementDirOf(), { id }, how)) })
-    if (b?.do === "leave") return answer({ ok: true, ...(await (kind === "plan" ? leavePlan : leaveTime)(sql, elementDirOf(), { id }, how)) })
-    if (b?.do === "take" && Number.isInteger(b.to)) return answer({ ok: true, ...(await takeTime(sql, elementDirOf(), { id, to: b.to as number }, how)) })
+    if (b?.do === "accept") return moved(await takePlan(sql, elementDirOf(), { id }, how))
+    if (b?.do === "leave") return moved(await (kind === "plan" ? leavePlan : leaveTime)(sql, elementDirOf(), { id }, how))
+    if (b?.do === "take" && Number.isInteger(b.to)) return moved(await takeTime(sql, elementDirOf(), { id, to: b.to as number }, how))
     return answer({ ok: false, error: "bad-body" }, 400)
   } catch (err) {
     if (err instanceof NextRefused) return answer({ ok: false, error: err.code }, err.code === "no-ask" ? 404 : 409)

@@ -1,6 +1,6 @@
 // @api the next contact of a matter — the Mini App's «Другое время» moves its minute, «Не напоминать» makes the matter quiet
 import { NextRequest, NextResponse } from "next/server"
-import { smallNow } from "@/lib/cron/events/thread-bound"
+import { smallNow, turnNow } from "@/lib/cron/events/thread-bound"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
 import { saidNow } from "@/lib/day/say.mjs"
 import { db } from "@/lib/db"
@@ -48,6 +48,7 @@ export async function POST(req: NextRequest) {
     const review = typeof b.review === "string" ? b.review : null
     const settle = async () => {
       smallNow()
+      turnNow() // a booking on its way for the hour of before is held now, not at the minute (core step 1043, the bridge)
       if (review) await settleCore({ from: selfId(elementDirOf()), notice: review })
     }
     if (b.do === "close") {

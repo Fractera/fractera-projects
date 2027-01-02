@@ -3,7 +3,7 @@ import { browserState } from "@/lib/browser/neighbour"
 import { chatSql } from "@/lib/chat/server"
 import { isOff } from "@/lib/chrome/home.mjs"
 import { lastOf, type Show } from "@/lib/chrome/store.mjs"
-import { siteEnded } from "@/lib/cron/events/thread-bound"
+import { siteEnded, siteStandsNow } from "@/lib/cron/events/thread-bound"
 import { standsMessage } from "@/lib/chrome/wish-bot.mjs"
 import { dayOf } from "@/lib/clock.mjs"
 import { sureZone } from "@/lib/clock-asked.mjs"
@@ -20,7 +20,7 @@ export const chromeIo = () => ({
   sql: chatSql, me: ownId(), dir: elementDirOf(),
   sign: async (initData: string, what?: string) => { const s = await signed(initData, what); return s.token ? { token: s.token } : { word: UNSIGNED[s.error ?? ""] ?? "no_press" } },
   off: async () => { const { allowed } = await lastOf(chatSql); return isOff(allowed, allowed === null ? await browserState() : null) },
-  over: siteEnded,
+  over: siteEnded, stands: siteStandsNow,
   tell: async (show: Show) => { const m = standsMessage(show, linkLang(process.env), dayOf()); return m && show.chat ? sendWithButtons(process.env, { chat: show.chat, ...m, max: 1 }) : null },
 })
 /** The day on the person's wall: by the zone of the phone in their hand, else by the one they confirmed. null — nobody knows their clock, and the machine's is never taken. */
