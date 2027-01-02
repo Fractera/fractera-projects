@@ -41,13 +41,12 @@
   },
   "development": {
     "steps": [
-      "8",
-      "9"
+      "17"
     ],
-    "current": "9",
-    "state": "waiting",
-    "next": "Step 9 is accepted by the core and goes into main by builder -- merge; then the core's deploy, then the walk on Roma's own word",
-    "at": "2026-12-27T18:05:50.060Z"
+    "current": "17",
+    "state": "building",
+    "next": "Parts 1 and 2 of the limit banner are with the builder; the deploy is the core's; then part 1 of the bridge on the core's word",
+    "at": "2027-01-02T10:26:32.359Z"
   },
   "telegramBots": {
     "h2a": {
