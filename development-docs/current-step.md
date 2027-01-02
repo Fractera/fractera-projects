@@ -1,5 +1,9 @@
 # Current step
 
+## Letter to my next session (2 January, the plan of the bridge)
+Where I stand: the order `1043/order-bridge-plan.md` of the data folder asked for a PLAN and no code: the planner gets the browser when a matter needs it. The architect, verbatim (6964): «планировщик должен получить доступ к инструменту управления браузером тогда когда он нужен»; (6967): «если необходимо двигать расписание это нужно согласовывать». It is written: `1043/plan-bridge.md`. The account's limit came at the end of the reading.
+Next action: none until the core has assessed it and the architect has said yes; then part 1 of its section 8. Before that code, check what its section 6 lists under «Not checked»: the text of the pack `planner`, the order of the questions on the two pages, the zone by which `choices.mjs` and `fit.mjs` count a day.
+
 ## Letter to my next session (2 January, 03:15)
 Where I stand: step 15 (the permissions of sites, a wish said beforehand, the road that goes by itself) is in main, 71d3dc04; no deploy by us. On top of it one small order of the core, `1043/order-picture-2.md` (it replaced `order-picture.md`, and nothing of that one is left): the drawing on «Нажмите кнопку на компьютере» has no black key and no ring, the words over it name the key. The architect, verbatim (6931): «Просто в этой картинке подсказки убери чёрную кнопку и все будет нормально». `lib/chrome/sites.test.mjs` is in the prebuild now.
 Next action: none of ours; the deploy is the core's, and the core looks at that screen itself. Not walked after the five mendings: another wish while a show waits, `end-held` and `end-unknown`, the typed wish, the project, the sites, English, 320.
