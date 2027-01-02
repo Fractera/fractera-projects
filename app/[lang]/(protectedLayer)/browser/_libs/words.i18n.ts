@@ -12,7 +12,7 @@ export type BrowserWords = {
   /** core step 1043, part W: the state by the element that gives `chrome-open`; `checkedWhen` — after the mail; `notSeen` — what to do: the chosen Chrome is not there, or none was ever chosen; `saved` — the limit is nearly spent; `open…` — «Открыть браузер» (the drawing t-open-browser, Telegram 6718), `choose` — the way to the choice of a computer (part V) */
   connected: string; off: Said; checkedWhen: string; notSeen: { open: string; connect: string }; saved: string
   open: { key: string; text: string; opening: string; done: string; find: string; behind: string; again: string; other: string; choose: string }
-  other: string; consents: string; journal: string; soon: string
+  other: string; consents: string; journal: string
   connect: Said; later: string; help: string
   silent: string; again: string; stale: string; failed: string; notOwner: string
   journalLine: string; journalNone: string; you: string; allowed: string; refused: string; more: string; did: Record<string, string>
@@ -40,7 +40,7 @@ const en: BrowserWords = {
   connected: "Connected", off: { title: "The browser is off", text: "You can turn it on at any moment" }, checkedWhen: "checked {when}",
   notSeen: { open: "Open Chrome on the computer. Opened it just now? Check once more in half a minute", connect: "Press “Connect the browser anew” below, and I lead you step by step" }, saved: "Claude's limit is nearly used up, so I check by your press alone",
   open: { key: "Open the browser", text: "I will show on the computer which of your browsers I work with.", opening: "Opening…", done: "The tab is open", find: "It is on the computer, with a house and the words “Personal HQ”.", behind: "It may have opened behind the others: look for the last one on the right.", again: "Open it again", other: "This is not the right browser", choose: "Choose a computer" },
-  other: "Connect the browser anew", consents: "My consents by site", journal: "Journal: where it was and what it did", soon: "soon",
+  other: "Connect the browser anew", consents: "Permissions by site", journal: "Journal: where it was and what it did",
   connect: { title: "Let us connect the browser first", text: "It takes Google Chrome on a computer and the Claude extension. I lead you step by step and check each one myself." }, later: "Later", help: "Help me connect",
   silent: "“Browser” does not answer now", again: "Try again", stale: "Telegram's signature is out of date. Close the app and open it again.", failed: "It did not go through. Try again.", notOwner: "Only the owner of the node moves this switch.",
   journalLine: "Where I was and what I did", journalNone: "Nothing yet: I have not opened a site in your Chrome", you: "Main agent", allowed: "allowed", refused: "refused", more: "Show earlier",
@@ -69,7 +69,7 @@ const ru: BrowserWords = {
   connected: "Подключён", off: { title: "Браузер выключен", text: "Включить можно в любой момент" }, checkedWhen: "проверен {when}",
   notSeen: { open: "Откройте Chrome на компьютере. Открыли только что? Проверьте ещё раз через полминуты", connect: "Нажмите «Подключить браузер заново» ниже, проведу по шагам" }, saved: "Лимит Claude почти исчерпан, поэтому проверяю только по вашему нажатию",
   open: { key: "Открыть браузер", text: "Покажу на компьютере, с каким из ваших браузеров я работаю.", opening: "Открываю…", done: "Вкладка открыта", find: "Она на компьютере, с домиком и словами «Личный Штаб».", behind: "Она могла открыться позади других: ищите её справа, последней.", again: "Открыть ещё раз", other: "Это не тот браузер", choose: "Выбрать компьютер" },
-  other: "Подключить браузер заново", consents: "Мои согласия по сайтам", journal: "Журнал: где был и что сделал", soon: "скоро",
+  other: "Подключить браузер заново", consents: "Разрешения по сайтам", journal: "Журнал: где был и что сделал",
   connect: { title: "Сначала подключим браузер", text: "Нужен Google Chrome на компьютере и расширение Claude. Проведу по шагам и сам проверю каждый." }, later: "Позже", help: "Помочь подключить",
   silent: "«Браузер» сейчас не отвечает", again: "Попробовать ещё раз", stale: "Подпись Telegram устарела. Закройте приложение и откройте его снова.", failed: "Не вышло. Попробуйте ещё раз.", notOwner: "Этот переключатель двигает только владелец узла.",
   journalLine: "Где был и что сделал", journalNone: "Пока пусто: в вашем Chrome я ещё не открывал сайтов", you: "Главный агент", allowed: "разрешено", refused: "отказано", more: "Показать раньше",

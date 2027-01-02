@@ -1,17 +1,12 @@
 // @api a show in the person's Chrome a test page led move by move one press of the person one move its state
 import { NextRequest, NextResponse } from "next/server"
-import { browserState } from "@/lib/browser/neighbour"
-import { chatSql } from "@/lib/chat/server"
-import { isOff } from "@/lib/chrome/home.mjs"
 import { showGiven } from "@/lib/chrome/neighbour.mjs"
 import { beginShow, endShow, holdShow, moveShow, seeShow } from "@/lib/chrome/show.mjs"
 import { isPage, tongueOf } from "@/lib/chrome/site.mjs"
-import { lastOf } from "@/lib/chrome/store.mjs"
 import { lineOf } from "@/lib/chrome/words.mjs"
 import { personTongue } from "@/lib/cron/telegram"
-import { ownId } from "@/lib/own-id"
 import { adminOfMiniApp, fromOwnPage } from "../../../tg/_libs/admin-only"
-import { signed } from "../../_libs/press"
+import { chromeIo as io } from "../../_libs/io"
 
 // A SHOW AFTER THE ROAD THAT CONNECTS THE CHROME (core step 1043, `1043/contract-steps.md`). Its state and its rules are `lib/chrome/show.mjs`; this door lets in the person of the Mini App alone and carries their presses, one press — one move.
 //   GET                                                 → { ok, given, show }   `given` — the element that opens pages has `chrome/show`; without it the road ends as before
@@ -25,13 +20,6 @@ export const dynamic = "force-dynamic"
 
 const HOLD = 50_000
 const say = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } })
-/** Why the core did not sign, in the words of this branch. */
-const UNSIGNED: Record<string, string> = { stale: "stale", "not-owner": "not_owner", "core-silent": "silent", "no-core": "silent" }
-const io = () => ({
-  sql: chatSql, me: ownId(),
-  sign: async (initData: string, what?: string) => { const s = await signed(initData, what); return s.token ? { token: s.token } : { word: UNSIGNED[s.error ?? ""] ?? "no_press" } },
-  off: async () => { const { allowed } = await lastOf(chatSql); return isOff(allowed, allowed === null ? await browserState() : null) },
-})
 const ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 
 export async function GET(req: NextRequest) {

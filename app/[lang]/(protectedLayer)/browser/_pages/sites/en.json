@@ -1,0 +1,11 @@
+{
+  "title": "Permissions by site",
+  "description": "On which sites the agent may work and what it may do there without your press.",
+  "keywords": "",
+  "body": [
+    {
+      "kind": "widget-dynamic-browser-sites",
+      "bid": "br5k0"
+    }
+  ]
+}

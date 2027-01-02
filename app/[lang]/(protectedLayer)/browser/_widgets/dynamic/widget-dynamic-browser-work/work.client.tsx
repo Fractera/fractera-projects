@@ -139,7 +139,7 @@ function Body({ lang, words: w, mine, journal, line: stands, busy: looking, why 
       <div className={cn(TG_SETTING, "px-3.5 py-3")} data-block="browser-self"><TgTurn disabled={self === null} on={self === true} onTurn={(v) => void turnSelf(v)} text={w.self.text} title={w.self.title} /></div>
       <div className="flex flex-col gap-2" data-block="browser-ways">
         <TgWay href={`${base}/connect`} title={w.other} />
-        <TgWay soon={w.soon} title={w.consents} />
+        <TgWay href={`${base}/sites`} title={w.consents} />
         {journal ? <TgWay href={`${base}/journal`} title={w.journal} /> : null}
       </div>
       <Sheet onOpenChange={setSheet} open={sheet}>
