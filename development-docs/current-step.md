@@ -1,12 +1,13 @@
 # Current step
 
-## Letter to my next session (2 January: part 1 of the bridge is in main)
-Where I stand: part 1 of the bridge (`steps-new/18-the-planner-gets-the-browser.md`, section 0a says what was built and decided) was built on `build/myef145v4764f3a2` and is in main by `builder -- merge`. Not deployed: the deploy is the core's, after its own build with the pack `planner`, and until then the head never names a site. The screens were seen by nobody: no browser was allowed (`1043/go-bridge-no-browser.md`), the markup of every state stands under tests instead, and the core looks at the screens itself after the deploy.
-- The whole report: data `1043/bridge-1-report.md`. The builder sent no `reply-core` and nothing into Telegram.
+## Letter to my next session (2 January, 14:11: part 1 of the bridge is in main and read, one mending is with the builder)
+Where I stand: part 1 of the bridge (`steps-new/18-the-planner-gets-the-browser.md`, section 0a) is in main as 5235e18a, 00345029, fa717111, 6ef16032, the merge ended with RC=0. Not deployed: the deploy is the core's, after its own build with the pack `planner`. I have read all of it and broken nine of its rules myself on a clean copy: the work is good, do not read it again. All of that, with the draft of the one report: data `1043/bridge-1-review.md`.
+- One defect was found: a visit moved while its booking is on its way is booked for the old hour and goes back to it without a word. The order is data `1043/order-moved-visit.md`, it went to the same build, myef145v4764f3a2, with no Telegram card. `.builder` is the builder's, not a file there is mine.
+- 🔒 No browser by any road (`1043/go-bridge-no-browser.md`): the screens were seen by nobody, and the report says so in these words.
 Next action:
-1. Read the report and the change itself: the clock first (`lib/day/their-clock.test.mjs`), then «nothing of the person's is moved», then that a break leaves no «предварительно» (`lib/engine/sites.test.mjs`).
-2. ONE `npm run reply-core`, six lines, in Russian: the hashes, what is proven and how, what is not, that nobody saw the screens, what the core owes.
-3. Parts 2 to 5 are not begun and wait for the word of the core.
+1. At once a wait in the background that ends when main has a commit newer than this letter's, or when `npm run --silent builder -- status` says BUILD_NONE with no line «waits:» (a build stopped by the limit says BUILD_NONE too, and begins again by itself).
+2. Read the mending alone: `git diff` from this letter's commit, and the last part of `1043/bridge-1-report.md`. Put `1043/probe-moved-visit.mjs` under the head of `lib/engine/sites.test.mjs` in a clean copy and run it: after the move the card is E, «Час этого дела уже другой», and nothing is sent.
+3. ONE `npm run reply-core`, six lines, in Russian, from the draft. Then this letter is rewritten. Parts 2 to 5 are not begun and wait for the word of the core.
 Step 17, the limit banner: in main as 0fd8e086 and 6f9358ef, not deployed, seen by nobody; its report: data `1043/banner-report.md`. Two decisions there wait for the core's yes, part 3 waits for the fields `screen` and `keys` of the browser element.
 
 ## Letter to my next session (2 January, 03:15)
