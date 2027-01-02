@@ -47,6 +47,10 @@ the agent's command, a minute of the clock — is a FACT told to one hand (core 
 - `mail-move.mjs` — «Не из этого дела» and where the letter goes after it; the right to answer whoever wrote it goes with the letter, and so does a draft that waited for the yes (`rightGone`); a line changed in the past makes the graph forget the matter and take it whole again (`tg_nodes.mirrored_at` below zero, `lib/projects/mirror.mjs`).
 - `live.mjs` — the planner in the general chat (core step 1011-6): everything the loop needs of the world while the person waits — `tell`, `choices`, `card`, `close`, `spot`, `tree` — one set for the server's minute, the
   Mini App's doors and `npm run projects -- plan`. `choices.mjs` — the places near and the hours that fit; `answer.mjs` — a press in the window `tg/ask/<question>`, and which words are the planner's (`forEngine`).
+- `sites.mjs` — the planner books on a site (core step 1043, the bridge, part 1): one wish is two events, the visit and its booking, whose action has the tool `site`. What the head is given (`siteLine`) and what of its answer is believed
+  (`soundSite`), when it may begin (`mayBook`), the instrument over the show of `lib/chrome/show.mjs` (`siteTool`, the server's alone), the end that goes into the matter (`endOfShow`, `siteOver`), the question after it (`askSite`, `pressSite`).
+  🔒 The day is asked first, and an hour that does not fit it or that nobody could check never goes into what the site is told. `site-cards.mjs` — its card in the chat of a day, counted at every reading, so «Предварительно» is kept nowhere.
+  Tests: `npm run test:sites` — the whole road over the stand-in of the engine, and the markup of every state of the card (no browser may look at it yet).
 - `moves.mjs` — the command's verbs. The person's presses live by their screens: `lib/projects/next.mjs`, `lib/projects/reminder-done.mjs`, `lib/day/`.
 
 ## A new move

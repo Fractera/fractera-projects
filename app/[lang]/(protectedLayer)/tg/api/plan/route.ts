@@ -1,13 +1,15 @@
 // @api the chat of a day in the Mini App: the talk of planning with its live cards, the open question with its keys, the person's words and presses
 import { NextRequest, NextResponse } from "next/server"
-import { sweepNow, turnNow } from "@/lib/cron/events/thread-bound"
+import { tongueOf } from "@/lib/chrome/site.mjs"
+import { sitesHere, sweepNow, turnNow } from "@/lib/cron/events/thread-bound"
 import { elementDirOf } from "@/lib/cron/pen.mjs"
-import { personLang } from "@/lib/cron/telegram"
+import { personLang, personTongue } from "@/lib/cron/telegram"
 import { dayChat } from "@/lib/engine/day-chat.mjs"
 import { comeIn, press, takeUp, write } from "@/lib/engine/desk-door.mjs"
 import { isDay, seenNow, stateOf } from "@/lib/engine/desk.mjs"
 import { matterSheet, tickEvent, untickEvent } from "@/lib/engine/matter-sheet.mjs"
 import { PRESS, seek } from "@/lib/engine/seek.mjs"
+import { holdSite, openSite } from "@/lib/engine/sites.mjs"
 import { personZone } from "@/lib/projects/telegram.mjs"
 import { getNode } from "@/lib/projects/threads.mjs"
 import { adminOfMiniApp, fromOwnPage } from "../../_libs/admin-only"
@@ -16,14 +18,16 @@ import { marker } from "../../_libs/mark"
 import { personOf } from "../../_libs/person"
 
 // THE DAY'S CHAT (core step 1011-11; Roma, 2026-12-24, Telegram 4252, 4270, 4285, 4293). «План» reads and writes here.
-//   GET ?[day=YYYY-MM-DD][&before=<message>][&model=][&change=<matter>][&seen=1] → { ok, day, today, messages, before, thinking, question, change? }   `day` — today when not named; the cards among the messages are counted at this very reading
+//   GET ?[day=YYYY-MM-DD][&before=<message>][&model=][&change=<matter>][&seen=1] → { ok, day, today, messages, before, thinking, question, change?, sites? }   `day` — today when not named; the cards among the messages are counted at this very reading
 //                                (`lib/engine/day-chat.mjs`); `question` — the open one with its keys, of this very chat; `before` in the answer — there is an older page; `change` — the name of the plan they pressed «Изменить» on
+//                                `sites` — the bookings on sites under the talk, one card each (`lib/engine/site-cards.mjs`, core step 1043, the bridge)
 //   GET ?matter=<id> → { ok, matter: { id, title, state, today, day, draft, events, people } }   the artifact and the map of ONE matter, counted now (`lib/engine/matter-sheet.mjs`)
 //   POST { do: "tick", matter, event }                     → { ok }   a tick on that sheet: the event is done
 //   POST { do: "in", point? }                              → { ok }   they opened it: the bot's button goes, an unanswered question comes over from the day before
 //   POST { do: "offer", offer }                             → { ok, begun }   they came by the key «Запланировать» under an ordinary answer: what it kept becomes a plan, once
 //   POST { do: "write", text, day?, model?, effort?, by?, change? } → { ok, stopped?, erase? }   their words, into the chat of today or of a day ahead; never the router's
 //   POST { do: "seek", press, text }                       → { ok, matter }   a task given by one press on the last screen of the browser's connection (core step 1042): their words here, a matter, one search; `press` — the phone's number of it
+//   POST { do: "site", action, key: "hold" | "open" }        → { ok, href? }   a key of the card of a booking: «Не отправлять», or «Открыть ресторан» with the address of the window the show begins in, by their press there
 //   POST { do: "press", question, v, place?, keep? }       → { ok, picked?, model? }   one key
 // `seen=1` — the screen itself, open before their eyes, asks: only this marks them present (the bot then sends no way in).
 // Refusals: 400 a bad body · 403 not from this very page · 409 `gone`, `nothing`, `no-button`, `need-place` (with `as`: whose place this key wants) and those of `tg/api/ask`. No thought is waited for: `thinking`
@@ -52,7 +56,7 @@ export async function GET(req: NextRequest) {
       const matter = ID.test(of) ? await matterSheet(sql, { dir: elementDirOf(), id: of, zone, mark: marker(req.nextUrl.pathname.split("/")[1] || "en") }) : null
       return matter ? say({ ok: true, matter }) : say({ ok: false, error: "no-matter" }, 404)
     }
-    const chat = await dayChat(sql, { dir: elementDirOf(), day, before, lang, href: req.nextUrl.pathname.split("/")[1] || "en", zone })
+    const href = req.nextUrl.pathname.split("/")[1] || "en", chat = await dayChat(sql, { dir: elementDirOf(), day, before, lang, href, zone, tongue: tongueOf(personTongue(), href) })
     if (chat.day < chat.today || before) return say({ ok: true, ...chat, thinking: false, question: null })
     if (q.get("seen") === "1") seenNow(process.env)
     const id = q.get("change"), file = id && ID.test(id) ? await getNode(sql, id) : null, change = file && !["done", "cancelled"].includes(file.state) ? { id: file.id, title: file.title } : null
@@ -94,6 +98,12 @@ export async function POST(req: NextRequest) {
       if (!r.ok) return say({ ok: false, error: r.why, ...(r.as ? { as: r.as } : {}) }, 409)
       turnNow()
       return say(r)
+    }
+    if (b?.do === "site" && ID.test(text(b.action, 64) ?? "") && (b.key === "hold" || b.key === "open")) {
+      const sites = await sitesHere(), r = (b.key === "hold" ? await holdSite(sql, at.dir, b.action as string, sites, { lang: at.lang }) : await openSite(sql, b.action as string, sites)) as { ok: boolean; why?: string; href?: string }
+      if (!r.ok) return say({ ok: false, error: r.why }, 409)
+      turnNow()
+      return say({ ok: true, ...(r.href ? { href: `/${req.nextUrl.pathname.split("/")[1] || "en"}${r.href}` } : {}) })
     }
     if (b?.do === "tick" && ID.test(text(b.matter, 64) ?? "") && ID.test(text(b.event, 64) ?? "")) {
       const r = await tickEvent(sql, at.dir, { matter: b.matter as string, event: b.event as string, zone: at.zone, lang: at.lang }) as { ok: boolean; why?: string }

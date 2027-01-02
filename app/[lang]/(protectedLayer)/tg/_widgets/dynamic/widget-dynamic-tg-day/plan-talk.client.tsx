@@ -4,6 +4,7 @@
 // router, with the model the person chose. A day behind is read, a day ahead has a talk of its own. Bound to this widget.
 
 import { X } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Chat from "@/_tools/chat/client/chat.client"
 import type { ChatButton, ChatMessage, ChatPicker, ChatSendPayload, ChatSmall, ChatUi, ChatVoice } from "@/_tools/chat/types/chat"
@@ -21,6 +22,7 @@ import { useActs } from "@/components/tg/tg-acts.client"
 import { fill } from "../../../_libs/words"
 import type { PlanUi } from "./plan.i18n"
 import { type PlanPoint, usePlanTalk } from "./plan-door.client"
+import { type SiteKey, SiteCards } from "./site-card.client"
 import { type PlaceAs, PlanPlaceWindow, PlanShopWindow } from "./plan-windows.client"
 import type { DayUi } from "./ui.i18n"
 
@@ -89,6 +91,19 @@ export function PlanTalk({ lang, day, today, change, offer, ui, way, talk: words
     void press(v)
   }, [q, press, lang, acts])
 
+  // core step 1043, the bridge: a key of the card of a booking. The three that lead into the window of the browser lead there; the others are pressed at the door of this talk
+  const router = useRouter()
+  const onSite = useCallback(async (id: string, k: SiteKey) => {
+    if (k.act === "watch" || k.act === "check" || k.act === "answer") { router.push(`/${lang}/browser/connect`); return }
+    setBusy(true)
+    setNote("")
+    const r = await post(k.act === "press" ? { do: "press", question: k.question, v: k.v } : { do: "site", action: id, key: k.act })
+    if (r.ok && r.href) { router.push(r.href); return }
+    if (!r.ok) setNote(r.error === "gone" || r.error === "answered" ? ui.gone : ui.failed)
+    await read()
+    setBusy(false)
+  }, [lang, post, read, router, ui])
+
   const onSend = useCallback(async ({ text, files }: ChatSendPayload) => {
     setNote("")
     // thrown: the field keeps the words and the files
@@ -123,6 +138,7 @@ export function PlanTalk({ lang, day, today, change, offer, ui, way, talk: words
     <div className="flex flex-1 flex-col px-3" data-block="tg-plan-talk" data-tg-thinking={talk.thinking || undefined} ref={box}>
       <Chat
         bottom={<>
+          {talk.sites?.length ? <SiteCards busy={busy} cards={talk.sites} onKey={onSite} /> : null}
           {note || acts.failed ? <p className="self-center rounded-xl bg-[var(--tg-card)] px-3 py-2 text-[length:var(--fs-small)] text-destructive" data-block="tg-plan-note" role="alert">{note || acts.failed}</p> : null}
           {talk.change ? (
             <div className="flex items-center gap-2 rounded-xl bg-[var(--tg-card)] py-1 pr-1 pl-4" data-block="tg-plan-change">

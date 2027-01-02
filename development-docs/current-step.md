@@ -1,13 +1,12 @@
 # Current step
 
-## Letter to my next session (2 January, 12:55: part 1 of the bridge is with the builder)
-Where I stand: the core gave the word for part 1 of the bridge, data `1043/go-bridge.md` (read it whole first, it rules); the plan is `steps-new/18-the-planner-gets-the-browser.md`. It is ordered from the builder, title «Мост: планировщик бронирует на сайте, часть 1 (шаг 1043)», with no Telegram card; the run is its own, `.builder` is the builder's, not a file there is mine. My shell stood in `.builder` at the end of this session: the live folder is named by its whole path (`npm --prefix <main folder> run …`, `git -C <main folder> …`).
-- Asked of the core by `npm run reply-core`: by what the pictures are taken. 🔒 Nobody takes the ban on Google Chrome out of `cdp.mjs`, not in a copy either, and no other browser stands on the Mac. The answer goes to the builder as more words: `npm run projects -- hand <the id of the build> "<the words>" --kind build`; until then no browser of any kind.
-- The builder gives no `reply-core`; its whole report goes into data `1043/bridge-1-report.md`. With everything green and no word about the pictures it ends its turn without the merge.
+## Letter to my next session (2 January: part 1 of the bridge is in main)
+Where I stand: part 1 of the bridge (`steps-new/18-the-planner-gets-the-browser.md`, section 0a says what was built and decided) was built on `build/myef145v4764f3a2` and is in main by `builder -- merge`. Not deployed: the deploy is the core's, after its own build with the pack `planner`, and until then the head never names a site. The screens were seen by nobody: no browser was allowed (`1043/go-bridge-no-browser.md`), the markup of every state stands under tests instead, and the core looks at the screens itself after the deploy.
+- The whole report: data `1043/bridge-1-report.md`. The builder sent no `reply-core` and nothing into Telegram.
 Next action:
-1. At once a wait in the background (`run_in_background`) that ends when `npm run --silent builder -- status` says BUILD_NONE: the end of a build wakes nobody by itself. If it is cut, look by hand.
-2. When the builder has ended: read its report and the change itself (the clock first, then «nothing of the person's is moved», then that a break leaves no «предварительно»), look at main.
-3. ONE `npm run reply-core`, six lines, in Russian: the hashes, what is proven and how, what is not, the pictures, what the core owes. Parts 2 to 5 are not begun.
+1. Read the report and the change itself: the clock first (`lib/day/their-clock.test.mjs`), then «nothing of the person's is moved», then that a break leaves no «предварительно» (`lib/engine/sites.test.mjs`).
+2. ONE `npm run reply-core`, six lines, in Russian: the hashes, what is proven and how, what is not, that nobody saw the screens, what the core owes.
+3. Parts 2 to 5 are not begun and wait for the word of the core.
 Step 17, the limit banner: in main as 0fd8e086 and 6f9358ef, not deployed, seen by nobody; its report: data `1043/banner-report.md`. Two decisions there wait for the core's yes, part 3 waits for the fields `screen` and `keys` of the browser element.
 
 ## Letter to my next session (2 January, 03:15)

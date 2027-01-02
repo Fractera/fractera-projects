@@ -2,7 +2,7 @@ import { dayOf } from "@/lib/clock.mjs"
 import { statSync } from "node:fs"
 import { MINUTE_FILES_MAX, alarmBrief, atMinute, coreDelivered, fileHref, isCheck, keepChecks, minuteText, ownFiles, reviewTask, togetherAtMinute } from "../../projects/clock.mjs"
 import { reviewRoute } from "../../matters/hand.mjs"
-import { runMatter, runNow } from "../../matters/dispatch.mjs"
+import { matterPerson, runMatter, runNow } from "../../matters/dispatch.mjs"
 import { SPACE, SLOTS, threadMark, vectorId } from "../../projects/mirror.mjs"
 import { graphFor, storageFor, vectorsFor } from "../../projects/store.mjs"
 import { sweep } from "../../engine/erase.mjs"
@@ -11,15 +11,23 @@ import { finishOwed } from "../../engine/hand.mjs"
 import { work } from "../../engine/loop.mjs"
 import { liveIo } from "../../engine/live.mjs"
 import { lookBack, mailFind } from "../../engine/look-back.mjs"
+import { siteOver, siteTool } from "../../engine/sites.mjs"
 import { natives } from "../../engine/tools.mjs"
+import { browserState } from "../../browser/neighbour"
+import { isOff } from "../../chrome/home.mjs"
+import { showGiven } from "../../chrome/neighbour.mjs"
+import { holdShow, type Io, standOf } from "../../chrome/show.mjs"
+import { tongueOf } from "../../chrome/site.mjs"
+import { lastOf, type Show } from "../../chrome/store.mjs"
+import { ownId } from "../../own-id"
 import { settleOver, smallInBot } from "../../projects/small-in-bot.mjs"
-import { botOf, removeCard, sendWithButtons, siteOf } from "../../projects/telegram.mjs"
+import { botOf, personZone, removeCard, sendWithButtons, siteOf } from "../../projects/telegram.mjs"
 import { readSchedule, scheduleFileOf } from "../pen.mjs"
 import { elementDir, type CronSchedule } from "../due"
 import { noticeCore } from "../notice"
 import { trailAt } from "../../clock-confirm.mjs"
 import { lateWords } from "../late.mjs"
-import { personLang, sendToOwner } from "../telegram"
+import { personLang, personTongue, sendToOwner } from "../telegram"
 import { dayMoved, keepDay } from "../../day/keep.mjs"
 import { entrySaid } from "../../day/say.mjs"
 import { sendDayAsk } from "../../day/send.mjs"
@@ -183,13 +191,35 @@ export async function sweepTurn(): Promise<string | null> {
     graph: async (m: { project: string; matter: string }) => { if (!env.GRAPH_URL?.trim()) return true; await graph.forget({ space: SPACE, marks: [threadMark(m.project, m.matter)] }); return true },
     card: async (chat: number, messageId: number) => Boolean((await removeCard(env, { chat, messageId, lang: personLang() })).how),
     // stopped, or nobody there to be stopped; silent — asked again
-    job: async (tool: string, key: string) => { const r: Row = await doors.stop({ tool, id: key, round: 0 }); return r.ok || r.absent || r.refused },
+    job: async (tool: string, key: string) => {
+      if (tool === "site") { const io = showIo(sql), s = await standOf(io); if (s?.action === key) await holdShow(io, s.id); return true }
+      const r: Row = await doors.stop({ tool, id: key, round: 0 }); return r.ok || r.absent || r.refused
+    },
     busy: async (matter: string) => { const r = await runNow(matter, { env }); return Boolean(r?.running || r?.queued) },
   })
   return owed ? `${owed} erased matter(s) still leave something outside the tables` : null
 }
 /** They have just said «да»: nobody waits for it. */
 export const sweepNow = () => { sweepTurn().catch((e) => console.warn(`[engine] the sweep: ${(e as Error).message}`)) }
+
+// core step 1043, the bridge: the planner books on a site. A show lives in the process that began it, so its instrument is this server's alone; it signs nothing — a show begins here only while the person's switch is on, else their press opens it.
+type Executor = Awaited<ReturnType<typeof executor>>
+const showIo = (sql: Executor): Io => ({
+  sql, me: ownId(), sign: async () => ({ word: "no_press" }),
+  off: async () => { const { allowed } = await lastOf(sql); return isOff(allowed, allowed === null ? await browserState() : null) },
+  over: siteEnded,
+})
+/** A show that does an action of the planner is over: its matter hears it, and the loop turns. */
+export async function siteEnded(show: Show): Promise<void> { await siteOver(await executor(), elementDir(), show, { lang: personLang() }); turnNow() }
+/** The instrument of the sites that book. */
+export async function sitesHere() {
+  const sql = await executor(), io = showIo(sql)
+  return siteTool({
+    sql, dir: elementDir(), io, lang: personLang(), zone: personZone(process.env), tongue: () => tongueOf(personTongue(), lang()),
+    given: async () => (await lastOf(sql)).mine !== null && !(await io.off()) && (await showGiven()),
+    person: async (matter: string) => ({ who: await matterPerson(sql, matter, process.env), alone: (botOf(process.env)?.allowed.length ?? 0) < 2 }),
+  })
+}
 
 let turning = false
 let again = false
@@ -203,7 +233,7 @@ export async function loopTurn(): Promise<string | null> {
     const dir = elementDir(), sql = await executor(), sum = { thought: 0, waits: 0, acts: 0, shown: 0 }
     do {
       again = false
-      const io = liveIo({ sql, dir, lang: personLang() })
+      const io = liveIo({ sql, dir, lang: personLang(), sites: await sitesHere() })
       const r = await work(sql, dir, {
         ...io,
         // what has no hour of the calendar — news, «Не знаю, ушло ли письмо» — is said as it is, once

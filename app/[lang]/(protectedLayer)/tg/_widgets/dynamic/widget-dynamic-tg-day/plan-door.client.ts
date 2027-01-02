@@ -4,14 +4,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { StoredMessage } from "@/components/tg/tg-chat-message"
+import type { SiteCard } from "@/lib/engine/site-cards.mjs"
 import { currentPoint } from "../../../_components/tg-location.client"
 
 export type PlanPoint = { lat: number; lon: number; name?: string; address?: string }
 export type PlanKey = { v: string; label: string; on?: true; show?: number; to?: string }
 export type PlanShop = { i: number; name: string; address: string | null; lat: number; lon: number; m: number | null; why: { from: string; text: string; sub: string }[]; own: boolean; on: boolean }
 export type PlanQuestion = { id: string; kind: string; as?: "home" | "work"; matter: { id: string; title: string }; keys: PlanKey[][]; places?: PlanShop[]; anchors?: { id: string; lat: number; lon: number; name: string | null }[]; people?: { name: string; text: string; at: number }[] }
-type Read = { day: string; today: string; messages: StoredMessage[]; before: boolean; thinking: boolean; question: PlanQuestion | null; how?: { model: string; effort: string }; change?: { id: string; title: string } | null }
-export type PlanAnswer = { ok: boolean; error?: string; as?: string; model?: string }
+type Read = { day: string; today: string; messages: StoredMessage[]; before: boolean; thinking: boolean; question: PlanQuestion | null; how?: { model: string; effort: string }; change?: { id: string; title: string } | null; sites?: SiteCard[] }
+export type PlanAnswer = { ok: boolean; error?: string; as?: string; model?: string; href?: string }
 
 /** While they wait for the first question it is looked for often; a thought that lasts — more seldom. */
 const LOOK_MS = 700
@@ -65,6 +66,16 @@ export function usePlanTalk(lang: string, day: string, model: string | null, cha
     t = setTimeout(look, LOOK_MS)
     return () => { over = true; clearTimeout(t) }
   }, [thinking, read])
+
+  // core step 1043, the bridge: a card of a booking says by itself when it may look otherwise — while the agent goes every few seconds, while the site waits for them when its time is over; one that waits for nobody asks nothing
+  const look = Math.min(...(now?.sites ?? []).map((c) => c.look ?? Infinity)), from = useRef(0)
+  useEffect(() => {
+    if (!Number.isFinite(look)) { from.current = 0; return }
+    from.current ||= Date.now()
+    if (Date.now() - from.current > 2 * LOOK_MAX_MS) return
+    const t = setTimeout(() => { if (!document.hidden) void read() }, look)
+    return () => clearTimeout(t)
+  }, [look, now, read])
 
   const earlier = useCallback(async () => {
     const had = kept.get(day), first = had?.messages.find((m) => !m.metadata?.matter || m.metadata?.ask)

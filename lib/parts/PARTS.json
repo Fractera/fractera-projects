@@ -2047,7 +2047,8 @@
       "usedBy": [
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-box/box.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-connect/connect.client.tsx",
-        "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-connect/steps.client.tsx"
+        "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-connect/steps.client.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/site-card.client.tsx"
       ]
     },
     {
@@ -2649,6 +2650,7 @@
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/plan-talk.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/plan-windows.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/screen.client.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/site-card.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/way.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-deploy/deploy.client.tsx",
         "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-domain/domain.client.tsx",
@@ -2811,6 +2813,7 @@
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/connect.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/screen.client.tsx",
         "app/[lang]/(protectedLayer)/browser/_widgets/dynamic/widget-dynamic-browser-connect/show.client.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/site-card.client.tsx",
         "app/[lang]/(publicLayer)/artifacts/page.tsx"
       ]
     },
@@ -3504,6 +3507,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/config-editor.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/languages-editor.client.tsx",
         "app/[lang]/(protectedLayer)/mail/_widgets/dynamic/widget-dynamic-mail-rules/rules.client.tsx",
+        "app/[lang]/(protectedLayer)/tg/_widgets/dynamic/widget-dynamic-tg-day/site-card.client.tsx",
         "components/shell/shell-account.client.tsx"
       ]
     },

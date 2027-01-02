@@ -1,4 +1,4 @@
-# 18. The planner gets the browser when a matter needs it (core step 1043, the bridge) — APPROVED 2 January 2027; part 1 is with the builder
+# 18. The planner gets the browser when a matter needs it (core step 1043, the bridge) — APPROVED 2 January 2027; part 1 is BUILT, parts 2 to 5 are not begun
 Order: data folder `1043/go-bridge.md` (it rules) and `1043/order-bridge-plan.md`; this text is the copy of `1043/plan-bridge.md`. What was not checked stands in section 6 under «Not checked»; nothing there is taken for granted.
 
 ## 0. What the go of the core added
@@ -7,7 +7,15 @@ Order: data folder `1043/go-bridge.md` (it rules) and `1043/order-bridge-plan.md
 - Part 1 alone: the common chat, free in both, the end in the matter (A, B, E, F). A taken hour (C) and a clash with the day (D) end for now in the plain question of the hour; nothing of the person's is moved.
 - The pack `planner` of the core is ready and live only after the next core build; until then a stand-in of the head returns its shape. The input gets one line right before «The new fact:», only when this HQ has the browser connected: `The sites that book for them: restaurant — «Ресторан, тест», a table; barbershop — «Парикмахерская, тест», a haircut or styling`. No line, no site.
 - It returns two events in either order: the thing itself (day, hour, `place`, `meal` or `visit`) and the booking, `what: "runs"`, with no day and no hour, `action: { goal, tool: "site", gives, site: { name, said: [{ about, words, day?, time? }] } }`. The booking is found by its tool, never by its place. Every pair whose words were not said is dropped. No day said: `ask` is «when». A restaurant with no name of its own: `ask` is «where», no site.
-- Pictures at 390 and 320, ru and en, beside the drawing. One prebuild, no deploy, no step in a real Chrome. The report says which lines under «Not checked» are checked now.
+- Pictures: taken off by `1043/go-bridge-no-browser.md` (no browser by any road); in their place tests over the markup of every state. One prebuild, no deploy, no step in a real Chrome. The report says which lines under «Not checked» are checked now.
+
+## 0a. Part 1, as it was built (2 January 2027)
+- **The clock first**, commit 5235e18a: `wallZone()` of `lib/clock.mjs` is the clock the person confirmed; `momentOf` and `dayAround` count by it, and so does every caller of both: the calendar a day is read from, the key and its press, the proposal of a day, the minute to set off. Nobody confirmed a clock: no hour stands on a key, and words with an hour wait for it as before. Proof: `lib/day/their-clock.test.mjs`, nine hours both ways and over midnight.
+- **The booking**: `lib/engine/sites.mjs` (the tool `site`), `lib/engine/site-cards.mjs` (its card, counted at every reading), `site-card.client.tsx` of the day's chat, `do: "site"` at the door `tg/api/plan`. `lib/chrome/show.mjs` knows the action it does and tells every end of it (`over`).
+- **The cards**: A, B, E, F are one card of the same parts, the words of section 5. C and D end in B, «Ресторан спрашивает: …»: an hour that does not fit the day, or that nobody could check, is in no pair of what the site is told.
+- **Proof**: `npm run test:sites`, over the stand-in of the head and of the engine; every rule taken out once, its test red. The screens were seen by nobody: the core looks at them itself after the deploy.
+- **Decided by the builder**: the length is asked before the show opens, for the day is counted by it · the hour chosen on the site is where the visit stands then, for the table is there; no other matter moves · «connected» is a Chrome that was chosen and is switched on; one that is asleep ends as E with its reason · an hour that is not told is left out of every pair whose words name it, rather once too often · what is booked already is never booked again by the same words · a show that vanished with no trace is F, never E · a second booking waits with the line «Chrome занят другой бронью, начну после неё», and «День не проверил» stands beside the question of the site when Geochron was silent · the booked card stands under the talk until something newer is said there, then the matter's own card speaks for it · «Сделаю сам» leaves the visit in the day with no mark of a booking.
+- **Not in it, for parts 2 to 5**: when the road stops at a question and the Mini App is closed, nobody tells the person within the five minutes the question lives; afterwards the bot says that it did not work out.
 
 ## 1. The goal, his words
 - «планировщик должен получить доступ к инструменту управления браузером тогда когда он нужен» (6964)
@@ -67,6 +75,7 @@ Order: data folder `1043/go-bridge.md` (it rules) and `1043/order-bridge-plan.md
 - **A mail in his phrase.** The planner keeps his words whole, as for letters today; the road of a wish keeps no address. The action holds only `[mail 1]`, and the address is taken from his words when the site asks.
 - **Geochron silent.** The hours of the site are shown with «День не проверил», never as fitting.
 - **Not checked:** the text of the pack `planner` (only the router was given to me) · in which order the two pages ask · whether they name a city or a zone · whether `momentOf` (`choices.mjs`) and `dayAround` (`fit.mjs`), which count by the zone of the process, run on his zone · the seconds of one thought of the planner · a real Chrome.
+- **Of these checked with part 1:** `momentOf` and `dayAround` alone: they did run by the zone of the process, and count by the person's clock now (`lib/day/their-clock.test.mjs`). The other five lines stand as not checked.
 - **Open, for the core:** an unanswered question comes again at 10:00 the next day. For a table of that same morning this is late.
 
 ## Two places
