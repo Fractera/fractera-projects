@@ -57,4 +57,13 @@ test('NEGATIVE: a neighbour, a missing place, an empty proposal, no words, an un
   assert.equal((await d.sql('SELECT COUNT(*) AS n FROM tg_matter_drafts'))[0].n, 0)
 })
 
+test('account: what the limit of the former one held is let go BEFORE the answer, then the browser is checked; a failure of the first stops nothing, and a neighbour moves nothing (1043, 17)', async () => {
+  const did = [], d = { ...(await deps()), moved: async () => { did.push('moved') }, freed: async () => { await new Promise((ok) => setTimeout(ok, 10)); did.push('freed') } }
+  assert.deepEqual(await handle({ do: 'account' }, NODE, d), { status: 200, body: { ok: true, heard: true } }); assert.deepEqual(did, ['freed', 'moved'])
+  const say = console.error; console.error = () => {}; try { assert.equal((await handle({ do: 'account' }, NODE, { ...d, freed: async () => { throw new Error('x') } })).status, 200) } finally { console.error = say }; assert.deepEqual(did, ['freed', 'moved', 'moved'])
+  assert.equal((await handle({ do: 'account' }, { kind: 'element', id: 'shop' }, d)).status, 403); assert.equal(did.length, 3)
+  // the door gives the very function: the word of the core lifts the stop whatever its moment
+  const { readFileSync } = await import('node:fs'); assert.match(readFileSync(new URL('./route.ts', import.meta.url), 'utf8'), /freed: \(\) => roomCame\(\{ sql, dir: elementDirOf\(\) \}\)/)
+})
+
 process.on('exit', (code) => console.log(code ? '===TEST_HQ_FAILED===' : '===TEST_HQ_OK==='))

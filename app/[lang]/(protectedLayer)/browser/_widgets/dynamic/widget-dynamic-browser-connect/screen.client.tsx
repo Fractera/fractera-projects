@@ -126,7 +126,7 @@ export function RoadScreen({ place, ui, pictures, account, when, self, onSelf, o
     )
   }
 
-  const keys = keysOf(place), main = at === "done" || (at === "spent" && !place.until) ? null : MAIN_OF[at] ?? KEYS[at][0], full = pictured(at)
+  const keys = keysOf(place), main = at === "done" ? null : MAIN_OF[at] ?? KEYS[at][0], full = pictured(at)
   return (
     <Card className={cn("gap-3 overflow-clip rounded-2xl bg-(--tg-card) pb-0 text-foreground", full ? "px-2 pt-4" : "px-[18px] pt-5")} data-block="browser-road" data-screen={at}>
       {inside()}

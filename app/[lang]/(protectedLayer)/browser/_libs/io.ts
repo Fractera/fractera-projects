@@ -7,6 +7,7 @@ import { standsMessage } from "@/lib/chrome/wish-bot.mjs"
 import { dayOf } from "@/lib/clock.mjs"
 import { sureZone } from "@/lib/clock-asked.mjs"
 import { wallAt } from "@/lib/cron/moment.cjs"
+import { elementDirOf } from "@/lib/cron/pen.mjs"
 import { ownId } from "@/lib/own-id"
 import { linkLang, sendWithButtons } from "@/lib/projects/telegram.mjs"
 import { nameOf } from "@/lib/zones.mjs"
@@ -15,7 +16,7 @@ import { signed } from "./press"
 /** Why the core did not sign, in the words of this branch. */
 const UNSIGNED: Record<string, string> = { stale: "stale", "not-owner": "not_owner", "core-silent": "silent", "no-core": "silent" }
 export const chromeIo = () => ({
-  sql: chatSql, me: ownId(),
+  sql: chatSql, me: ownId(), dir: elementDirOf(),
   sign: async (initData: string, what?: string) => { const s = await signed(initData, what); return s.token ? { token: s.token } : { word: UNSIGNED[s.error ?? ""] ?? "no_press" } },
   off: async () => { const { allowed } = await lastOf(chatSql); return isOff(allowed, allowed === null ? await browserState() : null) },
   tell: async (show: Show) => { const m = standsMessage(show, linkLang(process.env), dayOf()); return m && show.chat ? sendWithButtons(process.env, { chat: show.chat, ...m, max: 1 }) : null },

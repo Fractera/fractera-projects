@@ -27,7 +27,7 @@ export type Drawn = Exclude<Screen, Pictured>
 const en: RoadUi = {
   keys: {
     start: "Start connecting", why: "Why should I connect the browser?", further: "Next", goOn: "Let us go on", did: "Done", unclear: "I do not understand what “sign in to the account” means", got: "It worked", notGot: "It did not work",
-    chat: "The chat opened", asks: "It asks to sign in", none: "The sign is nowhere", link: "Send the link to the computer", copy: "Copy the link", answered: "It answered", says: "It writes about a limit", open: "Open it", there: "It is open already", inList: "I see it in the list", absent: "It is not there", right: "The mail is right, next", other: "Not the one, I look at the next", home: "Back to the Personal HQ",
+    chat: "The chat opened", asks: "It asks to sign in", none: "The sign is nowhere", link: "Send the link to the computer", copy: "Copy the link", answered: "It answered", says: "It writes about a limit", open: "Open it", there: "It is open already", inList: "I see it in the list", absent: "It is not there", right: "The mail is right, next", other: "Not the one, I look at the next", recheck: "Check now", home: "Back to the Personal HQ",
   },
   shown: {
     avatar: { n: 1, title: "Press the round picture at the top right", alt: "The top of a Chrome window, the round picture of the profile is circled" },
@@ -68,7 +68,7 @@ const en: RoadUi = {
 const ru: RoadUi = {
   keys: {
     start: "Начать подключение", why: "Зачем мне подключать браузер?", further: "Дальше", goOn: "Продолжаем", did: "Выполнено", unclear: "Не понимаю, что значит «войти в аккаунт»", got: "Получилось", notGot: "Не получилось",
-    chat: "Чат открылся", asks: "Просит войти", none: "Значка нигде нет", link: "Пришли ссылку на компьютер", copy: "Скопировать ссылку", answered: "Ответил", says: "Пишет про лимит", open: "Открывай", there: "Он уже открыт", inList: "Вижу его в списке", absent: "Его нет", right: "Почта та, дальше", other: "Не та, смотрю следующий", home: "Вернуться в «Личный Штаб»",
+    chat: "Чат открылся", asks: "Просит войти", none: "Значка нигде нет", link: "Пришли ссылку на компьютер", copy: "Скопировать ссылку", answered: "Ответил", says: "Пишет про лимит", open: "Открывай", there: "Он уже открыт", inList: "Вижу его в списке", absent: "Его нет", right: "Почта та, дальше", other: "Не та, смотрю следующий", recheck: "Проверить сейчас", home: "Вернуться в «Личный Штаб»",
   },
   shown: {
     avatar: { n: 1, title: "Нажмите на аватарку справа вверху", alt: "Верх окна Chrome, обведена аватарка" },

@@ -8,6 +8,7 @@ import { isOff } from "@/lib/chrome/home.mjs"
 import { askLook, askOpen, chromeGiven, isChrome, kindOf, newNumber, toTheEnd } from "@/lib/chrome/neighbour.mjs"
 import { remindOfRoad } from "@/lib/chrome/remind.mjs"
 import { KEYS, STORE } from "@/lib/chrome/road.mjs"
+import { forgetRoad, roomCame } from "@/lib/chrome/room.mjs"
 import { keepGone, keepList, keepOpen, keepOut, keepSelf, keepStop, keepSwitch, holdsChrome, lastOf, OPEN_LONGEST, showOf } from "@/lib/chrome/store.mjs"
 import { lineOf } from "@/lib/chrome/words.mjs"
 import { zoneHere } from "@/lib/clock.mjs"
@@ -29,7 +30,7 @@ import { signed } from "../../_libs/press"
 //   POST { do: "all", round, initData }              → { ok, round }   «Открыть на всех»: the server opens the house on every connected computer, one after another, each press signed by the launch that was sent once; one that goes on is joined. In memory alone: after a restart `round` is null
 //   GET ?round=<round>&seen=<step>                  → { ok, round }   how it stands (`Round` of `lib/chrome/computers.mjs`), held until something changes; `round=` — the one that goes on, if any
 //      `number` — the phone's own, made before it asks: cut in the middle, it looks by it. A page without one (of an older build) gets ours.
-//   POST { do: "switch", on } · { do: "self", on } · { do: "stop", stop: { at, until, began } | null }   → { ok }   the switch «Мой браузер», «Действовать самому», where a spent limit stopped the road
+//   POST { do: "switch", on } · { do: "self", on } · { do: "stop", stop: { at, until, began } | null }   → { ok }   the switch «Мой браузер», «Действовать самому», where a spent limit stopped the road; null — they went on with it, and the reminder goes too
 //   POST { do: "remind", at }                       → { ok }   an entry of our own calendar at that moment, ms
 //   POST { do: "link", initData }                   → { ok }   this element's bot writes them the address of the extension
 //   GET ?computers=1                                → { ok, computers }   the connected ones of the last list, each with its signs, the chosen first; nobody is asked
@@ -61,7 +62,7 @@ const LIST_IS_FRESH = 45_000
 /** The road looks again by the number, so its request is not held for long; a screen that waits for the check asks nothing in between. */
 const LIST_HOLD = 5000, CHECK_HOLD = 25_000, PRESS_HOLD = 25_000
 const ROUND = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
-const checkIo = () => ({ sql: chatSql, me: ownId(), off: switchedOff })
+const checkIo = () => ({ sql: chatSql, me: ownId(), off: switchedOff, dir: elementDirOf() })
 const known = async () => ({ ...(await lastOf(chatSql)), clock: zoneHere().from === "person", here: await chromeGiven() })
 
 type Said = Awaited<ReturnType<typeof askLook>>
@@ -85,10 +86,12 @@ async function told(said: Said, number: string, lang: string, looked = false) {
   if (kindOf(number) === "l") {
     await keepList(chatSql, number, said.answer)
     await takeOldChoice(chatSql)
+    await roomCame(checkIo(), "list")
     return say({ ok: true, state: "done", number, ...(await lastOf(chatSql)).list })
   }
   await keepOpen(chatSql, number, said.answer.chrome)
   await keepFresh(chatSql, said.answer.chrome)
+  await roomCame(checkIo(), "open")
   return say({ ok: true, state: "done", number, chrome: said.answer.chrome, front: said.answer.front === true })
 }
 
@@ -147,7 +150,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ lang: stri
   const lang = (await ctx.params).lang, bad = () => say({ ok: false, error: "bad-body" }, 400)
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null, initData = typeof b?.initData === "string" ? b.initData : ""
   if (b?.do === "self" || b?.do === "switch") { if (typeof b.on !== "boolean") return bad(); await (b.do === "self" ? keepSelf : keepSwitch)(chatSql, b.on); return say({ ok: true }) }
-  if (b?.do === "stop") { const stop = stopOf(b.stop); if (b.stop !== null && !stop) return bad(); await keepStop(chatSql, stop); return say({ ok: true }) }
+  if (b?.do === "stop") { const stop = stopOf(b.stop); if (b.stop !== null && !stop) return bad(); await keepStop(chatSql, stop); if (!stop) await forgetRoad(elementDirOf()); return say({ ok: true }) }
   if (b?.do === "remind") return whole(b.at) && (await remindOfRoad(elementDirOf(), { at: b.at as number, lang })) ? say({ ok: true }) : bad()
   if (b?.do === "link") { const l = LINK[lang] ?? LINK.en; return (await writeTo(initData, `${l.text}\n${STORE}`, { label: l.key, href: `/${lang}/browser/connect` })) ? say({ ok: true }) : say({ ok: false, error: "not-sent" }, 502) }
   if (b?.do === "check") {

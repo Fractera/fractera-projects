@@ -6,6 +6,8 @@ import { needNodeKey, nodeCaller, NO_STORE } from "@/lib/node-key"
 import { db } from "@/lib/db"
 import { accountMoved } from "@/lib/browser/moved.mjs"
 import { browserDoors } from "@/lib/browser/neighbour"
+import { roomCame } from "@/lib/chrome/room.mjs"
+import { elementDirOf } from "@/lib/cron/pen.mjs"
 import { graphFor } from "@/lib/projects/store.mjs"
 import { readItems, treeDir } from "@/app/[lang]/(protectedLayer)/tg/_libs/projects-catalog.mjs"
 import { personLang } from "@/lib/cron/telegram"
@@ -37,6 +39,6 @@ export async function POST(req: NextRequest) {
     }
     return out
   }
-  const { status, body } = await handle(input, caller, { sql, ask: graphFor(process.env).ask, map, moved: () => accountMoved(browserDoors) })
+  const { status, body } = await handle(input, caller, { sql, ask: graphFor(process.env).ask, map, moved: () => accountMoved(browserDoors), freed: () => roomCame({ sql, dir: elementDirOf() }) })
   return NextResponse.json(body, { status, headers: NO_STORE })
 }

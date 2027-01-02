@@ -3,6 +3,7 @@
 // the list of Chromes and one page are asked of the element that gives `chrome-open`, the person's own choices are kept by our door. The key pressed closes its screen and leaves a line of it, all but a plain «Дальше».
 // Claude is asked for these two things alone, so the helper speaks at an empty limit too. A question typed by the person is answered as before: up to the word hello by the older element (`browser-gate`), from it on by a line.
 // Part W2 (1043): a wish about one of our sites, typed here or brought by the key of the bot (`?wish=`), begins the show with what was said; an address in the person's words is masked in the talk.
+// A spent limit (1043, 17): before its card is drawn, when they come back to the app and after an answer of a model the list is asked whether there is room again, once a minute at most and by no timer; by the key of the card at any moment.
 // This talk is kept nowhere. Drawn by the chat tool as every talk of the Mini App; the screen stands in its `bottom`.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -20,7 +21,7 @@ import { maskMails } from "@/lib/chrome/question.mjs"
 import { lookShow, moving, pressShow, sayWish, seeShow, type ShowView, type Waits } from "@/lib/chrome/show.client"
 import { SITE_NAMES } from "@/lib/chrome/site.mjs"
 import { Card } from "@/components/ui/card"
-import { begun, cutShort, enough, type Key, looked, nowhere, picked, type Place, press, returned, STORE, whose } from "@/lib/chrome/road.mjs"
+import { begun, cutShort, enough, goneOn, heldBy, type Key, looked, nowhere, picked, type Place, press, renewed, returned, STORE, whose } from "@/lib/chrome/road.mjs"
 import { typedLine } from "@/lib/chrome/words.mjs"
 import { theClock } from "@/lib/clock-window.mjs"
 import type { PictureWords } from "../../../_libs/pictures.i18n"
@@ -78,6 +79,52 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     add("assistant", ui.waits.replace("{site}", SITE_NAMES[lang === "ru" ? "ru" : "en"][show.page]), { buttons: [[{ label: ui.hold, press: "hold" }]] })
   }, [add, lang, ui])
 
+  const ask = useCallback(async (words: string) => {
+    setBusy(words)
+    const a = await askChromes(lang)
+    if (!alive.current) return null
+    setBusy(null)
+    if (a.ok) { seen.current = a; setAccount(a.account) }
+    return a
+  }, [lang])
+
+  /** There is room again: the step they stopped at. What is left of the stop and its reminder go with their next press, as the road goes on (`stand`). */
+  const goOn = useCallback((p: Place, line = true) => { if (line) add("assistant", ui.room); setPlace(p); setRound((r) => r + 1) }, [add, ui])
+  /** Is there room again? `pressed` — by the key of the card: then a refusal is said too, by itself it only moves the hour. Words typed meanwhile wait for the answer. */
+  const renew = useCallback((p: Place, pressed = false): Promise<void> => {
+    const work = async () => {
+      const a = await ask(ui.renewing)
+      if (!a) return
+      const r = renewed(p, a, now())
+      if (r.room) return goOn(r.place)
+      if (pressed) { const w = r.place.until ? whenOf(r.place, r.place.until) : null; add("assistant", r.line && !a.ok ? a.line : w ? (w.day ? ui.notYetOn : ui.notYetAt).replace("{when}", w.words) : ui.notYet) }
+      if (r.still) return stand(r.place)
+      // nobody could say: the card as it stood; by itself and with no hour known — the step, as ever
+      goOn(pressed || p.until ? p : goneOn(p), false)
+    }
+    known.current = work()
+    return known.current
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `whenOf` reads the clock alone
+  }, [add, ask, goOn, stand, ui])
+  /** They look at the card again, or a model has answered them, so there may be room: first what is known, then the list. A press or words that came meanwhile go first. */
+  const lookAgain = useCallback(async (p: Place) => {
+    const was = n.current, l = await lastSeen(lang)
+    if (!l || !alive.current || n.current !== was || working.current) return
+    if (!l.stop || l.stop.free) return goOn(goneOn(p))
+    const held = heldBy(l, now())
+    if (!held) return goOn(goneOn(p), false)
+    if (!held.ask) return
+    working.current = true
+    try { await renew(p) } finally { working.current = false }
+  }, [goOn, lang, renew])
+  const spent = place?.at === "spent" && !busy ? place : null
+  useEffect(() => {
+    if (!spent) return
+    const back = () => { if (document.visibilityState === "visible" && !working.current) void lookAgain(spent) }
+    document.addEventListener("visibilitychange", back)
+    return () => document.removeEventListener("visibilitychange", back)
+  }, [lookAgain, spent])
+
   const started = useRef(false)
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   useEffect(() => {
@@ -104,9 +151,13 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
       if (s?.show && (!l?.stop || l.show)) { setGoing(s.show); setPlace({ at: "show", show: given }); return }
       // «Открыть на всех» goes on without the phone: the window stands where it is
       if (all && all !== "gone") { setPlace({ at: "pick", show: given }); return }
-      setPlace({ ...back, at: back.at === "show" && !given ? "done" : back.at, show: given })
+      const held = l && heldBy(l, now())
+      if (held?.ask) return renew({ ...held.place, show: given })
+      if (l?.stop?.free) add("assistant", ui.room)
+      const to = held?.place ?? back
+      setPlace({ ...to, at: to.at === "show" && !given ? "done" : to.at, show: given })
     })
-  }, [add, lang, ui, wished])
+  }, [add, lang, renew, ui, wished])
 
   // the field's height, for the keys that stand above it; and where the eye goes: to what was just said, else to the head of the screen
   useEffect(() => {
@@ -121,15 +172,6 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     const frame = requestAnimationFrame(() => to?.scrollIntoView({ block: "start" }))
     return () => cancelAnimationFrame(frame)
   }, [round, busy, lines.length, place])
-
-  const ask = useCallback(async (words: string) => {
-    setBusy(words)
-    const a = await askChromes(lang)
-    if (!alive.current) return null
-    setBusy(null)
-    if (a.ok) { seen.current = a; setAccount(a.account) }
-    return a
-  }, [lang])
 
   /** Where an answer leads, and what is said on the way. */
   const settle = useCallback((r: { place: Place; line?: boolean; told?: keyof ConnectUi["told"] }, line?: string) => {
@@ -150,6 +192,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
       const a = await ask(ui.looking)
       return a ? settle(r.act === "look" ? looked(p, a, now()) : whose(p, a, now()), a.ok ? undefined : a.line) : undefined
     }
+    if (r.act === "recheck") return renew(p, true)
     if (r.act === "link" || r.act === "copy") {
       const sent = r.act === "link"
       let ok = false
@@ -171,7 +214,7 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     if (r.act === "self") void tell(lang, { do: "self", on: self })
     settle(r)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `whenOf` reads the clock alone
-  }, [add, ask, lang, road, router, self, settle, stand, ui])
+  }, [add, ask, lang, renew, road, router, self, settle, stand, ui])
 
   /** A line of a press of the person, as every key of this window leaves it. */
   const chose = useCallback((label: string) => {
@@ -251,7 +294,8 @@ export function Connect({ lang, ui, road, show, pick, pictures, workWord }: { la
     if (!alive.current) return
     setBusy(null)
     add("assistant", r.ok && typeof r.answer === "string" ? r.answer : r.error === "busy" ? ui.busy : r.error === "claude_limit" ? ui.limit : r.error === "stale" || r.error === "no-data" ? ui.stale : ui.noAnswer)
-  }, [add, how, lang, place, stand, ui, wished])
+    if (r.ok && place?.at === "spent") await lookAgain(place)
+  }, [add, how, lang, lookAgain, place, stand, ui, wished])
 
   /** «Не отправлять» of the line above: that show ends, then the wish that waited begins. */
   const onHold = useCallback(async () => {

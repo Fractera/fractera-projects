@@ -10,7 +10,8 @@ export type Refused = { ok: false; error: string; line: string; after?: number; 
 export type Listed = { ok: true; at: number; account: string | null; chromes: string[]; limit: Limit | null }
 /** `front` — the tab was brought forward. On a server it usually cannot be (1043, T4): then the words lead to it. */
 export type Opened = { ok: true; number: string; chrome: string; front?: boolean }
-export type Stop = { at: string; until: number | null; began: number | null }
+/** `free` — there is room again and they have not gone on yet: the step alone is left. */
+export type Stop = { at: string; until: number | null; began: number | null; free?: boolean }
 /** What is known with nobody asked. `now` — the server's moment, every other moment is measured against it; `check` — the one check of the HQ, while it runs or when it brought no answer; `busy` — a show or an opening holds the Chrome; `out` — nobody is signed in to Claude on the node; `allowed` — the switch «Мой браузер» as it stands with us, null — never moved here; `show` — a show goes on at this instant; `clock` — the person has said whose hour is theirs; `here` — somebody on this node gives `chrome-open`. */
 export type Last = { now: number; list: Omit<Listed, "ok"> | null; mine: { chrome: string; on: boolean } | null; allowed?: boolean | null; self: boolean; out: boolean; outAt?: number | null; check?: Check | null; show?: boolean; busy?: boolean; stop: Stop | null; clock: boolean; here: boolean }
 
